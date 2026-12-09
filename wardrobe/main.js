@@ -6,10 +6,9 @@
 //   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
 //   outfit  6 options: the sprite's own, 4 recolours, and the Royal Guard disguise (its own atlas)
 // URL: ?sex=male · ?color=0..5 · ?outfit=0..5 · ?anim=idle|walk|run|light|heavy|guard|talk
-import plan from './plan.json' with { type: 'json' };
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
-  rampFrom, Z, createUiTheme, createUiHits, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
-import ANIMS from './sprites/anims.json' with { type: 'json' };
+  rampFrom, Z, createUiTheme, createUiHits, createUiMock, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
+const [plan, ANIMS] = await Promise.all(['./plan.json', './sprites/anims.json'].map(async (u) => (await fetch(u)).json()));
 
 const [W, H] = plan.size;
 setFrame(W, H);
@@ -168,7 +167,8 @@ const CELL_W = ANIMS.cell[0], CELL_H = ANIMS.cell[1], CN = CELL_W * CELL_H;
 async function loadAtlas(url) {
   const blob = await (await fetch(url)).blob();
   const bmp = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-  const cv = new OffscreenCanvas(bmp.width, bmp.height), g = /** @type {OffscreenCanvasRenderingContext2D} */ (cv.getContext('2d'));
+  const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+  const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d', { willReadFrequently: true }));
   g.drawImage(bmp, 0, 0);
   const d = g.getImageData(0, 0, bmp.width, bmp.height).data, idx = new Uint8Array(bmp.width * bmp.height).fill(255);
   /** @type {number[]} */ const pal = []; const at = new Map();
@@ -485,12 +485,15 @@ function drawGrid(ui, t) {
     drawComposed(ui, frameOf(L, { row: ANIMS.anims[anim].row, col, anim }), 12 + i * 50 - 20, 4 + r * 58);
   } });
 }
-/** @param {any} app */
+/** time and input, shared by the WebGL app and the 2D fallback */
+const rt = { t: 0, /** @type {any} */ input: null };
+/** @param {any} app (null in the 2D fallback) */
 const scene = (app) => ({
   camera: { x: 0, y: 0 },
   update() {
     hits.setDisabled('reset', st.color === 0 && st.outfit === 0);
-    const id = hits.update(app.input); if (id) onClick(id);
+    if (app) rt.input = app.input;
+    const id = hits.update(rt.input); if (id) onClick(id);
     if (st.saved > 0) st.saved--;
   },
   enter() {
@@ -510,8 +513,10 @@ const scene = (app) => ({
   },
   /** @param {any} ui */
   drawUi(ui) {
-    if (QS.get('grid')) return drawGrid(ui, app.renderer.time ?? 0);
-    const t = app.renderer.time ?? 0, f = frameAt(PREVIEW[st.anim], t), F = frameOf(look(), f), idle = frameAt('idle', t);
+    if (app) rt.t = app.renderer.time ?? 0;
+    if (QS.get('bare')) return;                                 // the room alone: the 2D fallback's backdrop is baked from it
+    if (QS.get('grid')) return drawGrid(ui, rt.t);
+    const t = rt.t, f = frameAt(PREVIEW[st.anim], t), F = frameOf(look(), f), idle = frameAt('idle', t);
     // the character, and its reflection in the mirror's glass
     ui.clip(GLASS_R.x, GLASS_R.y, GLASS_R.w, GLASS_R.h);
     drawComposed(ui, F, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
@@ -559,7 +564,7 @@ const scene = (app) => ({
       panel(ui, tx, 14, tw, 13, theme.panels.tag);
       uiText(ui, 'LOOK SAVED', HERO_X, 17, theme, { align: 'center', font: FONT_TINY, color: theme.accent });
     }
-    drawPointer(ui, app.input.pointer, theme);
+    if (rt.input?.pointer) drawPointer(ui, rt.input.pointer, theme);
   },
   inspect: () => ({ warnings: B.warnings, sex: st.sex, style: STYLES[st.sex][st.style].name, color: COLORS[st.color].name,
     outfit: OUTFITS[st.outfit].name, anim: PREVIEW[st.anim], picked: st.picked, hover: hits.hover, focus: hits.focus }),
@@ -572,6 +577,56 @@ const scene = (app) => ({
 await Promise.all([['najwa', 'sprites/najwa-atlas.png'], ['daffa', 'sprites/daffa-atlas.png'], ['najwa-guard', 'sprites/najwa-guard.png'], ['daffa-guard', 'sprites/daffa-guard.png']]
   .map(async ([k, url]) => { ATLAS[k] = await loadAtlas(url); }));
 
-const app = await createApp({ canvas: /** @type {HTMLCanvasElement} */ (document.getElementById('view')), width: W, height: H,
-  seed: 1, scenes: { main: scene }, initial: 'main', input: { preset: 'menu' } });
-app.start();
+/**
+ * No WebGL2 (hardware acceleration off, a blocked GPU, some in-app browsers): the same menu on a 2D canvas, over the
+ * room baked from the lit page (backdrop/room-0..3.png, ?bare=1 at t = 0, 1/8, 2/8, 3/8 s: the flame's held steps).
+ * @param {HTMLCanvasElement} canvas
+ */
+async function startFallback(canvas) {
+  const ui = createUiMock(canvas, { width: W, height: H });
+  const rooms = await Promise.all([0, 1, 2, 3].map(async (i) => {
+    const bmp = await createImageBitmap(await (await fetch(`backdrop/room-${i}.png`)).blob());
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d', { willReadFrequently: true }));
+    g.drawImage(bmp, 0, 0); return g.getImageData(0, 0, W, H).data;
+  }));
+  // whole-number scale, centred; below 1x it fits the window
+  const fit = () => {
+    const k0 = Math.min(innerWidth / W, innerHeight / H), k = k0 >= 1 ? Math.floor(k0) : k0;
+    Object.assign(canvas.style, { position: 'absolute', width: `${W * k}px`, height: `${H * k}px`,
+      left: `${Math.floor((innerWidth - W * k) / 2)}px`, top: `${Math.floor((innerHeight - H * k) / 2)}px` });
+  };
+  fit(); addEventListener('resize', fit);
+  // the pointer, in frame px, with the flags createUiHits reads
+  const P = { x: -1, y: -1, inside: false, down: false, moved: false, pressed: false, released: false };
+  const at = (/** @type {PointerEvent} */ e) => {
+    const r = canvas.getBoundingClientRect();
+    P.x = Math.floor((e.clientX - r.left) / r.width * W); P.y = Math.floor((e.clientY - r.top) / r.height * H);
+    P.inside = P.x >= 0 && P.x < W && P.y >= 0 && P.y < H;
+  };
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointermove', (e) => { at(e); P.moved = true; });
+  canvas.addEventListener('pointerdown', (e) => { at(e); P.down = true; P.pressed = true; canvas.setPointerCapture?.(e.pointerId); });
+  canvas.addEventListener('pointerup', (e) => { at(e); P.down = false; P.released = true; if (e.pointerType !== 'mouse') P.inside = false; });
+  canvas.addEventListener('pointerleave', () => { P.inside = false; });
+  rt.input = { pointer: P, pressed: () => false, down: () => false };
+  const sc = scene(null), TICK = 1 / 60;
+  let acc = 0, last = performance.now();
+  const frame = (/** @type {number} */ now) => {
+    acc = Math.min(acc + (now - last) / 1000, 0.25); last = now;
+    while (acc >= TICK) { acc -= TICK; rt.t += TICK; sc.update(); P.moved = P.pressed = P.released = false; }
+    ui.unclip(); ui.data.set(rooms[Math.floor(rt.t * 8) % 4]);
+    sc.drawUi(ui);
+    uiText(ui, 'NO WEBGL2 - STATIC LIGHT', 4, 3, theme, { font: FONT_TINY, color: theme.textDim });
+    ui.present();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+const view = /** @type {HTMLCanvasElement} */ (document.getElementById('view'));
+if (!QS.get('nogl') && document.createElement('canvas').getContext('webgl2')) {
+  const app = await createApp({ canvas: view, width: W, height: H,
+    seed: 1, scenes: { main: scene }, initial: 'main', input: { preset: 'menu' } });
+  app.start();
+} else await startFallback(view);
