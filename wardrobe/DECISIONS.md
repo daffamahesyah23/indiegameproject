@@ -30,8 +30,10 @@
 - **Customization:**
   - Hair colour: 6 options (Original, Raven, Pink (light), Copper, Ash, Honey). Each is a palette swap in HSL that keeps
     the sprite's own value steps. The hair row shows the head itself in each colour, with its ramp under it.
-  - Hairstyle: none. The head is the user's own drawing. A hairstyle row (parts added, then whole heads redrawn) was
-    built and then dropped at the user's word: "kepala pake yg sebelumnya aja, cuma ganti warna".
+  - Hairstyle: 6 options from the user's own designs (hair.zip, "buat opsi jenis rambut, ini designnya"). Style 1 is
+    the sprite's own hair, animated as drawn. Styles 2–6 are the designs' hair, worn over the sprite's own face. An
+    earlier hairstyle row (parts added, then whole heads redrawn, not from the user) was dropped at the user's word:
+    "kepala pake yg sebelumnya aja, cuma ganti warna".
   - Outfit: 6 options, each a recolour plus garment parts that change the silhouette:
     - Traveler: as the sprite is drawn;
     - Wayfarer: a cloak;
@@ -102,3 +104,78 @@
   glint; his fringe over the eyes stays; his skin in front of her face goes (no nose), behind it his cheek stays.
 - What his frame draws that his idle does not (a talking mouth, an eye drawn shut) is kept. Where his eye is drawn
   shut, the idle's eye position moved with the back of the head stands in for the glint. The jaw cut runs first.
+
+## Hairstyles from the user's designs (round 1)
+- **Input:** `fem.png` and `male.png`, 6 styles each, laid out 3×2. Design 1 is the sprite px for px (eye glint at
+  (16,15) + (25,8) = (41,23); the same box).
+  - Female: Long Waves (the sprite), Bob, Ponytail, Low Bun, Braid, Straight.
+  - Male: Spiky (the sprite), Swept, Messy, Tail, Quiff, Bowl.
+- **Taking them to sprite px:** the designs are pixel art blown up about 12.4–12.9×, with blocks of uneven size (10–15
+  px).
+  - A uniform grid, and then a grid found from colour edges, both lost phase inside a figure. The user saw it: "kok
+    jadi berubah", "cewek 5,6 dan cowok 3 masih ga mirip".
+  - Each figure is now registered on the sprite itself, since the face and body are the sprite's: a scale and an
+    offset per axis, matched first on the face and body, then on the head alone.
+  - Each sprite px takes the median of the design's 7×7 px about its centre (replaced in round 2, below).
+  - The hair is the px nearest a hair ramp step, plus the outline px round it. A highlight read as skin inside the hair
+    is filled. Only hair joined to the head is kept (a neighbour figure's hair is dropped).
+  - Where the sprite's own hair was and the design's is not, the design's skin, outline or shirt px are kept (a chin,
+    an ear, the shirt's back).
+  - The tool is `tools/hair/run.sh <folder with fem.png, male.png>`. It writes `sprites/hair-female.png` and
+    `sprites/hair-male.png`: 5 cells of 80×56 each, in the sprite's own colours, laid out about the idle's near eye.
+- **Worn in every frame** (`wearHairdo`):
+  - The anchor is that frame's near-eye glint. Where the eye is drawn shut, the idle's glint is used, moved with the
+    head. Checked against the atlas: the glint and the whole face move together in every frame.
+  - The sprite's hair goes, with the lines that edged only it. The new hair is rigid with the head: a 1 px lag on the
+    hanging part read as the hair changing shape and was taken out.
+  - Over the head, the new hair covers only the face (the skin joined to the eye), its lines and the old hair's place,
+    never a hand raised to the head. Below the neck it covers only empty px and the old hair's place.
+  - The hair colour row recolours every style.
+- **Bugs the user caught** ("banyak bug ... berubah bentuk mata, rambut"), with the fixes:
+  - The blink painted its lid in skin over a fringe that reached the eye. A blink now touches only skin and eye
+    lines.
+  - The blink found no eye under a fringe that covers it, so that style did not blink. The eye is now found before
+    the hair is laid.
+  - The bob covered the hand raised in the wind-up, and the blade was carried over it. Under a new style the blade's
+    hidden stretch is carried over that style's hair, its edge lines and bare px only.
+- **Checked:** every style × idle, walk, talk, guard and light, both bodies, against style 1. Face px are identical;
+  the only differences left are 1–2 outline px at the hair's ends.
+- **Menu:** the HAIR row is now 6 heads (the styles, in the chosen colour, each framed on its own head) over 6 colour
+  strips. The label reads `STYLE / COLOUR`. Random, Reset and Done include the style. A look saved before this keeps
+  its colour and outfit, and its style returns to 1.
+
+## Hairstyles, round 2: the design's face and eyes, a clean blink
+The user's words: "lihat lah detil muka sama matanya banyak yg berubah dari design awal", "animasi kedipnya juga bug
+tuh matanya jd berantakan", "MASIH beda harus persis", "liat yg perempuan kepang dan poni", "yang ini rambutnya
+kepotong sama ada 1 titik tuh diatas rambut", "pixel warna matanya juga belum sama, yg harusnya ada coklatnya jadi
+hitam".
+- **Sampling:** each head is sampled on its own grid of pixel edges (a DP over the design's colour edges, gaps of 9–16
+  design px), one median per block (`tools/hair/head.py`). The window is sprite px x 16–57, y 6–45: the old one
+  (x ≥ 24, y ≤ 40) cut off the ponytail and the ends of the straight hair.
+- **The eye:** every design draws the sprite's eye: a glint, a line right of it, two rows under them, and the lower
+  right px brown (Najwa 693a34, Daffa 573333, both hair ramp steps, so the eye's brown follows the hair colour, as the
+  sprite's does).
+  - In the braid and the bangs the glint is thinner than a px, so the median reads it dark. The eye is then found by
+    its brown (the glint is one left of it and two up).
+  - Each design is shifted so that its glint lands on the sprite's (41,23). The eye's px take the nearer of the
+    sprite's two eye colours, never black alone.
+- **Two layers** per style in `sprites/hair-<body>.png` (400×112):
+  - row 0, the hair;
+  - row 1, the face (skin, the eye, its lines and brown) and what shows where the sprite's own hair was.
+  - Hair bits of 1–2 px are dropped (the dot above the ponytail). A highlight read as skin inside the hair above the
+    eyes is filled (two dark dots in the ponytail and the bangs).
+- **Worn:** the face layer goes on before the hair.
+  - On the face it covers only px that this frame draws as the idle draws them, so whatever a frame animates on the
+    face stays that frame's own.
+  - The old hair's place always takes it.
+- **Blink:** the eye's 2×3 block, whichever style:
+  - half shut: the glint becomes a line;
+  - shut: the middle row is the lash; the rows above and below, the brown included, are skin;
+  - the far eye's top px is skin;
+  - nothing else is touched (a fringe over the eye stays).
+- **Checked:**
+  - in the idle, every eye px of all 10 styles equals the design layers;
+  - blink strips for all 12 styles;
+  - walk and light attack sheets;
+  - `--strict` 0 errors.
+- **What cannot match:** the design's glint is less than a px in some styles; at sprite size it is one whole px.

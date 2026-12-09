@@ -263,8 +263,16 @@ const FUR = [0x2a2018, 0x4a3a2a, 0x75624a, 0xa08c6c, 0xcbbb98];
 const FLETCH = [0x3a0c10, 0x7e2024, 0xc85040, 0xe8d8b8, 0xf8f0e0];
 const GOLD = [0x5a3a12, 0x8a6020, 0xc0902c, 0xe8c050, 0xf8e08a];
 
-// the head is the user's own drawing: only its colour changes (a hairstyle row was tried and dropped at the user's word)
-const STYLES = { female: [{ name: 'Long Waves' }], male: [{ name: 'Spiky' }] };
+// hairstyles: the first is the sprite's own hair, animated as drawn; the others are the user's own designs (hair.zip),
+// taken at the sprite's scale (sprites/hair-*.png, one 80×56 cell each, laid out about the idle's near eye) and worn
+// over the sprite's own face, which stays
+const STYLES = {
+  female: [{ name: 'Long Waves' }, { name: 'Bob' }, { name: 'Ponytail' }, { name: 'Low Bun' }, { name: 'Braid' }, { name: 'Straight' }],
+  male: [{ name: 'Spiky' }, { name: 'Swept' }, { name: 'Messy' }, { name: 'Tail' }, { name: 'Quiff' }, { name: 'Bowl' }],
+};
+/** per body, per style (1..5): the hair (-1 none, 0..4 a hair ramp step, 5 the outline), and the design's face (skin,
+ * eyes, their lines) with what it shows where the sprite's own hair was (a chin, the shirt's back), as sprite colours */
+const HAIRDO = { female: [], male: [] }, UNDER = { female: [], male: [] };
 const OUTFITS = [
   { name: 'Outfit 1', tint: {}, parts: [] },
   { name: 'Outfit 2', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
@@ -418,6 +426,74 @@ function idleFace(ak) {
   if (IDLE_FACE.has(ak)) return IDLE_FACE.get(ak);
   const A = ATLAS[ak], cell = cellOf(A, ANIMS.anims.idle.row, 0), g = glintOf(A, cell), r = g ? { cell, gx: g[0], gy: g[1] } : null;
   IDLE_FACE.set(ak, r); return r;
+}
+
+// ---- a hairstyle from the user's designs: the sprite's own hair goes, the design's is laid on about the near eye -------
+/** the near eye's glint in a composed frame (a light px with the outline right of it and under it), or null */
+function glintIn(C, line, y0, y1) {
+  for (let y = Math.max(0, y0); y < Math.min(CELL_H - 1, y1); y++) for (let x = 1; x < CELL_W - 2; x++) {
+    const i = y * CELL_W + x;
+    if (C[i] === GLINT_HEX && C[i + 1] === line && C[i + CELL_W] === line && C[i + CELL_W + 1] === line) return [x, y];
+  }
+  return null;
+}
+function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
+  const { C, K, SRC, CH, a, neckY, at, outfit } = F, B = BODY[sex], H = HAIRDO[sex][style], I = idleFace(ak);
+  if (!I) return;
+  // the anchor: this frame's near eye; where the eye is drawn shut, the idle's, moved with the back of the head
+  let g = glintIn(C, B.outline, a.topY, neckY);
+  if (!g && (row !== 0 || col !== 0)) {
+    const R = compose(sex, style, color, outfit, 0, 0, 'idle').a;
+    if (R.gX !== undefined) g = [R.gX + (a.hx0 - R.hx0), R.gY + (a.topY - R.topY)];
+  } else if (g) { a.gX = g[0]; a.gY = g[1]; }
+  if (!g) return;
+  const ox = g[0] - I.gx, oy = g[1] - I.gy;
+  a.lidX = g[0]; a.lidY = g[1];                                         // the design's near eye lands here: the blink shuts it
+  // the sprite's own hair goes, with the lines that only edged it
+  const REM = new Uint8Array(CN);
+  for (let i = 0; i < CN; i++) if (K[i] === HAIR) { C[i] = -1; K[i] = EMPTY; SRC[i] = 255; REM[i] = 1; }
+  for (let i = 0; i < CN; i++) {
+    if (K[i] !== LINE) continue;
+    const x = i % CELL_W, y = (i / CELL_W) | 0; let body = false, hair = false;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j < 0) continue; if (REM[j]) hair = true; else if (K[j] > LINE) body = true; }
+    if (hair && !body) { C[i] = -1; K[i] = EMPTY; SRC[i] = 255; REM[i] = 1; }
+  }
+  // the face: the skin joined to the near eye. A hand raised to the head is skin too, but not joined to it
+  const FACE = new Uint8Array(CN), q = [];
+  for (let v = -2; v <= 3; v++) for (let u = -3; u <= 2; u++) { const j = at(g[0] + u, g[1] + v); if (j >= 0 && K[j] === SKINK && !FACE[j]) { FACE[j] = 1; q.push(j); } }
+  while (q.length) { const j = q.pop(), x = j % CELL_W, y = (j / CELL_W) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = at(x + dx, y + dy); if (n >= 0 && !FACE[n] && K[n] === SKINK && y + dy < neckY) { FACE[n] = 1; q.push(n); } } }
+  const bodyLine = (t) => { const x = t % CELL_W, y = (t / CELL_W) | 0;   // a line round a hand, a sleeve or the body
+    return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const n = at(x + dx, y + dy); return n >= 0 && (K[n] === CLOTH || K[n] === LOWER || (K[n] === SKINK && !FACE[n])); }); };
+  // the design's face (its eyes, skin and lines, as drawn for this style), and what it shows where the old hair was (a
+  // chin, the shirt's back), in the sprite's own colours, recoloured as the outfit recolours them. On the face only where
+  // this frame draws what the idle draws there: what the frame animates (a mouth, an eye drawn shut) stays the frame's
+  const U = UNDER[sex][style], A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
+  const still = (t, x, y) => { if (SRC[t] === 255) return true; const ix = x - ox, iy = y - oy;
+    return ix >= 0 && iy >= 0 && ix < CELL_W && iy < CELL_H && I.cell[iy * CELL_W + ix] === SRC[t]; };
+  if (U) for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+    const c = U[y * CELL_W + x]; if (c < 0) continue;
+    const tx = x + ox, ty = y + oy, t = at(tx, ty), k = A.pal.indexOf(c); if (t < 0 || k < 0) continue;
+    const kt = K[t];
+    if (!REM[t] && !(ty < neckY && still(t, tx, ty) && (kt === EMPTY || (kt === SKINK && FACE[t]) || (kt === LINE && !bodyLine(t))))) continue;
+    C[t] = map[k]; K[t] = cls[k]; SRC[t] = k; REM[t] = 0; if (cls[k] === SKINK && ty < neckY) FACE[t] = 1;
+  }
+  for (let i = 0; i < CN; i++) if (REM[i]) CH[i] = 1;                   // the outline pass closes what the hair covered
+  // the design's hair: over the head, anything but a blade; below the neck, only where nothing of the body is
+  const ramp = hairRamp(sex, color), line = B.outline;   // rigid with the head: a sheared fringe reads as a new shape
+  let x0 = 99, x1 = -1, y0 = 99;
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+    const h = H[y * CELL_W + x]; if (h < 0) continue;
+    const tx = x + ox, ty = y + oy, t = at(tx, ty); if (t < 0) continue;
+    const k = K[t];
+    if (k === BLADE) continue;
+    if (ty < neckY && !REM[t] && (k === CLOTH || k === LOWER || (k === SKINK && !FACE[t]) || (k === LINE && bodyLine(t)))) continue;   // over the head, never a hand
+    if (ty >= neckY && k !== EMPTY && !REM[t] && k !== LINE) continue;
+    if (ty >= neckY && k === LINE && !REM[t] && h === 5) continue;
+    C[t] = h === 5 ? line : ramp[h]; K[t] = h === 5 ? LINE : HAIR; SRC[t] = 255;
+    x0 = Math.min(x0, tx); x1 = Math.max(x1, tx); y0 = Math.min(y0, ty);
+  }
+  Object.assign(a, { hairX0: x0, hairX1: x1, hairY0: y0 });            // the new head's extent (the menu frames it)
 }
 
 /** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number, sink?: number }} [opt] idle: the level (0..2 px down) of a redrawn idle pose; sink: px a walk frame settles at the waist; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
@@ -613,6 +689,9 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
 
   const { hx0: X0, hx1: X1, cx, tx0: T0, tx1: T1, tcx } = a, hw = (X1 - X0) / 2;
   const CH = new Uint8Array(CN);   // px this compose changed: the outline pass only works round them
+  // the near eye before any fringe is laid over it (a blink still finds it under a new style's hair)
+  const EYE = opt.blink ? glintIn(C, B.outline, a.topY, neckY - 1) : null, EYEFAR = EYE && C[EYE[1] * CELL_W + EYE[0] + 4] === B.outline && C[(EYE[1] + 1) * CELL_W + EYE[0] + 4] === B.outline;
+  if (style > 0 && HAIRDO[sex][style]) wearHairdo(sex, style, color, ak, row, col, anim, opt, { C, K, SRC, CH, a, neckY, at, outfit });
   // outfit parts (not on the guard uniform, which is its own drawing)
   for (const p of O.parts) {
     if (p === 'cloak') { part([['p', [T0 + 1, neckY - 1, T0 + 8, neckY, T0 + 7, footY - 4, T0 - 7 + s, footY - 5, T0 - 4 + s * 0.5, neckY + 6]]], CLOAK, 'back');
@@ -659,17 +738,20 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   // a blink: the near eye (a glint over the pupil, three rows) and the far eye (a line px four to the right).
   // Half-shut: the lid comes down over the glint. Shut: one lash line across the middle row, skin above and below.
   if (opt.blink) {
-    const GLINT = 0xf7dbb0, SK = 0xf4cf9f, line = B.outline, put = (j, c, k) => { if (j >= 0 && K[j] !== EMPTY) { C[j] = c; K[j] = k; } };
-    for (let y = a.topY; y < neckY - 1; y++) for (let x = 1; x < CELL_W - 5; x++) {
-      const i = y * CELL_W + x;
-      if (C[i] !== GLINT || C[i + 1] !== line || C[i + CELL_W] !== line || C[i + CELL_W + 1] !== line) continue;
-      const far = C[i + 4] === line && C[i + CELL_W + 4] === line;
-      if (opt.blink === 1) { put(i, line, LINE); }
+    const GLINT = 0xf7dbb0, SK = 0xf4cf9f, line = B.outline, put = (j, c, k) => { if (j >= 0 && (K[j] === SKINK || K[j] === LINE)) { C[j] = c; K[j] = k; } };   // the eye only, never a fringe over it
+    // the eye to shut: the design's under a new style, else the sprite's (found before any fringe was laid over it)
+    const E0 = style > 0 ? (a.lidX !== undefined ? [a.lidX, a.lidY] : null) : EYE;
+    // an eye, the sprite's and every design's: a glint, a line right of it, two rows under them, the lower right px
+    // brown (HAIR, it follows the hair colour, as in the sprite). Shut: the middle row is the lash, the rest skin
+    const lid = (x, y, lash) => { const j = at(x, y); if (j >= 0 && (K[j] === LINE || K[j] === HAIR || (K[j] === SKINK && C[j] === GLINT_HEX))) {
+      C[j] = lash ? line : SK; K[j] = lash ? LINE : SKINK; } };
+    if (E0) {
+      const [ex, ey] = E0;
+      if (opt.blink === 1) put(ey * CELL_W + ex, line, LINE);
       else {
-        put(i, SK, SKINK); put(i + 1, SK, SKINK); put(i + 2 * CELL_W, SK, SKINK); put(i + 2 * CELL_W + 1, SK, SKINK);
-        if (far) put(i + 4, SK, SKINK);
+        for (let v = 0; v < 3; v++) for (let u = 0; u < 2; u++) lid(ex + u, ey + v, v === 1);
+        if (style > 0 || EYEFAR) { const j = at(ex + 4, ey); if (j >= 0 && K[j] === LINE) put(j, SK, SKINK); }   // the far eye's top
       }
-      y = neckY; break;
     }
   }
   if (opt.flash) for (let i = 0; i < CN; i++) if (K[i] === BLADE) C[i] = (C[i] >> 16 & 255) + (C[i] >> 8 & 255) + (C[i] & 255) > 330 ? 0xffffff : 0xdfe8f4;
@@ -686,10 +768,14 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       const pr = bl.map((p) => (p[0] - mx) * ux + (p[1] - my) * uy), pm = Math.max(...pr);
       const sec = bl.filter((_, k) => pr[k] >= pm - 1.2);
       const cx0 = sec.reduce((n, p) => n + p[0], 0) / sec.length, cy0 = sec.reduce((n, p) => n + p[1], 0) / sec.length;
+      // where the blade may be carried: the sprite's own hair and its lines; under a new style (the sprite's hair gone),
+      // that style's hair, the lines round it only, and the bare gap the old hair hid, never a hand's or a sleeve's line
+      const bodyNear = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = at(x + dx, y + dy); return q >= 0 && (K[q] === SKINK || K[q] === CLOTH || K[q] === LOWER); });
+      const overHair = (j, x, y) => style === 0 ? K[j] === HAIR || K[j] === LINE : K[j] === HAIR || K[j] === EMPTY || (K[j] === LINE && !bodyNear(x, y));
       for (let k = 1; k <= 10; k++) {
         const ox = Math.round(ux * k), oy = Math.round(uy * k), c = at(Math.round(cx0) + ox, Math.round(cy0) + oy);
         if (c >= 0 && (K[c] === SKINK || K[c] === CLOTH || K[c] === LOWER)) break;
-        for (const [x, y, col] of sec) { const j = at(x + ox, y + oy); if (j >= 0 && (K[j] === HAIR || K[j] === LINE)) { C[j] = col; K[j] = BLADE; } }
+        for (const [x, y, col] of sec) { const j = at(x + ox, y + oy); if (j >= 0 && overHair(j, x + ox, y + oy)) { C[j] = col; K[j] = BLADE; } }
       }
     }
   }
@@ -726,12 +812,14 @@ const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk'];   // heavy attack an
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
-  style: 0, color: clamp6(QS.get('color')), outfit: clamp6(QS.get('outfit')),
+  style: clamp6(QS.get('style')), color: clamp6(QS.get('color')), outfit: clamp6(QS.get('outfit')),
   anim: Math.max(0, PREVIEW.indexOf(QS.get('anim') ?? 'idle')), saved: 0, picked: '',
 };
 const saved = { female: { style: 0, color: 0, outfit: 0 }, male: { style: 0, color: 0, outfit: 0 } };
 try { Object.assign(saved, JSON.parse(localStorage.getItem('zabuza.look') ?? '{}')); } catch { /* none yet */ }
-for (const v of Object.values(saved)) v.style = 0;   // looks saved while hairstyles existed
+// a look saved before these hairstyles (or while the old, dropped ones existed) keeps its colour and outfit, not its style
+if (!saved.hairdo) for (const sx of ['female', 'male']) saved[sx].style = 0;
+for (const sx of ['female', 'male']) saved[sx].style = clamp6(saved[sx].style);
 
 /** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
@@ -846,9 +934,10 @@ const theme = createUiTheme({ ink: INK, fill: 0x221a22, cell: 0x16101a, frame: 0
   text: 0xe6d6b4, textHi: 0xfff2d2, textDim: 0xa08c6e, textOff: 0x5e5048, accent: 0xf2b648, keyCap: 0x2e2430 });
 const hits = createUiHits({ theme });
 const PX0 = 166, PY0 = 6, PW = 146, PH = 168, IX = PX0 + 6;
-const ROW = { tabs: 25, hairL: 44, color: 53, outL: 89, outfit: 98, btn: 157 };
+const ROW = { tabs: 25, hairL: 44, style: 52, color: 77, outL: 89, outfit: 98, btn: 157 };
 hits.add('tab:female', IX, ROW.tabs, 66, 13); hits.add('tab:male', IX + 68, ROW.tabs, 66, 13);
-for (let i = 0; i < 6; i++) hits.add(`color:${i}`, IX + i * 22, ROW.color, 21, 29);
+for (let i = 0; i < 6; i++) hits.add(`style:${i}`, IX + i * 22, ROW.style, 21, 23);
+for (let i = 0; i < 6; i++) hits.add(`color:${i}`, IX + i * 22, ROW.color, 21, 7);
 for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21, 52);
 hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
 hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
@@ -856,11 +945,12 @@ let seed = 7;
 function onClick(/** @type {string} */ id) {
   const [k, v] = id.split(':');
   if (k === 'tab' && v !== st.sex) { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; st.sex = v; Object.assign(st, saved[v]); }
+  else if (k === 'style') st.style = +v;
   else if (k === 'color') st.color = +v;
   else if (k === 'outfit') st.outfit = +v;
-  else if (k === 'random') { seed++; st.color = Math.floor(h01(seed, 2) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
-  else if (k === 'reset') { st.color = 0; st.outfit = 0; }
-  else if (k === 'done') { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; try { localStorage.setItem('zabuza.look', JSON.stringify(saved)); } catch { /* private mode */ } st.saved = 90; }
+  else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
+  else if (k === 'reset') { st.style = 0; st.color = 0; st.outfit = 0; }
+  else if (k === 'done') { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; try { localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 })); } catch { /* private mode */ } st.saved = 90; }
   else if (k === 'anim') st.anim = (st.anim + (v === 'next' ? 1 : PREVIEW.length - 1)) % PREVIEW.length;
   st.picked = id;
 }
@@ -887,9 +977,9 @@ function drawGrid(ui, t) {
     for (let r = 0; r < 3; r++) keys.forEach((f, c) => drawPose(ui, frameOf(look({ outfit: set * 3 + r }), f), f, 4 + c * (an === 'light' ? 44 : 31) - 26, 4 + r * 58));
     return;
   }
-  const rows = [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
+  const rows = QS.get('hs') ? [['style', 'idle', 0], ['style', 'walk', 2], ['style', 'walk', 6]] : [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
   rows.forEach(([what, anim, col], r) => { for (let i = 0; i < 6; i++) {
-    const L = look(what === 'color' ? { color: i } : { outfit: i });
+    const L = look({ [what]: i });
     drawComposed(ui, frameOf(L, { row: ANIMS.anims[anim].row, col, anim }), 12 + i * 50 - 20, 4 + r * 58);
   } });
 }
@@ -946,15 +1036,21 @@ const scene = (app) => ({
     }
     divider(ui, IX, 41, PW - 12, theme.frameLo);
     uiText(ui, 'HAIR', IX, ROW.hairL, theme);
-    uiText(ui, COLORS[st.color].name.toUpperCase(), PX0 + PW - 7, ROW.hairL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
-    for (let i = 0; i < 6; i++) {                               // the colours: the head itself in that colour, its ramp under it
+    uiText(ui, `${STYLES[st.sex][st.style].name} / ${COLORS[st.color].name}`.toUpperCase(), PX0 + PW - 7, ROW.hairL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
+    const I0 = frameOf(look({ style: 0 }), idle);              // every head framed alike: about the sprite's own head
+    for (let i = 0; i < 6; i++) {                               // the styles: the head itself, in the chosen colour
+      const id = `style:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
+      cellFrame(ui, b, dy, st.style === i, s);
+      const H = frameOf(look({ style: i }), idle);
+      ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2);
+      const hx0 = Math.min(I0.a.hx0, H.a.hairX0 ?? 99), hx1 = Math.max(I0.a.hx1, H.a.hairX1 ?? -1), top = Math.min(I0.a.topY, H.a.hairY0 ?? 99);
+      drawComposed(ui, H, Math.round(b.x + b.w / 2 - (hx0 + hx1) / 2), b.y + dy + 2 - top);   // the whole head, centred: a tail or a bun shows
+      ui.unclip();
+    }
+    for (let i = 0; i < 6; i++) {                               // the colours: the ramp itself
       const id = `color:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0, R = hairRamp(st.sex, i);
       cellFrame(ui, b, dy, st.color === i, s);
-      const H = frameOf(look({ color: i }), idle);
-      ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 7);
-      drawComposed(ui, H, Math.round(b.x + b.w / 2 - H.a.cx + 1), b.y + dy + 3 - H.a.topY);
-      ui.unclip();
-      for (let k = 0; k < 4; k++) ui.rect(b.x + 2 + k * 4 + (k > 1 ? 1 : 0), b.y + b.h - 5 + dy, 4, 3, R[k + 1]);
+      for (let k = 0; k < 4; k++) ui.rect(b.x + 2 + k * 4 + (k > 1 ? 1 : 0), b.y + 2 + dy, 4, 3, R[k + 1]);
     }
     divider(ui, IX, ROW.outL - 3, PW - 12, theme.frameLo);
     uiText(ui, 'OUTFIT', IX, ROW.outL, theme);
@@ -986,6 +1082,18 @@ const scene = (app) => ({
   ],
 });
 
+await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as ramp steps of the body's own hair
+  const A = await loadAtlas(`sprites/hair-${sx}.png`), B = BODY[sx], hs = B.hair.map(hex);
+  for (let s = 1; s < STYLES[sx].length; s++) {
+    const H = new Int8Array(CN).fill(-1), U = new Int32Array(CN).fill(-1);
+    for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+      const i = y * CELL_W + x, k = A.idx[y * A.w + (s - 1) * CELL_W + x], f = A.idx[(CELL_H + y) * A.w + (s - 1) * CELL_W + x];
+      if (k !== 255) { const c = A.pal[k]; H[i] = c === B.outline ? 5 : hs.indexOf(c); }
+      if (f !== 255) U[i] = A.pal[f];
+    }
+    HAIRDO[sx][s] = H; UNDER[sx][s] = U;
+  }
+}));
 await Promise.all([['najwa', 'sprites/najwa-atlas.png'], ['daffa', 'sprites/daffa-atlas.png'], ['najwa-guard', 'sprites/najwa-guard.png'], ['daffa-guard', 'sprites/daffa-guard.png']]
   .map(async ([k, url]) => { ATLAS[k] = await loadAtlas(url); }));
 
