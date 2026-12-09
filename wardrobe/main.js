@@ -699,12 +699,14 @@ function loopAt(name, t, ak) {
   }
   const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
   const k = ak ? tweensOf(ak, a.row, c, a.frames).length : 0;
-  let tw = 0;
+  // the stages of this frame: the frame itself, then its in-betweens (with none, two halves); everything that moves
+  // (the body, the hanging cloth) changes only where a stage starts, so no image is shown for a single tick
+  let tw = 0, i0 = 0;
   if (k) {
-    if (N <= 8) { const g = Math.floor(N / (k + 1)), P = N - k * g; tw = i < P ? 0 : Math.min(k, 1 + Math.floor((i - P) / g)); }
-    else { const g = Math.min(4, Math.floor(N / 3)), P = N - k * g; tw = i < P ? 0 : Math.min(k, 1 + Math.floor((i - P) / g)); }
-  }
-  return { row: a.row, col: c, anim: name, tw, ft: tick / N };
+    const g = N <= 8 ? Math.floor(N / (k + 1)) : Math.min(4, Math.floor(N / 3)), P = N - k * g;
+    tw = i < P ? 0 : Math.min(k, 1 + Math.floor((i - P) / g)); i0 = tw ? P + (tw - 1) * g : 0;
+  } else i0 = i < Math.floor(N / 2) ? 0 : Math.floor(N / 2);
+  return { row: a.row, col: c, anim: name, tw, ft: (tick - i + i0) / N };
 }
 /** what lives between the atlas frames, on the 60 Hz tick: hanging cloth follows the body a frame late, eased, in
  * half px (plus a breath in the idle); the eyes blink every 3.2 s (half, shut, half: 2 + 4 + 2 ticks) */
