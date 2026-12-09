@@ -92,12 +92,3 @@
 - Keys timed in whole ticks (6 4 10 3 2 2 3 6 4 4 5 5 8, then 42 at rest): no more 2-or-3-tick jitter from seconds.
 - The whole-sprite shifts (dx -1..2, dy 1) are gone: they slid the feet. The feet stay planted; the settle after the
   swing sinks 1 px at the waist (a lower band where an arm blocks the waist band).
-
-### Walk at 20 fps (pixelcore leg rig over the user's frames)
-- 16 images x 3 ticks = 0.8 s a cycle, every image held exactly 3 ticks (20 fps).
-- Above the hem/jacket: the user's own walk frame for that moment (each held two images), with its own 1 px bob.
-- Legs: pixelcore's planted-foot cycle (motion.md §7, characters.md §5): feet half a cycle apart, stance 60 %, half
-  stride 6 px, lift 2 px, swing eased. The boots are the user's own, cut from walk frame 6; his shins are columns in
-  his two trouser tones from that frame; her boot shafts reach up to the hem, measured per frame.
-- Hands below the hem are kept over the legs; her knee px at the hem corners are closed over by the hem.
-- The extra 1 px waist sink of the previous walk is dropped: pixelcore puts a walk bob at about 1 px at this height.
