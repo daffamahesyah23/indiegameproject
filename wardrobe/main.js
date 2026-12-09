@@ -327,50 +327,25 @@ function tweensOf(ak, row, col, frames) {
 }
 
 // ---- the idle, redrawn: a breath of whole-px poses built on the user's own idle frame --------------------------------
-// He sinks at the knees (everything above a cut through the shins drops 1, then 2 px; the cut is a path through rows
-// where the legs run straight, so the shins shorten cleanly). She settles 1 px in her own drawn down-pose (frame 4),
-// then her head follows 1 px more (a cut through the hair above the face), and the tips of her hair swing a px behind
-// the breath. Each pose is a whole drawing, held: top, going down, bottom, coming up.
-const IDLE_T = 96;   // ticks a breath (1.6 s); poses change on a 3-tick grid (20 a second at most)
-/** the breath at tick t: the body's px down (0..2, eased like a sine, held at each end), the head's extra px (it
- * lags a beat on the way up, and settles a px further for a beat when the body lands), and the hair's swing */
-function breathAt(tick) {
-  const t = tick - (tick % 3), L = (u) => Math.round(1 - Math.cos(2 * Math.PI * (((u % IDLE_T) + IDLE_T) % IDLE_T) / IDLE_T));
-  const now = L(t), before = L(t - 6), land = now === 2 && before < 2, lag = before > now;
-  const hair = Math.round(Math.sin(2 * Math.PI * (t - 20) / IDLE_T));
-  return { body: now, head: land || lag ? 1 : 0, hair };
-}
+// The body settles 2 px and rises again; feet, head and face are never cut. He sinks at the waist: everything above a
+// cut through his jacket drops 1, then 2 px, through ONE cut path for both (so nothing below it ever moves). She
+// settles 1 px in her own drawn down-pose (frame 4: the knees give), then 1 px more at the waist, through a cut in
+// her shirt. A cut is a path through rows where the cloth runs straight, so a row of plain cloth is all that goes.
+const IDLE_T = 96;   // ticks a breath (1.6 s): top held 32, down 16, bottom held 32, up 16
 const IDLE_CELLS = new Map();
-/** a cell's rows above a cut moved down `b` px, the cut a clean path inside rows lo..hi (or null if none is clean) */
-function sinkCell(P, b, lo, hi) {
-  const S = new Uint8Array(CELL_W * CELL_H).fill(255);
-  for (let y = b; y < CELL_H; y++) S.set(P.subarray((y - b) * CELL_W, (y - b + 1) * CELL_W), y * CELL_W);
-  const { cost, path } = cutBetween(S, P, lo, hi);
-  if (cost >= 0.5) return null;
-  const M = new Uint8Array(CELL_W * CELL_H);
-  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) M[y * CELL_W + x] = y < path[x] ? S[y * CELL_W + x] : P[y * CELL_W + x];
-  return M;
-}
-function idleCell(sex, ak, body, head, hair) {
-  const key = `${ak}|${body}|${head}|${hair}`; let M = IDLE_CELLS.get(key); if (M) return M;
-  const A = ATLAS[ak], row = ANIMS.anims.idle.row, cls = classes(sex, ak);
-  let topY = CELL_H, footY = 0;
-  const P = cellOf(A, row, 0);
-  for (let i = 0; i < P.length; i++) if (P[i] !== 255) { const y = (i / CELL_W) | 0; topY = Math.min(topY, y); footY = Math.max(footY, y); }
-  let down = body;
-  if (sex === 'male') M = body ? sinkCell(P, body, footY - 16, footY - 2) ?? P : P;
-  else M = body ? cellOf(A, row, 4) : P;
-  if (head) M = sinkCell(M, head, topY + down + 6, topY + down + 12) ?? M;
-  if (hair) {   // the hair's back edge: rows whose leftmost px is hair (or its line); the lowest six swing a px
-    const rows = [], y0 = topY + down + (sex === 'male' ? 4 : 16), y1 = sex === 'male' ? topY + down + 16 : footY;
-    for (let y = y0; y < y1; y++) { let x = 0; while (x < CELL_W && M[y * CELL_W + x] === 255) x++;
-      if (x < CELL_W - 4 && cls[M[y * CELL_W + x + 1]] === HAIR) rows.push([y, x]); }
-    M = M.slice();
-    for (const [y, x] of rows.slice(-6)) {
-      const r = M.subarray(y * CELL_W, (y + 1) * CELL_W), seg = Array.from(r.subarray(x, x + 4));
-      if (hair < 0 && x > 0) { for (let k = 0; k < 4; k++) r[x - 1 + k] = seg[k]; }
-      else if (hair > 0) { r[x] = 255; for (let k = 0; k < 4; k++) r[x + 1 + k] = seg[k]; }
-    }
+function shiftCell(P, b) { const S = new Uint8Array(CELL_W * CELL_H).fill(255); for (let y = b; y < CELL_H; y++) S.set(P.subarray((y - b) * CELL_W, (y - b + 1) * CELL_W), y * CELL_W); return S; }
+function joinCell(S, P, path) { const M = new Uint8Array(CELL_W * CELL_H); for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) M[y * CELL_W + x] = y < path[x] ? S[y * CELL_W + x] : P[y * CELL_W + x]; return M; }
+function idleCell(sex, ak, level) {
+  const key = `${ak}|${level}`; let M = IDLE_CELLS.get(key); if (M) return M;
+  const A = ATLAS[ak], row = ANIMS.anims.idle.row, P = cellOf(A, row, 0);
+  let topY = CELL_H; for (let i = 0; i < P.length; i++) if (P[i] !== 255) { topY = (i / CELL_W) | 0; break; }
+  M = P;
+  if (sex === 'male' && level) {
+    const { cost, path } = cutBetween(shiftCell(P, 2), P, topY + 20, topY + 29);
+    if (cost < 0.5) M = joinCell(shiftCell(P, level), P, path);
+  } else if (level) {
+    const Q = cellOf(A, row, 4); M = Q;
+    if (level === 2) { const { cost, path } = cutBetween(shiftCell(Q, 1), Q, topY + 17, topY + 26); if (cost < 0.5) M = joinCell(shiftCell(Q, 1), Q, path); }
   }
   IDLE_CELLS.set(key, M); return M;
 }
@@ -408,15 +383,15 @@ function swingOf(anim, col) {
   return col % 4 === 2 ? -1 : 0;
 }
 /** @returns {Composed} */
-/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number[] }} [opt] idle: [body, head, hair] of a redrawn idle pose; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
+/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number }} [opt] idle: the level (0..2 px down) of a redrawn idle pose; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
  * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
 function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   const bladeFront = !!opt.front;
-  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ? opt.idle.join(',') : ''}`; let F = COMPOSED.get(key); if (F) return F;
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ?? ''}`; let F = COMPOSED.get(key); if (F) return F;
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
   const TWL = opt.tw && ANIMS.anims[anim] ? tweensOf(ak, row, col, ANIMS.anims[anim].frames) : [];
-  const TW = opt.idle ? idleCell(sex, ak, opt.idle[0], opt.idle[1], opt.idle[2]) : TWL.length ? TWL[Math.min(opt.tw, TWL.length) - 1] : null;
+  const TW = opt.idle !== undefined ? idleCell(sex, ak, opt.idle) : TWL.length ? TWL[Math.min(opt.tw, TWL.length) - 1] : null;
   const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN), SRC = new Uint8Array(CN).fill(255);
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
     const k = TW ? TW[y * CELL_W + x] : A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
@@ -452,7 +427,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   }
   a.eyeX = eyeX;
   if (row !== 0 || col !== 0) {
-    const R = compose(sex, style, color, outfit, 0, 0, 'idle').a, dy = opt.idle ? opt.idle[0] : topY - R.topY, dx = eyeX < 0 ? 0 : Math.max(0, Math.min(2, eyeX - R.eyeX));
+    const R = compose(sex, style, color, outfit, 0, 0, 'idle').a, dy = opt.idle !== undefined ? opt.idle : topY - R.topY, dx = eyeX < 0 ? 0 : Math.max(0, Math.min(2, eyeX - R.eyeX));
     neckY = R.neckY + dy; waistY = R.waistY + dy;
     Object.assign(a, { neckY, waistY, tx0: R.tx0 + dx, tx1: R.tx1 + dx, tcx: R.tcx + dx });
   }
@@ -741,10 +716,9 @@ function frameAt(name, t, ak = BODY[st.sex].sprite) {
  * 4 ticks each at the end of a long frame. */
 function loopAt(name, t, ak) {
   const a = ANIMS.anims[name], tick = Math.floor(t * 60 + 1e-6);
-  if (name === 'idle') {   // the redrawn breath. She has one px of body (her own down-pose), so her second is the head
-    const B = breathAt(tick), male = !!ak && ak.startsWith('daffa');
-    const pose = male ? [B.body, B.head, B.hair] : [Math.min(1, B.body), B.body >= 2 || B.head ? 1 : 0, B.hair];
-    return { row: a.row, col: 0, anim: name, idle: pose, ft: 0, breath: B.body };
+  if (name === 'idle') {   // the redrawn breath: 0 (held), 1, 2 (held), 1
+    const k = tick % IDLE_T, level = k < 32 ? 0 : k < 48 ? 1 : k < 80 ? 2 : 1;
+    return { row: a.row, col: 0, anim: name, idle: level, ft: 0, breath: level };
   }
   const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
   const k = 0;   // the cut in-betweens are off at the user's word (they read as broken); frames to come are drawn
@@ -762,7 +736,7 @@ function loopAt(name, t, ak) {
 function withLife(name, t, f) {
   const a = ANIMS.anims[name], n = a.frames, c = f.col, ft = f.ft ?? 0, p = ft - Math.floor(ft), e = p * p * (3 - 2 * p);
   let sw = swingOf(name, (c + n - 1) % n) * (1 - e) + swingOf(name, c) * e;
-  if (name === 'idle') sw = f.breath ? -0.5 : 0;   // the hanging cloth lifts a little as the body settles
+  if (name === 'idle') sw = f.breath === 2 ? -0.5 : 0;   // the hanging cloth lifts a little as the body settles
   f.sw = Math.round(sw * 2) / 2;
   if (name !== 'walk') { const b = Math.floor((t % 3.2) * 60); f.blink = b < 2 ? 1 : b < 6 ? 2 : b < 8 ? 1 : 0; }
   return f;
