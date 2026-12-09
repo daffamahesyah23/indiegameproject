@@ -96,3 +96,9 @@
   now quicker, 5 ticks a frame (12 fps, 0.67 s a cycle). In the walk the blink changes only with the frame.
 - Idle breath quicker at the user's word: 1.2 s (up 36 ticks, settled 1 px 36).
 - Light attack quicker at the user's word: 4 3 7 2 2 2 3 5 3 3 4 4 6 ticks (0.8 s), 36 at rest.
+
+### His face is hers (user's choice "B", with his own hair)
+- Over a band about his near eye, her idle face (skin, eyes, the lines touching them) is laid in, lined up on the eye
+  glint; his fringe over the eyes stays; his skin in front of her face goes (no nose), behind it his cheek stays.
+- What his frame draws that his idle does not (a talking mouth, an eye drawn shut) is kept. Where his eye is drawn
+  shut, the idle's eye position moved with the back of the head stands in for the glint. The jaw cut runs first.

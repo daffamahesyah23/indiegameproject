@@ -391,6 +391,35 @@ function swingOf(anim, col) {
   return col % 4 === 2 ? -1 : 0;
 }
 /** @returns {Composed} */
+// ---- his face from hers: her idle face (skin, eyes, the lines touching them) about her near eye, and his idle eye --------
+const GLINT_HEX = 0xf7dbb0;
+function glintOf(A, P) {
+  for (let y = 0; y < CELL_H - 1; y++) for (let x = 0; x < CELL_W - 1; x++) {
+    const k = P[y * CELL_W + x], r = P[y * CELL_W + x + 1], d = P[(y + 1) * CELL_W + x];
+    if (k !== 255 && A.pal[k] === GLINT_HEX && r !== 255 && d !== 255 && A.pal[r] === A.pal[d] && A.pal[r] < 0x404040) return [x, y];
+  }
+  return null;
+}
+let FACE_SRC;
+function faceSource() {
+  if (FACE_SRC !== undefined) return FACE_SRC;
+  const A = ATLAS.najwa, P = cellOf(A, ANIMS.anims.idle.row, 0), g = glintOf(A, P), ol = BODY.female.outline;
+  if (!g) return (FACE_SRC = null);
+  const isSkin = (k) => k !== 255 && SKIN.has(A.pal[k]), face = new Int32Array(CELL_W * CELL_H);   // 0 none, -1 line, else colour
+  for (let y = 1; y < CELL_H - 1; y++) for (let x = 1; x < CELL_W - 1; x++) {
+    const k = P[y * CELL_W + x]; if (k === 255) continue;
+    if (isSkin(k)) face[y * CELL_W + x] = A.pal[k];
+    else if (A.pal[k] === ol) { let n = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (isSkin(P[(y + b) * CELL_W + x + a])) n++; if (n) face[y * CELL_W + x] = -1; }
+  }
+  return (FACE_SRC = { face, gx: g[0], gy: g[1] });
+}
+const IDLE_FACE = new Map();
+function idleFace(ak) {
+  if (IDLE_FACE.has(ak)) return IDLE_FACE.get(ak);
+  const A = ATLAS[ak], cell = cellOf(A, ANIMS.anims.idle.row, 0), g = glintOf(A, cell), r = g ? { cell, gx: g[0], gy: g[1] } : null;
+  IDLE_FACE.set(ak, r); return r;
+}
+
 /** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number, sink?: number }} [opt] idle: the level (0..2 px down) of a redrawn idle pose; sink: px a walk frame settles at the waist; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
  * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
 function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
@@ -457,23 +486,22 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       if (j >= 0) { C[i] = C[j]; K[i] = K[j]; SRC[i] = SRC[j]; }
     }
   }
-  // the male face: no nose (the skin that juts past the eye's column below the eyes is cut back, the edge in the
-  // skin's shade step, as on hers) and a sharper jaw (the back-lower corner of the face cut on a diagonal toward the
+  // the male face: hers, under his own hair (below), with no nose and a sharper jaw (the back-lower corner of the face cut on a diagonal toward the
   // chin: outline where it is cut, the shade step inside). His eyes are the sprite's own, the same as hers.
   if (sex === 'male') {
     const GLINT = 0xf7dbb0, EDGE = 0xb67457, line = B.outline;
-    for (let y = a.topY; y < neckY - 1; y++) for (let x = 1; x < CELL_W - 2; x++) {
+    // the near eye: its glint over the pupil; where the user drew it shut (in the talk), the idle's eye, moved with the head
+    let gx = -1, gy = -1;
+    for (let y = a.topY; y < neckY - 1 && gx < 0; y++) for (let x = 1; x < CELL_W - 2; x++) {
       const i = y * CELL_W + x;
-      if (C[i] !== GLINT || C[i + 1] !== line || C[i + CELL_W] !== line || C[i + CELL_W + 1] !== line) continue;
-      // the near eye is at (x, y). The face's front edge: the rightmost skin px in the eye's rows
-      let edge = -1;
-      for (const yy of [y, y + 1]) for (let xx = x; xx < CELL_W && xx <= x + 8; xx++) if (K[yy * CELL_W + xx] === SKINK) edge = Math.max(edge, xx);
-      if (edge >= 0) for (let yy = y + 2; yy <= y + 5 && yy < neckY; yy++) {
-        let xe = edge; while (xe + 1 < CELL_W && K[yy * CELL_W + xe + 1] === SKINK && xe < edge + 3) xe++;
-        if (xe === edge || (xe + 1 < CELL_W && K[yy * CELL_W + xe + 1] !== EMPTY)) continue;   // flush, or not at the silhouette
-        for (let xx = edge + 1; xx <= xe; xx++) { const j = yy * CELL_W + xx; C[j] = -1; K[j] = EMPTY; SRC[j] = 255; }
-        if (K[yy * CELL_W + edge] === SKINK) C[yy * CELL_W + edge] = EDGE;
-      }
+      if (C[i] === GLINT && C[i + 1] === line && C[i + CELL_W] === line && C[i + CELL_W + 1] === line) { gx = x; gy = y; break; }
+    }
+    if (gx >= 0) { a.glX = gx; a.glY = gy; }
+    else if (row !== 0 || col !== 0) {
+      const R = compose(sex, style, color, outfit, 0, 0, 'idle').a;
+      if (R.glX !== undefined) { gx = R.glX + (a.hx0 - R.hx0); gy = R.glY + (topY - R.topY); }   // moved with the back of the head
+    }
+    if (gx >= 0) { const x = gx, y = gy;
       // the jaw: the last three face rows above the collar, from the back of the skin run under the eye
       const rows = []; for (let yy = neckY - 1; yy > y + 2 && rows.length < 3; yy--) if (K[yy * CELL_W + x] === SKINK) rows.push(yy);
       rows.forEach((yy, r) => {                                         // r 0 = the bottom row: cut deepest
@@ -482,7 +510,24 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
         for (let k = 0; k < cut + shade; k++) { const j = yy * CELL_W + xl + k; if (xl + k >= x) break;
           if (k < cut) { C[j] = line; K[j] = LINE; } else C[j] = EDGE; }
       });
-      y = neckY; break;
+      // her face under his own hair (the user's choice): over a band about the near eye (3 rows above it to 7 below, 9 px
+      // behind it to 6 in front), her skin, eyes and the lines that touch them are laid in, lined up on the eye; his
+      // fringe over the eyes stays, and so does whatever his frame draws that his idle does not (a mouth, a shut eye).
+      // His skin where hers is hair: behind the eye it stays (his cheek), in front of her face it goes (the nose).
+      const FS = faceSource(), I = idleFace(ak);
+      if (FS && I) for (let v = -3; v <= 7; v++) for (let u = -9; u <= 6; u++) {
+        const tx = x + u, ty = y + v; if (tx < 0 || ty < 0 || tx >= CELL_W || ty >= CELL_H) continue;
+        const t = ty * CELL_W + tx, mine = SRC[t], ix = I.gx + u, iy = I.gy + v;
+        const still = ix >= 0 && iy >= 0 && ix < CELL_W && iy < CELL_H && I.cell[iy * CELL_W + ix] === mine;
+        if (!still) continue;                                              // his own animated detail
+        const f = FS.face[(FS.gy + v) * CELL_W + FS.gx + u];
+        if (f) { if (K[t] === HAIR && v < 0) continue; C[t] = f === -1 ? line : f; K[t] = f === -1 ? LINE : SKINK; SRC[t] = 255; }
+        else if (K[t] === SKINK && u > 3) { C[t] = -1; K[t] = EMPTY; SRC[t] = 255; }
+      }
+      for (let v = 0; v <= 7; v++) for (let u = 3; u <= 7; u++) {          // a line where the face now meets the background
+        const t = (y + v) * CELL_W + x + u;
+        if (K[t] === SKINK && K[t + 1] === EMPTY) { C[t + 1] = line; K[t + 1] = LINE; SRC[t + 1] = 255; }
+      }
     }
   }
   // the spine in this frame (the neck's centre) and the torso proper: per row, the run of cloth through the spine,
