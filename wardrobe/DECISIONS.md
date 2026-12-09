@@ -80,3 +80,8 @@
 - Levels 0, 1, 2 px, held 32 / 16 / 32 / 16 ticks (1.6 s). Feet and legs never move.
 - Male: everything above ONE waist cut (rows top+20..29, found clean for 2 px) drops 1 or 2 px through the same path.
 - Female: her own drawn frame 4 for 1 px, then a cut in her shirt (rows top+17..26) for the second px.
+
+### Blink and walk, round 3
+- Blink: half 3 ticks, shut 6, half 3 (0.2 s), every 3.2 s; every second blink is doubled. It now plays in the walk too.
+- Walk: the same waist cut as the idle settles frames 2 and 6 by 1 px more, so the body goes 0, 1, 2, 1 px down each
+  step (the atlas alone gave 0, 1, 1, 1). Legs and feet are the user's frames untouched; every image holds 2+ ticks.
