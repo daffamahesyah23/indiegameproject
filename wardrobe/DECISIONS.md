@@ -67,3 +67,4 @@
 - Knight plate and belts are drawn on the torso only (the run of cloth through the spine, stopped by the sprite's lines), so an arm and its hand stay in front of the armour.
 - LIGHT attack re-timed after the user's sword-attack reference (stance, anticipation held, smear, hit held, follow-through, recover, overshoot): the user's own guard/heavy/light atlas frames, a whole-px lean, and a computed crescent smear about the shoulder that ends at the blade's tip, drawn behind the body.
 - The white dress (female Outfit 5) has long sleeves again at the user's word; the short-sleeve code stays for any outfit that asks for it.
+- Light attack, anticipation frame: the blade is carried over the hair to the hand (its last visible cross-section stepped along its own axis), so the sword reads in front of the hair.

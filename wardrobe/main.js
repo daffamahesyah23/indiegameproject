@@ -310,8 +310,8 @@ function swingOf(anim, col) {
   return col % 4 === 2 ? -1 : 0;
 }
 /** @returns {Composed} */
-function compose(sex, style, color, outfit, row, col, anim) {
-  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}`; let F = COMPOSED.get(key); if (F) return F;
+function compose(sex, style, color, outfit, row, col, anim, bladeFront = false) {
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}`; let F = COMPOSED.get(key); if (F) return F;
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
   const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN), SRC = new Uint8Array(CN).fill(255);
@@ -496,6 +496,26 @@ function compose(sex, style, color, outfit, row, col, anim) {
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] > LINE && K[j] !== HAIR) { add.push(i); break; } }
   }
   for (const i of add) { C[i] = line; K[i] = LINE; }
+  // a blade held in front of the hair: the sprite hides the stretch between the blade and the hand under the hair, so
+  // the blade's last visible cross-section is carried on, a whole px at a time along its own axis, over hair px
+  // until it meets the hand
+  if (bladeFront) {
+    const bl = []; for (let i = 0; i < CN; i++) if (K[i] === BLADE) bl.push([i % CELL_W, (i / CELL_W) | 0, C[i]]);
+    if (bl.length > 3) {
+      const mx = bl.reduce((n, p) => n + p[0], 0) / bl.length, my = bl.reduce((n, p) => n + p[1], 0) / bl.length;
+      let sxx = 0, sxy = 0, syy = 0; for (const [x, y] of bl) { sxx += (x - mx) ** 2; sxy += (x - mx) * (y - my); syy += (y - my) ** 2; }
+      const th = 0.5 * Math.atan2(2 * sxy, sxx - syy); let ux = Math.cos(th), uy = Math.sin(th);
+      const hx = a.tcx + 1, hy = a.neckY + 3; if ((hx - mx) * ux + (hy - my) * uy < 0) { ux = -ux; uy = -uy; }   // toward the hand
+      const pr = bl.map((p) => (p[0] - mx) * ux + (p[1] - my) * uy), pm = Math.max(...pr);
+      const sec = bl.filter((_, k) => pr[k] >= pm - 1.2);
+      const cx0 = sec.reduce((n, p) => n + p[0], 0) / sec.length, cy0 = sec.reduce((n, p) => n + p[1], 0) / sec.length;
+      for (let k = 1; k <= 10; k++) {
+        const ox = Math.round(ux * k), oy = Math.round(uy * k), c = at(Math.round(cx0) + ox, Math.round(cy0) + oy);
+        if (c >= 0 && (K[c] === SKINK || K[c] === CLOTH || K[c] === LOWER)) break;
+        for (const [x, y, col] of sec) { const j = at(x + ox, y + oy); if (j >= 0 && (K[j] === HAIR || K[j] === LINE)) { C[j] = col; K[j] = BLADE; } }
+      }
+    }
+  }
   // the sword: the shoulder it turns about, and the blade px farthest from it (where a slash's smear ends)
   { const px = a.tcx + 1, py = a.neckY + 3; let best = -1, bx = px + 12, by = py;
     for (let i = 0; i < CN; i++) if (K[i] === BLADE) { const x = i % CELL_W, y = (i / CELL_W) | 0, d = (x - px) ** 2 + (y - py) ** 2; if (d > best) { best = d; bx = x; by = y; } }
@@ -540,7 +560,7 @@ for (const v of Object.values(saved)) v.style = 0;   // looks saved while hairst
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
 const SLASH = [
   { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                    // stance
-  { anim: 'heavy', col: 2, d: 0.16, dx: -1 },                                   // anticipation (held)
+  { anim: 'heavy', col: 2, d: 0.16, dx: -1, front: true },                                 // anticipation (held)
   { anim: 'light', col: 4, d: 0.05, dx: 1, smear: { span: 170, w: 7 } },       // smear 1
   { anim: 'light', col: 4, d: 0.14, dx: 2, smear: { span: 115, w: 5 } },       // hit (held)
   { anim: 'heavy', col: 7, d: 0.07, dx: 2, smear: { span: 45, w: 3 } },        // follow-through
@@ -548,7 +568,7 @@ const SLASH = [
   { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                    // overshoot, back to stance
 ];
 const SLASH_LEN = SLASH.reduce((n, k) => n + k.d, 0);
-const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, smear: k.smear });
+const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, smear: k.smear, front: k.front });
 /** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
 function frameAt(name, t) {
   if (name === 'light') {
@@ -590,7 +610,7 @@ function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
   drawComposed(ui, F, x0 + dx, y0, flip, dim);
 }
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
-const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim);
+const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, !!f.front);
 
 // ---- the UI --------------------------------------------------------------------------------------------------------
 const INK = 0x120c12;
