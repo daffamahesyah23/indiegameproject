@@ -2,28 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ZABUZA Wardrobe</title>
 <meta name="claude:search" content="A pixel-art character customisation menu for the game ZABUZA: pick a male or female hero, one of six hair colours and six outfits, and preview animations in a candle-lit dressing room.">
+<meta name="theme-color" content="#120c12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
   /* The renderer draws the low-res frame at the largest whole-number scale that fits the canvas, letterboxed,
-     at device-pixel resolution. The canvas only has to fill the window; no fonts, no external files. */
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+     at device-pixel resolution. The canvas only has to fill the window; no fonts, no external files.
+     Phones: the dynamic viewport height (address bars), no zoom, scroll, pull-to-refresh, selection or tap flash. */
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   canvas {
-    display: block; width: 100vw; height: 100vh; outline: none;
+    display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; touch-action: none;
     image-rendering: pixelated; image-rendering: crisp-edges;
   }
   #err { position: fixed; left: 8px; bottom: 8px; color: #e66; font: 12px/1.4 monospace; white-space: pre-wrap; }
+  /* a phone held upright: the menu is landscape, so say how to see it larger (it still works as it is) */
+  #rotate { display: none; position: fixed; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); text-align: center;
+    color: #e6d6b4; font: 15px/1.4 system-ui, sans-serif; padding: 0 16px; }
+  #rotate button { margin-top: 10px; min-height: 44px; padding: 0 18px; font: inherit; color: #120c12; background: #f2b648;
+    border: 2px solid #9a7448; border-radius: 0; }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
 </style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="pixelcore view"></canvas>
+<canvas id="view" tabindex="0" aria-label="ZABUZA wardrobe"></canvas>
+<div id="rotate">Putar HP ke posisi landscape untuk tampilan lebih besar.<br><button id="full" hidden>Layar penuh + landscape</button></div>
 <pre id="err"></pre>
 <script>
   // WebGL2 missing or a startup error: say so on the page instead of a black screen.
   addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
   addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
+  // where the browser allows it (Android): full screen, turned to landscape
+  {
+    const b = document.getElementById('full');
+    if (document.fullscreenEnabled) b.hidden = false;
+    b.addEventListener('click', async () => {
+      try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch { /* not allowed here */ }
+    });
+  }
 </script>
-<script type="module" src="main.js?v=4"></script>
+<script type="module" src="main.js?v=7"></script>
 </body>
 </html>

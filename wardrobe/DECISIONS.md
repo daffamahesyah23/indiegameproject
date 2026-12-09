@@ -28,7 +28,7 @@
 - **Palette:** the room ramps plus the ramps mixed for lamp and moon light. The UI uses exact unlit colours (ink
   #120c12, frame #9a7448, text #e6d6b4) with a gold accent #f2b648, used only for selection and the DONE button.
 - **Customization:**
-  - Hair colour: 6 options (Original, Raven, Chestnut, Copper, Ash, Honey). Each is a palette swap in HSL that keeps
+  - Hair colour: 6 options (Original, Raven, Pink (light), Copper, Ash, Honey). Each is a palette swap in HSL that keeps
     the sprite's own value steps. The hair row shows the head itself in each colour, with its ramp under it.
   - Hairstyle: none. The head is the user's own drawing. A hairstyle row (parts added, then whole heads redrawn) was
     built and then dropped at the user's word: "kepala pake yg sebelumnya aja, cuma ganti warna".
@@ -37,7 +37,8 @@
     - Wayfarer: a cloak;
     - Courier: a scarf whose tail flies when running;
     - Knight: a plate, a belt and a pauldron;
-    - Hunter: a fur collar, a quiver over the back, a strap, a belt and a pouch;
+    - Hunter (male): a fur collar, a strap, a belt and a pouch, with no quiver;
+    - White Dress (female, in the same slot): a white blouse with short sleeves, an A-line skirt and an off-white sash;
     - Royal Guard: the user's own guard atlas.
   - The purple Mystic robe was replaced by Hunter at the user's word. The skirt and trousers stay the sprite's own
     shape.
@@ -48,3 +49,13 @@
   styles that differ only in colour.
 - **Regions to check:** hero on the rug (silhouette and parts at 1×); the hair row (6 heads, 6 colours); the outfit row
   (6 distinct silhouettes); the window (glass, moon, mullions); the lamp pool on the wall (no rings).
+- **Later changes, at the user's word:**
+  - The female body carries no bag: the strap is found and filled with the shirt beside it.
+  - Hands and bare arms on the female body get a thin line in the shade of the cloth beside them.
+  - The candle sconce became a brass wall lantern: a wall plate, an arm with a brace, a chain, a cap, glowing panes, a candle and a base.
+  - The heavy attack was dropped from the preview.
+- **Phones and browsers without WebGL2:**
+  - The page fits the screen at whole device-pixel scales, with no zoom, scroll or pull-to-refresh.
+  - A rotate hint appears when the phone is upright.
+  - Without WebGL2, the same menu runs on a 2D canvas over the room baked from the lit page (`backdrop/`). Re-bake it when the room changes:
+    `shot.mjs "index.html?bare=1" --t 0|0.125|0.25|0.375 --scale 1`

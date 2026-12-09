@@ -1,6 +1,6 @@
 // @ts-check
 // ZABUZA: the wardrobe. A character-customise screen over a lit pixelcore room at night (stone wall, a wardrobe,
-// a standing mirror, a moonlit window, a candle sconce). The characters are the user's own sprites (sprites/*.png,
+// a standing mirror, a moonlit window, a brass wall lantern). The characters are the user's own sprites (sprites/*.png,
 // the game's atlases), drawn on the UI layer 1 art px = 1 px and recoloured by palette swap: each customisable group
 // keeps the sprite's own value steps and takes a new hue, so the user's shading survives every option.
 //   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
@@ -23,10 +23,10 @@ const BRASS = [0x4a3012, 0x7a5420, 0xb08430, 0xe0b850];
 const RUG = [0x2e0c12, 0x48141c, 0x641e26, 0x822c30, 0xa0403a];
 const DRAPE = [0x1a0a10, 0x2a1018, 0x3c1822, 0x52222e, 0x6a2e3a];
 const FLAME = [0xffa040, 0xffd070, 0xfff0c0];
-const MOON = 0xdce6f6, WAX = 0xe8dcc0;
+const MOON = 0xdce6f6, WAX = 0xe8dcc0, AMBER = 0xc07a30, TALLOW = 0xd8c8a0;
 const LAMP_C = hexToLinear(0xffb060), MOON_C = hexToLinear(0x8aa8ff);
 const lit = mixRamps([STONE, WOOD, RUG], [LAMP_C.map((v) => v * 1.1), MOON_C.map((v) => v * 0.45)], { fill: B.env.ambient?.near });
-registerPalette('room', buildPalette({ ramps: [STONE, WOOD, GLASS, BRASS, RUG, DRAPE, FLAME, ...lit], colors: [MOON, WAX] }));
+registerPalette('room', buildPalette({ ramps: [STONE, WOOD, GLASS, BRASS, RUG, DRAPE, FLAME, ...lit], colors: [MOON, WAX, AMBER, TALLOW] }));
 const ENV = withUrlEnv({ ...B.env, palette: 'room', bloom: { halo: 0 }, lights: { dither: 0.02 } });
 
 // fixed places (px of the 320 × 180 frame)
@@ -111,12 +111,46 @@ const paintRoom = { name: 'room', paint(/** @type {any} */ ctx) {
     px(P, x, yy, moon ? MOON : star ? 0xb0c4e8 : c, Z.WALL + 0.01, 0, 0, moon ? 70 : star ? 40 : 10, false);
   }
   block(P, wx0 - 5, wy1 + 3, wx1 - wx0 + 11, 3, STONE[3], Z.WALL - 0.014, 0.7, STONE[4]);   // the sill
-  // the sconce: a brass bracket, a candle, a flame (the light itself is added each frame)
-  block(P, SCONCE.x - 3, SCONCE.y + 11, 7, 2, BRASS[2], Z.WALL - 0.02, 0.7, BRASS[3]);
-  block(P, SCONCE.x - 1, SCONCE.y + 13, 3, 4, BRASS[1], Z.WALL - 0.02, 0.6, BRASS[2]);
-  block(P, SCONCE.x - 1, SCONCE.y + 4, 3, 7, WAX, Z.WALL - 0.022, 0.5);
-  px(P, SCONCE.x, SCONCE.y + 3, FLAME[1], Z.WALL - 0.024, 0, 0, 120); px(P, SCONCE.x, SCONCE.y + 2, FLAME[2], Z.WALL - 0.024, 0, 0, 125);
-  px(P, SCONCE.x, SCONCE.y + 1, FLAME[0], Z.WALL - 0.024, 0, 0, 110);
+  // the lamp: a brass lantern hung from a wall bracket. A plate on the wall, an arm with a scroll brace, a short chain,
+  // a peaked cap, four posts round glass panes lit from inside, a candle and its flame, a stepped base and a drop.
+  {
+    const X = SCONCE.x, Y = SCONCE.y, ZL = Z.WALL - 0.03, ZB = Z.WALL - 0.015, B0 = BRASS[0], B1 = BRASS[1], B2 = BRASS[2], B3 = BRASS[3];
+    const brass = (x, y, c, nx = 0, ny = 0, z = ZL) => px(P, x, y, c, z, nx, ny);
+    // the wall plate, rounded at both ends, and its two rivets
+    for (let y = Y - 11; y <= Y - 1; y++) for (let x = X - 10; x <= X - 8; x++) {
+      if ((y === Y - 11 || y === Y - 1) && x !== X - 9) continue;
+      brass(x, y, x === X - 10 ? B2 : x === X - 8 ? B0 : B1, x === X - 10 ? -0.6 : x === X - 8 ? 0.6 : 0, y === Y - 11 ? -0.6 : y === Y - 1 ? 0.6 : 0, ZB);
+    }
+    brass(X - 9, Y - 9, B3, 0, -0.5, ZB - 0.002); brass(X - 9, Y - 3, B3, 0, -0.5, ZB - 0.002);
+    // the arm, two px thick (lit top, shaded underside), ending in a curl over the lantern; the brace beneath it
+    for (let x = X - 7; x <= X + 1; x++) { brass(x, Y - 9, B3, 0, -0.7); brass(x, Y - 8, B1, 0, 0.6); }
+    brass(X + 2, Y - 9, B2, 0.5, -0.5); brass(X + 2, Y - 10, B2, 0.5, -0.5); brass(X + 1, Y - 11, B3, 0, -0.7); brass(X, Y - 11, B2, -0.5, -0.5); brass(X, Y - 10, B1, -0.4, 0.4);
+    for (let i = 0; i < 4; i++) { brass(X - 7 + i, Y - 4 - i, B2, -0.3, -0.5); brass(X - 7 + i, Y - 3 - i, B0, 0.3, 0.5); }
+    // the chain: links alternate face-on and edge-on
+    for (let y = Y - 7; y <= Y - 5; y++) brass(X, y, y % 2 ? B3 : B1, 0, 0);
+    // the ring and the peaked cap with its eaves
+    brass(X - 1, Y - 4, B2, -0.5, -0.5); brass(X, Y - 4, B3, 0, -0.7); brass(X + 1, Y - 4, B1, 0.5, -0.5);
+    const capW = [1, 3, 5, 7, 9, 11];
+    capW.forEach((w, i) => { for (let j = 0; j < w; j++) { const x = X - (w >> 1) + j, edge = j === 0 || j === w - 1;
+      brass(x, Y - 3 + i, i === capW.length - 1 ? B1 : edge ? (j === 0 ? B3 : B0) : (x < X ? B3 : B2), j === 0 ? -0.7 : j === w - 1 ? 0.7 : (x - X) * 0.12, i === capW.length - 1 ? 0.6 : -0.6); } });
+    // the housing: posts at the corners and in the middle, top and bottom rails, glass between, lit from the candle
+    const G0 = Y + 3, G1 = Y + 13;                                // glass rows
+    for (let y = G0; y <= G1; y++) for (let x = X - 5; x <= X + 5; x++) {
+      const post = x === X - 5 || x === X + 5, rail = y === G0 || y === G1;
+      if (post || rail) { brass(x, y, post && x === X - 5 ? B2 : post ? B0 : y === G0 ? B2 : B1, x === X - 5 ? -0.7 : x === X + 5 ? 0.7 : 0, y === G0 ? -0.5 : y === G1 ? 0.5 : 0); continue; }
+      if (x === X - 3 || x === X + 3) { brass(x, y, B1, 0, 0); continue; }   // the thin bars between the panes
+      // the glass: warm, brightest round the flame, a cool glint at the top left of each pane
+      const d = Math.hypot((x - X) * 1.2, y - (Y + 7));
+      const c = d < 2.2 ? FLAME[1] : d < 4.2 ? FLAME[0] : AMBER;
+      px(P, x, y, (y === G0 + 1 && (x === X - 4 || x === X + 4)) ? FLAME[2] : c, ZL + 0.004, 0, 0, d < 2.2 ? 100 : d < 4.2 ? 80 : 60);
+    }
+    // inside: the candle and the flame (drawn over the glass)
+    for (let y = Y + 9; y <= Y + 12; y++) for (let x = X - 1; x <= X + 1; x++) px(P, x, y, x === X - 1 ? WAX : y === Y + 9 ? FLAME[2] : TALLOW, ZL - 0.004, 0, 0, y === Y + 9 ? 110 : 70);
+    px(P, X, Y + 8, FLAME[1], ZL - 0.006, 0, 0, 120); px(P, X, Y + 7, FLAME[2], ZL - 0.006, 0, 0, 128); px(P, X, Y + 6, FLAME[2], ZL - 0.006, 0, 0, 125); px(P, X, Y + 5, FLAME[0], ZL - 0.006, 0, 0, 110);
+    // the base, stepped in, and the drop finial
+    [11, 9, 5].forEach((w, i) => { for (let j = 0; j < w; j++) { const x = X - (w >> 1) + j; brass(x, G1 + 1 + i, j === 0 ? B2 : j === w - 1 ? B0 : i === 0 ? B2 : B1, j === 0 ? -0.6 : j === w - 1 ? 0.6 : 0, 0.6); } });
+    brass(X, G1 + 4, B2, 0, 0.5); brass(X, G1 + 5, B1, 0, 0.7);
+  }
   // the wardrobe: crown, two doors with recessed panels, brass pulls, a plinth
   const ax0 = 6, ax1 = 54, ay0 = 36;
   block(P, ax0 - 3, ay0 - 6, ax1 - ax0 + 6, 3, WOOD[4], Z.PROP - 0.004, 0.8, WOOD[5]);
@@ -195,12 +229,14 @@ function fromHsl(h, s, l) {
   return (f(0) << 16) | (f(8) << 8) | f(4);
 }
 /** @param {number} c @param {{ h: number, s: number, l?: number }} t */
+/** an outfit slot as a body wears it (a slot may hold another outfit for one body) */
+const outfitOf = (sex, i) => OUTFITS[i][sex] ?? OUTFITS[i];
 const tint = (c, t) => { const [, , l] = toHsl(c); return fromHsl(t.h, t.s, Math.min(0.94, l * (t.l ?? 1))); };
 
 const COLORS = [
   { name: 'Original', t: null },
   { name: 'Raven', t: { h: 228, s: 0.2, l: 0.72 } },
-  { name: 'Chestnut', t: { h: 24, s: 0.42, l: 0.82 } },
+  { name: 'Pink', t: { h: 345, s: 0.62, l: 1.95 } },
   { name: 'Copper', t: { h: 17, s: 0.66, l: 1.2 } },
   { name: 'Ash', t: { h: 215, s: 0.08, l: 1.75 } },
   { name: 'Honey', t: { h: 38, s: 0.58, l: 1.6 } },
@@ -221,6 +257,8 @@ const CLOAK = [0x141c16, 0x1e2a1c, 0x2c3e26, 0x3c5430, 0x52703c];
 const SCARF = [0x3a0c10, 0x5a141a, 0x7e2024, 0xa63430, 0xc85040];
 const METAL = [0x262a32, 0x464c58, 0x6c7480, 0x98a0aa, 0xd0d6dc];
 const LEATHER = [0x24140e, 0x3a2216, 0x523220, 0x6c442a, 0x86583a];
+const DRESS = [0x6e6878, 0xa8a2b2, 0xd6d2de, 0xeeecf2, 0xffffff];
+const RIBBON = [0x6a6472, 0x948e9c, 0xb4aebc, 0xc6c0ce, 0xd6d0de];   // a sash a shade under the dress's white
 const FUR = [0x2a2018, 0x4a3a2a, 0x75624a, 0xa08c6c, 0xcbbb98];
 const FLETCH = [0x3a0c10, 0x7e2024, 0xc85040, 0xe8d8b8, 0xf8f0e0];
 const GOLD = [0x5a3a12, 0x8a6020, 0xc0902c, 0xe8c050, 0xf8e08a];
@@ -232,7 +270,9 @@ const OUTFITS = [
   { name: 'Wayfarer', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
   { name: 'Courier', tint: { top: { h: 214, s: 0.2, l: 0.8 }, bottom: { h: 222, s: 0.14, l: 0.78 }, inner: { h: 210, s: 0.08, l: 0.95 } }, parts: ['scarf'] },
   { name: 'Knight', tint: { top: { h: 30, s: 0.08, l: 0.78 }, bottom: { h: 30, s: 0.08, l: 0.82 }, inner: { h: 30, s: 0.06, l: 0.9 } }, parts: ['plate', 'belt', 'pauldron'] },
-  { name: 'Hunter', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['quiver', 'belt', 'pouch', 'strap', 'fur'] },
+  { name: 'Hunter', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
+    // the female body wears a white dress in this slot
+    female: { name: 'White Dress', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'], sleeves: 'short' } },
   { name: 'Royal Guard', guard: true, parts: [] },
 ];
 /** @type {Record<string, Atlas>} */ const ATLAS = {};
@@ -250,7 +290,7 @@ function classes(sex, atlasKey) {
 const MAPS = new Map();
 function colorMap(sex, color, outfit, atlasKey) {
   const key = `${sex}|${color}|${outfit}`; let m = MAPS.get(key); if (m) return m;
-  const B = BODY[sex], O = OUTFITS[outfit], sw = new Map(), ht = COLORS[color].t;
+  const B = BODY[sex], O = outfitOf(sex, outfit), sw = new Map(), ht = COLORS[color].t;
   if (ht) for (const s of B.hair) sw.set(hex(s), tint(hex(s), ht));
   if (!O.guard) for (const [g, list] of Object.entries(B.groups)) { const t = O.tint[g]; if (t) for (const s of list) sw.set(hex(s), tint(hex(s), t)); }
   m = Uint32Array.from(ATLAS[atlasKey].pal, (p) => sw.get(p) ?? p);
@@ -272,12 +312,12 @@ function swingOf(anim, col) {
 /** @returns {Composed} */
 function compose(sex, style, color, outfit, row, col, anim) {
   const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}`; let F = COMPOSED.get(key); if (F) return F;
-  const B = BODY[sex], O = OUTFITS[outfit], S = STYLES[sex][style];
+  const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
-  const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN);
+  const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN), SRC = new Uint8Array(CN).fill(255);
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
     const k = A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
-    if (k !== 255) { C[y * CELL_W + x] = map[k]; K[y * CELL_W + x] = cls[k]; }
+    if (k !== 255) { C[y * CELL_W + x] = map[k]; K[y * CELL_W + x] = cls[k]; SRC[y * CELL_W + x] = k; }
   }
   // anchors
   let topY = 99, neckY = 99, footY = 0, waistY = 99;
@@ -313,13 +353,40 @@ function compose(sex, style, color, outfit, row, col, anim) {
     neckY = R.neckY + dy; waistY = R.waistY + dy;
     Object.assign(a, { neckY, waistY, tx0: R.tx0 + dx, tx1: R.tx1 + dx, tcx: R.tcx + dx });
   }
-  const s = swingOf(anim, col);
   const at = (x, y) => (x < 0 || y < 0 || x >= CELL_W || y >= CELL_H ? -1 : y * CELL_W + x);
+  // no bag (female body, at the user's word): the strap is its own brown and the hair's darks, a diagonal across the
+  // torso; find it from its brown px, grow it through the dark px touching it, and fill it with the shirt beside it
+  if (sex === 'female') {
+    const STRAP = 0x6e4c38, T0s = a.tx0, x0 = T0s + 3, x1 = T0s + 11, y0 = neckY - 1, y1 = waistY + 1;
+    const mark = new Uint8Array(CN);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * CELL_W + x; if (SRC[i] !== 255 && A.pal[SRC[i]] === STRAP) mark[i] = 1; }
+    for (let pass = 0; pass < 3; pass++) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const i = y * CELL_W + x; if (mark[i] || K[i] !== HAIR) continue;
+      for (let dy = -1; dy <= 1 && !mark[i]; dy++) for (let dx = -1; dx <= 1; dx++) { const j = at(x + dx, y + dy); if (j >= 0 && mark[j]) { mark[i] = 1; break; } }
+    }
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const i = y * CELL_W + x; if (!mark[i]) continue;
+      let j = -1;
+      for (let d = 1; d <= 4 && j < 0; d++) for (const dx of [-d, d]) { const q = at(x + dx, y); if (q >= 0 && !mark[q] && (K[q] === CLOTH || K[q] === LOWER)) { j = q; break; } }
+      if (j >= 0) { C[i] = C[j]; K[i] = K[j]; SRC[i] = SRC[j]; }
+    }
+  }
+  // short sleeves: below a cap of three rows, the shirt on each arm becomes the arm itself (the near arm left of the
+  // torso, the far arm right of it), in the skin's own steps
+  if (O.sleeves === 'short') {
+    const top = B.groups.top.map(hex), SKN = [0xb67457, 0xb67457, 0xe7ae88, 0xf4cf9f, 0xf7dbb0], T0s = a.tx0;
+    for (let y = neckY + 3; y < waistY; y++) for (let x = 0; x < CELL_W; x++) {
+      const i = y * CELL_W + x; if (SRC[i] === 255 || K[i] !== CLOTH) continue;
+      const t = top.indexOf(A.pal[SRC[i]]); if (t < 0) continue;
+      if (x <= T0s + 5 || x >= T0s + 12) { C[i] = SKN[t]; K[i] = SKINK; }
+    }
+  }
+  const s = swingOf(anim, col);
 
   // parts: unions of ellipses, capsules and polygons in cell px, shaded like the sprites (lit up-left, a seam where
   // they lie over the body), drawn behind ('back': only into empty px) or in front (never over hands, face or blade)
   const HR = hairRamp(sex, color);
-  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, overHair?: boolean }} [o] */
+  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
   function part(prims, ramp, layer, o = {}) {
     const inside = (x, y) => {
       const px = x + 0.5, py = y + 0.5;
@@ -347,7 +414,8 @@ function compose(sex, style, color, outfit, row, col, anim) {
       const i = y * CELL_W + x; if (!M[i]) continue;
       if (layer === 'back' && K[i] !== EMPTY) continue;
       if (o.onBody && K[i] !== CLOTH && K[i] !== LOWER) continue;      // worn on the body: never past its edge
-      if (o.overHair && K[i] !== EMPTY && K[i] !== HAIR) continue;     // over the hair hanging down the back, under the body
+      if (o.overHair && K[i] !== EMPTY && K[i] !== HAIR) continue;
+      if (o.underHair && K[i] === HAIR) continue;                       // under the hair hanging down the back     // over the hair hanging down the back, under the body
       if (layer === 'front' && (K[i] === SKINK && !(o.over !== undefined && y >= o.over)) ) continue;
       if (layer === 'front' && (K[i] === BLADE || K[i] === LINE && K[i] === HAIR)) continue;
       const m = (dx, dy) => { const j = at(x + dx, y + dy); return j >= 0 && M[j]; };
@@ -381,7 +449,24 @@ function compose(sex, style, color, outfit, row, col, anim) {
       part([['e', T0 - 4, neckY - 4.5, 1.5, 1.3], ['e', T0 - 2, neckY - 5, 1.3, 1.3]], FLETCH, 'front', { flat: true, overHair: true }); }
     if (p === 'pouch') part([['e', T0 + 1.5, waistY + 2.5, 2.2, 2.2]], LEATHER, 'front', { over: waistY });
     if (p === 'strap') part([['c', T1 - 1.5, neckY + 1.5, T0 + 1.5, waistY - 0.5, 0.8, 0.8]], LEATHER, 'front', { flat: true, onBody: true });
+    if (p === 'dress') { const hs = s * 0.5, hem = footY - 3;      // an A-line skirt from the waist, its hem swaying a little
+      part([['p', [tcx - 4.5, waistY - 0.5, tcx + 5.5, waistY - 0.5, tcx + 8 + hs, hem, tcx - 7 + hs, hem]], ['e', tcx + 0.5 + hs, hem, 7.5, 1.7]], DRESS, 'front', { underHair: true, over: waistY + 5 }); }
+    if (p === 'ribbon') { part([['p', [tcx - 4.5, waistY - 1.5, tcx + 5.5, waistY - 1.5, tcx + 5.5, waistY + 0.5, tcx - 4.5, waistY + 0.5]]], RIBBON, 'front', { flat: true, underHair: true });
+      part([['e', tcx - 6, waistY - 1.5, 1.8, 1.3], ['e', tcx - 6, waistY + 1, 1.6, 1.2], ['c', tcx - 5, waistY, tcx - 7 + s, waistY + 5, 0.9, 0.7]], RIBBON, 'back'); }
     if (p === 'fur') part([['e', tcx - 0.5, neckY + 0.5, (T1 - T0) / 2 + 0.5, 1.7]], FUR, 'front');
+  }
+  // hands and bare arms (female body, every outfit): a thin line on the cloth beside them, the cloth's own colour in
+  // shade with a little warmth, so a hand reads on a white dress as on a dark coat
+  if (sex === 'female') {
+    const edge = [];
+    for (let y = neckY + 2; y < footY; y++) for (let x = 1; x < CELL_W - 1; x++) {
+      const i = y * CELL_W + x; if (K[i] !== CLOTH && K[i] !== LOWER) continue;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] === SKINK) { edge.push(i); break; } }
+    }
+    for (const i of edge) {
+      const c = C[i], r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
+      C[i] = (Math.min(255, Math.round(r * 0.6 + 14)) << 16) | (Math.round(g * 0.52 + 6) << 8) | Math.round(b * 0.52 + 4);
+    }
   }
   // one outline round everything new: every empty px beside a drawn, non-outline px
   const line = B.outline, add = [];
@@ -505,7 +590,7 @@ const scene = (app) => ({
   /** @param {any} r */
   render(r) {
     const t = r.time, step = Math.floor(t * 8);                 // the flame flickers in held eighths of a second
-    r.addLight({ name: 'sconce', x: SCONCE.x, y: SCONCE.y + 2, color: LAMP_C, intensity: 0.72 + 0.06 * (h01(step, 9) - 0.5), radius: 88, kind: 'point', important: true });
+    r.addLight({ name: 'sconce', x: SCONCE.x, y: SCONCE.y + 7, color: LAMP_C, intensity: 0.72 + 0.06 * (h01(step, 9) - 0.5), radius: 88, kind: 'point', important: true });
     r.addLight({ name: 'moon', x: 76, y: 96, color: MOON_C, intensity: 0.28, radius: 70, soft: true, aspect: 1.6 });
     r.fx.style({ blend: 'alpha', z: 0.3 });
     r.fx.ellipse(HERO_X, FEET, 10, 2, 0x000000, 0.45);       // the character's contact shadow on the rug
@@ -547,7 +632,7 @@ const scene = (app) => ({
     }
     divider(ui, IX, ROW.outL - 3, PW - 12, theme.frameLo);
     uiText(ui, 'OUTFIT', IX, ROW.outL, theme);
-    uiText(ui, OUTFITS[st.outfit].name.toUpperCase(), PX0 + PW - 7, ROW.outL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
+    uiText(ui, outfitOf(st.sex, st.outfit).name.toUpperCase(), PX0 + PW - 7, ROW.outL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
     for (let i = 0; i < 6; i++) {                               // the outfits: the whole figure, as it looks in the game
       const id = `outfit:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
       cellFrame(ui, b, dy, st.outfit === i, s);
@@ -564,10 +649,11 @@ const scene = (app) => ({
       panel(ui, tx, 14, tw, 13, theme.panels.tag);
       uiText(ui, 'LOOK SAVED', HERO_X, 17, theme, { align: 'center', font: FONT_TINY, color: theme.accent });
     }
-    if (rt.input?.pointer) drawPointer(ui, rt.input.pointer, theme);
+    const ptr = rt.input?.pointer;                              // a finger needs no arrow under it
+    if (ptr && ptr.type !== 'touch') drawPointer(ui, ptr, theme);
   },
   inspect: () => ({ warnings: B.warnings, sex: st.sex, style: STYLES[st.sex][st.style].name, color: COLORS[st.color].name,
-    outfit: OUTFITS[st.outfit].name, anim: PREVIEW[st.anim], picked: st.picked, hover: hits.hover, focus: hits.focus }),
+    outfit: outfitOf(st.sex, st.outfit).name, anim: PREVIEW[st.anim], picked: st.picked, hover: hits.hover, focus: hits.focus }),
   boxes: () => [
     { name: 'hero', x: HERO_X - 14, y: FEET - 44, w: 28, h: 45 },
     ...['tab:female', 'tab:male', 'color:1', 'outfit:3', 'reset', 'done'].map((id) => { const b = hits.rect(id); return { name: id.replace(':', '-'), state: hits.state(id), x: b.x, y: b.y, w: b.w, h: b.h }; }),
@@ -590,31 +676,33 @@ async function startFallback(canvas) {
     const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d', { willReadFrequently: true }));
     g.drawImage(bmp, 0, 0); return g.getImageData(0, 0, W, H).data;
   }));
-  // whole-number scale, centred; below 1x it fits the window
+  // whole-number scale in DEVICE px (a phone at 3x gets 3, 4, 5 … device px per art px), centred; below 1x it fits
   const fit = () => {
-    const k0 = Math.min(innerWidth / W, innerHeight / H), k = k0 >= 1 ? Math.floor(k0) : k0;
+    const dpr = devicePixelRatio || 1, vw = innerWidth, vh = innerHeight;
+    const kd0 = Math.min(vw * dpr / W, vh * dpr / H), k = (kd0 >= 1 ? Math.floor(kd0) : kd0) / dpr;
     Object.assign(canvas.style, { position: 'absolute', width: `${W * k}px`, height: `${H * k}px`,
-      left: `${Math.floor((innerWidth - W * k) / 2)}px`, top: `${Math.floor((innerHeight - H * k) / 2)}px` });
+      left: `${(vw - W * k) / 2}px`, top: `${(vh - H * k) / 2}px` });
   };
-  fit(); addEventListener('resize', fit);
+  fit(); addEventListener('resize', fit); visualViewport?.addEventListener('resize', fit);
   // the pointer, in frame px, with the flags createUiHits reads
-  const P = { x: -1, y: -1, inside: false, down: false, moved: false, pressed: false, released: false };
+  let lift = false;                                             // a finger left the glass: gone once the tap is read
+  const P = { x: -1, y: -1, inside: false, down: false, moved: false, pressed: false, released: false, type: 'mouse' };
   const at = (/** @type {PointerEvent} */ e) => {
     const r = canvas.getBoundingClientRect();
     P.x = Math.floor((e.clientX - r.left) / r.width * W); P.y = Math.floor((e.clientY - r.top) / r.height * H);
-    P.inside = P.x >= 0 && P.x < W && P.y >= 0 && P.y < H;
+    P.inside = P.x >= 0 && P.x < W && P.y >= 0 && P.y < H; P.type = e.pointerType || 'mouse';
   };
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointermove', (e) => { at(e); P.moved = true; });
   canvas.addEventListener('pointerdown', (e) => { at(e); P.down = true; P.pressed = true; canvas.setPointerCapture?.(e.pointerId); });
-  canvas.addEventListener('pointerup', (e) => { at(e); P.down = false; P.released = true; if (e.pointerType !== 'mouse') P.inside = false; });
-  canvas.addEventListener('pointerleave', () => { P.inside = false; });
+  canvas.addEventListener('pointerup', (e) => { at(e); P.down = false; P.released = true; if (e.pointerType !== 'mouse') lift = true; });
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') P.inside = false; else lift = true; });   // a finger leaves right after it lifts: let the tap be read first
   rt.input = { pointer: P, pressed: () => false, down: () => false };
   const sc = scene(null), TICK = 1 / 60;
   let acc = 0, last = performance.now();
   const frame = (/** @type {number} */ now) => {
     acc = Math.min(acc + (now - last) / 1000, 0.25); last = now;
-    while (acc >= TICK) { acc -= TICK; rt.t += TICK; sc.update(); P.moved = P.pressed = P.released = false; }
+    while (acc >= TICK) { acc -= TICK; rt.t += TICK; sc.update(); P.moved = P.pressed = P.released = false; if (lift) { P.inside = false; lift = false; } }
     ui.unclip(); ui.data.set(rooms[Math.floor(rt.t * 8) % 4]);
     sc.drawUi(ui);
     uiText(ui, 'NO WEBGL2 - STATIC LIGHT', 4, 3, theme, { font: FONT_TINY, color: theme.textDim });
