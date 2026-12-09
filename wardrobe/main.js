@@ -277,6 +277,55 @@ const OUTFITS = [
 ];
 /** @type {Record<string, Atlas>} */ const ATLAS = {};
 
+// ---- in-betweens: overlapping action between two of the user's own frames ------------------------------------------
+// Between frame P and the next frame Q, the bottom of the body arrives first and the top follows: an in-between takes
+// Q below a cut and P above it. The cut is a path, one row per column (stepping at most a row between columns), found
+// so that no px along it tears: at every px of the cut, P and Q agree on one side of it. Two cuts per pair, one low in
+// the rows that change (only the feet and legs have moved) and one high (all but the head has); a pair with no clean
+// cut gets no in-between and simply holds. Nothing is drawn that is not the user's own px.
+const TWEENS = new Map();
+function cellOf(A, row, col) {
+  const o = new Uint8Array(CELL_W * CELL_H);
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) o[y * CELL_W + x] = A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
+  return o;
+}
+function cutBetween(P, Q, lo, hi) {
+  const same = (x, y) => P[y * CELL_W + x] === Q[y * CELL_W + x], vc = (x, s) => (same(x, s) || same(x, s - 1) ? 0 : 1);
+  const hc = (x, s, t) => { let c = Math.abs(s - t) * 0.01; for (let r = Math.min(s, t); r < Math.max(s, t); r++) if (!same(x, r) && !same(x + 1, r)) c++; return c; };
+  const R = hi - lo + 1; let best = new Float64Array(R), back = [];
+  for (let k = 0; k < R; k++) best[k] = vc(0, lo + k);
+  for (let x = 1; x < CELL_W; x++) {
+    const nb = new Float64Array(R), bk = new Int8Array(R);
+    for (let k = 0; k < R; k++) { let m = Infinity, arg = 0;
+      for (const d of [-1, 0, 1]) { const j = k + d; if (j < 0 || j >= R) continue; const v = best[j] + hc(x - 1, lo + j, lo + k); if (v < m) { m = v; arg = j; } }
+      nb[k] = m + vc(x, lo + k); bk[k] = arg; }
+    best = nb; back.push(bk);
+  }
+  let k = 0; for (let j = 1; j < R; j++) if (best[j] < best[k]) k = j;
+  const cost = best[k], path = new Int16Array(CELL_W); path[CELL_W - 1] = lo + k;
+  for (let x = CELL_W - 1; x > 0; x--) { k = back[x - 1][k]; path[x - 1] = lo + k; }
+  return { cost, path };
+}
+/** @returns {Uint8Array[]} the in-betweens from frame `col` of a row to the next (0, 1 or 2) */
+function tweensOf(ak, row, col, frames) {
+  const key = `${ak}|${row}|${col}`; let T = TWEENS.get(key); if (T) return T;
+  const A = ATLAS[ak], P = cellOf(A, row, col), Q = cellOf(A, row, (col + 1) % frames);
+  const rows = []; for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) if (P[y * CELL_W + x] !== Q[y * CELL_W + x]) { rows.push(y); break; }
+  T = [];
+  if (rows.length && rows[rows.length - 1] - rows[0] >= 4) {
+    const top = rows[0], bot = rows[rows.length - 1], span = bot - top;
+    for (const [lo, hi] of [[top + Math.floor(span * 2 / 3), bot], [top + 1, top + Math.floor(span / 3) + 1]]) {
+      const { cost, path } = cutBetween(P, Q, Math.max(1, lo), Math.min(CELL_H - 1, hi));
+      if (cost >= 0.5) continue;
+      const M = new Uint8Array(CELL_W * CELL_H);
+      for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) M[y * CELL_W + x] = y < path[x] ? P[y * CELL_W + x] : Q[y * CELL_W + x];
+      const eq = (U, V) => U.every((v, i) => v === V[i]);
+      if (!eq(M, P) && !eq(M, Q) && !(T.length && eq(M, T[0]))) T.push(M);
+    }
+  }
+  TWEENS.set(key, T); return T;
+}
+
 // classes of a px: what a cut, an anchor and a part may touch
 const EMPTY = 0, LINE = 1, HAIR = 2, SKINK = 3, CLOTH = 4, LOWER = 5, BLADE = 6;
 const CLASS = new Map();
@@ -310,16 +359,17 @@ function swingOf(anim, col) {
   return col % 4 === 2 ? -1 : 0;
 }
 /** @returns {Composed} */
-/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean }} [opt] front: the blade over the hair; sw: the
+/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number }} [opt] tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
  * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
 function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   const bladeFront = !!opt.front;
-  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}`; let F = COMPOSED.get(key); if (F) return F;
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}`; let F = COMPOSED.get(key); if (F) return F;
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
+  const TWL = opt.tw && ANIMS.anims[anim] ? tweensOf(ak, row, col, ANIMS.anims[anim].frames) : [], TW = TWL.length ? TWL[Math.min(opt.tw, TWL.length) - 1] : null;
   const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN), SRC = new Uint8Array(CN).fill(255);
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
-    const k = A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
+    const k = TW ? TW[y * CELL_W + x] : A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
     if (k !== 255) { C[y * CELL_W + x] = map[k]; K[y * CELL_W + x] = cls[k]; SRC[y * CELL_W + x] = k; }
   }
   // anchors
@@ -629,12 +679,19 @@ function frameAt(name, t) {
   if (name === 'light') {
     let tt = t % (SLASH_LEN + 0.7);
     for (const k of SLASH) { if (tt < k.d) return slashKey(k); tt -= k.d; }
-    return withLife('idle', t, { row: 0, col: Math.floor(t * ANIMS.anims.idle.fps) % 8, anim: 'idle' }, t);
+    return withLife('idle', t, loopAt('idle', t), t * ANIMS.anims.idle.fps);
   }
   const a = ANIMS.anims[name];
-  if (a.loop) return withLife(name, t, { row: a.row, col: Math.floor(t * a.fps) % a.frames, anim: name }, t * a.fps);
+  if (a.loop) return withLife(name, t, loopAt(name, t), t * a.fps);
   const len = a.frames / a.fps, T = len + 0.7, tt = t % T;
-  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : withLife('idle', t, { row: 0, col: Math.floor(tt * ANIMS.anims.idle.fps) % 8, anim: 'idle' }, tt * ANIMS.anims.idle.fps);
+  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : withLife('idle', t, loopAt('idle', tt), tt * ANIMS.anims.idle.fps);
+}
+/** a looping animation's frame at t, with its in-betweens: the last part of each frame's time goes to up to two of
+ * them, each held a whole number of ticks (at most a third of the frame each, at most 4 ticks) */
+function loopAt(name, t) {
+  const a = ANIMS.anims[name], T = 1 / a.fps, tt = Math.max(1, Math.min(4, Math.floor(T * 60 / 3))) / 60;
+  const ft = t * a.fps, c = Math.floor(ft) % a.frames, left = (1 - (ft - Math.floor(ft))) * T;
+  return { row: a.row, col: c, anim: name, tw: left <= tt ? 2 : left <= 2 * tt ? 1 : 0 };
 }
 /** what lives between the atlas frames, on the 60 Hz tick: hanging cloth follows the body a frame late, eased, in
  * half px (plus a breath in the idle); the eyes blink every 3.2 s (half, shut, half: 2 + 4 + 2 ticks) */
@@ -682,7 +739,7 @@ function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
   }
 }
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
-const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash });
+const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw });
 
 // ---- the UI --------------------------------------------------------------------------------------------------------
 const INK = 0x120c12;
