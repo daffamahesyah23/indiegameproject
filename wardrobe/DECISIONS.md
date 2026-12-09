@@ -87,3 +87,8 @@
   step (the atlas alone gave 0, 1, 1, 1). Legs and feet are the user's frames untouched; every image holds 2+ ticks.
 - Idle depth cut to 1 px at the user's word (2 px read as a squashed body): up 48 ticks, settled 48. He sinks 1 px
   at the waist cut; she shows her own frame 4.
+
+### Light attack, round 3
+- Keys timed in whole ticks (6 4 10 3 2 2 3 6 4 4 5 5 8, then 42 at rest): no more 2-or-3-tick jitter from seconds.
+- The whole-sprite shifts (dx -1..2, dy 1) are gone: they slid the feet. The feet stay planted; the settle after the
+  swing sinks 1 px at the waist (a lower band where an arm blocks the waist band).
