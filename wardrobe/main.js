@@ -496,6 +496,10 @@ function compose(sex, style, color, outfit, row, col, anim) {
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] > LINE && K[j] !== HAIR) { add.push(i); break; } }
   }
   for (const i of add) { C[i] = line; K[i] = LINE; }
+  // the sword: the shoulder it turns about, and the blade px farthest from it (where a slash's smear ends)
+  { const px = a.tcx + 1, py = a.neckY + 3; let best = -1, bx = px + 12, by = py;
+    for (let i = 0; i < CN; i++) if (K[i] === BLADE) { const x = i % CELL_W, y = (i / CELL_W) | 0, d = (x - px) ** 2 + (y - py) ** 2; if (d > best) { best = d; bx = x; by = y; } }
+    Object.assign(a, { pivX: px, pivY: py, tipX: bx, tipY: by }); }
   // runs
   const runs = [], cols = [];
   for (let y = 0; y < CELL_H; y++) {
@@ -532,12 +536,58 @@ const saved = { female: { style: 0, color: 0, outfit: 0 }, male: { style: 0, col
 try { Object.assign(saved, JSON.parse(localStorage.getItem('zabuza.look') ?? '{}')); } catch { /* none yet */ }
 for (const v of Object.values(saved)) v.style = 0;   // looks saved while hairstyles existed
 
+/** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
+ * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
+const SLASH = [
+  { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                    // stance
+  { anim: 'heavy', col: 2, d: 0.16, dx: -1 },                                   // anticipation (held)
+  { anim: 'light', col: 4, d: 0.05, dx: 1, smear: { span: 170, w: 7 } },       // smear 1
+  { anim: 'light', col: 4, d: 0.14, dx: 2, smear: { span: 115, w: 5 } },       // hit (held)
+  { anim: 'heavy', col: 7, d: 0.07, dx: 2, smear: { span: 45, w: 3 } },        // follow-through
+  { anim: 'heavy', col: 5, d: 0.08, dx: 1 },                                    // recover
+  { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                    // overshoot, back to stance
+];
+const SLASH_LEN = SLASH.reduce((n, k) => n + k.d, 0);
+const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, smear: k.smear });
 /** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
 function frameAt(name, t) {
+  if (name === 'light') {
+    let tt = t % (SLASH_LEN + 0.7);
+    for (const k of SLASH) { if (tt < k.d) return slashKey(k); tt -= k.d; }
+    return { row: 0, col: Math.floor(t * ANIMS.anims.idle.fps) % 8, anim: 'idle' };
+  }
   const a = ANIMS.anims[name];
   if (a.loop) return { row: a.row, col: Math.floor(t * a.fps) % a.frames, anim: name };
   const len = a.frames / a.fps, T = len + 0.7, tt = t % T;
   return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : { row: 0, col: Math.floor(tt * ANIMS.anims.idle.fps) % 8, anim: 'idle' };
+}
+/** a slash's smear in cell px: a crescent about the shoulder, out to the blade's tip, sweeping `span` degrees up and
+ * over to the blade; thick at the leading edge, thinning to nothing at its tail; white at the rim, cool grey within */
+const SMEARS = new WeakMap();
+function smearOf(F, sm) {
+  let m = SMEARS.get(F); if (!m) SMEARS.set(F, m = new Map()); const key = sm.span + '|' + sm.w; let r = m.get(key); if (r) return r;
+  const { pivX: px, pivY: py, tipX, tipY } = F.a, R = Math.hypot(tipX - px, tipY - py) + 0.5, a1 = Math.atan2(tipY - py, tipX - px) * 180 / Math.PI;
+  const RAMP = [0xaab4c8, 0xd4dcea, 0xf4f8ff, 0xffffff];
+  r = [];
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+    const dx = x + 0.5 - px, dy = y + 0.5 - py, d = Math.hypot(dx, dy);
+    if (d > R + 0.5 || d < R - sm.w - 0.5) continue;
+    const rel = ((Math.atan2(dy, dx) * 180 / Math.PI - (a1 - sm.span)) % 360 + 360) % 360;
+    if (rel > sm.span) continue;
+    const u = rel / sm.span, th = sm.w * u ** 1.3;
+    if (th < 0.6 || d < R - th) continue;
+    const q = (R - d) / th;                                             // 0 at the rim, 1 at the inner edge
+    let k = q < 0.34 ? 3 : q < 0.67 ? 2 : 1; if (u < 0.35) k = Math.max(0, k - 1);
+    r.push(x, y, RAMP[k]);
+  }
+  m.set(key, r); return r;
+}
+/** a frame with its lean and smear, the smear behind the body so it never hides a face or a hand */
+function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
+  const dx = (f.dx ?? 0) * (flip ? -1 : 1);
+  if (f.smear) { const r = smearOf(F, f.smear);
+    for (let i = 0; i < r.length; i += 3) ui.rect(x0 + dx + (flip ? CELL_W - 1 - r[i] : r[i]), y0 + r[i + 1], 1, 1, dim ? dimOf(r[i + 2]) : r[i + 2]); }
+  drawComposed(ui, F, x0 + dx, y0, flip, dim);
 }
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
 const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim);
@@ -578,8 +628,8 @@ function drawGrid(ui, t) {
   const an = QS.get('anim2');
   if (an) {   // every frame of one animation, 3 outfits a sheet: ?grid=1&anim2=walk&set=0|1
     const A = ANIMS.anims[an], set = +(QS.get('set') ?? 0);
-    for (let r = 0; r < 3; r++) for (let c = 0; c < A.frames; c++)
-      drawComposed(ui, frameOf(look({ outfit: set * 3 + r }), { row: A.row, col: c, anim: an }), 4 + c * 31 - 26, 4 + r * 58);
+    const keys = an === 'light' ? SLASH.map(slashKey) : Array.from({ length: A.frames }, (_, c) => ({ row: A.row, col: c, anim: an }));
+    for (let r = 0; r < 3; r++) keys.forEach((f, c) => drawPose(ui, frameOf(look({ outfit: set * 3 + r }), f), f, 4 + c * (an === 'light' ? 44 : 31) - 26, 4 + r * 58));
     return;
   }
   const rows = [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
@@ -622,9 +672,9 @@ const scene = (app) => ({
     const t = rt.t, f = frameAt(PREVIEW[st.anim], t), F = frameOf(look(), f), idle = frameAt('idle', t);
     // the character, and its reflection in the mirror's glass
     ui.clip(GLASS_R.x, GLASS_R.y, GLASS_R.w, GLASS_R.h);
-    drawComposed(ui, F, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
+    drawPose(ui, F, f, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
     ui.unclip();
-    drawComposed(ui, F, HERO_X - CELL_W / 2, FEET - 52);
+    drawPose(ui, F, f, HERO_X - CELL_W / 2, FEET - 52);
     for (const [id, glyph] of [['anim:prev', '<'], ['anim:next', '>']]) { const b = hits.rect(id); drawButton(ui, b.x, b.y, b.w, b.h, glyph, hits.state(id), theme); }
     uiText(ui, PREVIEW[st.anim].toUpperCase(), HERO_X, 169, theme, { align: 'center', font: FONT_TINY, color: theme.textHi });
     // the panel

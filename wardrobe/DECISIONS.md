@@ -59,3 +59,10 @@
   - A rotate hint appears when the phone is upright.
   - Without WebGL2, the same menu runs on a 2D canvas over the room baked from the lit page (`backdrop/`). Re-bake it when the room changes:
     `shot.mjs "index.html?bare=1" --t 0|0.125|0.25|0.375 --scale 1`
+
+## Later changes (round 3)
+- Run preview removed; outfits are named Outfit 1–6; the ZABUZA title text is gone from the panel and the tab.
+- Short sleeves follow the torso found in each frame (the run of shirt px through the neck's centre), so a lean never punches skin into the dress.
+- Female hands: a 1 px line in the sprite's own outline colour (#302526) on the cloth beside them.
+- Knight plate and belts are drawn on the torso only (the run of cloth through the spine, stopped by the sprite's lines), so an arm and its hand stay in front of the armour.
+- LIGHT attack re-timed after the user's sword-attack reference (stance, anticipation held, smear, hit held, follow-through, recover, overshoot): the user's own guard/heavy/light atlas frames, a whole-px lean, and a computed crescent smear about the shoulder that ends at the blade's tip, drawn behind the body.
