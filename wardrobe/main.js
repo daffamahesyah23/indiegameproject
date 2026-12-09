@@ -750,7 +750,9 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       if (opt.blink === 1) put(ey * CELL_W + ex, line, LINE);
       else {
         for (let v = 0; v < 3; v++) for (let u = 0; u < 2; u++) lid(ex + u, ey + v, v === 1);
-        if (style > 0 || EYEFAR) { const j = at(ex + 4, ey); if (j >= 0 && K[j] === LINE) put(j, SK, SKINK); }   // the far eye's top
+        // the far eye sits on the face's edge: shut, its top px takes the edge's colour from above, its lower px stay the lash
+        if (style > 0 || EYEFAR) { const j = at(ex + 4, ey), u = at(ex + 4, ey - 1);
+          if (j >= 0 && u >= 0 && K[j] === LINE && (K[u] === HAIR || K[u] === LINE)) { C[j] = C[u]; K[j] = K[u]; SRC[j] = SRC[u]; } }
       }
     }
   }

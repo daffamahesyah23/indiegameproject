@@ -159,6 +159,9 @@ hitam".
     its brown (the glint is one left of it and two up).
   - Each design is shifted so that its glint lands on the sprite's (41,23). The eye's px take the nearer of the
     sprite's two eye colours, never black alone.
+  - Only the eye's own three rows, from the glint's column rightward, are read as eye. The dark row over it and the px
+    left of it stay hair: read as eye lines they made every design's eye a row taller than the sprite's ("yang kepang
+    matanya terlalu besar") and left marks round the shut eye ("pas kedip mata semuanya bug").
 - **Two layers** per style in `sprites/hair-<body>.png` (400×112):
   - row 0, the hair;
   - row 1, the face (skin, the eye, its lines and brown) and what shows where the sprite's own hair was.
@@ -171,7 +174,8 @@ hitam".
 - **Blink:** the eye's 2×3 block, whichever style:
   - half shut: the glint becomes a line;
   - shut: the middle row is the lash; the rows above and below, the brown included, are skin;
-  - the far eye's top px is skin;
+  - the far eye sits on the face's edge: its top px takes the edge's colour from the px above (a skin px there was a
+    notch in the edge);
   - nothing else is touched (a fringe over the eye stays).
 - **Checked:**
   - in the idle, every eye px of all 10 styles equals the design layers;

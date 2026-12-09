@@ -57,12 +57,12 @@ for sx,nm in [('fem','najwa'),('male','daffa')]:
             c[c==GL]=0xf4cf9f; c[g[1],g[0]]=GL
             # the eye: dark px about the glint are the eye's lines or its brown (the sprite's two eye colours), not hair
             eb=EYEB[nm]; ebr=np.array([(eb>>16)&255,(eb>>8)&255,eb&255]); olr=np.array([(ol>>16)&255,(ol>>8)&255,ol&255])
-            for y in range(g[1]-1,g[1]+4):
-                for x in range(g[0]-1,g[0]+6):
+            for y in range(g[1],g[1]+3):            # the eye's three rows only: the hair over it and left of it stays hair
+                for x in range(g[0],g[0]+6):
                     if 0<=y<c.shape[0] and 0<=x<c.shape[1] and lum[y,x]<330 and (y,x)!=(g[1],g[0]):
                         near_skin=any(0<=y+a<c.shape[0] and 0<=x+b<c.shape[1] and c[y+a,x+b] in SKIN for a,b in N4)
                         if near_skin: c[y,x]=eb if ((o[y,x]-ebr)**2).sum()<((o[y,x]-olr)**2).sum() else ol
-            ebpx=[(x,y) for y in range(g[1]-1,g[1]+4) for x in range(g[0]-1,g[0]+6) if c[y,x]==eb]
+            ebpx=[(x,y) for y in range(g[1],g[1]+3) for x in range(g[0],g[0]+6) if c[y,x]==eb]
         # where the sample sits on the sprite: its cell centres through the head registration, the median shift
         e,px,py,ox,oy=reg[sx][k]
         cxs=((xs[:-1]+xs[1:])/2-ox)/px-.5; cys=((ys[:-1]+ys[1:])/2-oy)/py-.5
