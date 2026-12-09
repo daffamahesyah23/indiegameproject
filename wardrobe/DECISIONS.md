@@ -68,3 +68,6 @@
 - LIGHT attack re-timed after the user's sword-attack reference (stance, anticipation held, smear, hit held, follow-through, recover, overshoot): the user's own guard/heavy/light atlas frames, a whole-px lean, and a computed crescent smear about the shoulder that ends at the blade's tip, drawn behind the body.
 - The white dress (female Outfit 5) has long sleeves again at the user's word; the short-sleeve code stays for any outfit that asks for it.
 - Light attack, anticipation frame: the blade is carried over the hair to the hand (its last visible cross-section stepped along its own axis), so the sword reads in front of the hair.
+- Phones (WebGL path): a finger's pointerleave right after pointerup made every tap read as outside the view; while a finger presses, holds or lifts inside the frame it now counts as inside (main.js, before hits.update).
+- Outfit 6: the red Royal Guard disguise replaced by a charcoal coat, gold-cream shirt, gold collar and belt.
+- Male face: no nose (the skin past the eye column below the eyes cut back) and a sharper jaw (the back-lower corner cut on a diagonal); his eyes stay the sprite's own, like hers.

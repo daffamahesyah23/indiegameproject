@@ -273,7 +273,7 @@ const OUTFITS = [
   { name: 'Outfit 5', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
     // the female body wears a white dress in this slot
     female: { name: 'Outfit 5', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'] } },
-  { name: 'Outfit 6', guard: true, parts: [] },
+  { name: 'Outfit 6', tint: { top: { h: 225, s: 0.12, l: 0.42 }, bottom: { h: 225, s: 0.1, l: 0.5 }, inner: { h: 40, s: 0.45, l: 1.15 } }, parts: ['belt', 'collar'] },
 ];
 /** @type {Record<string, Atlas>} */ const ATLAS = {};
 
@@ -369,6 +369,34 @@ function compose(sex, style, color, outfit, row, col, anim, bladeFront = false) 
       let j = -1;
       for (let d = 1; d <= 4 && j < 0; d++) for (const dx of [-d, d]) { const q = at(x + dx, y); if (q >= 0 && !mark[q] && (K[q] === CLOTH || K[q] === LOWER)) { j = q; break; } }
       if (j >= 0) { C[i] = C[j]; K[i] = K[j]; SRC[i] = SRC[j]; }
+    }
+  }
+  // the male face: no nose (the skin that juts past the eye's column below the eyes is cut back, the edge in the
+  // skin's shade step, as on hers) and a sharper jaw (the back-lower corner of the face cut on a diagonal toward the
+  // chin: outline where it is cut, the shade step inside). His eyes are the sprite's own, the same as hers.
+  if (sex === 'male') {
+    const GLINT = 0xf7dbb0, EDGE = 0xb67457, line = B.outline;
+    for (let y = a.topY; y < neckY - 1; y++) for (let x = 1; x < CELL_W - 2; x++) {
+      const i = y * CELL_W + x;
+      if (C[i] !== GLINT || C[i + 1] !== line || C[i + CELL_W] !== line || C[i + CELL_W + 1] !== line) continue;
+      // the near eye is at (x, y). The face's front edge: the rightmost skin px in the eye's rows
+      let edge = -1;
+      for (const yy of [y, y + 1]) for (let xx = x; xx < CELL_W && xx <= x + 8; xx++) if (K[yy * CELL_W + xx] === SKINK) edge = Math.max(edge, xx);
+      if (edge >= 0) for (let yy = y + 2; yy <= y + 5 && yy < neckY; yy++) {
+        let xe = edge; while (xe + 1 < CELL_W && K[yy * CELL_W + xe + 1] === SKINK && xe < edge + 3) xe++;
+        if (xe === edge || (xe + 1 < CELL_W && K[yy * CELL_W + xe + 1] !== EMPTY)) continue;   // flush, or not at the silhouette
+        for (let xx = edge + 1; xx <= xe; xx++) { const j = yy * CELL_W + xx; C[j] = -1; K[j] = EMPTY; SRC[j] = 255; }
+        if (K[yy * CELL_W + edge] === SKINK) C[yy * CELL_W + edge] = EDGE;
+      }
+      // the jaw: the last three face rows above the collar, from the back of the skin run under the eye
+      const rows = []; for (let yy = neckY - 1; yy > y + 2 && rows.length < 3; yy--) if (K[yy * CELL_W + x] === SKINK) rows.push(yy);
+      rows.forEach((yy, r) => {                                         // r 0 = the bottom row: cut deepest
+        let xl = x; while (xl - 1 >= 0 && K[yy * CELL_W + xl - 1] === SKINK && x - xl < 9) xl--;
+        const cut = [2, 1, 0][r], shade = 1;
+        for (let k = 0; k < cut + shade; k++) { const j = yy * CELL_W + xl + k; if (xl + k >= x) break;
+          if (k < cut) { C[j] = line; K[j] = LINE; } else C[j] = EDGE; }
+      });
+      y = neckY; break;
     }
   }
   // the spine in this frame (the neck's centre) and the torso proper: per row, the run of cloth through the spine,
@@ -468,6 +496,7 @@ function compose(sex, style, color, outfit, row, col, anim, bladeFront = false) 
       part([['e', T1 - 3, waistY + 0.5, 1.3, 1.3]], GOLD, 'front', { flat: true, onBody: true, torso: true }); }
     if (p === 'quiver') { part([['c', T0 - 3, neckY - 3, T0 + 3, waistY + 1, 2, 1.8]], LEATHER, 'front', { overHair: true });
       part([['e', T0 - 4, neckY - 4.5, 1.5, 1.3], ['e', T0 - 2, neckY - 5, 1.3, 1.3]], FLETCH, 'front', { flat: true, overHair: true }); }
+    if (p === 'collar') part([['e', tcx, neckY + 1, (T1 - T0) / 2 + 0.5, 1.8]], GOLD, 'front');
     if (p === 'pouch') part([['e', T0 + 1.5, waistY + 2.5, 2.2, 2.2]], LEATHER, 'front', { over: waistY });
     if (p === 'strap') part([['c', T1 - 1.5, neckY + 1.5, T0 + 1.5, waistY - 0.5, 0.8, 0.8]], LEATHER, 'front', { flat: true, onBody: true });
     if (p === 'dress') { const hs = s * 0.5, hem = footY - 3;      // an A-line skirt from the waist, its hem swaying a little
@@ -666,7 +695,11 @@ const scene = (app) => ({
   update() {
     hits.setDisabled('reset', st.color === 0 && st.outfit === 0);
     if (app) rt.input = app.input;
-    const id = hits.update(rt.input); if (id) onClick(id);
+    // a finger: phones send pointerleave right after pointerup, often between two ticks, so the engine reads the tap
+    // as outside the view and the button never sees it. While a finger presses, holds or lifts inside the frame, it is in.
+    const p = rt.input?.pointer, fingerIn = p && p.type !== 'mouse' && p.x >= 0 && p.x < W && p.y >= 0 && p.y < H;
+    const inp = fingerIn && (p.pressed || p.released || p.down) ? Object.assign(Object.create(rt.input), { pointer: { ...p, inside: true } }) : rt.input;
+    const id = hits.update(inp); if (id) onClick(id);
     if (st.saved > 0) st.saved--;
   },
   enter() {
@@ -781,11 +814,12 @@ async function startFallback(canvas) {
   };
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointermove', (e) => { at(e); P.moved = true; });
-  canvas.addEventListener('pointerdown', (e) => { at(e); P.down = true; P.pressed = true; canvas.setPointerCapture?.(e.pointerId); });
+  canvas.addEventListener('pointerdown', (e) => { at(e); P.down = true; P.pressed = true; try { canvas.setPointerCapture?.(e.pointerId); } catch { /* not capturable */ } });
   canvas.addEventListener('pointerup', (e) => { at(e); P.down = false; P.released = true; if (e.pointerType !== 'mouse') lift = true; });
   canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') P.inside = false; else lift = true; });   // a finger leaves right after it lifts: let the tap be read first
   rt.input = { pointer: P, pressed: () => false, down: () => false };
   const sc = scene(null), TICK = 1 / 60;
+  /** @type {any} */ (window).__wardrobe = () => sc.inspect();   // the same state as __px.state(), for tests
   let acc = 0, last = performance.now();
   const frame = (/** @type {number} */ now) => {
     acc = Math.min(acc + (now - last) / 1000, 0.25); last = now;
