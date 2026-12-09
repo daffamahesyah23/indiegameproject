@@ -310,8 +310,11 @@ function swingOf(anim, col) {
   return col % 4 === 2 ? -1 : 0;
 }
 /** @returns {Composed} */
-function compose(sex, style, color, outfit, row, col, anim, bladeFront = false) {
-  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}`; let F = COMPOSED.get(key); if (F) return F;
+/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean }} [opt] front: the blade over the hair; sw: the
+ * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
+function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
+  const bladeFront = !!opt.front;
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}`; let F = COMPOSED.get(key); if (F) return F;
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
   const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN), SRC = new Uint8Array(CN).fill(255);
@@ -429,7 +432,7 @@ function compose(sex, style, color, outfit, row, col, anim, bladeFront = false) 
       }
     }
   }
-  const s = swingOf(anim, col);
+  const s = opt.sw ?? swingOf(anim, col);
 
   // parts: unions of ellipses, capsules and polygons in cell px, shaded like the sprites (lit up-left, a seam where
   // they lie over the body), drawn behind ('back': only into empty px) or in front (never over hands, face or blade)
@@ -525,6 +528,23 @@ function compose(sex, style, color, outfit, row, col, anim, bladeFront = false) 
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] > LINE && K[j] !== HAIR) { add.push(i); break; } }
   }
   for (const i of add) { C[i] = line; K[i] = LINE; }
+  // a blink: the near eye (a glint over the pupil, three rows) and the far eye (a line px four to the right).
+  // Half-shut: the lid comes down over the glint. Shut: one lash line across the middle row, skin above and below.
+  if (opt.blink) {
+    const GLINT = 0xf7dbb0, SK = 0xf4cf9f, line = B.outline, put = (j, c, k) => { if (j >= 0 && K[j] !== EMPTY) { C[j] = c; K[j] = k; } };
+    for (let y = a.topY; y < neckY - 1; y++) for (let x = 1; x < CELL_W - 5; x++) {
+      const i = y * CELL_W + x;
+      if (C[i] !== GLINT || C[i + 1] !== line || C[i + CELL_W] !== line || C[i + CELL_W + 1] !== line) continue;
+      const far = C[i + 4] === line && C[i + CELL_W + 4] === line;
+      if (opt.blink === 1) { put(i, line, LINE); }
+      else {
+        put(i, SK, SKINK); put(i + 1, SK, SKINK); put(i + 2 * CELL_W, SK, SKINK); put(i + 2 * CELL_W + 1, SK, SKINK);
+        if (far) put(i + 4, SK, SKINK);
+      }
+      y = neckY; break;
+    }
+  }
+  if (opt.flash) for (let i = 0; i < CN; i++) if (K[i] === BLADE) C[i] = (C[i] >> 16 & 255) + (C[i] >> 8 & 255) + (C[i] & 255) > 330 ? 0xffffff : 0xdfe8f4;
   // a blade held in front of the hair: the sprite hides the stretch between the blade and the hand under the hair, so
   // the blade's last visible cross-section is carried on, a whole px at a time along its own axis, over hair px
   // until it meets the hand
@@ -588,33 +608,49 @@ for (const v of Object.values(saved)) v.style = 0;   // looks saved while hairst
 /** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
 const SLASH = [
-  { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                    // stance
-  { anim: 'heavy', col: 2, d: 0.16, dx: -1, front: true },                                 // anticipation (held)
-  { anim: 'light', col: 4, d: 0.05, dx: 1, smear: { span: 170, w: 7 } },       // smear 1
-  { anim: 'light', col: 4, d: 0.14, dx: 2, smear: { span: 115, w: 5 } },       // hit (held)
-  { anim: 'heavy', col: 7, d: 0.07, dx: 2, smear: { span: 45, w: 3 } },        // follow-through
-  { anim: 'heavy', col: 5, d: 0.08, dx: 1 },                                    // recover
-  { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                    // overshoot, back to stance
+  { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                              // stance
+  { anim: 'heavy', col: 1, d: 0.06, dx: 0, front: true },                                 // the wind-up begins
+  { anim: 'heavy', col: 2, d: 0.18, dx: -1, front: true },                                // anticipation (held)
+  { anim: 'heavy', col: 3, d: 0.04, dx: 0, front: true },                                 // the swing starts
+  { anim: 'heavy', col: 5, d: 0.04, dx: 1, smear: { span: 100, w: 4 } },                  // over the top
+  { anim: 'light', col: 4, d: 0.05, dx: 2, smear: { span: 170, w: 7 } },                  // smear 1
+  { anim: 'light', col: 4, d: 0.05, dx: 2, smear: { span: 120, w: 5 }, flash: true },     // hit: the blade flashes
+  { anim: 'light', col: 4, d: 0.09, dx: 2, smear: { span: 80, w: 3 } },                   // hit (held), the smear thinning
+  { anim: 'heavy', col: 7, d: 0.06, dx: 2, smear: { span: 45, w: 2.5 } },                 // follow-through
+  { anim: 'heavy', col: 8, d: 0.05, dx: 2, smear: { span: 22, w: 1.6 } },                 // the last of it
+  { anim: 'heavy', col: 5, d: 0.07, dx: 1 },                                              // recover
+  { anim: 'guard', col: 0, d: 0.06, dx: 0, dy: 1 },                                       // overshoot: settles a px
+  { anim: 'guard', col: 0, d: 0.10, dx: 0 },                                              // stance
 ];
 const SLASH_LEN = SLASH.reduce((n, k) => n + k.d, 0);
-const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, smear: k.smear, front: k.front });
+const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, dy: k.dy, smear: k.smear, front: k.front, dust: k.dust, flash: k.flash });
 /** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
 function frameAt(name, t) {
   if (name === 'light') {
     let tt = t % (SLASH_LEN + 0.7);
     for (const k of SLASH) { if (tt < k.d) return slashKey(k); tt -= k.d; }
-    return { row: 0, col: Math.floor(t * ANIMS.anims.idle.fps) % 8, anim: 'idle' };
+    return withLife('idle', t, { row: 0, col: Math.floor(t * ANIMS.anims.idle.fps) % 8, anim: 'idle' }, t);
   }
   const a = ANIMS.anims[name];
-  if (a.loop) return { row: a.row, col: Math.floor(t * a.fps) % a.frames, anim: name };
+  if (a.loop) return withLife(name, t, { row: a.row, col: Math.floor(t * a.fps) % a.frames, anim: name }, t * a.fps);
   const len = a.frames / a.fps, T = len + 0.7, tt = t % T;
-  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : { row: 0, col: Math.floor(tt * ANIMS.anims.idle.fps) % 8, anim: 'idle' };
+  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : withLife('idle', t, { row: 0, col: Math.floor(tt * ANIMS.anims.idle.fps) % 8, anim: 'idle' }, tt * ANIMS.anims.idle.fps);
+}
+/** what lives between the atlas frames, on the 60 Hz tick: hanging cloth follows the body a frame late, eased, in
+ * half px (plus a breath in the idle); the eyes blink every 3.2 s (half, shut, half: 2 + 4 + 2 ticks) */
+function withLife(name, t, f, ft) {
+  const a = ANIMS.anims[name], n = a.frames, c = f.col, p = ft - Math.floor(ft), e = p * p * (3 - 2 * p);
+  let sw = swingOf(name, (c + n - 1) % n) * (1 - e) + swingOf(name, c) * e;
+  if (name === 'idle') sw += 0.5 * Math.sin(2 * Math.PI * t / (8 / a.fps)) - 0.5;
+  f.sw = Math.round(sw * 2) / 2;
+  if (name !== 'walk') { const b = Math.floor((t % 3.2) * 60); f.blink = b < 2 ? 1 : b < 6 ? 2 : b < 8 ? 1 : 0; }
+  return f;
 }
 /** a slash's smear in cell px: a crescent about the shoulder, out to the blade's tip, sweeping `span` degrees up and
  * over to the blade; thick at the leading edge, thinning to nothing at its tail; white at the rim, cool grey within */
 const SMEARS = new WeakMap();
 function smearOf(F, sm) {
-  let m = SMEARS.get(F); if (!m) SMEARS.set(F, m = new Map()); const key = sm.span + '|' + sm.w; let r = m.get(key); if (r) return r;
+  let m = SMEARS.get(F); if (!m) SMEARS.set(F, m = new Map()); const key = sm.span + '|' + sm.w + '|' + (sm.broken ?? 0); let r = m.get(key); if (r) return r;
   const { pivX: px, pivY: py, tipX, tipY } = F.a, R = Math.hypot(tipX - px, tipY - py) + 0.5, a1 = Math.atan2(tipY - py, tipX - px) * 180 / Math.PI;
   const RAMP = [0xaab4c8, 0xd4dcea, 0xf4f8ff, 0xffffff];
   r = [];
@@ -625,21 +661,28 @@ function smearOf(F, sm) {
     if (rel > sm.span) continue;
     const u = rel / sm.span, th = sm.w * u ** 1.3;
     if (th < 0.6 || d < R - th) continue;
+    if (sm.broken && Math.floor(rel / (sm.broken === 1 ? 9 : 5)) % 2 === 1) continue;   // breaking up into dashes
     const q = (R - d) / th;                                             // 0 at the rim, 1 at the inner edge
     let k = q < 0.34 ? 3 : q < 0.67 ? 2 : 1; if (u < 0.35) k = Math.max(0, k - 1);
     r.push(x, y, RAMP[k]);
   }
   m.set(key, r); return r;
 }
-/** a frame with its lean and smear, the smear behind the body so it never hides a face or a hand */
+/** dust kicked up by the lunge: a few px clusters at the front foot and behind the back one, rising and thinning */
+const DUST = [[[1, 0, 0], [2, 0, 1], [-2, 0, 1]], [[1, -1, 0], [2, 0, 1], [3, -1, 1], [-2, -1, 1], [-3, 0, 1]],
+  [[2, -1, 1], [3, -2, 0], [4, -1, 1], [-3, -1, 1], [-4, -2, 1]], [[3, -2, 1], [5, -2, 1], [-4, -2, 1]], [[4, -3, 1], [-5, -3, 1]]];
+/** a frame with its lean, settle, smear and dust; the smear behind the body so it never hides a face or a hand */
 function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
-  const dx = (f.dx ?? 0) * (flip ? -1 : 1);
-  if (f.smear) { const r = smearOf(F, f.smear);
-    for (let i = 0; i < r.length; i += 3) ui.rect(x0 + dx + (flip ? CELL_W - 1 - r[i] : r[i]), y0 + r[i + 1], 1, 1, dim ? dimOf(r[i + 2]) : r[i + 2]); }
-  drawComposed(ui, F, x0 + dx, y0, flip, dim);
+  const dx = (f.dx ?? 0) * (flip ? -1 : 1), Y = y0 + (f.dy ?? 0), X = (x) => x0 + dx + (flip ? CELL_W - 1 - x : x), col = (c) => (dim ? dimOf(c) : c);
+  if (f.smear) { const r = smearOf(F, f.smear); for (let i = 0; i < r.length; i += 3) ui.rect(X(r[i]), Y + r[i + 1], 1, 1, col(r[i + 2])); }
+  drawComposed(ui, F, x0 + dx, Y, flip, dim);
+  if (f.dust !== undefined) for (const [ox, oy, k] of DUST[f.dust]) {
+    const x = ox > 0 ? F.a.lx1 + ox : F.a.lx0 + ox, y = F.a.footY + oy, c = col(k ? 0x8c7c6a : 0xb4a48e);
+    ui.rect(X(x), Y + y, 1, 1, c); ui.rect(X(x + 1), Y + y, 1, 1, c);
+  }
 }
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
-const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, !!f.front);
+const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash });
 
 // ---- the UI --------------------------------------------------------------------------------------------------------
 const INK = 0x120c12;
@@ -674,6 +717,13 @@ function cellFrame(ui, b, dy, chosen, s) {
 /** a review sheet (?grid=1): the styles idle and running, the outfits walking, the guard attacking */
 function drawGrid(ui, t) {
   ui.rect(0, 0, W, H, 0x3a3440);
+  const strip = QS.get('strip');
+  if (strip) {   // the preview's own frames, one cell per tick step: ?grid=1&strip=light&dt=0.0333&n=40[&t0=0][&sex=male]
+    const dt = +(QS.get('dt') ?? 1 / 30), n = +(QS.get('n') ?? 40), t0 = +(QS.get('t0') ?? 0);
+    for (let k = 0; k < n; k++) { const f = frameAt(strip, t0 + k * dt);
+      drawPose(ui, frameOf(look(), f), f, (k % 4) * 80, Math.floor(k / 4) * 60); }
+    return;
+  }
   const an = QS.get('anim2');
   if (an) {   // every frame of one animation, 3 outfits a sheet: ?grid=1&anim2=walk&set=0|1
     const A = ANIMS.anims[an], set = +(QS.get('set') ?? 0);
