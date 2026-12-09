@@ -690,24 +690,24 @@ for (const v of Object.values(saved)) v.style = 0;   // looks saved while hairst
 
 /** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
-// in whole 60 Hz ticks: slow in, fast through the swing, held on the hit, eased out. The feet never slide: the frames'
+// in whole 60 Hz ticks: slow in, fast through the swing, held on the hit, eased out (0.8 s, quicker at the user's word). The feet never slide: the frames'
 // own lunge carries the body, and the settle after it sinks at the waist, never the whole sprite.
 const SLASH = [
-  { anim: 'guard', col: 0, n: 6 },                                              // stance
-  { anim: 'heavy', col: 1, n: 4, front: true },                                 // the wind-up begins
-  { anim: 'heavy', col: 2, n: 10, front: true },                                // anticipation (held)
-  { anim: 'heavy', col: 3, n: 3, front: true },                                 // the swing starts
+  { anim: 'guard', col: 0, n: 4 },                                              // stance
+  { anim: 'heavy', col: 1, n: 3, front: true },                                 // the wind-up begins
+  { anim: 'heavy', col: 2, n: 7, front: true },                                // anticipation (held)
+  { anim: 'heavy', col: 3, n: 2, front: true },                                 // the swing starts
   { anim: 'heavy', col: 5, n: 2, smear: { span: 100, w: 4 } },                  // over the top
   { anim: 'light', col: 4, n: 2, smear: { span: 170, w: 7 } },                  // smear 1
   { anim: 'light', col: 4, n: 3, smear: { span: 120, w: 5 }, flash: true },     // hit: the blade flashes
-  { anim: 'light', col: 4, n: 6, smear: { span: 80, w: 3 } },                   // hit (held), the smear thinning
-  { anim: 'heavy', col: 7, n: 4, smear: { span: 45, w: 2.5 } },                 // follow-through
-  { anim: 'heavy', col: 8, n: 4, smear: { span: 22, w: 1.6 } },                 // the last of it
-  { anim: 'heavy', col: 5, n: 5 },                                              // recover
-  { anim: 'guard', col: 0, n: 5, sink: 1 },                                     // settle: 1 px at the waist
-  { anim: 'guard', col: 0, n: 8 },                                              // stance
+  { anim: 'light', col: 4, n: 5, smear: { span: 80, w: 3 } },                   // hit (held), the smear thinning
+  { anim: 'heavy', col: 7, n: 3, smear: { span: 45, w: 2.5 } },                 // follow-through
+  { anim: 'heavy', col: 8, n: 3, smear: { span: 22, w: 1.6 } },                 // the last of it
+  { anim: 'heavy', col: 5, n: 4 },                                              // recover
+  { anim: 'guard', col: 0, n: 4, sink: 1 },                                     // settle: 1 px at the waist
+  { anim: 'guard', col: 0, n: 6 },                                              // stance
 ];
-const SLASH_TICKS = SLASH.reduce((n, k) => n + k.n, 0), REST_TICKS = 42;
+const SLASH_TICKS = SLASH.reduce((n, k) => n + k.n, 0), REST_TICKS = 36;
 const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, dy: k.dy, sink: k.sink, smear: k.smear, front: k.front, dust: k.dust, flash: k.flash });
 /** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
 function frameAt(name, t, ak = BODY[st.sex].sprite) {

@@ -95,3 +95,4 @@
 - The 20 fps leg rig is out at the user's word ("pake yg sebelumnya"): back to the drawn walk with its 0-1-2-1 bob,
   now quicker, 5 ticks a frame (12 fps, 0.67 s a cycle). In the walk the blink changes only with the frame.
 - Idle breath quicker at the user's word: 1.2 s (up 36 ticks, settled 1 px 36).
+- Light attack quicker at the user's word: 4 3 7 2 2 2 3 5 3 3 4 4 6 ticks (0.8 s), 36 at rest.
