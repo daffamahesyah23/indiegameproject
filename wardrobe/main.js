@@ -331,11 +331,15 @@ function tweensOf(ak, row, col, frames) {
 // where the legs run straight, so the shins shorten cleanly). She settles 1 px in her own drawn down-pose (frame 4),
 // then her head follows 1 px more (a cut through the hair above the face), and the tips of her hair swing a px behind
 // the breath. Each pose is a whole drawing, held: top, going down, bottom, coming up.
-const IDLE_SEQ = [   // [body px down, head px down beyond it, hair tips px (- back, + forward), ticks]
-  [0, 0, 0, 30], [1, 0, 0, 9], [1, 1, -1, 9], [1, 1, 0, 30], [1, 0, 1, 9], [0, 0, 1, 9],
-];
-const IDLE_SEQ_M = [ [0, 0, 0, 30], [1, 0, 0, 9], [2, 0, 0, 9], [2, 0, 0, 30], [1, 0, 0, 9], [0, 0, 0, 9] ];
-const IDLE_T = IDLE_SEQ.reduce((n, s) => n + s[3], 0);
+const IDLE_T = 96;   // ticks a breath (1.6 s); poses change on a 3-tick grid (20 a second at most)
+/** the breath at tick t: the body's px down (0..2, eased like a sine, held at each end), the head's extra px (it
+ * lags a beat on the way up, and settles a px further for a beat when the body lands), and the hair's swing */
+function breathAt(tick) {
+  const t = tick - (tick % 3), L = (u) => Math.round(1 - Math.cos(2 * Math.PI * (((u % IDLE_T) + IDLE_T) % IDLE_T) / IDLE_T));
+  const now = L(t), before = L(t - 6), land = now === 2 && before < 2, lag = before > now;
+  const hair = Math.round(Math.sin(2 * Math.PI * (t - 20) / IDLE_T));
+  return { body: now, head: land || lag ? 1 : 0, hair };
+}
 const IDLE_CELLS = new Map();
 /** a cell's rows above a cut moved down `b` px, the cut a clean path inside rows lo..hi (or null if none is clean) */
 function sinkCell(P, b, lo, hi) {
@@ -353,20 +357,19 @@ function idleCell(sex, ak, body, head, hair) {
   let topY = CELL_H, footY = 0;
   const P = cellOf(A, row, 0);
   for (let i = 0; i < P.length; i++) if (P[i] !== 255) { const y = (i / CELL_W) | 0; topY = Math.min(topY, y); footY = Math.max(footY, y); }
+  let down = body;
   if (sex === 'male') M = body ? sinkCell(P, body, footY - 16, footY - 2) ?? P : P;
-  else {
-    M = body ? cellOf(A, row, 4) : P;
-    if (head) M = sinkCell(M, head, topY + 6, topY + 12) ?? M;
-    if (hair) {   // the hair's back edge: rows whose leftmost px is hair (or its line), the lowest six swing
-      const rows = [];
-      for (let y = topY + 16; y < footY; y++) { let x = 0; while (x < CELL_W && M[y * CELL_W + x] === 255) x++;
-        if (x < CELL_W - 4 && cls[M[y * CELL_W + x + 1]] === HAIR) rows.push([y, x]); }
-      M = M.slice();
-      for (const [y, x] of rows.slice(-6)) {
-        const r = M.subarray(y * CELL_W, (y + 1) * CELL_W), seg = Array.from(r.subarray(x, x + 4));
-        if (hair < 0 && x > 0) { for (let k = 0; k < 4; k++) r[x - 1 + k] = seg[k]; }
-        else if (hair > 0) { r[x] = 255; for (let k = 0; k < 4; k++) r[x + 1 + k] = seg[k]; }
-      }
+  else M = body ? cellOf(A, row, 4) : P;
+  if (head) M = sinkCell(M, head, topY + down + 6, topY + down + 12) ?? M;
+  if (hair) {   // the hair's back edge: rows whose leftmost px is hair (or its line); the lowest six swing a px
+    const rows = [], y0 = topY + down + (sex === 'male' ? 4 : 16), y1 = sex === 'male' ? topY + down + 16 : footY;
+    for (let y = y0; y < y1; y++) { let x = 0; while (x < CELL_W && M[y * CELL_W + x] === 255) x++;
+      if (x < CELL_W - 4 && cls[M[y * CELL_W + x + 1]] === HAIR) rows.push([y, x]); }
+    M = M.slice();
+    for (const [y, x] of rows.slice(-6)) {
+      const r = M.subarray(y * CELL_W, (y + 1) * CELL_W), seg = Array.from(r.subarray(x, x + 4));
+      if (hair < 0 && x > 0) { for (let k = 0; k < 4; k++) r[x - 1 + k] = seg[k]; }
+      else if (hair > 0) { r[x] = 255; for (let k = 0; k < 4; k++) r[x + 1 + k] = seg[k]; }
     }
   }
   IDLE_CELLS.set(key, M); return M;
@@ -738,10 +741,10 @@ function frameAt(name, t, ak = BODY[st.sex].sprite) {
  * 4 ticks each at the end of a long frame. */
 function loopAt(name, t, ak) {
   const a = ANIMS.anims[name], tick = Math.floor(t * 60 + 1e-6);
-  if (name === 'idle') {   // the redrawn breath
-    const seq = ak && ak.startsWith('daffa') ? IDLE_SEQ_M : IDLE_SEQ;
-    let k = tick % IDLE_T, j = 0; while (k >= seq[j][3]) { k -= seq[j][3]; j++; }
-    return { row: a.row, col: 0, anim: name, idle: seq[j].slice(0, 3), ft: 0, breath: seq[j][0] + seq[j][1] };
+  if (name === 'idle') {   // the redrawn breath. She has one px of body (her own down-pose), so her second is the head
+    const B = breathAt(tick), male = !!ak && ak.startsWith('daffa');
+    const pose = male ? [B.body, B.head, B.hair] : [Math.min(1, B.body), B.body >= 2 || B.head ? 1 : 0, B.hair];
+    return { row: a.row, col: 0, anim: name, idle: pose, ft: 0, breath: B.body };
   }
   const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
   const k = 0;   // the cut in-betweens are off at the user's word (they read as broken); frames to come are drawn
