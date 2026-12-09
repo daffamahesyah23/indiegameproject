@@ -1,7 +1,7 @@
 # Decisions: wardrobe (character customization menu)
 
 - **Deliverable:** ui. One menu screen (index.html + main.js), 320×180, shown at whole-number scales. Choices are
-  remembered in localStorage (`zabuza.look`) and can be set from the URL: `?sex=female|male&color=0-5&outfit=0-5&anim=idle|walk|run|light|heavy|guard|talk`.
+  remembered in localStorage (`zabuza.look`) and can be set from the URL: `?sex=female|male&color=0-5&outfit=0-5&anim=idle|walk|run|light|guard|talk`.
 - **Budget:** 60 min (ui).
 - **Frame:** 320×180. The smallest thing that has to read is the character's face and hair in a 21 px style
   thumbnail. The sprite cell is 80×56 and the figure is about 44 px tall, about 24 % of the short side. The camera is locked.
@@ -24,7 +24,7 @@
   .72 with a held flicker, radius 88, over the wall and the wardrobe; a soft moon light below the window; a contact
   ellipse under the hero.
 - **Motion:** the candle flicker (held 1/8 s); the hero plays the chosen preview animation from their own sheet. One-shots
-  (light, heavy) hold, then rest on idle for 0.7 s. Hair and outfit parts follow each frame's anchors.
+  (light attack) hold, then rest on idle for 0.7 s. Hair and outfit parts follow each frame's anchors.
 - **Palette:** the room ramps plus the ramps mixed for lamp and moon light. The UI uses exact unlit colours (ink
   #120c12, frame #9a7448, text #e6d6b4) with a gold accent #f2b648, used only for selection and the DONE button.
 - **Customization:**

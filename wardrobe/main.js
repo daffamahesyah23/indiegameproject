@@ -5,7 +5,7 @@
 // keeps the sprite's own value steps and takes a new hue, so the user's shading survives every option.
 //   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
 //   outfit  6 options: the sprite's own, 4 recolours, and the Royal Guard disguise (its own atlas)
-// URL: ?sex=male · ?color=0..5 · ?outfit=0..5 · ?anim=idle|walk|run|light|heavy|guard|talk
+// URL: ?sex=male · ?color=0..5 · ?outfit=0..5 · ?anim=idle|walk|run|light|guard|talk
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
   rampFrom, Z, createUiTheme, createUiHits, createUiMock, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
 const [plan, ANIMS] = await Promise.all(['./plan.json', './sprites/anims.json'].map(async (u) => (await fetch(u)).json()));
@@ -418,7 +418,7 @@ function drawComposed(ui, F, x0, y0, flip = false, dim = false) {
 }
 
 // ---- state ---------------------------------------------------------------------------------------------------------
-const PREVIEW = ['idle', 'walk', 'run', 'light', 'heavy', 'guard', 'talk'];
+const PREVIEW = ['idle', 'walk', 'run', 'light', 'guard', 'talk'];   // heavy attack left out at the user's word
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
