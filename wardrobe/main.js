@@ -266,14 +266,14 @@ const GOLD = [0x5a3a12, 0x8a6020, 0xc0902c, 0xe8c050, 0xf8e08a];
 // the head is the user's own drawing: only its colour changes (a hairstyle row was tried and dropped at the user's word)
 const STYLES = { female: [{ name: 'Long Waves' }], male: [{ name: 'Spiky' }] };
 const OUTFITS = [
-  { name: 'Traveler', tint: {}, parts: [] },
-  { name: 'Wayfarer', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
-  { name: 'Courier', tint: { top: { h: 214, s: 0.2, l: 0.8 }, bottom: { h: 222, s: 0.14, l: 0.78 }, inner: { h: 210, s: 0.08, l: 0.95 } }, parts: ['scarf'] },
-  { name: 'Knight', tint: { top: { h: 30, s: 0.08, l: 0.78 }, bottom: { h: 30, s: 0.08, l: 0.82 }, inner: { h: 30, s: 0.06, l: 0.9 } }, parts: ['plate', 'belt', 'pauldron'] },
-  { name: 'Hunter', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
+  { name: 'Outfit 1', tint: {}, parts: [] },
+  { name: 'Outfit 2', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
+  { name: 'Outfit 3', tint: { top: { h: 214, s: 0.2, l: 0.8 }, bottom: { h: 222, s: 0.14, l: 0.78 }, inner: { h: 210, s: 0.08, l: 0.95 } }, parts: ['scarf'] },
+  { name: 'Outfit 4', tint: { top: { h: 30, s: 0.08, l: 0.78 }, bottom: { h: 30, s: 0.08, l: 0.82 }, inner: { h: 30, s: 0.06, l: 0.9 } }, parts: ['plate', 'belt', 'pauldron'] },
+  { name: 'Outfit 5', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
     // the female body wears a white dress in this slot
-    female: { name: 'White Dress', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'], sleeves: 'short' } },
-  { name: 'Royal Guard', guard: true, parts: [] },
+    female: { name: 'Outfit 5', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'], sleeves: 'short' } },
+  { name: 'Outfit 6', guard: true, parts: [] },
 ];
 /** @type {Record<string, Atlas>} */ const ATLAS = {};
 
@@ -371,14 +371,34 @@ function compose(sex, style, color, outfit, row, col, anim) {
       if (j >= 0) { C[i] = C[j]; K[i] = K[j]; SRC[i] = SRC[j]; }
     }
   }
-  // short sleeves: below a cap of three rows, the shirt on each arm becomes the arm itself (the near arm left of the
-  // torso, the far arm right of it), in the skin's own steps
+  // the spine in this frame (the neck's centre) and the torso proper: per row, the run of cloth through the spine,
+  // stopped by the sprite's own lines, so an arm lying over the body is not torso. Armour and belts go only here.
+  let nN = 0, sN = 0;
+  for (const y of [neckY - 1, neckY]) for (let x = 0; x < CELL_W; x++) if (K[y * CELL_W + x] === SKINK) { nN++; sN += x; }
+  const spineX = nN ? Math.round(sN / nN) : Math.round(a.tcx), TORSO = new Uint8Array(CN);
+  for (let y = neckY; y <= waistY + 2; y++) {
+    const ok = (x) => { const i = at(x, y); return i >= 0 && (K[i] === CLOTH || K[i] === LOWER) && Math.abs(x - spineX) <= 6; };
+    let c = -1; for (const d of [0, -1, 1, -2, 2]) if (ok(spineX + d)) { c = spineX + d; break; }
+    if (c < 0) continue;
+    let l = c, r = c; while (ok(l - 1)) l--; while (ok(r + 1)) r++;
+    for (let x = l; x <= r; x++) TORSO[y * CELL_W + x] = 1;
+  }
+  // short sleeves: below a cap of three rows, the shirt on each arm becomes the arm itself, in the skin's own steps.
+  // The torso is found in this frame, row by row: the run of shirt px through the neck's centre (at most 5 px each
+  // side); shirt px outside that run are sleeve. A lean or a stride moves the torso, never punches skin into it.
   if (O.sleeves === 'short') {
-    const top = B.groups.top.map(hex), SKN = [0xb67457, 0xb67457, 0xe7ae88, 0xf4cf9f, 0xf7dbb0], T0s = a.tx0;
-    for (let y = neckY + 3; y < waistY; y++) for (let x = 0; x < CELL_W; x++) {
-      const i = y * CELL_W + x; if (SRC[i] === 255 || K[i] !== CLOTH) continue;
-      const t = top.indexOf(A.pal[SRC[i]]); if (t < 0) continue;
-      if (x <= T0s + 5 || x >= T0s + 12) { C[i] = SKN[t]; K[i] = SKINK; }
+    const top = B.groups.top.map(hex), SKN = [0xb67457, 0xb67457, 0xe7ae88, 0xf4cf9f, 0xf7dbb0];
+    const isTop = (i) => i >= 0 && K[i] === CLOTH && SRC[i] !== 255 && top.includes(A.pal[SRC[i]]);
+    const xc = spineX;
+    for (let y = neckY + 3; y < waistY; y++) {
+      let c = -1;
+      for (const d of [0, -1, 1, -2, 2]) if (isTop(at(xc + d, y))) { c = xc + d; break; }
+      let l = c, r = c;
+      if (c >= 0) { while (l - 1 >= xc - 5 && isTop(at(l - 1, y))) l--; while (r + 1 <= xc + 5 && isTop(at(r + 1, y))) r++; }
+      for (let x = 0; x < CELL_W; x++) {
+        const i = y * CELL_W + x; if (!isTop(i) || (c >= 0 && x >= l && x <= r)) continue;
+        C[i] = SKN[top.indexOf(A.pal[SRC[i]])]; K[i] = SKINK;
+      }
     }
   }
   const s = swingOf(anim, col);
@@ -386,7 +406,7 @@ function compose(sex, style, color, outfit, row, col, anim) {
   // parts: unions of ellipses, capsules and polygons in cell px, shaded like the sprites (lit up-left, a seam where
   // they lie over the body), drawn behind ('back': only into empty px) or in front (never over hands, face or blade)
   const HR = hairRamp(sex, color);
-  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
+  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, torso?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
   function part(prims, ramp, layer, o = {}) {
     const inside = (x, y) => {
       const px = x + 0.5, py = y + 0.5;
@@ -414,6 +434,7 @@ function compose(sex, style, color, outfit, row, col, anim) {
       const i = y * CELL_W + x; if (!M[i]) continue;
       if (layer === 'back' && K[i] !== EMPTY) continue;
       if (o.onBody && K[i] !== CLOTH && K[i] !== LOWER) continue;      // worn on the body: never past its edge
+      if (o.torso && !TORSO[i]) continue;                               // on the torso only: never over an arm
       if (o.overHair && K[i] !== EMPTY && K[i] !== HAIR) continue;
       if (o.underHair && K[i] === HAIR) continue;                       // under the hair hanging down the back     // over the hair hanging down the back, under the body
       if (layer === 'front' && (K[i] === SKINK && !(o.over !== undefined && y >= o.over)) ) continue;
@@ -441,10 +462,10 @@ function compose(sex, style, color, outfit, row, col, anim) {
     if (p === 'scarf') { part([['e', tcx, neckY + 1, (T1 - T0) / 2 + 0.5, 2.2]], SCARF, 'front');
       const ty = anim === 'run' || anim === 'dodge' ? 3 : 8;
       part([['c', T0 + 2, neckY + 1, T0 - 4 + s * 2, neckY + ty - 2, 2.2, 1.8], ['c', T0 - 4 + s * 2, neckY + ty - 2, T0 - 7 + s * 3, neckY + ty + 2, 1.8, 1.3]], SCARF, 'back'); }
-    if (p === 'plate') part([['e', tcx + 0.5, (neckY + waistY) / 2 + 0.5, (T1 - T0) / 2 - 1.2, (waistY - neckY) / 2 - 0.5]], METAL, 'front', { onBody: true });
+    if (p === 'plate') part([['e', tcx + 0.5, (neckY + waistY) / 2 + 0.5, (T1 - T0) / 2 - 1.2, (waistY - neckY) / 2 - 0.5]], METAL, 'front', { onBody: true, torso: true });
     if (p === 'pauldron') { part([['e', tcx + 1, neckY + 2.5, 5, 3.2]], METAL, 'front'); part([['e', tcx, neckY + 0.5, (T1 - T0) / 2, 1.6]], METAL, 'front'); }
-    if (p === 'belt') { part([['p', [a.lx0 - 0.5, waistY - 0.5, a.lx1 + 1.5, waistY - 0.5, a.lx1 + 1.5, waistY + 1.5, a.lx0 - 0.5, waistY + 1.5]]], LEATHER, 'front', { flat: true, onBody: true });
-      part([['e', T1 - 3, waistY + 0.5, 1.3, 1.3]], GOLD, 'front', { flat: true, onBody: true }); }
+    if (p === 'belt') { part([['p', [a.lx0 - 0.5, waistY - 0.5, a.lx1 + 1.5, waistY - 0.5, a.lx1 + 1.5, waistY + 1.5, a.lx0 - 0.5, waistY + 1.5]]], LEATHER, 'front', { flat: true, onBody: true, torso: true });
+      part([['e', T1 - 3, waistY + 0.5, 1.3, 1.3]], GOLD, 'front', { flat: true, onBody: true, torso: true }); }
     if (p === 'quiver') { part([['c', T0 - 3, neckY - 3, T0 + 3, waistY + 1, 2, 1.8]], LEATHER, 'front', { overHair: true });
       part([['e', T0 - 4, neckY - 4.5, 1.5, 1.3], ['e', T0 - 2, neckY - 5, 1.3, 1.3]], FLETCH, 'front', { flat: true, overHair: true }); }
     if (p === 'pouch') part([['e', T0 + 1.5, waistY + 2.5, 2.2, 2.2]], LEATHER, 'front', { over: waistY });
@@ -455,18 +476,15 @@ function compose(sex, style, color, outfit, row, col, anim) {
       part([['e', tcx - 6, waistY - 1.5, 1.8, 1.3], ['e', tcx - 6, waistY + 1, 1.6, 1.2], ['c', tcx - 5, waistY, tcx - 7 + s, waistY + 5, 0.9, 0.7]], RIBBON, 'back'); }
     if (p === 'fur') part([['e', tcx - 0.5, neckY + 0.5, (T1 - T0) / 2 + 0.5, 1.7]], FUR, 'front');
   }
-  // hands and bare arms (female body, every outfit): a thin line on the cloth beside them, the cloth's own colour in
-  // shade with a little warmth, so a hand reads on a white dress as on a dark coat
+  // hands and bare arms (female body, every outfit): a 1 px line in the sprite's own outline colour on the cloth
+  // beside them, so a hand reads on a white dress as on a dark coat
   if (sex === 'female') {
     const edge = [];
     for (let y = neckY + 2; y < footY; y++) for (let x = 1; x < CELL_W - 1; x++) {
       const i = y * CELL_W + x; if (K[i] !== CLOTH && K[i] !== LOWER) continue;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] === SKINK) { edge.push(i); break; } }
     }
-    for (const i of edge) {
-      const c = C[i], r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
-      C[i] = (Math.min(255, Math.round(r * 0.6 + 14)) << 16) | (Math.round(g * 0.52 + 6) << 8) | Math.round(b * 0.52 + 4);
-    }
+    for (const i of edge) { C[i] = B.outline; K[i] = LINE; }
   }
   // one outline round everything new: every empty px beside a drawn, non-outline px
   const line = B.outline, add = [];
@@ -503,7 +521,7 @@ function drawComposed(ui, F, x0, y0, flip = false, dim = false) {
 }
 
 // ---- state ---------------------------------------------------------------------------------------------------------
-const PREVIEW = ['idle', 'walk', 'run', 'light', 'guard', 'talk'];   // heavy attack left out at the user's word
+const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk'];   // heavy attack and run left out at the user's word
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
@@ -564,7 +582,7 @@ function drawGrid(ui, t) {
       drawComposed(ui, frameOf(look({ outfit: set * 3 + r }), { row: A.row, col: c, anim: an }), 4 + c * 31 - 26, 4 + r * 58);
     return;
   }
-  const rows = [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'run', 2]];
+  const rows = [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
   rows.forEach(([what, anim, col], r) => { for (let i = 0; i < 6; i++) {
     const L = look(what === 'color' ? { color: i } : { outfit: i });
     drawComposed(ui, frameOf(L, { row: ANIMS.anims[anim].row, col, anim }), 12 + i * 50 - 20, 4 + r * 58);
@@ -612,7 +630,6 @@ const scene = (app) => ({
     // the panel
     panel(ui, PX0, PY0, PW, PH, theme.panels.window);
     uiText(ui, 'WARDROBE', IX, 12, theme, { font: FONT_BOLD, color: theme.textHi });
-    uiText(ui, 'ZABUZA', PX0 + PW - 7, 14, theme, { font: FONT_TINY, align: 'right', color: theme.textDim });
     for (const sx of ['female', 'male']) {
       const id = `tab:${sx}`, b = hits.rect(id), on = st.sex === sx;
       drawButton(ui, b.x, b.y, b.w, b.h, BODY[sx].label, on && hits.state(id) === 'idle' ? 'hover' : hits.state(id), theme);
