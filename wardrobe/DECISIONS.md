@@ -92,3 +92,5 @@
 - Keys timed in whole ticks (6 4 10 3 2 2 3 6 4 4 5 5 8, then 42 at rest): no more 2-or-3-tick jitter from seconds.
 - The whole-sprite shifts (dx -1..2, dy 1) are gone: they slid the feet. The feet stay planted; the settle after the
   swing sinks 1 px at the waist (a lower band where an arm blocks the waist band).
+- The 20 fps leg rig is out at the user's word ("pake yg sebelumnya"): back to the drawn walk with its 0-1-2-1 bob,
+  now quicker, 5 ticks a frame (12 fps, 0.67 s a cycle). In the walk the blink changes only with the frame.

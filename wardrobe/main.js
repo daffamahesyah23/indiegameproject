@@ -730,7 +730,8 @@ function loopAt(name, t, ak) {
     const k = tick % IDLE_T, level = k < 48 ? 0 : 1;
     return { row: a.row, col: 0, anim: name, idle: level, ft: 0, breath: level };
   }
-  const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
+  // the walk steps a little quicker than the atlas's 9 fps: 5 ticks a frame (12 fps, a 0.67 s cycle)
+  const N = name === 'walk' ? 5 : Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
   const k = 0;   // the cut in-betweens are off at the user's word (they read as broken); frames to come are drawn
   // the stages of this frame: the frame itself, then its in-betweens (with none, two halves); everything that moves
   // (the body, the hanging cloth) changes only where a stage starts, so no image is shown for a single tick
@@ -750,7 +751,9 @@ function withLife(name, t, f) {
   if (name === 'idle') sw = f.breath ? -0.5 : 0;   // the hanging cloth lifts a little as the body settles
   f.sw = Math.round(sw * 2) / 2;
   // a blink every 3.2 s: half 3 ticks, shut 6, half 3; every second one doubles, 4 ticks after the first
-  let b = Math.floor((t % 3.2) * 60); if (b >= 16 && Math.floor(t / 3.2) % 2) b -= 16;
+  // in the walk the eyes change only when its frame does (every 5 ticks), so no image lasts a single tick
+  const tq = name === 'walk' ? Math.floor(Math.floor(t * 60 + 1e-6) / 5) * 5 / 60 : t;
+  let b = Math.floor((tq % 3.2) * 60 + 1e-6); if (b >= 16 && Math.floor(tq / 3.2) % 2) b -= 16;
   f.blink = b < 3 ? 1 : b < 9 ? 2 : b < 12 ? 1 : 0;
   return f;
 }
