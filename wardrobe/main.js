@@ -624,9 +624,19 @@ async function startFallback(canvas) {
   requestAnimationFrame(frame);
 }
 
-const view = /** @type {HTMLCanvasElement} */ (document.getElementById('view'));
+// WebGL2 first; if the browser has none, or refuses the context it asks for (a blocked GPU can pass a bare test and
+// still fail), the 2D fallback on a fresh canvas
+let view = /** @type {HTMLCanvasElement} */ (document.getElementById('view'));
+let started = false;
 if (!QS.get('nogl') && document.createElement('canvas').getContext('webgl2')) {
-  const app = await createApp({ canvas: view, width: W, height: H,
-    seed: 1, scenes: { main: scene }, initial: 'main', input: { preset: 'menu' } });
-  app.start();
-} else await startFallback(view);
+  try {
+    const app = await createApp({ canvas: view, width: W, height: H,
+      seed: 1, scenes: { main: scene }, initial: 'main', input: { preset: 'menu' } });
+    app.start(); started = true;
+  } catch (e) { console.warn('WebGL2 start failed, using the 2D fallback:', e); }
+}
+if (!started) {
+  const fresh = /** @type {HTMLCanvasElement} */ (view.cloneNode(false));
+  view.replaceWith(fresh); view = fresh;
+  await startFallback(view);
+}

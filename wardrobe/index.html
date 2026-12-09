@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pixelcore starter</title>
+<title>ZABUZA Wardrobe</title>
+<meta name="claude:search" content="A pixel-art character customisation menu for the game ZABUZA: pick a male or female hero, one of six hair colours and six outfits, and preview animations in a candle-lit dressing room.">
 <style>
   /* The renderer draws the low-res frame at the largest whole-number scale that fits the canvas, letterboxed,
      at device-pixel resolution. The canvas only has to fill the window; no fonts, no external files. */
@@ -23,6 +24,6 @@
   addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
   addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
 </script>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=3"></script>
 </body>
 </html>
