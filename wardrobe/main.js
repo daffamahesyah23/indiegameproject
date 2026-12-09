@@ -391,15 +391,93 @@ function swingOf(anim, col) {
   return col % 4 === 2 ? -1 : 0;
 }
 /** @returns {Composed} */
-/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number, sink?: number }} [opt] idle: the level (0..2 px down) of a redrawn idle pose; sink: px a walk frame settles at the waist; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
+// ---- the walk at 20 fps: the user's own upper body over legs posed on a cycle ------------------------------------------
+// pixelcore's planted-foot cycle (references/motion.md §7, characters.md §5): two feet half a cycle apart, each planted
+// for 60 % of it (moving back at an even speed under the body, which walks in place) and swung forward for 40 %,
+// eased and lifted 2 px. The feet are the user's own boots, cut from their widest walk frame; his shins are trouser
+// columns in his own two leg tones, from under the jacket to the boot. The body above the legs is the user's walk
+// frame for that moment (each held two images), whose own 1 px bob rides high as a foot passes and low at contact.
+const WALK_N = 16, WALK_TICKS = 3, WALK_PHASE = 0.8;   // 16 images x 3 ticks = 0.8 s a cycle, 20 fps
+const LEGS = { female: { Ly: 47, boot: 47, src: 6, shin: false }, male: { Ly: 44, boot: 47, src: 6, shin: true } };
+function compsOf(P, y0) {
+  const seen = new Uint8Array(CELL_W * CELL_H), out = [];
+  for (let i = y0 * CELL_W; i < P.length; i++) {
+    if (P[i] === 255 || seen[i]) continue;
+    const st = [i], c = []; seen[i] = 1;
+    while (st.length) { const j = st.pop(), x = j % CELL_W, y = (j / CELL_W) | 0; c.push(j);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy, k = Y * CELL_W + X;
+        if (X >= 0 && X < CELL_W && Y >= y0 && Y < CELL_H && P[k] !== 255 && !seen[k]) { seen[k] = 1; st.push(k); } } }
+    out.push(c);
+  }
+  return out;
+}
+function footAt(phi, hs = 6, stance = 0.6, cx = 37) {
+  phi = ((phi % 1) + 1) % 1;
+  if (phi < stance) return [Math.round(cx + hs - 2 * hs * phi / stance), 0];
+  const u = (phi - stance) / (1 - stance), e = u * u * (3 - 2 * u);
+  return [Math.round(cx - hs + 2 * hs * e), Math.round(2 * Math.sin(Math.PI * u))];
+}
+const WALK_RIG = new Map();
+function walkRig(sex, ak) {
+  const key = sex + ak; let R = WALK_RIG.get(key); if (R) return R;
+  const A = ATLAS[ak], row = ANIMS.anims.walk.row, cls = classes(sex, ak), L = LEGS[sex], S = cellOf(A, row, L.src);
+  let ground = 0; for (let i = 0; i < S.length; i++) if (S[i] !== 255) ground = (i / CELL_W) | 0;
+  const feet = compsOf(S, L.boot).filter((c) => c.length >= 6).map((c) => ({ c, x0: Math.min(...c.map((j) => j % CELL_W)) })).sort((a, b) => a.x0 - b.x0);
+  // a boot: its px relative to its left edge and the ground (a knee or a hand that touches it stays out)
+  const boots = feet.map(({ c, x0 }) => c.filter((j) => cls[S[j]] !== SKINK).map((j) => [j % CELL_W - x0, ((j / CELL_W) | 0) - ground, S[j]]));
+  // his shin profiles: the two leg runs of the top leg row, the back (lighter, near) one and the front one
+  const runs = []; for (let x = 0, y = L.Ly; x < CELL_W; x++) { const k = S[y * CELL_W + x]; if (k === 255) continue; if (!runs.length || x !== runs.at(-1).x1 + 1) runs.push({ x0: x, x1: x, px: [] }); runs.at(-1).x1 = x; runs.at(-1).px.push(k); }
+  R = { ground, boots, shins: runs.length >= 2 ? [runs[0].px, runs.at(-1).px] : null, bootTop: Math.min(...boots.flat().map((b) => b[1])) + ground };
+  WALK_RIG.set(key, R); return R;
+}
+function walkCell(sex, ak, i) {
+  const key = `${ak}|walk20|${i}`; let M = IDLE_CELLS.get(key); if (M) return M;
+  const A = ATLAS[ak], cls = classes(sex, ak), L = LEGS[sex], R = walkRig(sex, ak);
+  const U = cellOf(A, ANIMS.anims.walk.row, Math.floor(i * 8 / WALK_N));
+  M = new Uint8Array(CELL_W * CELL_H).fill(255);
+  // her legs start under the skirt's hem, which sits a px higher in the user's high frames; his under the jacket
+  let Ly = L.Ly, hx0 = CELL_W, hx1 = -1;
+  if (sex === 'female') {
+    let hem = 0; for (let j = 0; j < U.length; j++) if (U[j] !== 255 && cls[U[j]] === LOWER) hem = (j / CELL_W) | 0;
+    Ly = hem + 1;
+    for (let x = 0; x < CELL_W; x++) { const k = U[hem * CELL_W + x]; if (k !== 255 && cls[k] === LOWER) { hx0 = Math.min(hx0, x); hx1 = Math.max(hx1, x); } }
+  }
+  M.set(U.subarray(0, Ly * CELL_W));
+  if (sex === 'female') {   // her knees show at the hem's corners in the wide frames; the hem closes over them
+    const y = Ly - 1;
+    for (let x = 2; x < CELL_W - 2; x++) { const k = M[y * CELL_W + x]; if (k === 255 || cls[k] !== SKINK) continue;
+      const nb = [-1, 1, -2, 2].map((d) => M[y * CELL_W + x + d]).find((v) => v !== 255 && cls[v] !== SKINK); M[y * CELL_W + x] = nb ?? 255; }
+  }
+  const put = (x, y, k) => { if (x >= 0 && x < CELL_W && y >= 0 && y < CELL_H) M[y * CELL_W + x] = k; };
+  for (const [b, ph] of [[1, i / WALK_N + WALK_PHASE + 0.5], [0, i / WALK_N + WALK_PHASE]]) {   // the far foot first, then the near
+    if (!R.boots[b]) continue;
+    const [fx, lift] = footAt(ph);
+    if (L.shin && R.shins) {   // the shin: a trouser column from under the jacket to the boot, leaning with the foot
+      const prof = R.shins[b], top = L.Ly, bot = R.bootTop - lift, hx = 37 + (fx - 37) * 0.3;
+      for (let y = top; y <= bot; y++) { const x0 = Math.round(hx + (fx - hx) * (y - top) / Math.max(1, bot - top)); prof.forEach((k, j) => put(x0 + j, y, k)); }
+    }
+    for (const [dx, dy, k] of R.boots[b]) put(fx + dx, R.ground + dy - lift, k);
+    if (!L.shin) {   // her boot shafts reach up to the hem where it rides high
+      const top = Math.min(...R.boots[b].map((p) => p[1]));
+      for (let y = R.ground + top - lift - 1; y >= Ly; y--) for (const [dx, dy, k] of R.boots[b]) if (dy === top) put(fx + dx, y, k);
+    }
+  }
+  // hands hang below the hem: keep them, with their outline, over the legs (her knees, under the skirt, are not hands)
+  for (let y = Ly; y < CELL_H; y++) for (let x = 1; x < CELL_W - 1; x++) { const k = U[y * CELL_W + x]; if (k === 255 || cls[k] !== SKINK) continue;
+    if (sex === 'female' && x >= hx0 - 1 && x <= hx1 + 1) continue;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = (y + b) * CELL_W + x + a, v = U[j]; if (y + b >= Ly && (v === k || (v !== 255 && cls[v] === LINE))) M[j] = v; } }
+  IDLE_CELLS.set(key, M); return M;
+}
+
+/** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number, sink?: number, walk?: number }} [opt] walk: an image (0..15) of the 20 fps walk; idle: the level (0..2 px down) of a redrawn idle pose; sink: px a walk frame settles at the waist; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
  * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
 function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   const bladeFront = !!opt.front;
-  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ?? ''}|${opt.sink ?? 0}`; let F = COMPOSED.get(key); if (F) return F;
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ?? ''}|${opt.sink ?? 0}|${opt.walk ?? ''}`; let F = COMPOSED.get(key); if (F) return F;
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
   const TWL = opt.tw && ANIMS.anims[anim] ? tweensOf(ak, row, col, ANIMS.anims[anim].frames) : [];
-  const TW = opt.idle !== undefined ? bodyCell(sex, ak, 'idle', 0, opt.idle) : opt.sink ? bodyCell(sex, ak, anim, col, opt.sink) : TWL.length ? TWL[Math.min(opt.tw, TWL.length) - 1] : null;
+  const TW = opt.walk !== undefined ? walkCell(sex, ak, opt.walk) : opt.idle !== undefined ? bodyCell(sex, ak, 'idle', 0, opt.idle) : opt.sink ? bodyCell(sex, ak, anim, col, opt.sink) : TWL.length ? TWL[Math.min(opt.tw, TWL.length) - 1] : null;
   const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN), SRC = new Uint8Array(CN).fill(255);
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
     const k = TW ? TW[y * CELL_W + x] : A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
@@ -730,6 +808,10 @@ function loopAt(name, t, ak) {
     const k = tick % IDLE_T, level = k < 48 ? 0 : 1;
     return { row: a.row, col: 0, anim: name, idle: level, ft: 0, breath: level };
   }
+  if (name === 'walk') {   // 20 fps: 16 images of 3 ticks; the user's frame for the body changes every second image
+    const i = Math.floor(tick / WALK_TICKS) % WALK_N;
+    return { row: a.row, col: Math.floor(i * a.frames / WALK_N), anim: name, walk: i, ft: i * a.frames / WALK_N };
+  }
   const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
   const k = 0;   // the cut in-betweens are off at the user's word (they read as broken); frames to come are drawn
   // the stages of this frame: the frame itself, then its in-betweens (with none, two halves); everything that moves
@@ -739,8 +821,7 @@ function loopAt(name, t, ak) {
     const g = N <= 8 ? Math.floor(N / (k + 1)) : Math.min(4, Math.floor(N / 3)), P = N - k * g;
     tw = i < P ? 0 : Math.min(k, 1 + Math.floor((i - P) / g)); i0 = tw ? P + (tw - 1) * g : 0;
   } else i0 = i < Math.floor(N / 2) ? 0 : Math.floor(N / 2);
-  const sink = name === 'walk' && c % 4 === 2 ? 1 : 0;   // the low point of each step: 0, 1, 2, 1 px
-  return { row: a.row, col: c, anim: name, tw, sink, ft: (tick - i + i0) / N };
+  return { row: a.row, col: c, anim: name, tw, ft: (tick - i + i0) / N };
 }
 /** what lives between the atlas frames, on the 60 Hz tick: hanging cloth follows the body a frame late, eased, in
  * half px (plus a breath in the idle); the eyes blink every 3.2 s (half, shut, half: 3 + 6 + 3 ticks), every second time twice */
@@ -790,7 +871,7 @@ function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
   }
 }
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
-const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw, idle: f.idle, sink: f.sink });
+const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw, idle: f.idle, sink: f.sink, walk: f.walk });
 
 // ---- the UI --------------------------------------------------------------------------------------------------------
 const INK = 0x120c12;
