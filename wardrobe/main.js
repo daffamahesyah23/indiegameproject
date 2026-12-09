@@ -272,7 +272,7 @@ const OUTFITS = [
   { name: 'Outfit 4', tint: { top: { h: 30, s: 0.08, l: 0.78 }, bottom: { h: 30, s: 0.08, l: 0.82 }, inner: { h: 30, s: 0.06, l: 0.9 } }, parts: ['plate', 'belt', 'pauldron'] },
   { name: 'Outfit 5', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
     // the female body wears a white dress in this slot
-    female: { name: 'Outfit 5', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'], sleeves: 'short' } },
+    female: { name: 'Outfit 5', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'] } },
   { name: 'Outfit 6', guard: true, parts: [] },
 ];
 /** @type {Record<string, Atlas>} */ const ATLAS = {};
