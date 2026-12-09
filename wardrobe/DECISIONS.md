@@ -85,3 +85,5 @@
 - Blink: half 3 ticks, shut 6, half 3 (0.2 s), every 3.2 s; every second blink is doubled. It now plays in the walk too.
 - Walk: the same waist cut as the idle settles frames 2 and 6 by 1 px more, so the body goes 0, 1, 2, 1 px down each
   step (the atlas alone gave 0, 1, 1, 1). Legs and feet are the user's frames untouched; every image holds 2+ ticks.
+- Idle depth cut to 1 px at the user's word (2 px read as a squashed body): up 48 ticks, settled 48. He sinks 1 px
+  at the waist cut; she shows her own frame 4.

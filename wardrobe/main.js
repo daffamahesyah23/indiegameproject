@@ -331,7 +331,7 @@ function tweensOf(ak, row, col, frames) {
 // cut through his jacket drops 1, then 2 px, through ONE cut path for both (so nothing below it ever moves). She
 // settles 1 px in her own drawn down-pose (frame 4: the knees give), then 1 px more at the waist, through a cut in
 // her shirt. A cut is a path through rows where the cloth runs straight, so a row of plain cloth is all that goes.
-const IDLE_T = 96;   // ticks a breath (1.6 s): top held 32, down 16, bottom held 32, up 16
+const IDLE_T = 96;   // ticks a breath (1.6 s): up 48, settled 1 px 48
 const IDLE_CELLS = new Map();
 function shiftCell(P, b) { const S = new Uint8Array(CELL_W * CELL_H).fill(255); for (let y = b; y < CELL_H; y++) S.set(P.subarray((y - b) * CELL_W, (y - b + 1) * CELL_W), y * CELL_W); return S; }
 function joinCell(S, P, path) { const M = new Uint8Array(CELL_W * CELL_H); for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) M[y * CELL_W + x] = y < path[x] ? S[y * CELL_W + x] : P[y * CELL_W + x]; return M; }
@@ -719,8 +719,8 @@ function frameAt(name, t, ak = BODY[st.sex].sprite) {
  * 4 ticks each at the end of a long frame. */
 function loopAt(name, t, ak) {
   const a = ANIMS.anims[name], tick = Math.floor(t * 60 + 1e-6);
-  if (name === 'idle') {   // the redrawn breath: 0 (held), 1, 2 (held), 1
-    const k = tick % IDLE_T, level = k < 32 ? 0 : k < 48 ? 1 : k < 80 ? 2 : 1;
+  if (name === 'idle') {   // the redrawn breath, 1 px deep (2 read as squashed): up 48 ticks, down 48
+    const k = tick % IDLE_T, level = k < 48 ? 0 : 1;
     return { row: a.row, col: 0, anim: name, idle: level, ft: 0, breath: level };
   }
   const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
@@ -740,7 +740,7 @@ function loopAt(name, t, ak) {
 function withLife(name, t, f) {
   const a = ANIMS.anims[name], n = a.frames, c = f.col, ft = f.ft ?? 0, p = ft - Math.floor(ft), e = p * p * (3 - 2 * p);
   let sw = swingOf(name, (c + n - 1) % n) * (1 - e) + swingOf(name, c) * e;
-  if (name === 'idle') sw = f.breath === 2 ? -0.5 : 0;   // the hanging cloth lifts a little as the body settles
+  if (name === 'idle') sw = f.breath ? -0.5 : 0;   // the hanging cloth lifts a little as the body settles
   f.sw = Math.round(sw * 2) / 2;
   // a blink every 3.2 s: half 3 ticks, shut 6, half 3; every second one doubles, 4 ticks after the first
   let b = Math.floor((t % 3.2) * 60); if (b >= 16 && Math.floor(t / 3.2) % 2) b -= 16;
