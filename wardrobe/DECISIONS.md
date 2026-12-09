@@ -1,0 +1,50 @@
+# Decisions: wardrobe (character customization menu)
+
+- **Deliverable:** ui. One menu screen (index.html + main.js), 320×180, shown at whole-number scales. Choices are
+  remembered in localStorage (`zabuza.look`) and can be set from the URL: `?sex=female|male&color=0-5&outfit=0-5&anim=idle|walk|run|light|heavy|guard|talk`.
+- **Budget:** 60 min (ui).
+- **Frame:** 320×180. The smallest thing that has to read is the character's face and hair in a 21 px style
+  thumbnail. The sprite cell is 80×56 and the figure is about 44 px tall, about 24 % of the short side. The camera is locked.
+- **Input:** the user's own sprites (`assets/characters`: Najwa = FEMALE body, Daffa = MALE body, and their guard
+  atlases). These sprites are the authority for the figures, poses and animation: they are used as-is, on the UI
+  layer, and are never redrawn. The ask is to customize hair colour, hairstyle and outfit, 6 options each, with
+  styles and outfits that differ in SHAPE, not only in colour. The subject: a dressing room at night where the hero
+  tries looks in front of a mirror.
+- **Planes:** one lit room plane (wall, window, wardrobe, mirror, floor, rug) at z SURFACE; a near drape and valance at
+  z .24, ink-dark; and the UI on top. The darkest darks are in the drape and the panel ink. The lightest lights are
+  the candle flame and the moon.
+- **Shapes:** stone wall (0–1 × 0–.84); arched window (.12–.33 × .1–.5); wardrobe (.33–.5 × .25–.84); mirror
+  (.34–.42 × .31–.81); rug ellipse at (.25, .87); drape at the left edge; panel (.52–.98 × .03–.97). Stone blocks
+  are a hashed recipe, so no two are alike.
+- **Forms:** blocks are bevelled; the wardrobe doors have recessed panels; the mirror frame is a bead; the floor
+  boards are flat planes.
+- **Materials:** STONE (cool grey; 22×10 px blocks), WOOD (boards and wardrobe), GLASS (window and mirror,
+  emissive moon), BRASS (pulls, sconce), RUG, DRAPE, WAX and FLAME (emissive 110).
+- **Light:** a cool moon key from the window (az 60, el 35, #a8bce8 .55); fill .38/.42; the sconce is a point light,
+  .72 with a held flicker, radius 88, over the wall and the wardrobe; a soft moon light below the window; a contact
+  ellipse under the hero.
+- **Motion:** the candle flicker (held 1/8 s); the hero plays the chosen preview animation from their own sheet. One-shots
+  (light, heavy) hold, then rest on idle for 0.7 s. Hair and outfit parts follow each frame's anchors.
+- **Palette:** the room ramps plus the ramps mixed for lamp and moon light. The UI uses exact unlit colours (ink
+  #120c12, frame #9a7448, text #e6d6b4) with a gold accent #f2b648, used only for selection and the DONE button.
+- **Customization:**
+  - Hair colour: 6 options (Original, Raven, Chestnut, Copper, Ash, Honey). Each is a palette swap in HSL that keeps
+    the sprite's own value steps. The hair row shows the head itself in each colour, with its ramp under it.
+  - Hairstyle: none. The head is the user's own drawing. A hairstyle row (parts added, then whole heads redrawn) was
+    built and then dropped at the user's word: "kepala pake yg sebelumnya aja, cuma ganti warna".
+  - Outfit: 6 options, each a recolour plus garment parts that change the silhouette:
+    - Traveler: as the sprite is drawn;
+    - Wayfarer: a cloak;
+    - Courier: a scarf whose tail flies when running;
+    - Knight: a plate, a belt and a pauldron;
+    - Hunter: a fur collar, a quiver over the back, a strap, a belt and a pouch;
+    - Royal Guard: the user's own guard atlas.
+  - The purple Mystic robe was replaced by Hunter at the user's word. The skirt and trousers stay the sprite's own
+    shape.
+  - Parts are shaded from the upper left. They are outlined in the sprite's own outline colour, and only where
+    something was added.
+- **Anchor:** none
+- **BANNED:** redrawing the user's characters; tabs named after the characters (they read MALE/FEMALE); outfits or
+  styles that differ only in colour.
+- **Regions to check:** hero on the rug (silhouette and parts at 1×); the hair row (6 heads, 6 colours); the outfit row
+  (6 distinct silhouettes); the window (glass, moon, mullions); the lamp pool on the wall (no rings).

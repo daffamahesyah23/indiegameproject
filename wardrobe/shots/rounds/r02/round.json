@@ -1,0 +1,547 @@
+{
+  "round": 2,
+  "at": 1796835590,
+  "elapsedMin": 15.4,
+  "budgetMin": 60,
+  "pct": 26,
+  "phase": "build",
+  "verdict": "NOT DONE at 26 %: 1 open, first: lone-px — 2.6 % (limit 1 %): isolated single px stay under 1 % of the frame (ref.mjs style; 33 min of look rounds left, capture from min 48",
+  "nextRoundAt": 21,
+  "clock": "/home/user/indiegameproject/wardrobe/.t0",
+  "kind": "ui",
+  "kindFrom": "DECISIONS.md",
+  "open": [
+    {
+      "id": "lone-px",
+      "text": "lone-px — 2.6 % (limit 1 %): isolated single px stay under 1 % of the frame (ref.mjs style 16)",
+      "ref": "ref.mjs style 16",
+      "short": "lone-px 2.6 %, limit 1 %"
+    }
+  ],
+  "shares": {},
+  "look": {
+    "rows": [
+      {
+        "id": "lone-px",
+        "ok": false,
+        "measure": "2.6 % (limit 1 %)"
+      }
+    ],
+    "items": [
+      {
+        "id": "lone-px",
+        "state": "fail",
+        "measure": "2.6 % (limit 1 %)"
+      }
+    ]
+  },
+  "complete": null,
+  "converged": null,
+  "change": 23.524,
+  "lever": null,
+  "levers": {
+    "open": [
+      "figures",
+      "focal",
+      "plain",
+      "light",
+      "motion",
+      "sound",
+      "states"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 0.76,
+      "text": "region wardrobe: marks read 61.6 units, the plan's cell makes 13.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern",
+      "region": "the region wardrobe"
+    },
+    "framing": {
+      "gap": -0.92,
+      "text": "dead dark 8×8 blocks 2 %",
+      "region": "the dark crop, upper-right"
+    },
+    "light": {
+      "gap": -0.65,
+      "text": "region hero-zone: reads as planned (L 34.4)",
+      "region": "the region hero-zone"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 9.63,
+      "p5": 17.2,
+      "p50": 32.4,
+      "p95": 65.4,
+      "edge": 36.45
+    },
+    "ref": null,
+    "against": "no reference",
+    "gated": false,
+    "advice": false,
+    "off": false,
+    "washed": false,
+    "items": []
+  },
+  "planes": [
+    {
+      "name": "play",
+      "px": 57600,
+      "share": 100,
+      "sky": false,
+      "normals": 41.251736111111114,
+      "light": 1.741235951521607,
+      "albedo": 2.382268047167704,
+      "shadow": 0.8975694444444444,
+      "shadowFrom": "shadow",
+      "unlit": 0,
+      "judged": 100
+    }
+  ],
+  "planeHints": [],
+  "cover": null,
+  "palettes": [
+    {
+      "name": "room",
+      "count": 73
+    }
+  ],
+  "rows": {
+    "repetition": {
+      "on": "albedo",
+      "cells": 2,
+      "share": 0,
+      "shapes": 27,
+      "rows": 0,
+      "ref": null,
+      "limit": 14,
+      "gap": -1.4,
+      "planes": [
+        {
+          "name": "play",
+          "frame": 100,
+          "shapes": 27,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        }
+      ],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 9,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-right",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-left",
+          "shapes": 4,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "centre",
+          "shapes": 4,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-right",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-left",
+          "shapes": 4,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-right",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 0,
+          "shapes": 27,
+          "rows": 0,
+          "gap": -1.4,
+          "text": "the frame: 0 % of its 27 shapes are one silhouette repeated 4 times or more"
+        }
+      ],
+      "ruled": []
+    },
+    "objects": {
+      "share": 2.1,
+      "ref": null,
+      "offsets": 3,
+      "copies": 2,
+      "flagged": false,
+      "gap": -1,
+      "text": "",
+      "where": "",
+      "groups": []
+    },
+    "regions": {
+      "plan": "/home/user/indiegameproject/wardrobe/plan.json",
+      "against": "the plan plan.json (no reference picture: tone and pattern size only)",
+      "view": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "viewWhy": "the scene is one frame",
+      "n": 3,
+      "off": 1,
+      "sheet": "/home/user/indiegameproject/wardrobe/shots/rounds/r02/regions.png",
+      "skipped": [],
+      "rows": [
+        {
+          "name": "wardrobe",
+          "shape": "wardrobe",
+          "ok": false,
+          "accepted": false,
+          "worst": "markSize",
+          "gap": 1.76,
+          "now": 61.6,
+          "ref": 13.2,
+          "hint": "marks read 61.6 units, the plan's cell makes 13.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern",
+          "box": [
+            0.02,
+            0.2,
+            0.16,
+            0.64
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "hero-zone",
+          "shape": "rug",
+          "ok": true,
+          "accepted": false,
+          "worst": "L",
+          "gap": 0.35,
+          "now": 34.4,
+          "ref": 26.3,
+          "hint": "it reads 34.4 L, brighter than its material turned to the plan's key (30.2; its body tone is 40.5): a lamp or a glow that plan.json's light.lamps does not hold lands on it, its body step is lighter than the plan's, or the page's key is stronger than plan.json's light.key. Keep the plan true to what you build",
+          "box": [
+            0.13,
+            0.5,
+            0.3,
+            0.42
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "mirror",
+          "shape": "mirror",
+          "ok": true,
+          "accepted": false,
+          "worst": "L",
+          "gap": 0,
+          "now": 37.8,
+          "ref": 33.9,
+          "hint": "it reads 37.8 L, inside what the plan's light gives its material (28.4 in full shade to 47.5 turned to the key)",
+          "box": [
+            0.33,
+            0.3,
+            0.1,
+            0.54
+          ],
+          "shadow": 20
+        }
+      ]
+    },
+    "layout": null,
+    "farBand": {
+      "px": 0,
+      "share": 0,
+      "now": null,
+      "ref": null,
+      "gap": -1,
+      "text": ""
+    },
+    "mid": null,
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 48,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": true,
+  "anchor": {
+    "file": null,
+    "name": "none",
+    "why": "the Anchor line of DECISIONS.md says none",
+    "auto": false,
+    "scale": null,
+    "width": null,
+    "height": null
+  },
+  "photo": null,
+  "key": null,
+  "frame": {
+    "width": 320,
+    "height": 180
+  },
+  "zoom": {
+    "sheet": 2,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @220,121",
+      "x": 220,
+      "y": 121,
+      "w": 40,
+      "h": 23,
+      "edges": 0.7336956521739131,
+      "lum": 0.30490202815474376,
+      "dark": 0.15217391304347827,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @180,121",
+      "x": 180,
+      "y": 121,
+      "w": 40,
+      "h": 23,
+      "edges": 0.7065217391304348,
+      "lum": 0.33863430845996606,
+      "dark": 0.11304347826086956,
+      "black": 0
+    },
+    {
+      "label": "now calm @20,66",
+      "x": 20,
+      "y": 66,
+      "w": 40,
+      "h": 23,
+      "edges": 0.2858695652173913,
+      "lum": 0.22472846053702675,
+      "dark": 0.02717391304347826,
+      "black": 0
+    },
+    {
+      "label": "now dark @240,0",
+      "x": 240,
+      "y": 0,
+      "w": 40,
+      "h": 23,
+      "edges": 0.1793478260869565,
+      "lum": 0.1145655191341496,
+      "dark": 0.9130434782608695,
+      "black": 0.13695652173913042
+    },
+    {
+      "label": "now flat @9,41 20x100",
+      "x": 0,
+      "y": 68,
+      "w": 40,
+      "h": 46
+    },
+    {
+      "label": "now outfit-3",
+      "x": 238,
+      "y": 101,
+      "w": 21,
+      "h": 52
+    },
+    {
+      "label": "now hero",
+      "x": 66,
+      "y": 112,
+      "w": 28,
+      "h": 45
+    }
+  ],
+  "anchorCrops": [],
+  "boxes": [
+    {
+      "name": "hero",
+      "x": 66,
+      "y": 112,
+      "w": 28,
+      "h": 45,
+      "vx": 66,
+      "vy": 112
+    },
+    {
+      "name": "tab-female",
+      "x": 172,
+      "y": 25,
+      "w": 66,
+      "h": 13,
+      "vx": 172,
+      "vy": 25,
+      "state": "idle"
+    },
+    {
+      "name": "tab-male",
+      "x": 240,
+      "y": 25,
+      "w": 66,
+      "h": 13,
+      "vx": 240,
+      "vy": 25,
+      "state": "idle"
+    },
+    {
+      "name": "style-1",
+      "x": 194,
+      "y": 53,
+      "w": 21,
+      "h": 25,
+      "vx": 194,
+      "vy": 53,
+      "state": "idle"
+    },
+    {
+      "name": "color-0",
+      "x": 172,
+      "y": 81,
+      "w": 21,
+      "h": 7,
+      "vx": 172,
+      "vy": 81,
+      "state": "idle"
+    },
+    {
+      "name": "outfit-3",
+      "x": 238,
+      "y": 101,
+      "w": 21,
+      "h": 52,
+      "vx": 238,
+      "vy": 101,
+      "state": "idle"
+    },
+    {
+      "name": "reset",
+      "x": 217,
+      "y": 157,
+      "w": 42,
+      "h": 13,
+      "vx": 217,
+      "vy": 157,
+      "state": "idle"
+    },
+    {
+      "name": "done",
+      "x": 262,
+      "y": 157,
+      "w": 44,
+      "h": 13,
+      "vx": 262,
+      "vy": 157,
+      "state": "idle"
+    }
+  ],
+  "figures": [],
+  "lightStats": {
+    "dropped": 0,
+    "candidates": 1,
+    "budget": 12,
+    "inSolid": 0,
+    "ceiling": 0,
+    "cookie": 0,
+    "drift": 0
+  },
+  "lightRange": {
+    "range": 1.9406872016669579,
+    "share": 0.26049232984789267,
+    "p10": 0.3134823739528656,
+    "p90": 1.2034226655960083,
+    "n": 53322,
+    "clipped": 8.84813022767338
+  },
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "planNotes": [],
+  "numbers": {
+    "flat": {
+      "now": 2.014388489208633,
+      "anchor": null
+    },
+    "contrast": {
+      "now": 0.21441176533699036,
+      "anchor": null
+    },
+    "palette": {
+      "now": 233,
+      "anchor": null
+    },
+    "planeDark": {
+      "now": 36.19618055555556,
+      "anchor": null
+    },
+    "planeMid": {
+      "now": 53.401041666666664,
+      "anchor": null
+    },
+    "planeLight": {
+      "now": 10.402777777777779,
+      "anchor": null
+    },
+    "lumP50": {
+      "now": 0.192254900932312,
+      "anchor": null
+    },
+    "satP50": {
+      "now": 0.4166666567325592,
+      "anchor": null
+    }
+  },
+  "sheet": "/home/user/indiegameproject/wardrobe/shots/rounds/r02/sheet.png",
+  "warnings": [
+    "round 1 in shots/LOG.md still has 3 empty difference(s) (\"?\"). Write them now: round.mjs --note --round 1 \"…\" \"…\" \"…\" (from r01/sheet.png and this sheet).",
+    "REGIONS — 1 of 3 named region(s) do not read as planned: wardrobe (marks read 61.6 units, the plan's cell makes 13.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern). A region can pass every whole-frame number and still be the wrong material: open shots/rounds/r02/regions.png (each at 4x), say what each is made of, fix the worst first.",
+    "lone-px — 2.6 % (limit 1 %): isolated single px stay under 1 % of the frame (ref.mjs style 16)"
+  ],
+  "advice": [
+    "round 1 in shots/LOG.md still has 3 empty difference(s) (\"?\"). Write them now: round.mjs --note --round 1 \"…\" \"…\" \"…\" (from r01/sheet.png and this sheet).",
+    "REGIONS — 1 of 3 named region(s) do not read as planned: wardrobe (marks read 61.6 units, the plan's cell makes 13.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern). A region can pass every whole-frame number and still be the wrong material: open shots/rounds/r02/regions.png (each at 4x), say what each is made of, fix the worst first."
+  ],
+  "notes": [],
+  "next": [
+    "LOOK at shots/rounds/r02/sheet.png and shots/rounds/r02/regions.png (the plan's regions at 4x, 1 off), then: round.mjs --note \"…\" \"…\" \"…\" (the 3 biggest differences from the spec and the plan, biggest first, each with where and its lever; they go under round 2 in shots/LOG.md)",
+    "DO: big shapes and light first (process.md §4–5). First working version by min 21–27; then round.mjs --complete.",
+    "TIME: next round ~min 21; final capture from min 48 (time it once: record.mjs … --dry-estimate). Never wait for the clock: spare minutes go to the lever. CLOCK: started 16:43, read from /home/user/indiegameproject/wardrobe/.t0. Hand over only through round.mjs --handover."
+  ]
+}

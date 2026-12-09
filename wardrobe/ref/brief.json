@@ -1,0 +1,277 @@
+{
+ "size": [
+  320,
+  180
+ ],
+ "scene": [
+  1,
+  1
+ ],
+ "planes": [
+  "room"
+ ],
+ "backdrop": true,
+ "shapes": [
+  {
+   "id": "wall",
+   "plane": "room",
+   "box": [
+    0,
+    0,
+    1,
+    0.84
+   ],
+   "tone": "#4c4450",
+   "form": "flat",
+   "pattern": {
+    "kind": "courses",
+    "cell": 0.05
+   },
+   "role": "mass"
+  },
+  {
+   "id": "window",
+   "plane": "room",
+   "box": [
+    0.19,
+    0.1,
+    0.1,
+    0.27
+   ],
+   "tone": "#2c4064",
+   "form": "flat",
+   "pattern": "panels",
+   "role": "opening"
+  },
+  {
+   "id": "wardrobe",
+   "plane": "room",
+   "box": [
+    0.025,
+    0.2,
+    0.15,
+    0.64
+   ],
+   "tone": "#5e3a26",
+   "form": "relief",
+   "pattern": "panels",
+   "role": "mass"
+  },
+  {
+   "id": "mirror",
+   "plane": "room",
+   "box": [
+    0.335,
+    0.3,
+    0.09,
+    0.54
+   ],
+   "tone": "#6a4a2c",
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass"
+  },
+  {
+   "id": "glass",
+   "plane": "room",
+   "box": [
+    0.35,
+    0.33,
+    0.06,
+    0.46
+   ],
+   "tone": "#3a4658",
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "gloss": 0.6
+  },
+  {
+   "id": "sconce",
+   "plane": "room",
+   "box": [
+    0.262,
+    0.42,
+    0.016,
+    0.05
+   ],
+   "tone": "#ffc070",
+   "form": "flat",
+   "pattern": "none",
+   "role": "light",
+   "emis": 110
+  },
+  {
+   "id": "banner",
+   "plane": "room",
+   "box": [
+    0.52,
+    0.06,
+    0.07,
+    0.36
+   ],
+   "tone": "#6e2228",
+   "form": "relief",
+   "pattern": "weave",
+   "role": "mass"
+  },
+  {
+   "id": "floor",
+   "plane": "play",
+   "box": [
+    0,
+    0.84,
+    1,
+    0.16
+   ],
+   "tone": "#5a3c2a",
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "yaw": 0,
+    "horizon": 0.84
+   },
+   "pattern": "boards",
+   "role": "mass"
+  },
+  {
+   "id": "rug",
+   "plane": "play",
+   "box": [
+    0.13,
+    0.855,
+    0.28,
+    0.07
+   ],
+   "kind": "ellipse",
+   "tone": "#7a2a2e",
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "yaw": 0,
+    "horizon": 0.84
+   },
+   "pattern": "weave",
+   "role": "mass"
+  },
+  {
+   "id": "hero",
+   "plane": "play",
+   "box": [
+    0.21,
+    0.61,
+    0.1,
+    0.23
+   ],
+   "tone": "#c0a080",
+   "figure": true
+  },
+  {
+   "id": "curtain",
+   "plane": "fore",
+   "box": [
+    0,
+    0,
+    0.06,
+    0.92
+   ],
+   "tone": "#3a1a22",
+   "form": "relief",
+   "pattern": "streaks",
+   "role": "mass",
+   "edge": {
+    "kind": "wobble",
+    "amp": 0.01,
+    "cell": 0.04
+   }
+  },
+  {
+   "id": "valance",
+   "plane": "fore",
+   "box": [
+    0,
+    0,
+    0.5,
+    0.06
+   ],
+   "tone": "#3a1a22",
+   "form": "relief",
+   "pattern": "streaks",
+   "role": "mass",
+   "edge": {
+    "kind": "scallop",
+    "amp": 0.015,
+    "cell": 0.06
+   }
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 60,
+   "elevation": 35,
+   "behind": false,
+   "color": "#a8bce8",
+   "intensity": 0.55
+  },
+  "fill": {
+   "near": 0.38,
+   "far": 0.42
+  },
+  "haze": {
+   "color": "#3a3848",
+   "from": 0.4,
+   "to": 0.8
+  },
+  "lamps": [
+   {
+    "x": 0.27,
+    "y": 0.43,
+    "radius": 0.45,
+    "color": "#ffb060",
+    "plane": "room"
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [
+  {
+   "shape": "sconce",
+   "op": "flicker",
+   "field": "noise",
+   "amp": 0.1,
+   "period": 2
+  }
+ ],
+ "regions": [
+  {
+   "name": "hero-zone",
+   "box": [
+    0.13,
+    0.5,
+    0.3,
+    0.42
+   ],
+   "shape": "rug"
+  },
+  {
+   "name": "wardrobe",
+   "box": [
+    0.02,
+    0.2,
+    0.16,
+    0.64
+   ],
+   "shape": "wardrobe"
+  },
+  {
+   "name": "mirror",
+   "box": [
+    0.33,
+    0.3,
+    0.1,
+    0.54
+   ],
+   "shape": "mirror"
+  }
+ ]
+}

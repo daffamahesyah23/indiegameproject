@@ -1,0 +1,574 @@
+{
+ "version": 1,
+ "size": [
+  320,
+  180
+ ],
+ "scene": [
+  320,
+  180
+ ],
+ "seed": 1,
+ "tones": "local",
+ "source": {
+  "kind": "brief"
+ },
+ "palette": {
+  "colors": [
+   2038050,
+   3485240,
+   4998224,
+   6577256,
+   8222337,
+   530226,
+   1649482,
+   2900068,
+   4413306,
+   5992080,
+   2887938,
+   4465939,
+   6175270,
+   7688767,
+   9268057,
+   3283457,
+   5058838,
+   6965804,
+   8742473,
+   10584680,
+   1186600,
+   2437183,
+   3819096,
+   5398127,
+   7042695,
+   8409344,
+   12486204,
+   16760944,
+   16772258,
+   16772521,
+   3670021,
+   5377302,
+   7217704,
+   8731711,
+   10245719,
+   2691845,
+   4269847,
+   5913642,
+   7427138,
+   9006172,
+   4063239,
+   5968666,
+   8006190,
+   9652040,
+   11363171,
+   6046763,
+   9203796,
+   12624000,
+   15979444,
+   16774102,
+   1639176,
+   2690325,
+   3807778,
+   4794673,
+   5781824
+  ],
+  "ramps": {
+   "r1": [
+    2038050,
+    3485240,
+    4998224,
+    6577256,
+    8222337
+   ],
+   "r2": [
+    530226,
+    1649482,
+    2900068,
+    4413306,
+    5992080
+   ],
+   "r3": [
+    2887938,
+    4465939,
+    6175270,
+    7688767,
+    9268057
+   ],
+   "r4": [
+    3283457,
+    5058838,
+    6965804,
+    8742473,
+    10584680
+   ],
+   "r5": [
+    1186600,
+    2437183,
+    3819096,
+    5398127,
+    7042695
+   ],
+   "r6": [
+    8409344,
+    12486204,
+    16760944,
+    16772258,
+    16772521
+   ],
+   "r7": [
+    3670021,
+    5377302,
+    7217704,
+    8731711,
+    10245719
+   ],
+   "r8": [
+    2691845,
+    4269847,
+    5913642,
+    7427138,
+    9006172
+   ],
+   "r9": [
+    4063239,
+    5968666,
+    8006190,
+    9652040,
+    11363171
+   ],
+   "r10": [
+    6046763,
+    9203796,
+    12624000,
+    15979444,
+    16774102
+   ],
+   "r11": [
+    1639176,
+    2690325,
+    3807778,
+    4794673,
+    5781824
+   ]
+  }
+ },
+ "planes": [
+  {
+   "name": "fore",
+   "depth": -1,
+   "value": [
+    19,
+    35
+   ]
+  },
+  {
+   "name": "play",
+   "depth": 0,
+   "value": [
+    31,
+    81
+   ]
+  },
+  {
+   "name": "room",
+   "depth": 1,
+   "value": [
+    29,
+    93
+   ]
+  },
+  {
+   "name": "sky",
+   "depth": 1,
+   "value": [
+    20,
+    60
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "id": "wall",
+   "plane": "room",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0,
+     0,
+     1,
+     0.84
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r1",
+    "body": 2,
+    "pattern": {
+     "cell": 0.05,
+     "kind": "courses"
+    },
+    "cast": "none"
+   },
+   "tone": 4998224
+  },
+  {
+   "id": "window",
+   "plane": "room",
+   "role": "opening",
+   "shape": {
+    "box": [
+     0.19,
+     0.1,
+     0.1,
+     0.27
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r2",
+    "body": 2,
+    "pattern": {
+     "kind": "panels",
+     "cell": 0.03
+    },
+    "cast": "none"
+   },
+   "tone": 2900068
+  },
+  {
+   "id": "wardrobe",
+   "plane": "room",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.025,
+     0.2,
+     0.15,
+     0.64
+    ]
+   },
+   "form": {
+    "kind": "relief"
+   },
+   "material": {
+    "ramp": "r3",
+    "body": 2,
+    "pattern": {
+     "kind": "panels",
+     "cell": 0.03
+    },
+    "cast": "none"
+   },
+   "tone": 6175270
+  },
+  {
+   "id": "mirror",
+   "plane": "room",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.335,
+     0.3,
+     0.09,
+     0.54
+    ]
+   },
+   "form": {
+    "kind": "relief"
+   },
+   "material": {
+    "ramp": "r4",
+    "body": 2,
+    "cast": "none"
+   },
+   "tone": 6965804
+  },
+  {
+   "id": "glass",
+   "plane": "room",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.35,
+     0.33,
+     0.06,
+     0.46
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r5",
+    "body": 2,
+    "cast": "none"
+   },
+   "tone": 3819096
+  },
+  {
+   "id": "sconce",
+   "plane": "room",
+   "role": "light",
+   "shape": {
+    "box": [
+     0.262,
+     0.42,
+     0.016,
+     0.05
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r6",
+    "body": 2,
+    "emis": 110,
+    "cast": "none"
+   },
+   "tone": 16760944
+  },
+  {
+   "id": "banner",
+   "plane": "room",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.52,
+     0.06,
+     0.07,
+     0.36
+    ]
+   },
+   "form": {
+    "kind": "relief"
+   },
+   "material": {
+    "ramp": "r7",
+    "body": 2,
+    "pattern": {
+     "kind": "weave",
+     "cell": 0.03
+    },
+    "cast": "none"
+   },
+   "tone": 7217704
+  },
+  {
+   "id": "floor",
+   "plane": "play",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0,
+     0.84,
+     1,
+     0.16
+    ]
+   },
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "yaw": 0,
+    "horizon": 0.84
+   },
+   "material": {
+    "ramp": "r8",
+    "body": 2,
+    "pattern": {
+     "kind": "boards",
+     "cell": 0.03
+    },
+    "cast": "none"
+   },
+   "tone": 5913642
+  },
+  {
+   "id": "rug",
+   "plane": "play",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.13,
+     0.855,
+     0.28,
+     0.07
+    ],
+    "kind": "ellipse"
+   },
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "yaw": 0,
+    "horizon": 0.84
+   },
+   "material": {
+    "ramp": "r9",
+    "body": 2,
+    "pattern": {
+     "kind": "weave",
+     "cell": 0.03
+    },
+    "cast": "none"
+   },
+   "tone": 8006190
+  },
+  {
+   "id": "hero",
+   "plane": "play",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.21,
+     0.61,
+     0.1,
+     0.23
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r10",
+    "body": 2,
+    "cast": "none"
+   },
+   "tone": 12624000,
+   "figure": true
+  },
+  {
+   "id": "curtain",
+   "plane": "fore",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0,
+     0,
+     0.06,
+     0.92
+    ],
+    "edge": {
+     "kind": "wobble",
+     "amp": 0.01,
+     "cell": 0.04
+    }
+   },
+   "form": {
+    "kind": "relief"
+   },
+   "material": {
+    "ramp": "r11",
+    "body": 2,
+    "pattern": {
+     "kind": "streaks",
+     "cell": 0.03
+    },
+    "cast": "form"
+   },
+   "tone": 3807778
+  },
+  {
+   "id": "valance",
+   "plane": "fore",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0,
+     0,
+     0.5,
+     0.06
+    ],
+    "edge": {
+     "kind": "scallop",
+     "amp": 0.015,
+     "cell": 0.06
+    }
+   },
+   "form": {
+    "kind": "relief"
+   },
+   "material": {
+    "ramp": "r11",
+    "body": 2,
+    "pattern": {
+     "kind": "streaks",
+     "cell": 0.03
+    },
+    "cast": "form"
+   },
+   "tone": 3807778
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 60,
+   "elevation": 35,
+   "behind": false,
+   "color": 11058408,
+   "intensity": 0.55
+  },
+  "fill": {
+   "near": 0.38,
+   "far": 0.42
+  },
+  "haze": {
+   "color": 3815496,
+   "from": 0.4,
+   "to": 0.8
+  },
+  "lamps": [
+   {
+    "plane": "room",
+    "color": 16756832,
+    "radius": 0.45,
+    "x": 0.27,
+    "y": 0.43
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [
+  {
+   "shape": "sconce",
+   "op": "flicker",
+   "field": "noise",
+   "amp": 0.1,
+   "period": 2
+  }
+ ],
+ "regions": [
+  {
+   "name": "hero-zone",
+   "box": [
+    0.13,
+    0.5,
+    0.3,
+    0.42
+   ],
+   "shape": "rug"
+  },
+  {
+   "name": "wardrobe",
+   "box": [
+    0.02,
+    0.2,
+    0.16,
+    0.64
+   ],
+   "shape": "wardrobe"
+  },
+  {
+   "name": "mirror",
+   "box": [
+    0.33,
+    0.3,
+    0.1,
+    0.54
+   ],
+   "shape": "mirror"
+  }
+ ]
+}

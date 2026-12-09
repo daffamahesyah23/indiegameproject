@@ -1,0 +1,577 @@
+// @ts-check
+// ZABUZA: the wardrobe. A character-customise screen over a lit pixelcore room at night (stone wall, a wardrobe,
+// a standing mirror, a moonlit window, a candle sconce). The characters are the user's own sprites (sprites/*.png,
+// the game's atlases), drawn on the UI layer 1 art px = 1 px and recoloured by palette swap: each customisable group
+// keeps the sprite's own value steps and takes a new hue, so the user's shading survives every option.
+//   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
+//   outfit  6 options: the sprite's own, 4 recolours, and the Royal Guard disguise (its own atlas)
+// URL: ?sex=male · ?color=0..5 · ?outfit=0..5 · ?anim=idle|walk|run|light|heavy|guard|talk
+import plan from './plan.json' with { type: 'json' };
+import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
+  rampFrom, Z, createUiTheme, createUiHits, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
+import ANIMS from './sprites/anims.json' with { type: 'json' };
+
+const [W, H] = plan.size;
+setFrame(W, H);
+const QS = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams('');
+const B = blockoutScene(plan, { view: [W, H] });             // the env (key, fill, haze) from the brief; the art is painted below
+
+// ---- the room's ramps, dark → light -------------------------------------------------------------------------------
+const STONE = [0x221e28, 0x302a36, 0x3e3746, 0x4c4456, 0x5c5368, 0x6e647c];
+const WOOD = [0x24140e, 0x361f14, 0x4c2c1c, 0x643c26, 0x7e5032, 0x9a6640];
+const GLASS = [0x0c1424, 0x14223a, 0x1e3250, 0x2c4668, 0x405e84, 0x6a86aa];
+const BRASS = [0x4a3012, 0x7a5420, 0xb08430, 0xe0b850];
+const RUG = [0x2e0c12, 0x48141c, 0x641e26, 0x822c30, 0xa0403a];
+const DRAPE = [0x1a0a10, 0x2a1018, 0x3c1822, 0x52222e, 0x6a2e3a];
+const FLAME = [0xffa040, 0xffd070, 0xfff0c0];
+const MOON = 0xdce6f6, WAX = 0xe8dcc0;
+const LAMP_C = hexToLinear(0xffb060), MOON_C = hexToLinear(0x8aa8ff);
+const lit = mixRamps([STONE, WOOD, RUG], [LAMP_C.map((v) => v * 1.1), MOON_C.map((v) => v * 0.45)], { fill: B.env.ambient?.near });
+registerPalette('room', buildPalette({ ramps: [STONE, WOOD, GLASS, BRASS, RUG, DRAPE, FLAME, ...lit], colors: [MOON, WAX] }));
+const ENV = withUrlEnv({ ...B.env, palette: 'room', bloom: { halo: 0 }, lights: { dither: 0.02 } });
+
+// fixed places (px of the 320 × 180 frame)
+const FLOOR = 152;                                           // the wall's foot (the floor starts here)
+const FEET = 156;                                            // the character's foot line, on the rug
+const HERO_X = 80;                                           // the character's centre
+const GLASS_R = { x: 113, y: 58, w: 21, h: 86 };             // the mirror's glass
+const SCONCE = { x: 100, y: 71 };
+
+/** a deterministic hash 0..1 */
+const h01 = (/** @type {number} */ a, /** @type {number} */ b) => { let n = (a * 374761393 + b * 668265263) | 0; n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+
+// ---- the room, baked once ------------------------------------------------------------------------------------------
+/** @param {any} P PixelBuf @param {number} x @param {number} y @param {number} c @param {number} z @param {number} [nx] @param {number} [ny] @param {number} [emis] */
+function px(P, x, y, c, z, nx = 0, ny = 0, emis = 0, ztest = true) { P.brush({ z, nx, ny, emis, occ: 0, ztest }); P.put(x, y, c); }
+/** a raised block: bevelled edges the lamp can catch @param {any} P */
+function block(P, x0, y0, w, h, c, z, edge = 0.6, cEdge = c) {
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
+    const l = x === x0, r = x === x0 + w - 1, t = y === y0, b = y === y0 + h - 1;
+    px(P, x, y, t || l ? cEdge : c, z, l ? -edge : r ? edge : 0, t ? -edge : b ? edge : 0);
+  }
+}
+/** a recessed panel: the edges face inward */
+function recess(P, x0, y0, w, h, c, cShade, z) {
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
+    const l = x === x0, r = x === x0 + w - 1, t = y === y0, b = y === y0 + h - 1;
+    px(P, x, y, t || l ? cShade : c, z + 0.004, l ? 0.6 : r ? -0.6 : 0, t ? 0.6 : b ? -0.6 : 0);
+  }
+}
+
+const paintRoom = { name: 'room', paint(/** @type {any} */ ctx) {
+  const P = ctx.layers.surface;
+  // the back wall: stone in courses, each block its own tone, bevelled so the candle rakes across it
+  for (let y = 0; y < FLOOR - 6; y++) {
+    const row = Math.floor(y / 10), ry = y % 10, off = (row % 2) * 11;
+    for (let x = 0; x < W; x++) {
+      const k = Math.floor((x + off) / 22), rx = (x + off) % 22, bw = 22;
+      if (ry === 9 || rx === 0) { px(P, x, y, STONE[1], Z.WALL); continue; }      // mortar
+      const v = h01(row, k), c = STONE[v < 0.3 ? 2 : v < 0.8 ? 3 : 4];
+      const chip = h01(row * 31 + Math.floor(rx / 3), k * 7 + Math.floor(ry / 3)) > 0.93 && rx > 2 && ry > 1 && ry < 8;
+      px(P, x, y, chip ? STONE[2] : (ry === 0 ? STONE[Math.min(5, STONE.indexOf(c) + 1)] : c), Z.WALL,
+        rx === 1 ? -0.5 : rx === bw - 1 ? 0.5 : 0, ry === 0 ? -0.6 : ry === 8 ? 0.5 : 0);
+    }
+  }
+  // skirting board
+  for (let x = 0; x < W; x++) for (let y = FLOOR - 6; y < FLOOR; y++) px(P, x, y, y === FLOOR - 6 ? WOOD[3] : WOOD[1], Z.WALL - 0.004, 0, y === FLOOR - 6 ? -0.8 : 0);
+  // the floor: boards that widen toward the viewer, grain in short runs
+  let y = FLOOR, pi = 0;
+  while (y < H) {
+    const bh = 3 + pi, seamOff = Math.floor(h01(pi, 3) * 40);
+    for (let yy = y; yy < Math.min(H, y + bh); yy++) {
+      const z = Z.SURFACE + 0.06 - (yy - FLOOR) / (H - FLOOR) * 0.08;
+      for (let x = 0; x < W; x++) {
+        const seam = (x + seamOff) % 54 === 0, top = yy === y;
+        const g = h01(Math.floor((x + seamOff) / 6), yy * 5) > 0.82;
+        const c = seam || top ? WOOD[1] : g ? WOOD[2] : WOOD[pi % 2 ? 3 : 2];
+        px(P, x, yy, c, z, 0, -0.85);
+      }
+    }
+    y += bh; pi++;
+  }
+  // the rug under the character: a red runner with a gold border and a diamond row
+  const rcx = HERO_X, rcy = 157, rx = 36, ry = 6;
+  for (let yy = rcy - ry; yy <= rcy + ry; yy++) for (let x = rcx - rx; x <= rcx + rx; x++) {
+    const d = ((x - rcx) / rx) ** 2 + ((yy - rcy) / ry) ** 2;
+    if (d > 1) continue;
+    const z = Z.SURFACE + 0.06 - (yy - FLOOR) / (H - FLOOR) * 0.08 - 0.004;
+    const border = d > 0.72, rim = d > 0.9;
+    const dia = Math.abs((x - rcx) % 10) + Math.abs(yy - rcy) * 2 < 4 && !border;
+    px(P, x, yy, rim ? RUG[1] : border ? BRASS[1] : dia ? RUG[4] : RUG[yy < rcy ? 3 : 2], z, 0, -0.85);
+  }
+  // the window: an arched opening in a stone surround, a night sky, a moon, lead mullions, a sill
+  const wx0 = 60, wx1 = 92, wy0 = 18, wy1 = 70, wcx = 76, wcy = 34, wr = 16;
+  for (let yy = wy0 - 3; yy <= wy1 + 3; yy++) for (let x = wx0 - 3; x <= wx1 + 3; x++) {
+    const inArch = (q) => (yy >= wcy ? Math.abs(x - wcx) <= wr + q : (x - wcx) ** 2 + (yy - wcy) ** 2 <= (wr + q) ** 2) && yy <= wy1 + q;
+    if (!inArch(3)) continue;
+    if (!inArch(0)) { const lft = x < wcx; px(P, x, yy, STONE[yy < wcy ? 4 : 3], Z.WALL - 0.01, lft ? -0.5 : 0.5, yy < wcy ? -0.6 : 0); continue; }
+    const mull = x === wcx || yy === 46 || (yy === 58);
+    if (mull) { px(P, x, yy, STONE[0], Z.WALL - 0.008, 0, 0, 0, false); continue; }
+    const tt = (yy - wy0) / (wy1 - wy0), c = GLASS[tt < 0.3 ? 1 : tt < 0.65 ? 2 : 3];
+    const moon = (x - 69) ** 2 + (yy - 28) ** 2 <= 12, star = h01(x, yy) > 0.985 && !moon && yy < 44;
+    px(P, x, yy, moon ? MOON : star ? 0xb0c4e8 : c, Z.WALL + 0.01, 0, 0, moon ? 70 : star ? 40 : 10, false);
+  }
+  block(P, wx0 - 5, wy1 + 3, wx1 - wx0 + 11, 3, STONE[3], Z.WALL - 0.014, 0.7, STONE[4]);   // the sill
+  // the sconce: a brass bracket, a candle, a flame (the light itself is added each frame)
+  block(P, SCONCE.x - 3, SCONCE.y + 11, 7, 2, BRASS[2], Z.WALL - 0.02, 0.7, BRASS[3]);
+  block(P, SCONCE.x - 1, SCONCE.y + 13, 3, 4, BRASS[1], Z.WALL - 0.02, 0.6, BRASS[2]);
+  block(P, SCONCE.x - 1, SCONCE.y + 4, 3, 7, WAX, Z.WALL - 0.022, 0.5);
+  px(P, SCONCE.x, SCONCE.y + 3, FLAME[1], Z.WALL - 0.024, 0, 0, 120); px(P, SCONCE.x, SCONCE.y + 2, FLAME[2], Z.WALL - 0.024, 0, 0, 125);
+  px(P, SCONCE.x, SCONCE.y + 1, FLAME[0], Z.WALL - 0.024, 0, 0, 110);
+  // the wardrobe: crown, two doors with recessed panels, brass pulls, a plinth
+  const ax0 = 6, ax1 = 54, ay0 = 36;
+  block(P, ax0 - 3, ay0 - 6, ax1 - ax0 + 6, 3, WOOD[4], Z.PROP - 0.004, 0.8, WOOD[5]);
+  block(P, ax0 - 1, ay0 - 3, ax1 - ax0 + 2, 3, WOOD[2], Z.PROP - 0.002, 0.6, WOOD[3]);
+  block(P, ax0, ay0, ax1 - ax0, FLOOR - ay0, WOOD[2], Z.PROP, 0.7, WOOD[3]);
+  for (const dx of [ax0 + 3, ax0 + 25]) {
+    block(P, dx, ay0 + 4, 20, FLOOR - ay0 - 14, WOOD[3], Z.PROP - 0.004, 0.6, WOOD[4]);
+    for (const [py, ph] of [[ay0 + 9, 44], [ay0 + 58, FLOOR - ay0 - 72]]) {
+      recess(P, dx + 3, py, 14, ph, WOOD[2], WOOD[1], Z.PROP - 0.004);
+      for (let gx = dx + 5; gx < dx + 15; gx += 4) for (let gy = py + 3; gy < py + ph - 2; gy++) if (h01(gx, Math.floor(gy / 5)) > 0.55) px(P, gx, gy, WOOD[1], Z.PROP - 0.0045);
+    }
+  }
+  block(P, ax0 + 22, ay0 + 60, 2, 4, BRASS[2], Z.PROP - 0.008, 0.7, BRASS[3]);
+  block(P, ax0 + 26, ay0 + 60, 2, 4, BRASS[2], Z.PROP - 0.008, 0.7, BRASS[3]);
+  block(P, ax0 - 1, FLOOR - 5, ax1 - ax0 + 2, 5, WOOD[1], Z.PROP - 0.003, 0.6, WOOD[2]);
+  // the standing mirror: a carved frame with a round head, glass, two feet
+  const mx0 = GLASS_R.x - 4, mx1 = GLASS_R.x + GLASS_R.w + 4, my0 = GLASS_R.y - 5, my1 = GLASS_R.y + GLASS_R.h + 4, mcx = (mx0 + mx1 - 1) / 2;
+  for (let yy = my0 - 6; yy < my1; yy++) for (let x = mx0; x < mx1; x++) {
+    const archTop = my0 + 6, inF = yy >= archTop || (x - mcx) ** 2 + ((yy - archTop) * 1.6) ** 2 <= ((mx1 - mx0) / 2) ** 2;
+    if (!inF) continue;
+    const inG = x >= GLASS_R.x && x < GLASS_R.x + GLASS_R.w && yy >= GLASS_R.y && yy < GLASS_R.y + GLASS_R.h;
+    if (inG) {
+      const sheen = (x - GLASS_R.x + (yy - GLASS_R.y) * 0.5) % 34;
+      px(P, x, yy, sheen > 6 && sheen < 9 ? GLASS[4] : GLASS[(yy - GLASS_R.y) < GLASS_R.h * 0.5 ? 2 : 3], Z.PROP - 0.002, 0, 0, 6);
+      continue;
+    }
+    const lft = x < mcx, edge = x === mx0 || x === mx1 - 1;
+    const bead = x === mx0 + 2 || x === mx1 - 3;
+    px(P, x, yy, edge ? WOOD[1] : bead ? WOOD[2] : WOOD[3], Z.PROP - 0.006, edge ? (lft ? -0.7 : 0.7) : (lft ? -0.25 : 0.25), yy < GLASS_R.y ? -0.5 : 0);
+  }
+  block(P, mx0 - 4, FLOOR - 3, 8, 3, WOOD[3], Z.PROP - 0.006, 0.7, WOOD[4]);
+  block(P, mx1 - 4, FLOOR - 3, 8, 3, WOOD[3], Z.PROP - 0.006, 0.7, WOOD[4]);
+  // the near plane: a drape at the left edge and a scalloped valance across the top, folds the light models
+  for (let x = 0; x < W; x++) {
+    const fold = Math.cos(x * 0.7), bottom = 6 + Math.round(2 * Math.abs(Math.sin(x * 0.26)));
+    for (let yy = 0; yy <= bottom; yy++) px(P, x, yy, yy === bottom ? BRASS[1] : DRAPE[fold > 0.3 ? 3 : fold > -0.4 ? 2 : 1], 0.24, fold * 0.7, yy === bottom ? 0.5 : 0);
+  }
+  for (let yy = 0; yy < H; yy++) {
+    const edge = 9 + Math.round(1.5 * Math.sin(yy * 0.11) + (yy > 150 ? (yy - 150) * 0.2 : 0));
+    for (let x = 0; x < edge; x++) { const f = Math.cos(x * 1.1 + yy * 0.02); px(P, x, yy, DRAPE[f > 0.3 ? 3 : f > -0.4 ? 2 : 1], 0.24, f * 0.7, 0); }
+  }
+} };
+
+// ---- the user's sprites: atlases decoded once ----------------------------------------------------------------------
+const CELL_W = ANIMS.cell[0], CELL_H = ANIMS.cell[1], CN = CELL_W * CELL_H;
+/** @typedef {{ w: number, h: number, pal: number[], idx: Uint8Array }} Atlas */
+/** @param {string} url @returns {Promise<Atlas>} */
+async function loadAtlas(url) {
+  const blob = await (await fetch(url)).blob();
+  const bmp = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const cv = new OffscreenCanvas(bmp.width, bmp.height), g = /** @type {OffscreenCanvasRenderingContext2D} */ (cv.getContext('2d'));
+  g.drawImage(bmp, 0, 0);
+  const d = g.getImageData(0, 0, bmp.width, bmp.height).data, idx = new Uint8Array(bmp.width * bmp.height).fill(255);
+  /** @type {number[]} */ const pal = []; const at = new Map();
+  for (let i = 0; i < idx.length; i++) {
+    if (d[i * 4 + 3] < 128) continue;
+    const c = (d[i * 4] << 16) | (d[i * 4 + 1] << 8) | d[i * 4 + 2];
+    let k = at.get(c); if (k === undefined) { k = pal.length; pal.push(c); at.set(c, k); }
+    idx[i] = k;
+  }
+  return { w: bmp.width, h: bmp.height, pal, idx };
+}
+
+// ---- colour: a group keeps the sprite's own lightness steps and takes a new hue -----------------------------------
+const hex = (/** @type {string} */ s) => parseInt(s, 16);
+function toHsl(c) {
+  const r = (c >> 16 & 255) / 255, g = (c >> 8 & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function fromHsl(h, s, l) {
+  const f = (n) => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+  return (f(0) << 16) | (f(8) << 8) | f(4);
+}
+/** @param {number} c @param {{ h: number, s: number, l?: number }} t */
+const tint = (c, t) => { const [, , l] = toHsl(c); return fromHsl(t.h, t.s, Math.min(0.94, l * (t.l ?? 1))); };
+
+const COLORS = [
+  { name: 'Original', t: null },
+  { name: 'Raven', t: { h: 228, s: 0.2, l: 0.72 } },
+  { name: 'Chestnut', t: { h: 24, s: 0.42, l: 0.82 } },
+  { name: 'Copper', t: { h: 17, s: 0.66, l: 1.2 } },
+  { name: 'Ash', t: { h: 215, s: 0.08, l: 1.75 } },
+  { name: 'Honey', t: { h: 38, s: 0.58, l: 1.6 } },
+];
+const SKIN = new Set(['b67457', 'e7ae88', 'f4cf9f', 'f7dbb0', '965c4b'].map(hex));
+const SWORD = new Set(['3c3530', '715b40', '555f61', 'c9ad6b', 'd3b880', '957449', 'c1c7b9', 'f0e4bb', 'bda67b'].map(hex));
+const BODY = {
+  female: { label: 'FEMALE', sprite: 'najwa', outline: 0x302526, hair: ['472b2c', '693a34', '894a3d', 'a65d48', 'cc8063'],
+    groups: { top: ['a38c69', 'ae9978', 'd5c49f', 'e6d8ad', 'efe1b9'], bottom: ['333537', '454745', '626057'], shoes: ['513d32', '766043'], strap: ['6e4c38'] } },
+  male: { label: 'MALE', sprite: 'daffa', outline: 0x292328, hair: ['38282b', '573333', '74403a', '925244', 'ac6853'],
+    groups: { top: ['584739', '866953', 'ac8665'], inner: ['b59a70', 'd5c49f', 'efe1b9'], bottom: ['302f34', '414044', '5a5355'], shoes: ['332d2c', '53423a'] } },
+};
+/** the hair ramp (5 steps, dark → light) of a body in a colour */
+const hairRamp = (sex, color) => BODY[sex].hair.map((s) => (COLORS[color].t ? tint(hex(s), COLORS[color].t) : hex(s)));
+
+// ---- added parts' ramps, dark → light ------------------------------------------------------------------------------
+const CLOAK = [0x141c16, 0x1e2a1c, 0x2c3e26, 0x3c5430, 0x52703c];
+const SCARF = [0x3a0c10, 0x5a141a, 0x7e2024, 0xa63430, 0xc85040];
+const METAL = [0x262a32, 0x464c58, 0x6c7480, 0x98a0aa, 0xd0d6dc];
+const LEATHER = [0x24140e, 0x3a2216, 0x523220, 0x6c442a, 0x86583a];
+const FUR = [0x2a2018, 0x4a3a2a, 0x75624a, 0xa08c6c, 0xcbbb98];
+const FLETCH = [0x3a0c10, 0x7e2024, 0xc85040, 0xe8d8b8, 0xf8f0e0];
+const GOLD = [0x5a3a12, 0x8a6020, 0xc0902c, 0xe8c050, 0xf8e08a];
+
+// the head is the user's own drawing: only its colour changes (a hairstyle row was tried and dropped at the user's word)
+const STYLES = { female: [{ name: 'Long Waves' }], male: [{ name: 'Spiky' }] };
+const OUTFITS = [
+  { name: 'Traveler', tint: {}, parts: [] },
+  { name: 'Wayfarer', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
+  { name: 'Courier', tint: { top: { h: 214, s: 0.2, l: 0.8 }, bottom: { h: 222, s: 0.14, l: 0.78 }, inner: { h: 210, s: 0.08, l: 0.95 } }, parts: ['scarf'] },
+  { name: 'Knight', tint: { top: { h: 30, s: 0.08, l: 0.78 }, bottom: { h: 30, s: 0.08, l: 0.82 }, inner: { h: 30, s: 0.06, l: 0.9 } }, parts: ['plate', 'belt', 'pauldron'] },
+  { name: 'Hunter', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['quiver', 'belt', 'pouch', 'strap', 'fur'] },
+  { name: 'Royal Guard', guard: true, parts: [] },
+];
+/** @type {Record<string, Atlas>} */ const ATLAS = {};
+
+// classes of a px: what a cut, an anchor and a part may touch
+const EMPTY = 0, LINE = 1, HAIR = 2, SKINK = 3, CLOTH = 4, LOWER = 5, BLADE = 6;
+const CLASS = new Map();
+function classes(sex, atlasKey) {
+  const key = sex + atlasKey; let c = CLASS.get(key); if (c) return c;
+  const B = BODY[sex], hs = new Set(B.hair.map(hex)), low = new Set(B.groups.bottom.map(hex));
+  c = Uint8Array.from(ATLAS[atlasKey].pal, (p) => (p === B.outline ? LINE : hs.has(p) ? HAIR : SKIN.has(p) ? SKINK : SWORD.has(p) ? BLADE : low.has(p) ? LOWER : CLOTH));
+  CLASS.set(key, c); return c;
+}
+/** palette index → colour for a body, a hair colour and an outfit's base recolour */
+const MAPS = new Map();
+function colorMap(sex, color, outfit, atlasKey) {
+  const key = `${sex}|${color}|${outfit}`; let m = MAPS.get(key); if (m) return m;
+  const B = BODY[sex], O = OUTFITS[outfit], sw = new Map(), ht = COLORS[color].t;
+  if (ht) for (const s of B.hair) sw.set(hex(s), tint(hex(s), ht));
+  if (!O.guard) for (const [g, list] of Object.entries(B.groups)) { const t = O.tint[g]; if (t) for (const s of list) sw.set(hex(s), tint(hex(s), t)); }
+  m = Uint32Array.from(ATLAS[atlasKey].pal, (p) => sw.get(p) ?? p);
+  MAPS.set(key, m); return m;
+}
+
+// ---- the composer: one frame of a body, recoloured, with an outfit's parts added, as coloured runs --------------------
+// Anchors are read from the frame itself (the top of the hair, the collar, the waist, the feet, the head's and the
+// torso's extents), so every added part follows the user's own animation, frame by frame. The sprites face right.
+/** @typedef {{ runs: Int16Array, cols: Uint32Array, a: Record<string, number> }} Composed */
+/** @type {Map<string, Composed>} */ const COMPOSED = new Map();
+/** sway of hanging parts, whole px, per animation frame: + = forward */
+function swingOf(anim, col) {
+  if (anim === 'run' || anim === 'dodge') return -2 - (col % 2);
+  if (anim === 'walk') return [0, -1, -1, 0, 0, -1, -1, 0][col % 8];
+  if (anim === 'heavy' || anim === 'light') return col > 2 ? -1 : 0;
+  return col % 4 === 2 ? -1 : 0;
+}
+/** @returns {Composed} */
+function compose(sex, style, color, outfit, row, col, anim) {
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}`; let F = COMPOSED.get(key); if (F) return F;
+  const B = BODY[sex], O = OUTFITS[outfit], S = STYLES[sex][style];
+  const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
+  const C = new Int32Array(CN).fill(-1), K = new Uint8Array(CN);
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+    const k = A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
+    if (k !== 255) { C[y * CELL_W + x] = map[k]; K[y * CELL_W + x] = cls[k]; }
+  }
+  // anchors
+  let topY = 99, neckY = 99, footY = 0, waistY = 99;
+  for (let i = 0; i < CN; i++) {
+    const k = K[i], y = (i / CELL_W) | 0;
+    if (!k) continue;
+    footY = Math.max(footY, y);
+    if (k === HAIR) topY = Math.min(topY, y);
+    if (k === CLOTH || k === LOWER) neckY = Math.min(neckY, y);
+    if (k === LOWER) waistY = Math.min(waistY, y);
+  }
+  if (neckY === 99) neckY = topY + 16;
+  if (waistY === 99) waistY = neckY + 10;
+  let hx0 = 99, hx1 = -1, tx0 = 99, tx1 = -1, lx0 = 99, lx1 = -1;
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+    const k = K[y * CELL_W + x];
+    if ((k === HAIR || k === SKINK) && y >= topY && y < neckY) { hx0 = Math.min(hx0, x); hx1 = Math.max(hx1, x); }
+    if ((k === CLOTH) && y >= neckY && y < Math.min(waistY, neckY + 8)) { tx0 = Math.min(tx0, x); tx1 = Math.max(tx1, x); }
+    if (k && k !== BLADE && k !== SKINK && y >= waistY && y <= footY - 3) { lx0 = Math.min(lx0, x); lx1 = Math.max(lx1, x); }
+  }
+  if (tx1 < 0) { tx0 = hx0 + 2; tx1 = hx1 - 2; }
+  if (lx1 < 0) { lx0 = tx0; lx1 = tx1; }
+  const a = { topY, neckY, footY, waistY, hx0, hx1, tx0, tx1, lx0, lx1, cx: (hx0 + hx1) / 2, tcx: (tx0 + tx1) / 2 };
+  // garments follow the body's bob and lean, never the swinging sleeves: the torso is the idle torso, moved with the head
+  let eyeX = -1;
+  for (let y = topY; y < neckY; y++) for (let x = 1; x < CELL_W - 1; x++) {
+    if (K[y * CELL_W + x] !== LINE) continue;
+    if (K[y * CELL_W + x + 1] === SKINK || K[y * CELL_W + x - 1] === SKINK || K[(y + 1) * CELL_W + x] === SKINK) eyeX = Math.max(eyeX, x);
+  }
+  a.eyeX = eyeX;
+  if (row !== 0 || col !== 0) {
+    const R = compose(sex, style, color, outfit, 0, 0, 'idle').a, dy = topY - R.topY, dx = eyeX < 0 ? 0 : Math.max(0, Math.min(2, eyeX - R.eyeX));
+    neckY = R.neckY + dy; waistY = R.waistY + dy;
+    Object.assign(a, { neckY, waistY, tx0: R.tx0 + dx, tx1: R.tx1 + dx, tcx: R.tcx + dx });
+  }
+  const s = swingOf(anim, col);
+  const at = (x, y) => (x < 0 || y < 0 || x >= CELL_W || y >= CELL_H ? -1 : y * CELL_W + x);
+
+  // parts: unions of ellipses, capsules and polygons in cell px, shaded like the sprites (lit up-left, a seam where
+  // they lie over the body), drawn behind ('back': only into empty px) or in front (never over hands, face or blade)
+  const HR = hairRamp(sex, color);
+  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, overHair?: boolean }} [o] */
+  function part(prims, ramp, layer, o = {}) {
+    const inside = (x, y) => {
+      const px = x + 0.5, py = y + 0.5;
+      for (const p of prims) {
+        if (p[0] === 'e' && ((px - p[1]) / p[3]) ** 2 + ((py - p[2]) / p[4]) ** 2 <= 1) return true;
+        if (p[0] === 'c') {
+          const [, x0, y0, x1, y1, r0, r1] = p, dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy || 1;
+          const t = Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / L)), qx = x0 + dx * t - px, qy = y0 + dy * t - py;
+          if (qx * qx + qy * qy <= (r0 + (r1 - r0) * t) ** 2) return true;
+        }
+        if (p[0] === 'p') {
+          const v = p[1]; let inn = false;
+          for (let i = 0, j = v.length - 2; i < v.length; j = i, i += 2) {
+            if ((v[i + 1] > py) !== (v[j + 1] > py) && px < (v[j] - v[i]) * (py - v[i + 1]) / (v[j + 1] - v[i + 1]) + v[i]) inn = !inn;
+          }
+          if (inn) return true;
+        }
+      }
+      return false;
+    };
+    const M = new Uint8Array(CN);
+    for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) if (inside(x, y)) M[y * CELL_W + x] = 1;
+    const mid = ramp.length >= 5 ? 2 : 1;
+    for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+      const i = y * CELL_W + x; if (!M[i]) continue;
+      if (layer === 'back' && K[i] !== EMPTY) continue;
+      if (o.onBody && K[i] !== CLOTH && K[i] !== LOWER) continue;      // worn on the body: never past its edge
+      if (o.overHair && K[i] !== EMPTY && K[i] !== HAIR) continue;     // over the hair hanging down the back, under the body
+      if (layer === 'front' && (K[i] === SKINK && !(o.over !== undefined && y >= o.over)) ) continue;
+      if (layer === 'front' && (K[i] === BLADE || K[i] === LINE && K[i] === HAIR)) continue;
+      const m = (dx, dy) => { const j = at(x + dx, y + dy); return j >= 0 && M[j]; };
+      let k = mid;
+      if (!o.flat) {
+        if (!m(0, -1) || !m(-1, 0)) k++;
+        if (!m(0, 1) || !m(1, 0)) k--;
+        if (o.hair && ((x * 2 + (y >> 1)) % 5 === 0)) k--;          // strands
+        if (o.hair && !m(0, -1) && !m(0, -2)) k = Math.min(ramp.length - 1, k + 1);
+      }
+      if (layer === 'front') for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && !M[j] && K[j] > LINE) k = 0; }   // the seam
+      C[i] = ramp[Math.max(0, Math.min(ramp.length - 1, k))]; K[i] = o.hair ? HAIR : CLOTH; CH[i] = 1;
+    }
+  }
+
+  const { hx0: X0, hx1: X1, cx, tx0: T0, tx1: T1, tcx } = a, hw = (X1 - X0) / 2;
+  const CH = new Uint8Array(CN);   // px this compose changed: the outline pass only works round them
+  // outfit parts (not on the guard uniform, which is its own drawing)
+  for (const p of O.parts) {
+    if (p === 'cloak') { part([['p', [T0 + 1, neckY - 1, T0 + 8, neckY, T0 + 7, footY - 4, T0 - 7 + s, footY - 5, T0 - 4 + s * 0.5, neckY + 6]]], CLOAK, 'back');
+      part([['e', tcx - 1, neckY + 1, (T1 - T0) / 2 + 1, 2.4], ['p', [T0, neckY + 1, T0 + 5, neckY + 1, T0 + 4, neckY + 9, T0 - 1, neckY + 8]]], CLOAK, 'front');
+      part([['e', T1 - 3, neckY + 2, 1.3, 1.3]], GOLD, 'front', { flat: true }); }
+    if (p === 'scarf') { part([['e', tcx, neckY + 1, (T1 - T0) / 2 + 0.5, 2.2]], SCARF, 'front');
+      const ty = anim === 'run' || anim === 'dodge' ? 3 : 8;
+      part([['c', T0 + 2, neckY + 1, T0 - 4 + s * 2, neckY + ty - 2, 2.2, 1.8], ['c', T0 - 4 + s * 2, neckY + ty - 2, T0 - 7 + s * 3, neckY + ty + 2, 1.8, 1.3]], SCARF, 'back'); }
+    if (p === 'plate') part([['e', tcx + 0.5, (neckY + waistY) / 2 + 0.5, (T1 - T0) / 2 - 1.2, (waistY - neckY) / 2 - 0.5]], METAL, 'front', { onBody: true });
+    if (p === 'pauldron') { part([['e', tcx + 1, neckY + 2.5, 5, 3.2]], METAL, 'front'); part([['e', tcx, neckY + 0.5, (T1 - T0) / 2, 1.6]], METAL, 'front'); }
+    if (p === 'belt') { part([['p', [a.lx0 - 0.5, waistY - 0.5, a.lx1 + 1.5, waistY - 0.5, a.lx1 + 1.5, waistY + 1.5, a.lx0 - 0.5, waistY + 1.5]]], LEATHER, 'front', { flat: true, onBody: true });
+      part([['e', T1 - 3, waistY + 0.5, 1.3, 1.3]], GOLD, 'front', { flat: true, onBody: true }); }
+    if (p === 'quiver') { part([['c', T0 - 3, neckY - 3, T0 + 3, waistY + 1, 2, 1.8]], LEATHER, 'front', { overHair: true });
+      part([['e', T0 - 4, neckY - 4.5, 1.5, 1.3], ['e', T0 - 2, neckY - 5, 1.3, 1.3]], FLETCH, 'front', { flat: true, overHair: true }); }
+    if (p === 'pouch') part([['e', T0 + 1.5, waistY + 2.5, 2.2, 2.2]], LEATHER, 'front', { over: waistY });
+    if (p === 'strap') part([['c', T1 - 1.5, neckY + 1.5, T0 + 1.5, waistY - 0.5, 0.8, 0.8]], LEATHER, 'front', { flat: true, onBody: true });
+    if (p === 'fur') part([['e', tcx - 0.5, neckY + 0.5, (T1 - T0) / 2 + 0.5, 1.7]], FUR, 'front');
+  }
+  // one outline round everything new: every empty px beside a drawn, non-outline px
+  const line = B.outline, add = [];
+  for (let i = 0; i < CN; i++) {
+    if (K[i]) continue;
+    const x = i % CELL_W, y = (i / CELL_W) | 0;
+    let near = false; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const j = at(x + dx, y + dy); if (j >= 0 && CH[j]) near = true; }
+    if (!near) continue;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] > LINE && K[j] !== HAIR) { add.push(i); break; } }
+  }
+  for (const i of add) { C[i] = line; K[i] = LINE; }
+  // runs
+  const runs = [], cols = [];
+  for (let y = 0; y < CELL_H; y++) {
+    let x = 0;
+    while (x < CELL_W) {
+      const c = C[y * CELL_W + x]; if (c < 0) { x++; continue; }
+      let n = 1; while (x + n < CELL_W && C[y * CELL_W + x + n] === c) n++;
+      runs.push(x, y, n); cols.push(c); x += n;
+    }
+  }
+  F = { runs: Int16Array.from(runs), cols: Uint32Array.from(cols), a };
+  COMPOSED.set(key, F); return F;
+}
+const DIM = new Map();
+const dimOf = (o) => { let d = DIM.get(o); if (d === undefined) { const r = o >> 16 & 255, g = o >> 8 & 255, b = o & 255; d = (Math.round(r * 0.5 + 10) << 16) | (Math.round(g * 0.55 + 16) << 8) | Math.round(b * 0.62 + 30); DIM.set(o, d); } return d; };
+/** @param {any} ui @param {Composed} F */
+function drawComposed(ui, F, x0, y0, flip = false, dim = false) {
+  const r = F.runs;
+  for (let i = 0, k = 0; i < r.length; i += 3, k++) {
+    const x = flip ? CELL_W - r[i] - r[i + 2] : r[i];
+    ui.rect(x0 + x, y0 + r[i + 1], r[i + 2], 1, dim ? dimOf(F.cols[k]) : F.cols[k]);
+  }
+}
+
+// ---- state ---------------------------------------------------------------------------------------------------------
+const PREVIEW = ['idle', 'walk', 'run', 'light', 'heavy', 'guard', 'talk'];
+const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
+const st = {
+  sex: QS.get('sex') === 'male' ? 'male' : 'female',
+  style: 0, color: clamp6(QS.get('color')), outfit: clamp6(QS.get('outfit')),
+  anim: Math.max(0, PREVIEW.indexOf(QS.get('anim') ?? 'idle')), saved: 0, picked: '',
+};
+const saved = { female: { style: 0, color: 0, outfit: 0 }, male: { style: 0, color: 0, outfit: 0 } };
+try { Object.assign(saved, JSON.parse(localStorage.getItem('zabuza.look') ?? '{}')); } catch { /* none yet */ }
+for (const v of Object.values(saved)) v.style = 0;   // looks saved while hairstyles existed
+
+/** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
+function frameAt(name, t) {
+  const a = ANIMS.anims[name];
+  if (a.loop) return { row: a.row, col: Math.floor(t * a.fps) % a.frames, anim: name };
+  const len = a.frames / a.fps, T = len + 0.7, tt = t % T;
+  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : { row: 0, col: Math.floor(tt * ANIMS.anims.idle.fps) % 8, anim: 'idle' };
+}
+const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
+const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim);
+
+// ---- the UI --------------------------------------------------------------------------------------------------------
+const INK = 0x120c12;
+const theme = createUiTheme({ ink: INK, fill: 0x221a22, cell: 0x16101a, frame: 0x9a7448, frameLo: 0x4a3426, inner: 0x2e2430,
+  text: 0xe6d6b4, textHi: 0xfff2d2, textDim: 0xa08c6e, textOff: 0x5e5048, accent: 0xf2b648, keyCap: 0x2e2430 });
+const hits = createUiHits({ theme });
+const PX0 = 166, PY0 = 6, PW = 146, PH = 168, IX = PX0 + 6;
+const ROW = { tabs: 25, hairL: 44, color: 53, outL: 89, outfit: 98, btn: 157 };
+hits.add('tab:female', IX, ROW.tabs, 66, 13); hits.add('tab:male', IX + 68, ROW.tabs, 66, 13);
+for (let i = 0; i < 6; i++) hits.add(`color:${i}`, IX + i * 22, ROW.color, 21, 29);
+for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21, 52);
+hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
+hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
+let seed = 7;
+function onClick(/** @type {string} */ id) {
+  const [k, v] = id.split(':');
+  if (k === 'tab' && v !== st.sex) { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; st.sex = v; Object.assign(st, saved[v]); }
+  else if (k === 'color') st.color = +v;
+  else if (k === 'outfit') st.outfit = +v;
+  else if (k === 'random') { seed++; st.color = Math.floor(h01(seed, 2) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
+  else if (k === 'reset') { st.color = 0; st.outfit = 0; }
+  else if (k === 'done') { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; try { localStorage.setItem('zabuza.look', JSON.stringify(saved)); } catch { /* private mode */ } st.saved = 90; }
+  else if (k === 'anim') st.anim = (st.anim + (v === 'next' ? 1 : PREVIEW.length - 1)) % PREVIEW.length;
+  st.picked = id;
+}
+/** a cell's frame: accent when chosen, light when hovered, else the low frame line */
+function cellFrame(ui, b, dy, chosen, s) {
+  ui.rect(b.x, b.y + dy, b.w, b.h, chosen ? theme.accent : s === 'hover' ? theme.textDim : theme.frameLo);
+  ui.rect(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2, chosen || s === 'hover' ? theme.inner : theme.cell);
+}
+
+/** a review sheet (?grid=1): the styles idle and running, the outfits walking, the guard attacking */
+function drawGrid(ui, t) {
+  ui.rect(0, 0, W, H, 0x3a3440);
+  const an = QS.get('anim2');
+  if (an) {   // every frame of one animation, 3 outfits a sheet: ?grid=1&anim2=walk&set=0|1
+    const A = ANIMS.anims[an], set = +(QS.get('set') ?? 0);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < A.frames; c++)
+      drawComposed(ui, frameOf(look({ outfit: set * 3 + r }), { row: A.row, col: c, anim: an }), 4 + c * 31 - 26, 4 + r * 58);
+    return;
+  }
+  const rows = [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'run', 2]];
+  rows.forEach(([what, anim, col], r) => { for (let i = 0; i < 6; i++) {
+    const L = look(what === 'color' ? { color: i } : { outfit: i });
+    drawComposed(ui, frameOf(L, { row: ANIMS.anims[anim].row, col, anim }), 12 + i * 50 - 20, 4 + r * 58);
+  } });
+}
+/** @param {any} app */
+const scene = (app) => ({
+  camera: { x: 0, y: 0 },
+  update() {
+    hits.setDisabled('reset', st.color === 0 && st.outfit === 0);
+    const id = hits.update(app.input); if (id) onClick(id);
+    if (st.saved > 0) st.saved--;
+  },
+  enter() {
+    const baked = bakeScene({ seed: 1, view: [W, H], size: [W, H], layers: [{ name: 'surface', z: Z.SURFACE, parallax: 1 }], stages: [paintRoom] });
+    app.renderer.setEnvironment(ENV);
+    app.renderer.preloadPalette('room');
+    app.setLayers(baked);
+  },
+  /** @param {any} r */
+  render(r) {
+    const t = r.time, step = Math.floor(t * 8);                 // the flame flickers in held eighths of a second
+    r.addLight({ name: 'sconce', x: SCONCE.x, y: SCONCE.y + 2, color: LAMP_C, intensity: 0.72 + 0.06 * (h01(step, 9) - 0.5), radius: 88, kind: 'point', important: true });
+    r.addLight({ name: 'moon', x: 76, y: 96, color: MOON_C, intensity: 0.28, radius: 70, soft: true, aspect: 1.6 });
+    r.fx.style({ blend: 'alpha', z: 0.3 });
+    r.fx.ellipse(HERO_X, FEET, 10, 2, 0x000000, 0.45);       // the character's contact shadow on the rug
+    r.fx.style({ z: 0 });
+  },
+  /** @param {any} ui */
+  drawUi(ui) {
+    if (QS.get('grid')) return drawGrid(ui, app.renderer.time ?? 0);
+    const t = app.renderer.time ?? 0, f = frameAt(PREVIEW[st.anim], t), F = frameOf(look(), f), idle = frameAt('idle', t);
+    // the character, and its reflection in the mirror's glass
+    ui.clip(GLASS_R.x, GLASS_R.y, GLASS_R.w, GLASS_R.h);
+    drawComposed(ui, F, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
+    ui.unclip();
+    drawComposed(ui, F, HERO_X - CELL_W / 2, FEET - 52);
+    for (const [id, glyph] of [['anim:prev', '<'], ['anim:next', '>']]) { const b = hits.rect(id); drawButton(ui, b.x, b.y, b.w, b.h, glyph, hits.state(id), theme); }
+    uiText(ui, PREVIEW[st.anim].toUpperCase(), HERO_X, 169, theme, { align: 'center', font: FONT_TINY, color: theme.textHi });
+    // the panel
+    panel(ui, PX0, PY0, PW, PH, theme.panels.window);
+    uiText(ui, 'WARDROBE', IX, 12, theme, { font: FONT_BOLD, color: theme.textHi });
+    uiText(ui, 'ZABUZA', PX0 + PW - 7, 14, theme, { font: FONT_TINY, align: 'right', color: theme.textDim });
+    for (const sx of ['female', 'male']) {
+      const id = `tab:${sx}`, b = hits.rect(id), on = st.sex === sx;
+      drawButton(ui, b.x, b.y, b.w, b.h, BODY[sx].label, on && hits.state(id) === 'idle' ? 'hover' : hits.state(id), theme);
+      if (on) ui.rect(b.x + 3, b.y + b.h + 1, b.w - 6, 2, theme.accent);
+    }
+    divider(ui, IX, 41, PW - 12, theme.frameLo);
+    uiText(ui, 'HAIR', IX, ROW.hairL, theme);
+    uiText(ui, COLORS[st.color].name.toUpperCase(), PX0 + PW - 7, ROW.hairL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
+    for (let i = 0; i < 6; i++) {                               // the colours: the head itself in that colour, its ramp under it
+      const id = `color:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0, R = hairRamp(st.sex, i);
+      cellFrame(ui, b, dy, st.color === i, s);
+      const H = frameOf(look({ color: i }), idle);
+      ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 7);
+      drawComposed(ui, H, Math.round(b.x + b.w / 2 - H.a.cx + 1), b.y + dy + 3 - H.a.topY);
+      ui.unclip();
+      for (let k = 0; k < 4; k++) ui.rect(b.x + 2 + k * 4 + (k > 1 ? 1 : 0), b.y + b.h - 5 + dy, 4, 3, R[k + 1]);
+    }
+    divider(ui, IX, ROW.outL - 3, PW - 12, theme.frameLo);
+    uiText(ui, 'OUTFIT', IX, ROW.outL, theme);
+    uiText(ui, OUTFITS[st.outfit].name.toUpperCase(), PX0 + PW - 7, ROW.outL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
+    for (let i = 0; i < 6; i++) {                               // the outfits: the whole figure, as it looks in the game
+      const id = `outfit:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
+      cellFrame(ui, b, dy, st.outfit === i, s);
+      ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2);
+      drawComposed(ui, frameOf(look({ outfit: i }), idle), Math.round(b.x + b.w / 2 - CELL_W / 2), b.y + dy + b.h - 3 - 52);
+      ui.unclip();
+      uiText(ui, String(i + 1), b.x + 2, b.y + 2 + dy, theme, { font: FONT_TINY, color: st.outfit === i ? theme.accent : theme.textOff });
+    }
+    for (const [id, label] of [['random', 'RANDOM'], ['reset', 'RESET'], ['done', 'DONE']]) {
+      const b = hits.rect(id); drawButton(ui, b.x, b.y, b.w, b.h, label, hits.state(id), theme);
+    }
+    if (st.saved > 0) {
+      const tw = 70, tx = HERO_X - tw / 2;
+      panel(ui, tx, 14, tw, 13, theme.panels.tag);
+      uiText(ui, 'LOOK SAVED', HERO_X, 17, theme, { align: 'center', font: FONT_TINY, color: theme.accent });
+    }
+    drawPointer(ui, app.input.pointer, theme);
+  },
+  inspect: () => ({ warnings: B.warnings, sex: st.sex, style: STYLES[st.sex][st.style].name, color: COLORS[st.color].name,
+    outfit: OUTFITS[st.outfit].name, anim: PREVIEW[st.anim], picked: st.picked, hover: hits.hover, focus: hits.focus }),
+  boxes: () => [
+    { name: 'hero', x: HERO_X - 14, y: FEET - 44, w: 28, h: 45 },
+    ...['tab:female', 'tab:male', 'color:1', 'outfit:3', 'reset', 'done'].map((id) => { const b = hits.rect(id); return { name: id.replace(':', '-'), state: hits.state(id), x: b.x, y: b.y, w: b.w, h: b.h }; }),
+  ],
+});
+
+await Promise.all([['najwa', 'sprites/najwa-atlas.png'], ['daffa', 'sprites/daffa-atlas.png'], ['najwa-guard', 'sprites/najwa-guard.png'], ['daffa-guard', 'sprites/daffa-guard.png']]
+  .map(async ([k, url]) => { ATLAS[k] = await loadAtlas(url); }));
+
+const app = await createApp({ canvas: /** @type {HTMLCanvasElement} */ (document.getElementById('view')), width: W, height: H,
+  seed: 1, scenes: { main: scene }, initial: 'main', input: { preset: 'menu' } });
+app.start();
