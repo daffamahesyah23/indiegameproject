@@ -675,30 +675,42 @@ const SLASH = [
 const SLASH_LEN = SLASH.reduce((n, k) => n + k.d, 0);
 const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, dy: k.dy, smear: k.smear, front: k.front, dust: k.dust, flash: k.flash });
 /** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
-function frameAt(name, t) {
+function frameAt(name, t, ak = BODY[st.sex].sprite) {
   if (name === 'light') {
     let tt = t % (SLASH_LEN + 0.7);
     for (const k of SLASH) { if (tt < k.d) return slashKey(k); tt -= k.d; }
-    return withLife('idle', t, loopAt('idle', t), t * ANIMS.anims.idle.fps);
+    return withLife('idle', t, loopAt('idle', t, ak));
   }
   const a = ANIMS.anims[name];
-  if (a.loop) return withLife(name, t, loopAt(name, t), t * a.fps);
+  if (a.loop) return withLife(name, t, loopAt(name, t, ak));
   const len = a.frames / a.fps, T = len + 0.7, tt = t % T;
-  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : withLife('idle', t, loopAt('idle', tt), tt * ANIMS.anims.idle.fps);
+  return tt < len ? { row: a.row, col: Math.min(a.frames - 1, Math.floor(tt * a.fps)), anim: name } : withLife('idle', t, loopAt('idle', tt, ak));
 }
-/** a looping animation's frame at t, with its in-betweens: the last part of each frame's time goes to up to two of
- * them, each held a whole number of ticks (at most a third of the frame each, at most 4 ticks) */
-function loopAt(name, t) {
-  const a = ANIMS.anims[name], T = 1 / a.fps, tt = Math.max(1, Math.min(4, Math.floor(T * 60 / 3))) / 60;
-  const ft = t * a.fps, c = Math.floor(ft) % a.frames, left = (1 - (ft - Math.floor(ft))) * T;
-  return { row: a.row, col: c, anim: name, tw: left <= tt ? 2 : left <= 2 * tt ? 1 : 0 };
+/** a looping animation's frame at t, on whole ticks of the 60 Hz clock, with its in-betweens. Each atlas frame is held
+ * a whole number of ticks; its in-betweens share that time evenly with it (walk: 2 + 2 + 2, or 3 + 3), or take up to
+ * 4 ticks each at the end of a long frame. The idle is a breath: frame 3 (up) to frame 4 (a px down) through its two
+ * in-betweens (the hips settle, then the chest, then the head) and back, eased like a sine, held longest at each end. */
+const BREATH = 96;   // ticks a breath (1.6 s)
+function loopAt(name, t, ak) {
+  const a = ANIMS.anims[name], tick = Math.floor(t * 60 + 1e-6);
+  if (name === 'idle') {
+    const ph = (tick % BREATH) / BREATH, lv = Math.round(3 * (1 - Math.cos(2 * Math.PI * ph)) / 2);
+    return { row: a.row, col: lv === 3 ? 4 : 3, anim: name, tw: lv === 3 ? 0 : lv, ft: lv / 3, breath: lv };
+  }
+  const N = Math.max(1, Math.round(60 / a.fps)), c = Math.floor(tick / N) % a.frames, i = tick % N;
+  const k = ak ? tweensOf(ak, a.row, c, a.frames).length : 0;
+  let tw = 0;
+  if (k) {
+    if (N <= 8) { const g = Math.floor(N / (k + 1)), P = N - k * g; tw = i < P ? 0 : Math.min(k, 1 + Math.floor((i - P) / g)); }
+    else { const g = Math.min(4, Math.floor(N / 3)), P = N - k * g; tw = i < P ? 0 : Math.min(k, 1 + Math.floor((i - P) / g)); }
+  }
+  return { row: a.row, col: c, anim: name, tw, ft: tick / N };
 }
 /** what lives between the atlas frames, on the 60 Hz tick: hanging cloth follows the body a frame late, eased, in
  * half px (plus a breath in the idle); the eyes blink every 3.2 s (half, shut, half: 2 + 4 + 2 ticks) */
-function withLife(name, t, f, ft) {
-  const a = ANIMS.anims[name], n = a.frames, c = f.col, p = ft - Math.floor(ft), e = p * p * (3 - 2 * p);
-  let sw = swingOf(name, (c + n - 1) % n) * (1 - e) + swingOf(name, c) * e;
-  if (name === 'idle') sw += 0.5 * Math.sin(2 * Math.PI * t / (8 / a.fps)) - 0.5;
+function withLife(name, t, f) {
+  const a = ANIMS.anims[name], n = a.frames, c = f.col, ft = f.ft ?? 0, p = ft - Math.floor(ft), e = p * p * (3 - 2 * p);
+  let sw = name === 'idle' ? 0.5 - f.breath / 3 : swingOf(name, (c + n - 1) % n) * (1 - e) + swingOf(name, c) * e;
   f.sw = Math.round(sw * 2) / 2;
   if (name !== 'walk') { const b = Math.floor((t % 3.2) * 60); f.blink = b < 2 ? 1 : b < 6 ? 2 : b < 8 ? 1 : 0; }
   return f;
