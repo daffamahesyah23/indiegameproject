@@ -1,0 +1,31 @@
+{
+  "_note": "Atlas layout from README.txt (rows, frames, fps), checked against every atlas. 'loop' is a guess from the animation's name: change it if the game needs otherwise.",
+  "cell": [80, 56],
+  "columns": 10,
+  "facing": "right",
+  "anchor": "bottom-centre of the cell is the foot line",
+  "characters": {
+    "najwa": "najwa/najwa-atlas.png",
+    "najwa-ancient": "najwa-ancient/najwa-ancient-atlas.png",
+    "daffa": "daffa/daffa-atlas.png",
+    "najwa-guard": "disguise/najwa-guard.png",
+    "najwa-ancient-guard": "disguise/najwa-ancient-guard.png",
+    "daffa-guard": "disguise/daffa-guard.png"
+  },
+  "anims": {
+    "idle":   { "row": 0,  "frames": 8,  "fps": 1.8, "loop": true },
+    "walk":   { "row": 1,  "frames": 8,  "fps": 9,   "loop": true },
+    "run":    { "row": 2,  "frames": 8,  "fps": 13,  "loop": true },
+    "jump":   { "row": 3,  "frames": 4,  "fps": 13,  "loop": false },
+    "fall":   { "row": 4,  "frames": 4,  "fps": 10,  "loop": true },
+    "land":   { "row": 5,  "frames": 4,  "fps": 22,  "loop": false },
+    "sit":    { "row": 6,  "frames": 8,  "fps": 1.7, "loop": true },
+    "talk":   { "row": 7,  "frames": 8,  "fps": 5,   "loop": true },
+    "hurt":   { "row": 8,  "frames": 4,  "fps": 14,  "loop": false },
+    "light":  { "row": 9,  "frames": 8,  "fps": 22,  "loop": false },
+    "heavy":  { "row": 10, "frames": 10, "fps": 16,  "loop": false },
+    "guard":  { "row": 11, "frames": 6,  "fps": 2.3, "loop": true },
+    "dodge":  { "row": 12, "frames": 8,  "fps": 23,  "loop": false },
+    "defeat": { "row": 13, "frames": 8,  "fps": 9,   "loop": false }
+  }
+}
