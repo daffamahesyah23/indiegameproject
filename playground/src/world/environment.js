@@ -57,30 +57,38 @@ function fbm2(x, y, oct = 4, s = 0, per = 0) {
 }
 const clampI = (v, n) => Math.max(0, Math.min(n - 1, v));
 
-// ---- clouds (wrap horizontally, drift): cumulus heaps lit from above, a flat shaded base, and thin stratus ----------
+// ---- clouds (wrap horizontally, drift): thin layers, as high stratocumulus and cirrus are --------------------------
+// A density field, stretched sideways and laid in a few bands, decides each pixel: the core is opaque, the thin rim is
+// an ordered dither (the sky shows through it, as through a thin cloud), and the ends fray into streaks. The upper
+// side of a layer is lit, the lower side a step darker.
+const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 function paintClouds(r) {
   const w = 768, h = 96, px = new Pix(w, h);
-  const C = [0x9eaabb, 0xb4bfcd, 0xcbd4df, 0xe0e6ee, 0xf2f5f9, 0xfcfdfe];
-  // cumulus: a row of bumps of falling size from the middle; each bump lit at its upper left
-  for (let k = 0; k < 8; k++) {
-    const cx = r.range(0, w), base = Math.round(r.range(34, 78)), span = r.range(40, 100), n = r.int(6, 11);
-    const bumps = [];
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1) - 0.5, rr = (1 - Math.abs(t) * 1.3) * r.range(9, 15) + 3;
-      bumps.push([cx + t * span + r.range(-4, 4), base - rr * r.range(0.45, 0.8), rr]);
+  const C = [0xa9b4c3, 0xbfc8d4, 0xd3dae3, 0xe4e9ef, 0xf2f5f8, 0xfbfcfd];
+  const bands = [];
+  for (let k = 0; k < 4; k++) bands.push({ y: r.range(14, 70), th: r.range(3.5, 7), s: r.int(0, 999), wisp: k === 0 });
+  const dens = (x, y) => {
+    let d = 0;
+    for (const B of bands) {
+      const v = (y - B.y) / (B.wisp ? B.th * 0.45 : B.th), env = Math.exp(-v * v);
+      if (env < 0.02) continue;
+      const big = fbm2(x / 64, B.s, 3, B.s, 12), fine = fbm2(x / 8, y / 2.2 + B.s, 2, B.s + 3, 96);
+      const cover = B.wisp ? (big - 0.42) * 2.2 : (big - 0.38) * 2.0;      // where the layer is, along its length
+      d = Math.max(d, env * Math.max(0, cover) * (0.7 + fine * 0.6) * (B.wisp ? 0.85 : 1.15));
     }
-    for (let i = 0; i < n; i++) { const t = i / (n - 1) - 0.5; const rr = r.range(4, 8); bumps.push([cx + t * span * 0.8 + r.range(-6, 6), base - bumps[i][2] * r.range(0.9, 1.4), rr]); }
-    bumps.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-    for (const off of [-w, 0, w]) for (const [bx, by, br] of bumps) {
-      px.ellipse(bx + off, by, br * 1.15, br, (x, y, nx, ny) => {
-        if (y > base) return undefined;                           // the flat base
-        const gy = (y - (base - 20)) / 20;                         // lower in the heap is in its own shadow
-        let l = -nx * 0.45 - ny * 0.85 - gy * 0.55 + (hash2(x >> 1, y) - 0.5) * 0.25;
-        let k = Math.floor((l * 0.5 + 0.5) * 5.2) + 1;
-        if (y >= base - 2) k = Math.min(k, y === base ? 0 : 1);   // the shaded underside
-        return C[clampI(k, C.length)];
-      });
-    }
+    return d;
+  };
+  const D = new Float32Array(w * (h + 2));
+  for (let y = 0; y < h + 2; y++) for (let x = 0; x < w; x++) D[y * w + x] = dens(x, y);
+  const at = (x, y) => (y < 0 || y >= h + 2 ? 0 : D[y * w + ((x % w) + w) % w]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const d = at(x, y); if (d < 0.3) continue;
+    const thin = (d - 0.3) / 0.14;                                    // 0..1 across the thin rim
+    if (thin < 1 && BAYER4[(y & 3) * 4 + (x & 3)] > thin) continue;
+    let k = d > 0.85 ? 4 : d > 0.65 ? 3 : d > 0.48 ? 2 : 1;
+    if (at(x, y - 2) < d - 0.12) k++;                                 // the lit upper side
+    if (at(x, y + 2) < d - 0.12) k--;                                 // the shaded underside
+    px.set(x, y, C[clampI(k, C.length)]);
   }
   return { albedo: px.flush() };
 }
