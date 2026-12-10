@@ -205,3 +205,17 @@ hitam".
 ## Brow tip (male Tail, Swept)
 "itu jidatnya loh maksud gw yg di kuncir cowok": a forehead seen through a gap in the fringe ended in 1 px of the
 darkest skin shade, with hair left, right and over it: a dot on the brow. The build now makes that px hair.
+
+## Garments follow each frame's torso; Outfit 4 a plain grey hoodie; the sword in front
+- "pas light yang outfit 4 kok ga kebawa armornya": garments were placed on the idle torso moved with the head (0..2 px),
+  so in a wind-up or a lean they stayed behind. Now the idle torso's cloth is slid sideways (-8..8 px) to where it best
+  lies on THIS frame's cloth, and the garments (cloak, scarf, collar, fur, hood, strap, ...) sit there. The sword's pivot
+  and the smear still use the old anchor.
+- "tangannya terlihat dibelakang armor" then "ganti aja outfit armor itu jadi hoodie abu abu", "hoodie polos": Outfit 4
+  is a plain grey hoodie: the shirt and jacket tinted one mid grey (per body), a hood bunched behind the neck and its rim
+  round the neck, never over an arm across the chest. The armour (plate, pauldron, its belt) is gone.
+- "pada semua outfit pastikan di frame animasi light attack pedangnya di depan char": in the wind-up frames the blade
+  is carried from the tip's piece toward the hand, over hair, face and cloth alike, until it is as long as the sprite's
+  own blade (measured in the guard stance), so it ends at the hand.
+- "jidatnya masih ada titik" (male Tail): a skin px walled in by hair above the eyes next to a light hair px is hair now,
+  and that lone light px goes dark with it (male style 4 (43,21), (44,21); female style 4 had the same 1 px spike).

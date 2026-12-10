@@ -267,7 +267,7 @@ const hairRamp = (sex, color) => BODY[sex].hair.map((s) => (COLORS[color].t ? ti
 // ---- added parts' ramps, dark → light ------------------------------------------------------------------------------
 const CLOAK = [0x141c16, 0x1e2a1c, 0x2c3e26, 0x3c5430, 0x52703c];
 const SCARF = [0x3a0c10, 0x5a141a, 0x7e2024, 0xa63430, 0xc85040];
-const METAL = [0x262a32, 0x464c58, 0x6c7480, 0x98a0aa, 0xd0d6dc];
+const HOODIE = [0x2e3034, 0x45484e, 0x5e626a, 0x7a7f88, 0x9a9fa8];
 const LEATHER = [0x24140e, 0x3a2216, 0x523220, 0x6c442a, 0x86583a];
 const DRESS = [0x6e6878, 0xa8a2b2, 0xd6d2de, 0xeeecf2, 0xffffff];
 const RIBBON = [0x6a6472, 0x948e9c, 0xb4aebc, 0xc6c0ce, 0xd6d0de];   // a sash a shade under the dress's white
@@ -289,7 +289,10 @@ const OUTFITS = [
   { name: 'Outfit 1', tint: {}, parts: [] },
   { name: 'Outfit 2', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
   { name: 'Outfit 3', tint: { top: { h: 214, s: 0.2, l: 0.8 }, bottom: { h: 222, s: 0.14, l: 0.78 }, inner: { h: 210, s: 0.08, l: 0.95 } }, parts: ['scarf'] },
-  { name: 'Outfit 4', tint: { top: { h: 30, s: 0.08, l: 0.78 }, bottom: { h: 30, s: 0.08, l: 0.82 }, inner: { h: 30, s: 0.06, l: 0.9 } }, parts: ['plate', 'belt', 'pauldron'] },
+  // a plain grey hoodie (it replaced the armour at the user's word: "hoodie polos"): the shirt and jacket greyed to one
+  // mid grey on both bodies, the hood bunched behind the neck and its rim round the neck, nothing else on it
+  { name: 'Outfit 4', tint: { top: { h: 215, s: 0.06, l: 1.2 }, inner: { h: 215, s: 0.06, l: 0.75 }, bottom: { h: 222, s: 0.14, l: 0.95 } }, parts: ['hood'],
+    female: { name: 'Outfit 4', tint: { top: { h: 215, s: 0.06, l: 0.7 }, bottom: { h: 222, s: 0.14, l: 0.95 } }, parts: ['hood'] } },
   { name: 'Outfit 5', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
     // the female body wears a white dress in this slot
     female: { name: 'Outfit 5', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'] } },
@@ -409,6 +412,17 @@ function swingOf(anim, col) {
   if (anim === 'walk') return [0, -1, -1, 0, 0, -1, -1, 0][col % 8];
   if (anim === 'heavy' || anim === 'light') return col > 2 ? -1 : 0;
   return col % 4 === 2 ? -1 : 0;
+}
+/** the length of the sprite's blade, px along its own axis: the guard stance holds the whole of it in view */
+const BLADE_LEN = new Map();
+function bladeLenOf(sex, ak) {
+  let L = BLADE_LEN.get(ak); if (L !== undefined) return L;
+  const A = ATLAS[ak], cls = classes(sex, ak), row = ANIMS.anims.guard.row, bl = [];
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) { const k = A.idx[(row * CELL_H + y) * A.w + x]; if (k !== 255 && cls[k] === BLADE) bl.push([x, y]); }
+  const mx = bl.reduce((n, p) => n + p[0], 0) / bl.length, my = bl.reduce((n, p) => n + p[1], 0) / bl.length;
+  let sxx = 0, sxy = 0, syy = 0; for (const [x, y] of bl) { sxx += (x - mx) ** 2; sxy += (x - mx) * (y - my); syy += (y - my) ** 2; }
+  const th = 0.5 * Math.atan2(2 * sxy, sxx - syy), pr = bl.map(([x, y]) => (x - mx) * Math.cos(th) + (y - my) * Math.sin(th));
+  L = Math.max(...pr) - Math.min(...pr); BLADE_LEN.set(ak, L); console.log('blade length', ak, L.toFixed(1)); return L;
 }
 /** @returns {Composed} */
 // ---- his face from hers: her idle face (skin, eyes, the lines touching them) about her near eye, and his idle eye --------
@@ -544,6 +558,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   if (tx1 < 0) { tx0 = hx0 + 2; tx1 = hx1 - 2; }
   if (lx1 < 0) { lx0 = tx0; lx1 = tx1; }
   const a = { topY, neckY, footY, waistY, hx0, hx1, tx0, tx1, lx0, lx1, cx: (hx0 + hx1) / 2, tcx: (tx0 + tx1) / 2 };
+  const at0 = (x, y) => (x < 0 || y < 0 || x >= CELL_W || y >= CELL_H ? -1 : y * CELL_W + x);
   // garments follow the body's bob and lean, never the swinging sleeves: the torso is the idle torso, moved with the head
   let eyeX = -1;
   for (let y = topY; y < neckY; y++) for (let x = 1; x < CELL_W - 1; x++) {
@@ -551,16 +566,29 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
     if (K[y * CELL_W + x + 1] === SKINK || K[y * CELL_W + x - 1] === SKINK || K[(y + 1) * CELL_W + x] === SKINK) eyeX = Math.max(eyeX, x);
   }
   a.eyeX = eyeX;
+  // the idle torso's cloth (its top rows), to find the torso again in any frame
+  a.torsoPts = [];
+  for (let y = neckY; y <= neckY + 6; y++) for (let x = tx0; x <= tx1; x++) if (K[y * CELL_W + x] === CLOTH) a.torsoPts.push([x, y]);
+  Object.assign(a, { gtx0: tx0, gtx1: tx1, gtcx: a.tcx });
   if (row !== 0 || col !== 0) {
     const R = compose(sex, style, color, outfit, 0, 0, 'idle').a, dy = opt.idle !== undefined ? opt.idle : topY - R.topY, dx = eyeX < 0 ? 0 : Math.max(0, Math.min(2, eyeX - R.eyeX));
     neckY = R.neckY + dy; waistY = R.waistY + dy;
     Object.assign(a, { neckY, waistY, tx0: R.tx0 + dx, tx1: R.tx1 + dx, tcx: R.tcx + dx });
+    // garments follow the torso of THIS frame: the idle torso's cloth, slid sideways to where it best lies on this
+    // frame's cloth (a lean, a twist in a wind-up); a tie keeps the head's shift, so a still torso stays put
+    let gx = dx, best = -1e9;
+    for (let sx = -8; sx <= 8; sx++) {
+      let sc = 0;
+      for (const [x, y] of R.torsoPts) { const j = at0(x + sx, y + dy); if (j < 0) { sc--; continue; } const k = K[j]; if (k === CLOTH || k === LOWER) sc++; else if (k === EMPTY) sc--; }
+      if (sc > best || (sc === best && Math.abs(sx - dx) < Math.abs(gx - dx))) { best = sc; gx = sx; }
+    }
+    Object.assign(a, { gtx0: R.tx0 + gx, gtx1: R.tx1 + gx, gtcx: R.tcx + gx });
   }
   const at = (x, y) => (x < 0 || y < 0 || x >= CELL_W || y >= CELL_H ? -1 : y * CELL_W + x);
   // no bag (female body, at the user's word): the strap is its own brown and the hair's darks, a diagonal across the
   // torso; find it from its brown px, grow it through the dark px touching it, and fill it with the shirt beside it
   if (sex === 'female') {
-    const STRAP = 0x6e4c38, T0s = a.tx0, x0 = T0s + 3, x1 = T0s + 11, y0 = neckY - 1, y1 = waistY + 1;
+    const STRAP = 0x6e4c38, T0s = a.gtx0, x0 = T0s + 3, x1 = T0s + 11, y0 = neckY - 1, y1 = waistY + 1;
     const mark = new Uint8Array(CN);
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * CELL_W + x; if (SRC[i] !== 255 && A.pal[SRC[i]] === STRAP) mark[i] = 1; }
     for (let pass = 0; pass < 3; pass++) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
@@ -653,7 +681,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   // parts: unions of ellipses, capsules and polygons in cell px, shaded like the sprites (lit up-left, a seam where
   // they lie over the body), drawn behind ('back': only into empty px) or in front (never over hands, face or blade)
   const HR = hairRamp(sex, color);
-  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, torso?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
+  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, torso?: boolean, notArm?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
   function part(prims, ramp, layer, o = {}) {
     const inside = (x, y) => {
       const px = x + 0.5, py = y + 0.5;
@@ -682,6 +710,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       if (layer === 'back' && K[i] !== EMPTY) continue;
       if (o.onBody && K[i] !== CLOTH && K[i] !== LOWER) continue;      // worn on the body: never past its edge
       if (o.torso && !TORSO[i]) continue;                               // on the torso only: never over an arm
+      if (o.notArm && K[i] !== EMPTY && !TORSO[i]) continue;            // over the torso or past it, never over an arm across the chest
       if (o.overHair && K[i] !== EMPTY && K[i] !== HAIR) continue;
       if (o.underHair && K[i] === HAIR) continue;                       // under the hair hanging down the back     // over the hair hanging down the back, under the body
       if (layer === 'front' && (K[i] === SKINK && !(o.over !== undefined && y >= o.over)) ) continue;
@@ -699,7 +728,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
     }
   }
 
-  const { hx0: X0, hx1: X1, cx, tx0: T0, tx1: T1, tcx } = a, hw = (X1 - X0) / 2;
+  const { hx0: X0, hx1: X1, cx, gtx0: T0, gtx1: T1, gtcx: tcx } = a, hw = (X1 - X0) / 2;
   const CH = new Uint8Array(CN);   // px this compose changed: the outline pass only works round them
   // the near eye before any fringe is laid over it (a blink still finds it under a new style's hair)
   const EYE = opt.blink ? glintIn(C, B.outline, a.topY, neckY - 1) : null, EYEFAR = EYE && C[EYE[1] * CELL_W + EYE[0] + 4] === B.outline && C[(EYE[1] + 1) * CELL_W + EYE[0] + 4] === B.outline;
@@ -712,12 +741,12 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
     if (p === 'scarf') { part([['e', tcx, neckY + 1, (T1 - T0) / 2 + 0.5, 2.2]], SCARF, 'front');
       const ty = anim === 'run' || anim === 'dodge' ? 3 : 8;
       part([['c', T0 + 2, neckY + 1, T0 - 4 + s * 2, neckY + ty - 2, 2.2, 1.8], ['c', T0 - 4 + s * 2, neckY + ty - 2, T0 - 7 + s * 3, neckY + ty + 2, 1.8, 1.3]], SCARF, 'back'); }
-    if (p === 'plate') part([['e', tcx + 0.5, (neckY + waistY) / 2 + 0.5, (T1 - T0) / 2 - 1.2, (waistY - neckY) / 2 - 0.5]], METAL, 'front', { onBody: true, torso: true });
-    if (p === 'pauldron') { part([['e', tcx + 1, neckY + 2.5, 5, 3.2]], METAL, 'front'); part([['e', tcx, neckY + 0.5, (T1 - T0) / 2, 1.6]], METAL, 'front'); }
     if (p === 'belt') { part([['p', [a.lx0 - 0.5, waistY - 0.5, a.lx1 + 1.5, waistY - 0.5, a.lx1 + 1.5, waistY + 1.5, a.lx0 - 0.5, waistY + 1.5]]], LEATHER, 'front', { flat: true, onBody: true, torso: true });
       part([['e', T1 - 3, waistY + 0.5, 1.3, 1.3]], GOLD, 'front', { flat: true, onBody: true, torso: true }); }
     if (p === 'quiver') { part([['c', T0 - 3, neckY - 3, T0 + 3, waistY + 1, 2, 1.8]], LEATHER, 'front', { overHair: true });
       part([['e', T0 - 4, neckY - 4.5, 1.5, 1.3], ['e', T0 - 2, neckY - 5, 1.3, 1.3]], FLETCH, 'front', { flat: true, overHair: true }); }
+    if (p === 'hood') { part([['e', T0 + 1, neckY - 0.5, 3.4, 2.8]], HOODIE, 'back');
+      part([['e', tcx, neckY + 0.5, (T1 - T0) / 2 + 0.5, 1.5]], HOODIE, 'front', { notArm: true }); }
     if (p === 'collar') part([['e', tcx, neckY + 1, (T1 - T0) / 2 + 0.5, 1.8]], GOLD, 'front');
     if (p === 'pouch') part([['e', T0 + 1.5, waistY + 2.5, 2.2, 2.2]], LEATHER, 'front', { over: waistY });
     if (p === 'strap') part([['c', T1 - 1.5, neckY + 1.5, T0 + 1.5, waistY - 0.5, 0.8, 0.8]], LEATHER, 'front', { flat: true, onBody: true });
@@ -769,9 +798,8 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
     }
   }
   if (opt.flash) for (let i = 0; i < CN; i++) if (K[i] === BLADE) C[i] = (C[i] >> 16 & 255) + (C[i] >> 8 & 255) + (C[i] & 255) > 330 ? 0xffffff : 0xdfe8f4;
-  // a blade held in front of the hair: the sprite hides the stretch between the blade and the hand under the hair, so
-  // the blade's last visible cross-section is carried on, a whole px at a time along its own axis, over hair px
-  // until it meets the hand
+  // a blade held in front: the sprite hides the stretch between the blade and the hand behind the head, so the blade's
+  // last visible cross-section is carried on, a whole px at a time along its own axis, until it meets the hand
   if (bladeFront) {
     const bl = []; for (let i = 0; i < CN; i++) if (K[i] === BLADE) bl.push([i % CELL_W, (i / CELL_W) | 0, C[i]]);
     if (bl.length > 3) {
@@ -779,17 +807,17 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       let sxx = 0, sxy = 0, syy = 0; for (const [x, y] of bl) { sxx += (x - mx) ** 2; sxy += (x - mx) * (y - my); syy += (y - my) ** 2; }
       const th = 0.5 * Math.atan2(2 * sxy, sxx - syy); let ux = Math.cos(th), uy = Math.sin(th);
       const hx = a.tcx + 1, hy = a.neckY + 3; if ((hx - mx) * ux + (hy - my) * uy < 0) { ux = -ux; uy = -uy; }   // toward the hand
-      const pr = bl.map((p) => (p[0] - mx) * ux + (p[1] - my) * uy), pm = Math.max(...pr);
-      const sec = bl.filter((_, k) => pr[k] >= pm - 1.2);
-      const cx0 = sec.reduce((n, p) => n + p[0], 0) / sec.length, cy0 = sec.reduce((n, p) => n + p[1], 0) / sec.length;
-      // where the blade may be carried: the sprite's own hair and its lines; under a new style (the sprite's hair gone),
-      // that style's hair, the lines round it only, and the bare gap the old hair hid, never a hand's or a sleeve's line
-      const bodyNear = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = at(x + dx, y + dy); return q >= 0 && (K[q] === SKINK || K[q] === CLOTH || K[q] === LOWER); });
-      const overHair = (j, x, y) => style === 0 ? K[j] === HAIR || K[j] === LINE : K[j] === HAIR || K[j] === EMPTY || (K[j] === LINE && !bodyNear(x, y));
-      for (let k = 1; k <= 10; k++) {
-        const ox = Math.round(ux * k), oy = Math.round(uy * k), c = at(Math.round(cx0) + ox, Math.round(cy0) + oy);
-        if (c >= 0 && (K[c] === SKINK || K[c] === CLOTH || K[c] === LOWER)) break;
-        for (const [x, y, col] of sec) { const j = at(x + ox, y + oy); if (j >= 0 && overHair(j, x + ox, y + oy)) { C[j] = col; K[j] = BLADE; } }
+      const pr = bl.map((p) => (p[0] - mx) * ux + (p[1] - my) * uy), pmin = Math.min(...pr);
+      // the tip's piece: from the tip toward the hand until the first gap (the hilt may show by the hand, apart)
+      const ps = [...pr].sort((p, q) => p - q); let pm = ps[0]; for (const p of ps) { if (p - pm > 1.5) break; pm = p; }
+      const sec = bl.filter((_, k) => pr[k] <= pm && pr[k] >= pm - 1.2);
+      // the whole blade in front of the body (the user's word: in the light attack the sword is always in front): carried
+      // over hair, face and cloth alike until it is as long as the sprite's own blade (the guard stance's), so it
+      // ends at the hand
+      const rest = Math.round(bladeLenOf(sex, ak) - (pm - pmin));
+      for (let k = 1; k <= rest; k++) {
+        const ox = Math.round(ux * k), oy = Math.round(uy * k);
+        for (const [x, y, col] of sec) { const j = at(x + ox, y + oy); if (j >= 0 && K[j] !== BLADE) { C[j] = col; K[j] = BLADE; } }
       }
     }
   }
@@ -1110,7 +1138,7 @@ const scene = (app) => ({
 });
 
 await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as ramp steps of the body's own hair
-  const A = await loadAtlas(`sprites/hair-${sx}.png?v=32`), B = BODY[sx], hs = B.hair.map(hex);
+  const A = await loadAtlas(`sprites/hair-${sx}.png?v=33`), B = BODY[sx], hs = B.hair.map(hex);
   for (let s = 1; s < STYLES[sx].length; s++) {
     const H = new Int8Array(CN).fill(-1), U = new Int32Array(CN).fill(-1);
     for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {

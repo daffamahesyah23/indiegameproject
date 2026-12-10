@@ -133,11 +133,21 @@ for sx,nm in [('fem','najwa'),('male','daffa')]:
         new[EB]=-1; F[EB]=D[EB]          # the eye's brown is the face's, as in the sprite
         # a forehead seen through a gap in the fringe ends, after the downsizing, in one px of the darkest skin shade with
         # hair left, right and over it: a dot on the brow ("itu jidatnya loh maksud gw yg di kuncir cowok"). It is hair
+        # Any skin shade so walled in is such a tip, taken top down, so a gap that opens onto the brow below stays a gap.
+        # A lone light hair px beside such a tip (lit only by the gap, no hair as light round it) goes dark with it
+        lum=lambda c:((c>>16)&255)*3+((c>>8)&255)*6+(c&255)
         for y in range(1,23):
             for x in range(1,79):
-                if F[y,x] in (0xb67457,0x965c4b) and new[y-1,x]>=0 and new[y,x-1]>=0 and new[y,x+1]>=0:
+                if not (new[y-1,x]>=0 and new[y,x-1]>=0 and new[y,x+1]>=0): continue
+                lit=any(new[y,X]>=0 and new[y-1,X]>=0 and lum(new[y,X])>lum(new[y-1,x]) for X in (x-1,x+1))   # a light hair px beside it
+                if F[y,x] in (0xb67457,0x965c4b) or (F[y,x] in SKIN and lit):
                     new[y,x]=new[y-1,x]; F[y,x]=-1   # the hair over it, carried down: no light dot either
                     print(sx,k+1,'brow tip to hair',(x,y),'%06x'%new[y,x])
+                    for X in (x-1,x+1):
+                        c=new[y,X]
+                        if c<0 or new[y-1,X]<0 or lum(c)<=lum(new[y,x]): continue
+                        if any(new[Y2,X2]>=0 and lum(new[Y2,X2])>=lum(c) for Y2,X2 in ((y-1,X),(y+1,X),(y,X-1),(y,X+1)) if (Y2,X2)!=(y,x)): continue
+                        new[y,X]=new[y-1,X]; print(sx,k+1,'lone light hair by it',(X,y),'%06x'%c,'->','%06x'%new[y,X])
         if k==0: new[:]=-1; F[:]=-1
         res[sx].append((new,F,dx,dy,D,neck))
         print(sx,k+1,'shift',dx,dy,'glint',g,'hair',int((new>=0).sum()),'face',int(face.sum()),'lines',int(fl.sum()),'under',int(under.sum()),'neck',neck)
