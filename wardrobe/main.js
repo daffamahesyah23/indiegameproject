@@ -1085,7 +1085,7 @@ const scene = (app) => ({
 });
 
 await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as ramp steps of the body's own hair
-  const A = await loadAtlas(`sprites/hair-${sx}.png`), B = BODY[sx], hs = B.hair.map(hex);
+  const A = await loadAtlas(`sprites/hair-${sx}.png?v=31`), B = BODY[sx], hs = B.hair.map(hex);
   for (let s = 1; s < STYLES[sx].length; s++) {
     const H = new Int8Array(CN).fill(-1), U = new Int32Array(CN).fill(-1);
     for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {

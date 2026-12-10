@@ -101,6 +101,17 @@ for sx,nm in [('fem','najwa'),('male','daffa')]:
             if len(comp)>2 and any(26<=x<=54 and y<30 for y,x in comp):   # no stray px
                 for y,x in comp: keep[y,x]=True
         new[~keep]=-1
+        # a strand thinner than a px in the design comes out as a 1 px line hanging in the air under the hair (the tail's,
+        # "1 pix aja tuh di laki laki kuncir"): a run of 2 px or more, 1 px wide, with nothing left, right or under it, goes
+        air=(D<0)&(new<0)
+        for y in range(26,55):
+            for x in range(1,79):
+                if new[y,x]<0 or not (air[y,x-1] and air[y,x+1] and air[y+1,x]): continue
+                run=[(x,y)]
+                while new[run[-1][1]-1,x]>=0 and air[run[-1][1]-1,x-1] and air[run[-1][1]-1,x+1]: run.append((x,run[-1][1]-1))
+                if len(run)>=2:
+                    for X,Y in run: new[Y,X]=-1; air[Y,X]=True
+                    print(sx,k+1,'strand removed',run)
         # the face: skin joined to the eye's glint, and the lines in it and round it, above the collar
         neck=int(np.nonzero(np.isin(col[:,36:46],[0xd5c49f,0xe6d8ad,0xae9978,0xa38c69,0xefe1b9,0x866953,0xac8665,0x584739,0xb59a70]).any(1))[0][0])
         face=np.zeros((56,80),bool); q=deque()

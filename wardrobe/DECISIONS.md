@@ -165,7 +165,9 @@ hitam".
 - **Two layers** per style in `sprites/hair-<body>.png` (400×112):
   - row 0, the hair;
   - row 1, the face (skin, the eye, its lines and brown) and what shows where the sprite's own hair was.
-  - Hair bits of 1–2 px are dropped (the dot above the ponytail). A highlight read as skin inside the hair above the
+  - Hair bits of 1–2 px are dropped (the dot above the ponytail). A strand thinner than a px in the design comes out as a 1 px line hanging in the
+    air: a run of 2 px or more, 1 px wide, with nothing left, right or under it, is dropped (the tail's, "1 pix aja tuh
+    di laki laki kuncir"; a 1 px tip such as the ponytail's stays). A highlight read as skin inside the hair above the
     eyes is filled (two dark dots in the ponytail and the bangs).
 - **Worn:** the face layer goes on before the hair.
   - On the face it covers only px that this frame draws as the idle draws them, so whatever a frame animates on the
