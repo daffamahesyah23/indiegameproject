@@ -15,6 +15,7 @@ const SPRITE_FS = `#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D uTex, uEmis; uniform int uHasEmis;
 uniform vec4 uSrc; uniform float uFlip, uDepth, uFlag, uSway, uTime, uPhase; uniform vec3 uTint;
+uniform int uToneMode; uniform vec3 uTones[3];   // tone-index art (clouds): red = tone × 60, coloured here
 in vec2 vLocal;
 layout(location=0) out vec4 oAlb; layout(location=1) out vec4 oEmi;
 void main() {
@@ -29,7 +30,8 @@ void main() {
   ti.x = ((ti.x % ts.x) + ts.x) % ts.x; ti.y = clamp(ti.y, 0, ts.y - 1);
   vec4 c = texelFetch(uTex, ti, 0);
   if (c.a < 0.5) discard;
-  oAlb = vec4(c.rgb * uTint, uDepth);
+  if (uToneMode == 1) { int k = clamp(int(c.r * 255.0 / 60.0 + 0.5), 1, 3); c.rgb = uTones[k - 1]; }
+  oAlb = vec4(c.rgb * (uToneMode == 1 ? vec3(1.0) : uTint), uDepth);
   vec3 e = vec3(0.0);
   if (uHasEmis == 1) { vec4 ec = texelFetch(uEmis, ti, 0); e = ec.rgb * ec.a; }
   oEmi = vec4(e, uFlag / 4.0);
@@ -102,7 +104,7 @@ export function createScenePass(gl, geo) {
       sprite.use().set({ uRes: F.res, uTex: 0, uEmis: 1, uTime: F.time });
       for (const s of F.sprites) {
         bindTex(gl, 0, s.tex); bindTex(gl, 1, s.emis ?? s.tex);
-        sprite.set({ uDst: s.dst, uSrc: s.src, uFlip: s.flip ? 1 : 0, uDepth: s.depth, uFlag: s.flag, uSway: s.sway ?? 0, uPhase: s.phase ?? 0, uTint: s.tint ?? [1, 1, 1], uHasEmis: s.emis ? 1 : 0 });
+        sprite.set({ uDst: s.dst, uSrc: s.src, uFlip: s.flip ? 1 : 0, uDepth: s.depth, uFlag: s.flag, uSway: s.sway ?? 0, uPhase: s.phase ?? 0, uTint: s.tint ?? [1, 1, 1], uHasEmis: s.emis ? 1 : 0, uToneMode: s.tones ? 1 : 0, ...(s.tones ? { uTones: s.tones } : {}) });
         geo.quad();
       }
       if (F.solidPoints && F.solidPoints.length) {

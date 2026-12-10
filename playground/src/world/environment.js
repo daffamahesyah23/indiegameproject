@@ -4,6 +4,8 @@
 // material flag (what the lighting may do to it).
 
 import { Pix, rng, mix } from '../core/pixel.js';
+import { Plate, cloudBank } from '../vendor/pixelcore/paint/backdrop.js';
+import { paintBroadleaf, LEAF } from './pcpaint.js';
 
 export const VIEW_W = 384, VIEW_H = 216;
 export const WORLD_W = 1600;
@@ -57,39 +59,36 @@ function fbm2(x, y, oct = 4, s = 0, per = 0) {
 }
 const clampI = (v, n) => Math.max(0, Math.min(n - 1, v));
 
-// ---- clouds (wrap horizontally, drift): thin layers, as high stratocumulus and cirrus are --------------------------
-// A density field, stretched sideways and laid in a few bands, decides each pixel: the core is opaque, the thin rim is
-// an ordered dither (the sky shows through it, as through a thin cloud), and the ends fray into streaks. The upper
-// side of a layer is lit, the lower side a step darker.
-const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-function paintClouds(r) {
-  const w = 768, h = 96, px = new Pix(w, h);
-  const C = [0xa9b4c3, 0xbfc8d4, 0xd3dae3, 0xe4e9ef, 0xf2f5f8, 0xfbfcfd];
-  const bands = [];
-  for (let k = 0; k < 4; k++) bands.push({ y: r.range(14, 70), th: r.range(3.5, 7), s: r.int(0, 999), wisp: k === 0 });
-  const dens = (x, y) => {
-    let d = 0;
-    for (const B of bands) {
-      const v = (y - B.y) / (B.wisp ? B.th * 0.45 : B.th), env = Math.exp(-v * v);
-      if (env < 0.02) continue;
-      const big = fbm2(x / 64, B.s, 3, B.s, 12), fine = fbm2(x / 8, y / 2.2 + B.s, 2, B.s + 3, 96);
-      const cover = B.wisp ? (big - 0.42) * 2.2 : (big - 0.38) * 2.0;      // where the layer is, along its length
-      d = Math.max(d, env * Math.max(0, cover) * (0.7 + fine * 0.6) * (B.wisp ? 0.85 : 1.15));
+// ---- clouds (wrap horizontally, drift): flat-bottomed cumulus, painted with pixelcore's cloudBank ------------------
+// Tone indices, not colours: 1 the shaded underside and pockets, 2 the body, 3 the lit caps. The scene pass turns them
+// into colours each frame from the preset's sky, so a cloud's shade is always its own sky's colour mixed into white.
+// Under each cloud a flat shelf of the shade tone runs a few px past the body at both ends, as real cumulus bases do.
+function paintClouds() {
+  const w = 768, h = 96, P = new Plate(w, h), unit = [VIEW_W, VIEW_H];
+  const tones = { under: 1, body: 2, cap: 3 };
+  // banks at three heights: big heaps high, smaller ones lower and farther, a few tiny puffs
+  cloudBank(P, { top: 4, bottom: 38, size: 11, gaps: 0.62, puff: 0.62, x0: 30, x1: 360, tones, seed: 11, unit });
+  cloudBank(P, { top: 8, bottom: 42, size: 13, gaps: 0.68, puff: 0.62, x0: 420, x1: 730, tones, seed: 23, unit });
+  cloudBank(P, { top: 48, bottom: 66, size: 6, gaps: 0.72, puff: 0.6, x0: 20, x1: 740, tones, seed: 37, unit });
+  cloudBank(P, { top: 74, bottom: 82, size: 3.5, gaps: 0.82, puff: 0.7, x0: 20, x1: 740, tones, seed: 51, unit });
+  // the base: the lowest row of each cloud is shade, and a shelf runs out past the body
+  const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : P.d[y * w + x]);
+  const shelf = [];
+  for (let y = 1; y < h - 1; y++) {
+    let x = 0;
+    while (x < w) {
+      if (!(at(x, y) && !at(x, y + 1))) { x++; continue; }
+      let e = x; while (e + 1 < w && at(e + 1, y) && !at(e + 1, y + 1)) e++;
+      if (e - x >= 3) shelf.push([x, e, y]);
+      x = e + 1;
     }
-    return d;
-  };
-  const D = new Float32Array(w * (h + 2));
-  for (let y = 0; y < h + 2; y++) for (let x = 0; x < w; x++) D[y * w + x] = dens(x, y);
-  const at = (x, y) => (y < 0 || y >= h + 2 ? 0 : D[y * w + ((x % w) + w) % w]);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const d = at(x, y); if (d < 0.3) continue;
-    const thin = (d - 0.3) / 0.14;                                    // 0..1 across the thin rim
-    if (thin < 1 && BAYER4[(y & 3) * 4 + (x & 3)] > thin) continue;
-    let k = d > 0.85 ? 4 : d > 0.65 ? 3 : d > 0.48 ? 2 : 1;
-    if (at(x, y - 2) < d - 0.12) k++;                                 // the lit upper side
-    if (at(x, y + 2) < d - 0.12) k--;                                 // the shaded underside
-    px.set(x, y, C[clampI(k, C.length)]);
   }
+  for (const [x0, x1, y] of shelf) {
+    const len = x1 - x0, ext = Math.max(1, Math.round(len * 0.12));
+    for (let x = x0 - ext; x <= x1 + ext; x++) if (x >= 0 && x < w) { P.d[y * w + x] = 1; if (x > x0 + 1 && x < x1 - 1 && len > 10 && at(x, y - 1)) P.d[(y - 1) * w + x] = 1; }
+  }
+  const px = new Pix(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const t = P.d[y * w + x]; if (t) px.set(x, y, (t * 60) << 16); }
   return { albedo: px.flush() };
 }
 
@@ -179,108 +178,15 @@ function paintFarForest(r) {
   return { albedo: px.flush() };
 }
 
-// ---- a broadleaf tree, after a real oak or maple: a flared trunk with bark, limbs, and one dense crown ---------------
-// The crown is a few large lobes fused into one mass (the silhouette of a real crown), with a ragged leafy rim. Light
-// comes from the upper left: each lobe has its lit top and a shaded crease where it meets the next, the underside of
-// the crown is in its own shade, and small leaf clusters break the tones into pixel clumps. A few holes show limbs.
-function paintTree(px, r, x, baseY, size, pal, bark, opt = {}) {
-  const n = pal.length, seed = r.int(0, 9999);
-  const trunkH = size * r.range(0.8, 1.0), tw = Math.max(3, Math.round(size * 0.11));
-  const top = baseY - trunkH, RX = size * r.range(0.6, 0.72), RY = size * r.range(0.5, 0.58), cy = top - RY * 0.55;
-  const lean = r.range(-1, 1) * size * 0.04;
-  // trunk: lit left edge, bark furrows, a shaded right side, roots spreading at the foot
-  for (let y = Math.round(cy); y < baseY; y++) {
-    const t = (y - cy) / (baseY - cy), off = lean * (1 - t);
-    const flare = y > baseY - 7 ? Math.pow((y - (baseY - 7)) / 7, 1.6) * 5 : 0;
-    const x0 = Math.round(x + off - tw / 2 - flare), x1 = Math.round(x + off + tw / 2 + flare * 0.8);
-    for (let i = x0; i <= x1; i++) {
-      const furrow = hash2(i, ((y + hash2(i, 3) * 6) / 4) | 0) < 0.28;
-      const u = (i - x0) / Math.max(1, x1 - x0);
-      px.set(i, y, u < 0.18 ? bark[3] : u > 0.72 ? bark[0] : furrow ? bark[1] : bark[2]);
-    }
-  }
-  // limbs: up and out from the trunk into the crown
-  const limbs = [];
-  for (let b = 0; b < 5; b++) {
-    const dir = b % 2 ? 1 : -1, sy = top + r.range(-RY * 0.2, size * 0.1), len = size * r.range(0.3, 0.55);
-    const ex = x + dir * len, ey = sy - len * r.range(0.5, 0.9);
-    limbs.push([x, sy, ex, ey]);
-    px.line(x, sy, ex, ey, bark[1]); px.line(x + dir, sy + 1, ex, ey + 1, bark[0]);
-  }
-  // lobes: around the top and the shoulders, uneven in size, one in the middle
-  const lobes = [];
-  const nl = r.int(6, 9);
-  for (let i = 0; i < nl; i++) {
-    const a = Math.PI * (1.0 + (i / (nl - 1)) * 1.0) + r.range(-0.18, 0.18);     // from the left, over the top, to the right
-    const d = r.range(0.5, 0.78);
-    lobes.push({ x: x + Math.cos(a) * RX * d, y: cy + Math.sin(a) * RY * d * 0.85 + RY * 0.1, r: size * r.range(0.17, 0.3) });
-  }
-  for (let i = 0; i < 3; i++) lobes.push({ x: x + r.range(-RX, RX) * 0.5, y: cy + RY * r.range(0.2, 0.42), r: size * r.range(0.2, 0.27) });   // the lower crown
-  lobes.push({ x, y: cy, r: size * 0.34 });
-  const bx0 = Math.floor(x - RX - size * 0.45), bx1 = Math.ceil(x + RX + size * 0.45), by0 = Math.floor(cy - RY - size * 0.45), by1 = Math.ceil(cy + RY + size * 0.35);
-  const GW = bx1 - bx0 + 1, GH = by1 - by0 + 1, inside = new Uint8Array(GW * GH);
-  const shadeAt = (xx, yy, cnx, cny, wc) => {
-    // the strongest lobe here, and how close the runner-up is (a crease)
-    let f1 = -9, f2 = -9, L = lobes[0];
-    for (const o of lobes) {
-      const dx = (xx + 0.5 - o.x) / (o.r * 1.12), dy = (yy + 0.5 - o.y) / o.r, f = 1 - dx * dx - dy * dy;
-      if (f > f1) { f2 = f1; f1 = f; L = o; } else if (f > f2) f2 = f;
-    }
-    const gx = (xx - x) / RX, gy = (yy - cy) / RY, lx = (xx + 0.5 - L.x) / L.r, ly = (yy + 0.5 - L.y) / L.r;
-    const wl = 0.75 - wc, wg = 0.25;
-    let l = -(wg * gx + wl * lx + wc * cnx) * 0.55 - (wg * gy + wl * ly + wc * cny) * 0.85;
-    l -= Math.max(0, gy) * 0.4;                                    // the underside of the crown is in its own shade
-    l += (hash2(xx >> 1, yy + seed) - 0.5) * 0.18;
-    let k = Math.floor((l * 0.5 + 0.55) * n);
-    if (f1 - f2 < 0.16 && ly > -0.3) k -= f1 - f2 < 0.07 ? 2 : 1;  // the crease where one lobe meets the next
-    return { k, f1 };
-  };
-  // the mass: lobes fused, with a ragged leafy rim
-  for (let yy = by0; yy <= by1; yy++) for (let xx = bx0; xx <= bx1; xx++) {
-    let f1 = -9;
-    for (const o of lobes) { const dx = (xx + 0.5 - o.x) / (o.r * 1.12), dy = (yy + 0.5 - o.y) / o.r; f1 = Math.max(f1, 1 - dx * dx - dy * dy); }
-    const rag = (vnoise2(xx / 2.4, yy / 2.2, seed) - 0.5) * 0.7 + (hash2(xx, yy + seed) - 0.5) * 0.15;
-    if (f1 + rag < 0) continue;
-    inside[(yy - by0) * GW + (xx - bx0)] = 1;
-    const { k } = shadeAt(xx, yy, 0, 0, 0);
-    px.set(xx, yy, pal[clampI(k - 1, n)]);                          // the mass sits a step darker: the clumps on it catch the light
-  }
-  // leaf clumps on each lobe, laid top first: each one's lit top covers the shaded foot of the one above
-  const clumps = [];
-  for (const o of lobes) {
-    const m = Math.round(o.r * 1.1);
-    for (let i = 0; i < m; i++) {
-      const a = r.range(0, Math.PI * 2), d = Math.sqrt(r()) * o.r * 0.95;
-      clumps.push([o.x + Math.cos(a) * d * 1.1, o.y + Math.sin(a) * d - o.r * 0.12, r.range(2.2, 4.4)]);
-    }
-  }
-  clumps.sort((a, b) => a[1] - b[1]);
-  for (const [cx2, cy2, cr] of clumps) px.ellipse(cx2, cy2, cr * 1.2, cr, (xx, yy, cnx, cny) => {
-    if (xx < bx0 || xx > bx1 || yy < by0 || yy > by1 || !inside[(yy - by0) * GW + (xx - bx0)]) return undefined;
-    let { k } = shadeAt(xx, yy, cnx, cny, 0.3);
-    if (cny > 0.55) k -= 1;                                        // the clump's own shaded foot
-    return pal[clampI(k, n)];
-  });
-  // a few gaps where the sky shows through (the far crowns only), each with a limb across it
-  if (opt.gaps) for (let g = 0; g < 1 + size * 0.012; g++) {
-    const hx = x + r.range(-RX, RX) * 0.5, hy = cy + r.range(-0.2, 0.3) * RY, hw = r.range(1.2, 2.2);
-    for (let yy = Math.floor(hy - hw); yy <= hy + hw; yy++) for (let xx = Math.floor(hx - hw * 1.5); xx <= hx + hw * 1.5; xx++) {
-      const dx = (xx + 0.5 - hx) / (hw * 1.5), dy = (yy + 0.5 - hy) / hw;
-      if (dx * dx + dy * dy + (hash2(xx, yy) - 0.5) * 0.5 < 1) px.set(xx, yy, -1);
-    }
-  }
-  return { x0: x - RX - size * 0.2, x1: x + RX + size * 0.2, top: cy - RY - size * 0.2 };
-}
-
 // ---- mid tree line (crowns with gaps: the sun's shafts come through these) -------------------------------------------
 function paintMidTrees(r) {
   const w = 1200, h = VIEW_H, px = new Pix(w, h);
   const bark = [0x1c1a18, 0x24201c, 0x2c2620, 0x363024];
   let x = 30;
   while (x < w) {
-    if (r() < 0.6) paintTree(px, r, x, 180, r.range(38, 58), P.midLeaf, bark, { gaps: true });
+    if (r() < 0.62) paintBroadleaf(px, x, 179, r.range(17, 27), { kind: r.pick(['oak', 'tall', 'tall', 'young']), leaf: LEAF.far, seed: r.int(1, 1e6), far: true, grass: false });
     else paintFir(px, r, x, 180, r.range(64, 96), P.midLeaf, bark);
-    x += r.range(40, 90);
+    x += r.range(34, 70);
   }
   for (let xx = 0; xx < w; xx++) for (let y = 176 + (hash2(xx >> 1, 3) < 0.5 ? 0 : 1); y < h; y++) px.set(xx, y, P.midLeaf[0]);
   return { albedo: px.flush() };
@@ -385,98 +291,100 @@ function paintGround(r) {
 
 // ---- the house: stone footing, plank walls, a shingled gable roof, a chimney, a door and a lit window ----------------
 function paintHouse(px, em, r, x0, baseY) {
-  const w = 112, wallTop = baseY - 58, x1 = x0 + w;
-  // footing
-  for (let y = baseY - 8; y < baseY; y++) for (let x = x0 - 2; x < x1 + 2; x++) {
-    const row = (y - (baseY - 8)) >> 2, brick = ((x + row * 5) % 10 === 0) || ((y - (baseY - 8)) % 4 === 3);
-    px.set(x, y, brick ? P.stone[0] : (x + y) % 5 === 0 ? P.stone[3] : P.stone[2]);
+  const w = 112, wallTop = baseY - 58, x1 = x0 + w, footTop = baseY - 8;
+  const PL = [0x2a1c14, 0x3a281c, 0x4a3424, 0x5c412c, 0x6e4f35, 0x80603f, 0x94724c];   // weathered boards
+  const SH = [0x281a18, 0x3a2420, 0x4c302a, 0x5e3c32, 0x70493a, 0x845844, 0x96684e];   // cedar shingles
+  const ST = [0x2c2a2a, 0x3c3a38, 0x4e4b48, 0x62605b, 0x77746e, 0x8c8882];             // fieldstone
+  const BR = [0x3a2622, 0x50332c, 0x663f34, 0x7a4c3e, 0x8e5a48];                       // brick
+  // footing: fieldstones of uneven size in mortar, lit on their upper left
+  for (let y = footTop; y < baseY; y++) for (let x = x0 - 3; x < x1 + 3; x++) {
+    const row = (y - footTop) >> 2, cw = 6 + Math.floor(hash2(row, 1) * 3), cx = Math.floor((x + row * 3 + hash2(row, 2) * 6) / cw);
+    const lx = (x + row * 3 + Math.floor(hash2(row, 2) * 6)) - cx * cw, ly = (y - footTop) & 3;
+    if (lx === 0 || ly === 3) { px.set(x, y, ST[0]); continue; }
+    const k = (lx === 1 || ly === 0 ? 4 : lx === cw - 1 || ly === 2 ? 2 : 3) + (hash2(cx, row + 5) < 0.3 ? -1 : hash2(cx, row + 5) > 0.8 ? 1 : 0);
+    px.set(x, y, ST[clampI(k, ST.length)]);
   }
-  // planks: vertical boards, a dark seam between, knots
+  // walls: board and batten; each board its own tone, grain, nail heads, darker at the foot where rain splashes
   for (let x = x0; x < x1; x++) {
-    const board = Math.floor((x - x0) / 5), seam = (x - x0) % 5 === 4, tone = [2, 3, 2, 1, 3, 2][board % 6];
-    for (let y = wallTop; y < baseY - 8; y++) {
-      let c = seam ? P.plank[0] : P.plank[tone];
-      if (!seam && (x - x0) % 5 === 0) c = P.plank[Math.min(4, tone + 1)];
-      if (!seam && ((x * 37 + y * 11) % 97 === 0)) c = P.plank[0];
-      px.set(x, y, c);
+    const b = Math.floor((x - x0) / 6), lx = (x - x0) % 6, base = 3 + (hash2(b, 3) < 0.3 ? -1 : hash2(b, 3) > 0.75 ? 1 : 0);
+    for (let y = wallTop; y < footTop; y++) {
+      let k = base;
+      if (lx === 5) k = 1;                                                    // the gap between boards
+      else if (lx === 0) k = base + 1;                                        // the batten's lit edge
+      else if (lx === 1) k = base;
+      else if (hash2(x, (y / 5) | 0) < 0.22) k = base - 1;                    // grain
+      if (lx !== 5 && (y - wallTop) % 19 === 4 && lx === 2) k = 5;             // nail heads
+      if (y > footTop - 6 && hash2(x, y) < (y - (footTop - 6)) / 6 * 0.7) k -= 1;   // splash
+      if (y < wallTop + 6) k -= y < wallTop + 3 ? 2 : 1;                       // the eave's shadow
+      px.set(x, y, PL[clampI(k, PL.length)]);
     }
   }
-  // a beam under the roof and at the corners
-  px.rect(x0 - 2, wallTop, w + 4, 3, P.plank[1]); px.hline(x0 - 2, x1 + 1, wallTop, P.plank[3]);
-  px.rect(x0, wallTop, 3, baseY - 8 - wallTop, P.plank[1]); px.rect(x1 - 3, wallTop, 3, baseY - 8 - wallTop, P.plank[1]);
-  // roof: a gable, shingles in staggered courses, the eave's dark underside
-  const ridgeY = wallTop - 30, cx = (x0 + x1) / 2;
-  for (let y = ridgeY; y <= wallTop + 1; y++) {
-    const t = (y - ridgeY) / (wallTop + 1 - ridgeY), half = 8 + t * (w / 2 + 10);
+  // corner posts
+  for (const cx of [x0, x1 - 3]) for (let y = wallTop; y < footTop; y++) { px.set(cx, y, PL[4]); px.set(cx + 1, y, PL[3]); px.set(cx + 2, y, PL[1]); }
+  // roof: overlapping shingle courses on a hip, each course with a shadow line under it, moss in patches
+  const ridgeY = wallTop - 30, cx = (x0 + x1) / 2, eave = w / 2 + 11;
+  for (let y = ridgeY; y <= wallTop + 2; y++) {
+    const t = (y - ridgeY) / (wallTop + 2 - ridgeY), half = 9 + t * (eave - 9), course = Math.floor((y - ridgeY) / 3), cy = (y - ridgeY) % 3;
     for (let x = Math.round(cx - half); x <= Math.round(cx + half); x++) {
-      const course = Math.floor((y - ridgeY) / 3), off = course % 2 ? 3 : 0, edgeL = x - (cx - half) < 2, edgeR = (cx + half) - x < 2;
-      let c = ((x + off) % 6 === 0 || (y - ridgeY) % 3 === 2) ? P.roof[1] : x < cx ? P.roof[3] : P.roof[2];
-      if ((x * 7 + course * 13) % 17 === 0) c = P.roof[4];
-      if (edgeL || edgeR) c = P.roof[0];
+      const sw = 4 + ((course * 7) % 3), off = Math.floor(hash2(course, 9) * sw), lx = (x + off) % sw, id = Math.floor((x + off) / sw);
+      const left = x < cx - (half - 9) * 0.0 - 0.5 && x < cx;
+      let k = (left ? 4 : 3) + (hash2(id, course) < 0.25 ? -1 : hash2(id, course) > 0.85 ? 1 : 0);
+      if (cy === 2) k = 1;                                                    // the shadow under the course above
+      else if (lx === 0) k -= 1;                                              // the joint between shingles
+      if (cy === 0 && lx > 0) k += 1;                                         // each shingle's lit butt edge
+      const edge = Math.min(x - (cx - half), (cx + half) - x);
+      if (edge < 1.5) k = 1; else if (edge < 3) k = left ? 5 : 2;             // the hip's edge and fascia
+      let c = SH[clampI(k, SH.length)];
+      if (cy !== 2 && vnoise2(x / 7, y / 4, 61) > 0.72 && t > 0.3) c = cy === 0 ? 0x5a6a34 : 0x46562c;   // moss
       px.set(x, y, c);
     }
   }
-  px.hline(Math.round(cx - w / 2 - 10), Math.round(cx + w / 2 + 10), wallTop + 2, P.roof[0]);
-  // chimney
-  for (let y = ridgeY - 10; y < ridgeY + 14; y++) for (let x = x1 - 30; x < x1 - 20; x++) {
-    const row = (y - ridgeY) >> 1, brick = (y % 3 === 0) || ((x + (row % 2) * 2) % 4 === 0);
-    px.set(x, y, brick ? P.stone[0] : x < x1 - 27 ? P.stone[3] : P.stone[2]);
+  for (let x = Math.round(cx - 9); x <= Math.round(cx + 9); x++) { px.set(x, ridgeY - 1, SH[5]); px.set(x, ridgeY, SH[3]); }   // ridge cap
+  px.hline(Math.round(cx - eave), Math.round(cx + eave), wallTop + 3, PL[0]);       // the fascia's shadow line
+  // chimney: brick courses in mortar, a stone cap, soot near the top
+  const chx = x1 - 30;
+  for (let y = ridgeY - 10; y < ridgeY + 16; y++) for (let x = chx; x < chx + 10; x++) {
+    const row = (y - ridgeY + 10) >> 1, lx = (x - chx + (row & 1) * 2) % 4;
+    let c = (y - ridgeY) % 2 === 0 || lx === 0 ? 0x6e665e : BR[clampI((x < chx + 3 ? 3 : x > chx + 7 ? 1 : 2) + (hash2(x >> 2, row) < 0.25 ? -1 : 0), BR.length)];
+    if (y < ridgeY - 6 && hash2(x, y) < 0.5) c = 0x2c2624;
+    px.set(x, y, c);
   }
-  px.rect(x1 - 31, ridgeY - 11, 12, 2, P.stone[1]);
-  // door
+  px.rect(chx - 1, ridgeY - 12, 12, 2, ST[3]); px.hline(chx - 1, chx + 10, ridgeY - 12, ST[5]);
+  // door: a frame and lintel, boards with a Z brace, a latch, a stone step
   const dx = x0 + 14, dy = baseY - 38;
-  px.rect(dx - 2, dy - 2, 20, 32, P.plank[0]);
-  for (let y = dy; y < baseY - 8; y++) for (let x = dx; x < dx + 16; x++) px.set(x, y, (x - dx) % 4 === 3 ? P.plank[0] : P.plank[1]);
-  px.rect(dx + 12, dy + 14, 2, 2, 0xc8a050);
-  // window: frame, four panes of warm glass (albedo + emissive), a sill and a flower box
+  px.rect(dx - 2, dy - 3, 20, 33, PL[1]); px.hline(dx - 3, dx + 18, dy - 3, PL[5]); px.hline(dx - 3, dx + 18, dy - 2, PL[2]);
+  for (let y = dy; y < footTop; y++) for (let x = dx; x < dx + 16; x++) {
+    const lx = (x - dx) % 4; let k = lx === 3 ? 0 : lx === 0 ? 3 : 2;
+    if (hash2(x, (y / 4) | 0) < 0.2 && lx !== 3) k -= 1;
+    px.set(x, y, PL[clampI(k, PL.length)]);
+  }
+  for (const yy of [dy + 4, dy + 21]) { px.hline(dx, dx + 15, yy, PL[4]); px.hline(dx, dx + 15, yy + 1, PL[1]); }
+  px.line(dx + 1, dy + 20, dx + 14, dy + 6, PL[4]); px.line(dx + 2, dy + 20, dx + 15, dy + 6, PL[1]);
+  px.set(dx + 12, dy + 14, 0xb08848); px.set(dx + 13, dy + 14, 0x7a5a30); px.set(dx + 12, dy + 15, 0x5a4024);
+  for (let x = dx - 3; x < dx + 19; x++) { px.set(x, baseY - 3, ST[x < dx + 2 ? 5 : 4]); px.set(x, baseY - 2, ST[2]); px.set(x, baseY - 1, ST[1]); }
+  // window: a deep frame, curtains at the sides, warm glass with a reflection streak, a sill with its shadow, flowers
   const wx = x0 + 50, wy = baseY - 46, ww = 34, wh = 24;
-  px.rect(wx - 2, wy - 2, ww + 4, wh + 4, P.plank[0]);
+  px.rect(wx - 3, wy - 3, ww + 6, wh + 6, PL[1]); px.hline(wx - 3, wx + ww + 2, wy - 3, PL[5]); px.rect(wx - 3, wy - 3, 1, wh + 6, PL[4]);
   for (let y = wy; y < wy + wh; y++) for (let x = wx; x < wx + ww; x++) {
     const mull = x === wx + ww / 2 || x === wx + ww / 2 - 1 || y === wy + wh / 2;
-    if (mull) { px.set(x, y, P.plank[1]); continue; }
-    const glow = 1 - Math.abs((y - wy) / wh - 0.55) * 0.6, streak = ((x - wx) + (y - wy)) % 11 === 0;
-    px.set(x, y, streak ? 0xe8c890 : mix(0xb08a58, 0xd8b070, glow));
+    if (mull) { px.set(x, y, x === wx + ww / 2 - 1 ? PL[4] : PL[2]); continue; }
+    const curtain = x < wx + 5 + Math.round(Math.sin(y * 0.5) * 0.6) || x > wx + ww - 6 - Math.round(Math.sin(y * 0.5) * 0.6);
+    const glow = 1 - Math.abs((y - wy) / wh - 0.55) * 0.6, streak = (x - wx) - (y - wy) * 0.6 > 9 && (x - wx) - (y - wy) * 0.6 < 12;
+    if (curtain) { const f = (x + y) % 3 === 0; px.set(x, y, f ? 0x6e4236 : 0x845242); em.set(x, y, f ? 0x2e160e : 0x44241a); continue; }
+    px.set(x, y, streak ? 0xf0d8a0 : mix(0xb08a58, 0xd8b070, glow));
     em.set(x, y, mix(0xc07830, 0xffc870, glow * (streak ? 1 : 0.9)));
   }
-  px.rect(wx - 4, wy + wh + 2, ww + 8, 2, P.plank[3]);
-  px.rect(wx - 2, wy + wh + 4, ww + 4, 4, P.plank[1]);
-  for (let i = 0; i < 9; i++) { const fx = wx + 1 + i * 4, c = P.flower[i % 4]; px.set(fx, wy + wh + 3, c); px.set(fx + 1, wy + wh + 2, c); px.set(fx, wy + wh + 2, P.grass[3]); }
+  px.rect(wx - 5, wy + wh + 3, ww + 10, 2, PL[5]); px.hline(wx - 5, wx + ww + 4, wy + wh + 5, PL[0]);
+  px.rect(wx - 2, wy + wh + 6, ww + 4, 4, PL[2]); px.hline(wx - 2, wx + ww + 1, wy + wh + 6, PL[4]);
+  for (let i = 0; i < 11; i++) {
+    const fx = wx + i * 3 + (i & 1), c = P.flower[(i * 3) % 4];
+    px.set(fx, wy + wh + 2, P.grass[2]); px.set(fx + 1, wy + wh + 1, P.grass[3]);
+    if (i % 2 === 0) { px.set(fx, wy + wh + 1, c); px.set(fx + 1, wy + wh, c); } else px.set(fx, wy + wh, c);
+  }
   return { window: { x0: wx, y0: wy, x1: wx + ww, y1: wy + wh }, door: { x: dx + 8, y: dy }, chimney: { x: x1 - 25, y: ridgeY - 12 }, x0, x1, top: ridgeY - 12 };
 }
 
 // ---- street lamp: an iron post, a scrolled arm and a lantern head with glass ------------------------------------------
-function paintLamp(px, em, x, baseY) {
-  const top = baseY - 68;
-  px.rect(x - 3, baseY - 4, 7, 4, P.iron[1]); px.rect(x - 2, baseY - 7, 5, 3, P.iron[2]);
-  for (let y = top; y < baseY - 7; y++) { px.set(x - 1, y, P.iron[3]); px.set(x, y, P.iron[2]); px.set(x + 1, y, P.iron[1]); }
-  px.rect(x - 2, top + 20, 5, 2, P.iron[2]);
-  // the arm: out to the right, a small scroll under it
-  px.hline(x, x + 10, top, P.iron[2]); px.hline(x + 1, x + 10, top + 1, P.iron[1]);
-  px.set(x + 3, top + 2, P.iron[2]); px.set(x + 4, top + 3, P.iron[2]); px.set(x + 5, top + 3, P.iron[2]); px.set(x + 6, top + 2, P.iron[2]);
-  // lantern: cap, glass, base
-  const lx = x + 10;
-  px.rect(lx - 4, top + 2, 9, 2, P.iron[1]); px.set(lx, top + 1, P.iron[2]);
-  for (let y = top + 4; y < top + 12; y++) for (let i = -3; i <= 3; i++) {
-    const frame = Math.abs(i) === 3 || i === 0 && (y === top + 4);
-    if (frame) { px.set(lx + i, y, P.iron[2]); continue; }
-    px.set(lx + i, y, 0xe8d8a0); em.set(lx + i, y, Math.abs(i) < 2 ? 0xfff0c0 : 0xffd890);
-  }
-  px.rect(lx - 3, top + 12, 7, 2, P.iron[1]);
-  return { light: { x: lx, y: top + 8 }, post: { x0: x - 3, x1: x + 14, top, bottom: baseY } };
-}
-
-// ---- campfire: a ring of stones, crossed logs, ash; the flames are their own animated sprite -------------------------
-function paintCampfire(px, x, baseY) {
-  px.ellipse(x, baseY - 1, 9, 2.5, 0x2a2624);
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2, sx = x + Math.cos(a) * 9, sy = baseY - 1 + Math.sin(a) * 2.6;
-    px.ellipse(sx, sy, 2.2, 1.6, (xx, yy, nx, ny) => P.stone[shadeIndex(nx, ny, 4) + 1]);
-  }
-  px.line(x - 7, baseY - 1, x + 5, baseY - 4, P.bark[2]); px.line(x - 7, baseY - 2, x + 5, baseY - 5, P.bark[3]);
-  px.line(x + 7, baseY - 1, x - 5, baseY - 4, P.bark[1]); px.line(x + 7, baseY - 2, x - 5, baseY - 5, P.bark[2]);
-  px.rect(x - 2, baseY - 4, 5, 2, 0x5a2a18);
-}
-
 /** flame frames: a teardrop of heat broken by noise, four heat steps; the same colours are its emissive */
 export function paintFlames(frames = 8) {
   const fw = 16, fh = 22, px = new Pix(fw * frames, fh);
@@ -496,14 +404,6 @@ export function paintFlames(frames = 8) {
 }
 
 // ---- small props -----------------------------------------------------------------------------------------------------
-function paintFence(px, x0, x1, baseY) {
-  for (let x = x0; x <= x1; x += 12) {
-    for (let y = baseY - 18; y < baseY; y++) { px.set(x, y, P.plank[3]); px.set(x + 1, y, P.plank[1]); }
-    px.set(x, baseY - 19, P.plank[2]);
-  }
-  for (const ry of [baseY - 14, baseY - 7]) for (let x = x0; x <= x1 + 1; x++) { px.set(x, ry, P.plank[3]); px.set(x, ry + 1, P.plank[1]); }
-}
-
 function paintBush(px, r, x, baseY, size, pal) {
   const n = r.int(3, 5);
   for (let i = 0; i < n; i++) {
@@ -512,22 +412,158 @@ function paintBush(px, r, x, baseY, size, pal) {
   }
 }
 
-function paintRock(px, x, baseY, s) {
-  px.ellipse(x, baseY - s * 0.45, s, s * 0.6, (xx, yy, nx, ny) => (yy >= baseY ? undefined : P.stone[shadeIndex(nx, ny, 5)]));
-}
+// ---- props, lit from the upper left like everything else in the world ------------------------------------------------
+const WOOD = [0x261d17, 0x33271f, 0x433327, 0x543f30, 0x664d39, 0x795d45, 0x8e7154];
+const IRON = [0x131317, 0x1d1d23, 0x292930, 0x36363f, 0x45454f, 0x575762, 0x6c6c78];
+const ROCK = [0x2b2b2f, 0x38383d, 0x46464c, 0x56565c, 0x67676d, 0x7a7a80, 0x8e8e93];
+const MOSS2 = [0x34492a, 0x445c2e, 0x567034, 0x6a843c];
+const CUT = [0x5a3e28, 0x7a5636, 0x9a7048, 0xb48a5a, 0xc8a06e];
 
-function paintLogSeat(px, x, baseY) {
-  for (let y = baseY - 6; y < baseY; y++) for (let xx = x; xx < x + 30; xx++) {
-    const t = (y - (baseY - 6)) / 6;
-    px.set(xx, y, t < 0.2 ? P.bark[3] : t > 0.8 ? P.bark[0] : (xx % 9 === 0 ? P.bark[1] : P.bark[2]));
+/** the street lamp: a stepped plinth, a post with collars, a scrolled arm and a four-pane lantern */
+function paintLamp(px, em, x, baseY) {
+  const top = baseY - 70;
+  const col = (y, x0, x1) => { for (let i = x0; i <= x1; i++) { const u = (i - x0) / Math.max(1, x1 - x0); px.set(i, y, IRON[u < 0.25 ? 5 : u < 0.55 ? 4 : u < 0.8 ? 2 : 1]); } };
+  // plinth: three steps, the top of each lit
+  [[5, 3], [4, 3], [3, 2]].reduce((y, [hw, hh]) => { for (let j = 0; j < hh; j++) col(y - j, x - hw, x + hw); px.hline(x - hw + 1, x + hw - 1, y - hh + 1, IRON[5]); return y - hh; }, baseY - 1);
+  // post with a fluted shaft (a dark groove), collars, and a ball finial
+  for (let y = top + 3; y < baseY - 8; y++) { col(y, x - 1, x + 1); if (y % 2 === 0) px.set(x, y, IRON[3]); }
+  for (const cy of [baseY - 22, top + 16]) { col(cy, x - 2, x + 2); col(cy + 1, x - 2, x + 2); px.hline(x - 2, x + 1, cy, IRON[6]); }
+  px.ellipse(x, top + 1, 1.6, 1.6, (xx, yy, nx, ny) => IRON[nx + ny < -0.4 ? 6 : nx + ny > 0.5 ? 2 : 4]);
+  // the arm to the right, with a scroll under it
+  for (let i = 0; i <= 11; i++) { px.set(x + i, top + 4, IRON[i < 2 ? 4 : 5]); px.set(x + i, top + 5, IRON[2]); }
+  const scroll = [[2, 6], [3, 7], [4, 8], [5, 8], [6, 7], [6, 6], [5, 6], [7, 6], [8, 6]];
+  for (const [dx, dy] of scroll) px.set(x + dx, top + dy, IRON[3]);
+  // lantern: a hood, four panes in a frame, a cone below
+  const lx = x + 11, ly = top + 6;
+  for (let j = 0; j < 3; j++) px.hline(lx - 1 - j * 2, lx + 1 + j * 2, ly + j, IRON[j === 0 ? 5 : j === 1 ? 4 : 2]);
+  px.hline(lx - 5, lx + 5, ly + 3, IRON[1]);
+  for (let y = ly + 4; y < ly + 13; y++) for (let i = -4; i <= 4; i++) {
+    const frame = Math.abs(i) === 4 || i === 0 || y === ly + 8;
+    if (frame) { px.set(lx + i, y, IRON[Math.abs(i) === 4 ? (i < 0 ? 4 : 1) : 3]); continue; }
+    const hot = Math.abs(i) < 3 && y > ly + 5 && y < ly + 12;
+    px.set(lx + i, y, hot ? 0xf0dca8 : 0xd8c088); em.set(lx + i, y, hot ? 0xfff0c8 : 0xffd890);
   }
-  px.ellipse(x + 30, baseY - 3, 2, 3, (xx, yy, nx, ny) => (nx > 0.3 ? 0xa08058 : 0x8a6a48));
+  px.hline(lx - 4, lx + 4, ly + 13, IRON[2]); px.hline(lx - 2, lx + 2, ly + 14, IRON[1]); px.set(lx, ly + 15, IRON[1]);
+  return { light: { x: lx, y: ly + 8 }, post: { x0: x - 5, x1: x + 16, top, bottom: baseY } };
 }
 
+/** a rounded stone, 2 px and up: lit top-left, shaded foot; `moss` puts green on the top */
+function stone(px, cx, cy, rx, ry, seed, moss = 0) {
+  px.ellipse(cx, cy, rx, ry, (xx, yy, nx, ny) => {
+    const f = (vnoise2(xx / 2.2, yy / 2.2, seed) - 0.5) * 0.6;
+    let k = Math.round(3 - (nx * 0.55 + ny * 0.85) * 2.2 + f);
+    if (moss && ny < -0.35 && vnoise2(xx / 2, yy / 1.5, seed + 9) < moss) return MOSS2[clampI(Math.round(2 - nx), 4)];
+    return ROCK[clampI(k, ROCK.length)];
+  });
+}
+
+/** a boulder: a faceted mass, cracks, a mossy top, sitting on the ground */
+function paintRock(px, x, baseY, s) {
+  const seed = (x * 7 + s) | 0, rx = s * 1.25, ry = s * 0.8, cy = baseY - ry * 0.75;
+  for (let y = Math.floor(cy - ry - 2); y < baseY; y++) for (let xx = Math.floor(x - rx - 2); xx <= x + rx + 2; xx++) {
+    const nx = (xx + 0.5 - x) / rx, ny = (y + 0.5 - cy) / ry, d = nx * nx + ny * ny + (vnoise2(xx / 3, y / 3, seed) - 0.5) * 0.5;
+    if (d > 1) continue;
+    // facets: the surface turns in steps, a cut form
+    const fx = nx + (vnoise2(xx / 4, y / 4, seed + 3) - 0.5) * 0.9, fy = ny + (vnoise2(xx / 4, y / 4, seed + 5) - 0.5) * 0.6;
+    let k = Math.round(3.2 - (fx * 0.55 + fy * 0.85) * 2.4);
+    if (Math.abs(vnoise2(xx / 5, y / 1.4, seed + 7) - 0.5) < 0.04) k -= 2;          // a crack
+    if (y >= baseY - 1) k = Math.min(k, 1);                                       // the foot in its own shade
+    let c = ROCK[clampI(k, ROCK.length)];
+    if (fy < -0.3 && vnoise2(xx / 2.5, y / 1.6, seed + 11) > 0.5) c = MOSS2[clampI(Math.round(2.5 - fx * 1.5), 4)];
+    px.set(xx, y, c);
+  }
+}
+
+/** a fallen log for a seat: a bark cylinder, furrows along it, a sawn end with growth rings, a stub of a branch */
+function paintLogSeat(px, x, baseY) {
+  const len = 30, r = 4.5, cy = baseY - r;
+  for (let xx = x; xx < x + len; xx++) for (let y = Math.floor(cy - r); y < baseY; y++) {
+    const v = (y + 0.5 - cy) / r; if (Math.abs(v) > 1) continue;
+    let k = Math.round(3.4 - v * 2.6);                                           // a cylinder lit from above
+    const fur = hash2((xx / 3) | 0, y) < 0.3 && Math.abs(v) < 0.8;
+    if (fur) k -= 1;
+    if (hash2(xx, y + 77) < 0.05) k += 1;
+    px.set(xx, y, WOOD[clampI(k, WOOD.length)]);
+  }
+  // the sawn end: rings round the pith, the bark rim darker
+  const ex = x + len;
+  for (let y = Math.floor(cy - r); y < baseY; y++) for (let xx = ex - 2; xx <= ex + 2; xx++) {
+    const u = (xx + 0.5 - ex) / 2.2, v = (y + 0.5 - cy) / r, d = Math.hypot(u, v);
+    if (d > 1) continue;
+    px.set(xx, y, d > 0.82 ? WOOD[1] : CUT[clampI(Math.round(3 - (Math.floor(d * 4) % 2) - v), CUT.length)]);
+  }
+  // a branch stub on the top
+  px.set(x + 9, cy - r - 1, WOOD[4]); px.set(x + 10, cy - r - 1, WOOD[3]); px.set(x + 9, cy - r - 2, WOOD[5]);
+}
+
+/** the campfire: a ring of stones (smaller behind), crossed logs charred at the centre, ash with live embers */
+function paintCampfire(px, x, baseY, em) {
+  px.ellipse(x, baseY - 1, 9, 2.6, (xx, yy) => (hash2(xx, yy) < 0.15 ? 0x4a4440 : 0x2e2a28));   // ash bed
+  if (em) for (let i = -5; i <= 5; i++) if (hash2(i, 3) < 0.55) { const ey = baseY - 1 - (hash2(i, 4) < 0.5 ? 1 : 0); px.set(x + i, ey, 0x8a3018); em.set(x + i, ey, 0xff6020); }
+  // logs: two crossing, bark outside, the tips charred
+  const logs = [[x - 8, baseY - 1, x + 4, baseY - 6], [x + 8, baseY - 1, x - 4, baseY - 6], [x - 2, baseY, x + 1, baseY - 7]];
+  for (const [ax, ay, bx, by] of logs) {
+    const n = Math.max(Math.abs(bx - ax), Math.abs(by - ay));
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, xx = Math.round(ax + (bx - ax) * t), yy = Math.round(ay + (by - ay) * t), charred = t > 0.62;
+      px.set(xx, yy - 1, charred ? 0x2a1c16 : WOOD[5]); px.set(xx, yy, charred ? 0x1c1412 : WOOD[3]); px.set(xx, yy + 1, charred ? 0x140e0c : WOOD[1]);
+      if (charred && em && hash2(xx, yy) < 0.35) { px.set(xx, yy, 0x9a3a1a); em.set(xx, yy, 0xff7a28); }
+    }
+    px.set(ax, ay, CUT[3]); px.set(ax, ay - 1, CUT[4]);                           // the cut end
+  }
+  // stones: the back ones smaller and higher, the front ones larger
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + 0.2, front = Math.sin(a) > 0;
+    const sx = x + Math.cos(a) * 10, sy = baseY - 1 + Math.sin(a) * 2.8, s = (front ? 2.6 : 1.9) + hash2(i, 9) * 0.8;
+    stone(px, sx, sy - (front ? 0 : 1), s, s * 0.7, i * 13 + 5);
+  }
+}
+
+/** a split-rail fence, weathered: posts with caps and grain, two rails that sag a pixel between posts */
+function paintFence(px, x0, x1, baseY) {
+  const posts = []; for (let x = x0; x <= x1; x += 15) posts.push(x);
+  for (const [ry, th] of [[baseY - 15, 3], [baseY - 8, 3]]) for (let i = 0; i + 1 < posts.length; i++) {
+    const a = posts[i], b = posts[i + 1];
+    for (let x = a; x <= b; x++) {
+      const t = (x - a) / (b - a), sag = Math.round(Math.sin(t * Math.PI) * 1.2);
+      for (let j = 0; j < th; j++) {
+        let k = j === 0 ? 5 : j === th - 1 ? 1 : 3;
+        if (j === 1 && hash2((x / 4) | 0, ry) < 0.3) k = 2;                       // grain along the rail
+        if (hash2(x, ry) < 0.03) k = 1;                                            // a knot
+        px.set(x, ry + j + sag, WOOD[k]);
+      }
+    }
+  }
+  for (const x of posts) {
+    const hgt = 20 + Math.round(hash2(x, 1) * 2), lean = hash2(x, 2) < 0.3 ? 1 : 0;
+    for (let y = baseY - hgt; y < baseY; y++) {
+      const ox = y < baseY - hgt / 2 ? lean : 0;
+      for (let i = 0; i < 3; i++) {
+        let k = i === 0 ? 5 : i === 1 ? 3 : 1;
+        if (i === 1 && hash2(x, (y / 3) | 0) < 0.35) k = 2;
+        if (y > baseY - 4) k -= 1;                                                 // damp at the foot
+        px.set(x - 1 + i + ox, y, WOOD[clampI(k, WOOD.length)]);
+      }
+    }
+    px.set(x - 1 + lean, baseY - hgt - 1, WOOD[4]); px.set(x + lean, baseY - hgt - 1, WOOD[5]);   // the weathered cap
+  }
+}
+
+/** a signpost: two posts, a board of two planks with a gap, grain, nails and a carved arrow */
 function paintSign(px, x, baseY) {
-  px.rect(x, baseY - 26, 2, 26, P.plank[2]);
-  px.rect(x - 9, baseY - 26, 22, 8, P.plank[3]); px.hline(x - 9, x + 12, baseY - 19, P.plank[1]);
-  px.hline(x - 6, x + 8, baseY - 23, P.plank[1]); px.hline(x - 4, x + 5, baseY - 21, P.plank[1]);
+  for (const sx of [x - 7, x + 8]) for (let y = baseY - 24; y < baseY; y++) { px.set(sx, y, WOOD[4]); px.set(sx + 1, y, WOOD[2]); }
+  const bx0 = x - 11, bx1 = x + 12, by0 = baseY - 27;
+  for (let y = by0; y < by0 + 10; y++) for (let xx = bx0; xx <= bx1; xx++) {
+    const row = y - by0;
+    let k = row === 0 || row === 5 ? 5 : row === 4 || row === 9 ? 2 : 4;
+    if (row !== 0 && row !== 5 && hash2((xx / 5) | 0, y) < 0.25) k -= 1;
+    if (xx === bx0) k += 1; if (xx === bx1) k = 1;
+    px.set(xx, y, WOOD[clampI(k, WOOD.length)]);
+  }
+  for (const [nx, ny] of [[bx0 + 2, by0 + 2], [bx1 - 2, by0 + 2], [bx0 + 2, by0 + 7], [bx1 - 2, by0 + 7]]) px.set(nx, ny, IRON[5]);
+  // the arrow, carved: a dark groove with a lit lower lip
+  for (let i = -5; i <= 4; i++) { px.set(x + i, by0 + 4, WOOD[1]); px.set(x + i, by0 + 5, WOOD[5]); }
+  for (const [dx, dy] of [[3, -2], [4, -1], [3, 2], [4, 1]]) px.set(x + dx, by0 + 4 + dy, WOOD[1]);
 }
 
 // ---- front grass: tufts and flowers that sway over the feet and the near ground --------------------------------------
@@ -573,10 +609,10 @@ export function buildWorld(seed = 7) {
 
   // trees and bushes behind the house line
   for (const [x, s] of [[40, 46], [210, 40], [1080, 50], [1230, 42], [1460, 52]]) {
-    const t = paintTree(objects, r, x, GROUND_Y + 2, s, P.leaf, P.bark);
-    casters.push({ kind: 'tree', x0: Math.round(x - s * 0.6), x1: Math.round(x + s * 0.6), top: Math.round(t.top), foot: GROUND_Y + 2, cx: x });
+    const t = paintBroadleaf(objects, x, GROUND_Y + 2, s * 0.6, { kind: r.pick(['oak', 'oak', 'tall', 'young']), leaf: r.pick([LEAF.spring, LEAF.summer, LEAF.summer, LEAF.olive]), seed: r.int(1, 1e6) });
+    casters.push({ kind: 'tree', x0: t.x0, x1: t.x1, top: Math.round(t.top), foot: GROUND_Y + 2, cx: x });
   }
-  for (const x of [130, 470, 700, 980, 1330, 1540]) paintBush(objects, r, x, GROUND_Y + 2, r.range(9, 14), P.leaf);
+  for (const x of [130, 470, 700, 980, 1330, 1540]) paintBroadleaf(objects, x, GROUND_Y + 2, r.range(10, 15), { kind: 'bush', leaf: r.pick([LEAF.summer, LEAF.olive]), seed: r.int(1, 1e6) });
   paintFence(objects, 120, 286, GROUND_Y + 1);
   paintFence(objects, 432, 516, GROUND_Y + 1);
   const house = paintHouse(objects, emis, r, 310, GROUND_Y + 1);
@@ -585,7 +621,7 @@ export function buildWorld(seed = 7) {
   paintSign(objects, 540, GROUND_Y + 3);
   paintRock(objects, 760, GROUND_Y + 3, 6); paintRock(objects, 1010, GROUND_Y + 2, 4); paintRock(objects, 1390, GROUND_Y + 3, 7);
   const fire = { x: 860, y: FOOT_Y - 6 };
-  paintCampfire(objects, fire.x, fire.y + 1);
+  paintCampfire(objects, fire.x, fire.y + 1, emis);
   paintLogSeat(objects, 892, FOOT_Y - 6);
   casters.push({ kind: 'seat', x0: 892, x1: 924, top: FOOT_Y - 12, foot: FOOT_Y - 6, cx: 908 });
 
@@ -593,7 +629,7 @@ export function buildWorld(seed = 7) {
   const front = paintFrontGrass(r, ground.pathBot);
 
   const layers = [
-    { name: 'clouds', ...paintClouds(r), parallax: 0.06, y: 0, depth: 0.985, flag: FLAG.sky, drift: 2.5, clouds: true },
+    { name: 'clouds', ...paintClouds(), parallax: 0.06, y: 0, depth: 0.985, flag: FLAG.sky, drift: 2.5, clouds: true },
     { name: 'mountains', ...paintMountains(r), parallax: 0.12, y: 0, depth: 0.9, flag: FLAG.world },
     { name: 'far forest', ...paintFarForest(r), parallax: 0.3, y: 0, depth: 0.74, flag: FLAG.foliage },
     { name: 'mid trees', ...paintMidTrees(r), parallax: 0.58, y: 0, depth: 0.5, flag: FLAG.foliage, sway: 0.6 },

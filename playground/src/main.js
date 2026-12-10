@@ -163,11 +163,20 @@ async function main() {
     };
   }
 
+  // the clouds' three tones from the preset: white (the cloud tint) with the sky's own colour mixed into the shade
+  const cloudToneBuf = new Float32Array(9);
+  function cloudTones(L) {
+    const white = cssToRgb(L.clouds.tint), top = cssToRgb(L.sky[0]), mid = cssToRgb(L.sky[1]);
+    const air = top.map((c, i) => c * 0.55 + mid[i] * 0.45), mixc = (a) => white.map((c, i) => c * (1 - a) + air[i] * a);
+    cloudToneBuf.set([...mixc(0.5), ...mixc(0.05), ...white]);
+    return cloudToneBuf;
+  }
+
   function layerSprite(Ly, cam, t, L) {
     const drift = Ly.drift ? t * Ly.drift : 0;
     const sx = Math.round(cam * Ly.parallax + drift);
     return { tex: Ly.tex, emis: Ly.emisTex, src: [sx, 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag,
-      sway: Ly.sway ?? 0, phase: Ly.parallax * 3, tint: Ly.clouds ? cssToRgb(L.clouds.tint) : undefined };
+      sway: Ly.sway ?? 0, phase: Ly.parallax * 3, tones: Ly.clouds ? cloudTones(L) : undefined };
   }
 
   // ---- loop: simulation on a fixed 1/60 s tick, one render per display frame ---------------------------------------
