@@ -1,0 +1,42 @@
+# Pixel VFX Playground
+
+A standalone browser playground for testing the visual direction of the game: dynamic 2D light, shadows, bloom, god
+rays, fog, grading and particles, over a temporary procedural world, with the game's own character sprites.
+
+Run it from the repository root (the page reads the atlases in `../wardrobe/sprites/`):
+
+```bash
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000/playground/ . Online: https://daffamahesyah23.github.io/indiegameproject/playground/
+
+## Controls
+
+- A / D or ← / → walk, hold Shift to run; the camera follows.
+- 1–9 presets, C before/after compare (drag the divider), H hide the panel, F fullscreen, R reset the preset.
+- The panel: presets, every slider (double-click one to reset it), effect toggles, scene colours and light strengths,
+  character choice, Reset preset / Reset all, Export / Copy / Import JSON, fullscreen and an FPS counter. Settings are
+  kept in the browser between visits.
+- URL parameters for captures: `?preset=night&t=4&x=560&panel=0&char=daffa&compare=1` (`t` freezes time at that second).
+
+## The art stays as it is
+
+The sprites are drawn whole, 1 art px = 1 screen px × a whole-number scale, nearest sampling, and are never repainted:
+light and effects are computed in separate buffers and composited on top. With the **Neutral / original** preset the
+character's pixels in the output are byte-identical to the atlas.
+
+## Structure (reusable in the game)
+
+```
+src/core/      gl.js (WebGL2 helpers), pixel.js (pixel painting, colour utilities)
+src/fx/        renderer.js (owns render targets, runs the passes), settings.js (schema, presets: plain data)
+src/fx/passes/ scene, shadows, lighting, godrays, particles, bloom, post, present: one effect each
+src/world/     environment.js (the placeholder world), character.js, particles.js (dust, fireflies, rain, embers, leaves)
+src/ui/        panel.js (built from the settings schema)
+src/main.js    boot, input, camera, and the per-frame description handed to the renderer
+```
+
+The renderer takes a plain frame description (sprites back to front, lights, shadow casters, particles, settings; see
+the `FrameInput` typedef in `src/fx/renderer.js`) and knows nothing about this world, so a game can build the same
+description from its own scene. Everything runs at the art resolution (384×216) and is upscaled once at the end.
