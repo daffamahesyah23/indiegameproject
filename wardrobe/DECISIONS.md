@@ -214,8 +214,10 @@ darkest skin shade, with hair left, right and over it: a dot on the brow. The bu
 - "tangannya terlihat dibelakang armor" then "ganti aja outfit armor itu jadi hoodie abu abu", "hoodie polos": Outfit 4
   is a plain grey hoodie: the shirt and jacket tinted one mid grey (per body), a hood bunched behind the neck and its rim
   round the neck, never over an arm across the chest. The armour (plate, pauldron, its belt) is gone.
-- "pada semua outfit pastikan di frame animasi light attack pedangnya di depan char": in the wind-up frames the blade
-  is carried from the tip's piece toward the hand, over hair, face and cloth alike, until it is as long as the sprite's
-  own blade (measured in the guard stance), so it ends at the hand.
+- "pada semua outfit pastikan di frame animasi light attack pedangnya di depan char", then "rapihkan lah itu ga rapih":
+  in the wind-up frames the blade is split into its visible pieces along its axis (the tip, a stray px under the hair,
+  the root or hilt by the hand) and each gap is filled on a straight line, over hair and lines only; with the tip alone
+  it is carried on along its axis until the hand or the sleeve's outline (never longer than the guard stance's blade).
+  It never crosses the face.
 - "jidatnya masih ada titik" (male Tail): a skin px walled in by hair above the eyes next to a light hair px is hair now,
   and that lone light px goes dark with it (male style 4 (43,21), (44,21); female style 4 had the same 1 px spike).

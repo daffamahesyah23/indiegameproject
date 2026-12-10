@@ -811,14 +811,35 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       // the tip's piece: from the tip toward the hand until the first gap (the hilt may show by the hand, apart)
       const ps = [...pr].sort((p, q) => p - q); let pm = ps[0]; for (const p of ps) { if (p - pm > 1.5) break; pm = p; }
       const sec = bl.filter((_, k) => pr[k] <= pm && pr[k] >= pm - 1.2);
-      // the whole blade in front of the body (the user's word: in the light attack the sword is always in front): carried
-      // over hair, face and cloth alike until it is as long as the sprite's own blade (the guard stance's), so it
-      // ends at the hand
-      const rest = Math.round(bladeLenOf(sex, ak) - (pm - pmin));
-      for (let k = 1; k <= rest; k++) {
-        const ox = Math.round(ux * k), oy = Math.round(uy * k);
-        for (const [x, y, col] of sec) { const j = at(x + ox, y + oy); if (j >= 0 && K[j] !== BLADE) { C[j] = col; K[j] = BLADE; } }
-      }
+      // the hidden stretch, drawn in front (the user's word: in the light attack the sword is always in front). If the
+      // blade shows again by the hand (its root or hilt), the gap between the two pieces is filled on a straight line;
+      // else the tip's piece is carried on along its own axis over hair and lines only, until it meets the hand or
+      // sleeve, so it never crosses the face. Never longer than the sprite's own blade.
+      const far = bl.filter((_, k) => pr[k] > pm + 1.5), L = bladeLenOf(sex, ak);
+      const mid = (S) => [S.reduce((n, p) => n + p[0], 0) / S.length, S.reduce((n, p) => n + p[1], 0) / S.length];
+      const bodyAt = (j) => j >= 0 && (K[j] === SKINK || K[j] === CLOTH || K[j] === LOWER);
+      const sleeveLine = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => bodyAt(at(x + dx, y + dy)));
+      const put = (S, ox, oy) => { for (const [x, y, col] of S) { const j = at(x + ox, y + oy); if (j >= 0 && K[j] !== BLADE && (K[j] === HAIR || K[j] === LINE || K[j] === EMPTY)) { C[j] = col; K[j] = BLADE; } } };
+      // on along the axis from a piece's hand end, over hair and lines, until the hand or the sleeve's outline
+      const carry = (S, n) => { const E = mid(S);
+        for (let k = 1; k <= n; k++) {
+          const ox = Math.round(ux * k), oy = Math.round(uy * k), cx = Math.round(E[0]) + ox, cy = Math.round(E[1]) + oy, c = at(cx, cy);
+          if (bodyAt(c) || (c >= 0 && K[c] === LINE && sleeveLine(cx, cy))) break;
+          put(S, ox, oy);
+        } };
+      if (far.length) {
+        // the pieces along the axis (a stray px under the hair, the root or hilt by the hand): each gap between one
+        // piece's hand end and the next piece is filled on a straight line
+        const idx = bl.map((_, k) => k).sort((p, q) => pr[p] - pr[q]), pieces = [[idx[0]]];
+        for (let n = 1; n < idx.length; n++) { if (pr[idx[n]] - pr[idx[n - 1]] > 1.5) pieces.push([]); pieces[pieces.length - 1].push(idx[n]); }
+        for (let n = 0; n + 1 < pieces.length; n++) {
+          const hi = pr[pieces[n][pieces[n].length - 1]], S = pieces[n].filter((k) => pr[k] >= hi - 1.2).map((k) => bl[k]), E0 = mid(S);
+          let fx = 0, fy = 0, fd = 1e9;
+          for (const k of pieces[n + 1]) { const [x, y] = bl[k], d = (x - E0[0]) ** 2 + (y - E0[1]) ** 2; if (d < fd) { fd = d; fx = x; fy = y; } }
+          const m = Math.max(Math.abs(fx - E0[0]), Math.abs(fy - E0[1]));
+          for (let k = 1; k < m; k++) put(S, Math.round((fx - E0[0]) * k / m), Math.round((fy - E0[1]) * k / m));
+        }
+      } else carry(sec, Math.round(L - (pm - pmin)));
     }
   }
   // the sword: the shoulder it turns about, and the blade px farthest from it (where a slash's smear ends)
