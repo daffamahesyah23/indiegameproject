@@ -212,8 +212,9 @@ darkest skin shade, with hair left, right and over it: a dot on the brow. The bu
   lies on THIS frame's cloth, and the garments (cloak, scarf, collar, fur, hood, strap, ...) sit there. The sword's pivot
   and the smear still use the old anchor.
 - "tangannya terlihat dibelakang armor" then "ganti aja outfit armor itu jadi hoodie abu abu", "hoodie polos": Outfit 4
-  is a plain grey hoodie: the shirt and jacket tinted one mid grey (per body), a hood bunched behind the neck and its rim
-  round the neck, never over an arm across the chest. The armour (plate, pauldron, its belt) is gone.
+  is a plain grey hoodie: the shirt and jacket tinted one mid grey (per body; his open jacket's shirt toned into the
+  same grey so the front reads as one cloth), a hood bunched behind the neck, at the back only ("kupluk dibagian depan
+  hapus aja"). The armour (plate, pauldron, its belt) is gone.
 - "pada semua outfit pastikan di frame animasi light attack pedangnya di depan char", then "rapihkan lah itu ga rapih":
   in the wind-up frames the blade is split into its visible pieces along its axis (the tip, a stray px under the hair,
   the root or hilt by the hand) and each gap is filled on a straight line, over hair and lines only; with the tip alone

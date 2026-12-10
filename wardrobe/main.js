@@ -290,8 +290,8 @@ const OUTFITS = [
   { name: 'Outfit 2', tint: { top: { h: 34, s: 0.26, l: 0.86 }, bottom: { h: 24, s: 0.22, l: 1.05 }, inner: { h: 40, s: 0.2, l: 0.95 } }, parts: ['cloak'] },
   { name: 'Outfit 3', tint: { top: { h: 214, s: 0.2, l: 0.8 }, bottom: { h: 222, s: 0.14, l: 0.78 }, inner: { h: 210, s: 0.08, l: 0.95 } }, parts: ['scarf'] },
   // a plain grey hoodie (it replaced the armour at the user's word: "hoodie polos"): the shirt and jacket greyed to one
-  // mid grey on both bodies, the hood bunched behind the neck and its rim round the neck, nothing else on it
-  { name: 'Outfit 4', tint: { top: { h: 215, s: 0.06, l: 1.2 }, inner: { h: 215, s: 0.06, l: 0.75 }, bottom: { h: 222, s: 0.14, l: 0.95 } }, parts: ['hood'],
+  // mid grey on both bodies, the hood bunched behind the neck (at the back only), nothing else on it
+  { name: 'Outfit 4', tint: { top: { h: 215, s: 0.06, l: 1.2 }, inner: { h: 215, s: 0.06, l: 0.62 }, bottom: { h: 222, s: 0.14, l: 0.95 } }, parts: ['hood'],
     female: { name: 'Outfit 4', tint: { top: { h: 215, s: 0.06, l: 0.7 }, bottom: { h: 222, s: 0.14, l: 0.95 } }, parts: ['hood'] } },
   { name: 'Outfit 5', tint: { top: { h: 70, s: 0.2, l: 0.74 }, bottom: { h: 30, s: 0.3, l: 0.9 }, inner: { h: 38, s: 0.18, l: 0.86 } }, parts: ['belt', 'pouch', 'strap', 'fur'],
     // the female body wears a white dress in this slot
@@ -681,7 +681,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   // parts: unions of ellipses, capsules and polygons in cell px, shaded like the sprites (lit up-left, a seam where
   // they lie over the body), drawn behind ('back': only into empty px) or in front (never over hands, face or blade)
   const HR = hairRamp(sex, color);
-  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, torso?: boolean, notArm?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
+  /** @param {Array<any>} prims @param {number[]} ramp @param {'back' | 'front'} layer @param {{ hair?: boolean, over?: number, flat?: boolean, onBody?: boolean, torso?: boolean, overHair?: boolean, underHair?: boolean }} [o] */
   function part(prims, ramp, layer, o = {}) {
     const inside = (x, y) => {
       const px = x + 0.5, py = y + 0.5;
@@ -710,7 +710,6 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       if (layer === 'back' && K[i] !== EMPTY) continue;
       if (o.onBody && K[i] !== CLOTH && K[i] !== LOWER) continue;      // worn on the body: never past its edge
       if (o.torso && !TORSO[i]) continue;                               // on the torso only: never over an arm
-      if (o.notArm && K[i] !== EMPTY && !TORSO[i]) continue;            // over the torso or past it, never over an arm across the chest
       if (o.overHair && K[i] !== EMPTY && K[i] !== HAIR) continue;
       if (o.underHair && K[i] === HAIR) continue;                       // under the hair hanging down the back     // over the hair hanging down the back, under the body
       if (layer === 'front' && (K[i] === SKINK && !(o.over !== undefined && y >= o.over)) ) continue;
@@ -745,8 +744,7 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       part([['e', T1 - 3, waistY + 0.5, 1.3, 1.3]], GOLD, 'front', { flat: true, onBody: true, torso: true }); }
     if (p === 'quiver') { part([['c', T0 - 3, neckY - 3, T0 + 3, waistY + 1, 2, 1.8]], LEATHER, 'front', { overHair: true });
       part([['e', T0 - 4, neckY - 4.5, 1.5, 1.3], ['e', T0 - 2, neckY - 5, 1.3, 1.3]], FLETCH, 'front', { flat: true, overHair: true }); }
-    if (p === 'hood') { part([['e', T0 + 1, neckY - 0.5, 3.4, 2.8]], HOODIE, 'back');
-      part([['e', tcx, neckY + 0.5, (T1 - T0) / 2 + 0.5, 1.5]], HOODIE, 'front', { notArm: true }); }
+    if (p === 'hood') part([['e', T0 + 1, neckY - 0.5, 3.4, 2.8]], HOODIE, 'back');   // behind the neck only, nothing at the front
     if (p === 'collar') part([['e', tcx, neckY + 1, (T1 - T0) / 2 + 0.5, 1.8]], GOLD, 'front');
     if (p === 'pouch') part([['e', T0 + 1.5, waistY + 2.5, 2.2, 2.2]], LEATHER, 'front', { over: waistY });
     if (p === 'strap') part([['c', T1 - 1.5, neckY + 1.5, T0 + 1.5, waistY - 0.5, 0.8, 0.8]], LEATHER, 'front', { flat: true, onBody: true });
