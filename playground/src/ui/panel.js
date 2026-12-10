@@ -95,7 +95,7 @@ export function createPanel(root, state, api) {
       section('Effects', true, el('div', { class: 'toggles' }, ...toggles)),
       section('Scene colours & light strengths', false, ...lookRows.filter((r) => typeof r !== 'function')),
       section('Character', false, el('label', { class: 'row' }, el('span', {}, 'Sprite'), el('output', {}, ''), charSel),
-        el('div', { class: 'hint' }, 'A / D or ← / → to walk, hold Shift to run. The sprite is drawn as is: lighting and effects never repaint it.')),
+        el('div', { class: 'hint' }, 'A / D or ← / → to walk. The sprite is drawn as is: lighting and effects never repaint it.')),
       section('Settings', true,
         el('div', { class: 'btns' },
           el('button', { onclick: () => api.resetPreset(), title: 'Back to the current preset' }, 'Reset preset'),

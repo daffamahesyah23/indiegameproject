@@ -476,12 +476,6 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
   if (!g) return;
   const ox = g[0] - I.gx, oy = g[1] - I.gy;
   a.lidX = g[0]; a.lidY = g[1];                                         // the design's near eye lands here: the blink shuts it
-  // the swing of the sprite's own back hair in this frame (its back edge below the eye, against the idle's, both
-  // measured from the near eye): the design's back hair swings with it, as the user's own head does in the walk
-  const cls0 = classes(sex, ak);
-  const backEdge = (isHair, gx, gy) => { let m = 99; for (let y = gy; y < gy + 14 && y < CELL_H; y++) for (let x = 0; x < gx; x++) if (isHair(y * CELL_W + x)) { m = Math.min(m, x); break; } return m === 99 ? null : m - gx; };
-  const eF = backEdge((i) => K[i] === HAIR, g[0], g[1]), eI = backEdge((i) => I.cell[i] !== 255 && cls0[I.cell[i]] === HAIR, I.gx, I.gy);
-  const swing = eF === null || eI === null ? 0 : Math.max(-2, Math.min(2, eF - eI));
   // the sprite's own hair goes, with the lines that only edged it
   const REM = new Uint8Array(CN);
   for (let i = 0; i < CN; i++) if (K[i] === HAIR) { C[i] = -1; K[i] = EMPTY; SRC[i] = 255; REM[i] = 1; }
@@ -515,20 +509,8 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
   // the design's hair: over the head, anything but a blade; below the neck, only where nothing of the body is
   const ramp = hairRamp(sex, color), line = B.outline;   // rigid with the head: a sheared fringe reads as a new shape
   let x0 = 99, x1 = -1, y0 = 99;
-  // the swing: the back part of each row (behind the face) slides by up to `swing` px, nothing at the crown, all of
-  // it from the eye down; a gap it opens at the face side is closed with the px beside it
-  const Hs = swing ? new Int8Array(CN).fill(-1) : H;
-  if (swing) {
-    const cut = I.gx - 3;                                               // design px left of this stay with the face
-    for (let y = 0; y < CELL_H; y++) {
-      const sh = Math.round(swing * Math.max(0, Math.min(1, (y - (I.gy - 5)) / 5)));
-      for (let x = 0; x < CELL_W; x++) { const h = H[y * CELL_W + x]; if (h < 0) continue;
-        const nx = x < cut ? x + sh : x; if (nx >= 0 && nx < CELL_W && (x < cut || Hs[y * CELL_W + nx] < 0)) Hs[y * CELL_W + nx] = h; }
-      if (sh < 0) for (let x = cut + sh; x < cut; x++) if (x >= 0 && Hs[y * CELL_W + x] < 0 && H[y * CELL_W + x] >= 0 && x - 1 >= 0 && Hs[y * CELL_W + x - 1] >= 0) Hs[y * CELL_W + x] = Hs[y * CELL_W + x - 1] === 5 ? H[y * CELL_W + x] : Hs[y * CELL_W + x - 1];
-    }
-  }
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
-    const h = Hs[y * CELL_W + x]; if (h < 0) continue;
+    const h = H[y * CELL_W + x]; if (h < 0) continue;
     const tx = x + ox, ty = y + oy, t = at(tx, ty); if (t < 0) continue;
     const k = K[t];
     if (k === BLADE) continue;
@@ -538,6 +520,44 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
     C[t] = h === 5 ? line : ramp[h]; K[t] = h === 5 ? LINE : HAIR; SRC[t] = 255;
     x0 = Math.min(x0, tx); x1 = Math.max(x1, tx); y0 = Math.min(y0, ty);
   }
+  // the design is drawn over the idle, whose back arm hides the hair behind it: where this frame moves that arm away
+  // (a step, a swing) the gap between the hanging hair and the back fills with the hair's shade, row by row, 4 px at most
+  // only where the hair hangs on below the gap: a bob that ends over the shoulder is not lengthened
+  const hairBelow = (y, xa, xb) => { if (y >= CELL_H) return false;
+    for (let x = Math.max(0, xa); x < Math.min(CELL_W, xb); x++) if (K[y * CELL_W + x] === HAIR) return true; return false; };
+  for (let y = neckY; y < CELL_H - 1; y++) {
+    let xh = -1, xb = -1;
+    for (let x = 1; x < CELL_W - 1; x++) { const k = K[y * CELL_W + x];
+      if (k === HAIR) xh = x; else if (k > HAIR || (k === LINE && bodyLine(y * CELL_W + x))) { xb = x; break; } }
+    if (xh < 0 || xb < 0 || xb - xh - 1 < 1 || xb - xh - 1 > 4 || xb > a.tcx) continue;
+    let gap = false; for (let x = xh + 1; x < xb; x++) if (K[y * CELL_W + x] === EMPTY) gap = true;
+    if (!gap || K[y * CELL_W + xb] === BLADE || !hairBelow(y + 2, xh - 3, xb)) continue;
+    for (let x = xh + 1; x < xb; x++) { const t = y * CELL_W + x; C[t] = ramp[1]; K[t] = HAIR; SRC[t] = 255; CH[t] = 1; }
+  }
+  // a wider pocket (an arm raised for a swing): background below the neck walled in by the hair and the body, cut off
+  // from the cell's edge, fills the same way (60 px at most)
+  { const OUT = new Uint8Array(CN), q = [];
+    for (let i = 0; i < CN; i++) { const x = i % CELL_W, y = (i / CELL_W) | 0;
+      if ((x === 0 || y === 0 || x === CELL_W - 1 || y === CELL_H - 1) && K[i] === EMPTY) { OUT[i] = 1; q.push(i); } }
+    while (q.length) { const j = q.pop(), x = j % CELL_W, y = (j / CELL_W) | 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = at(x + dx, y + dy); if (n >= 0 && !OUT[n] && K[n] === EMPTY) { OUT[n] = 1; q.push(n); } } }
+    const SEEN = new Uint8Array(CN);
+    for (let s = neckY * CELL_W; s < CN; s++) {
+      if (K[s] !== EMPTY || OUT[s] || SEEN[s]) continue;
+      const comp = [s], st = [s]; let hairy = false, high = false; SEEN[s] = 1;
+      while (st.length) { const j = st.pop(), x = j % CELL_W, y = (j / CELL_W) | 0; if (y < neckY) high = true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = at(x + dx, y + dy); if (n < 0) continue;
+          if (K[n] === HAIR) hairy = true;
+          if (K[n] === EMPTY && !SEEN[n]) { SEEN[n] = 1; comp.push(n); st.push(n); } } }
+      if (!hairy || high || comp.length > 60 || comp.some((j) => j % CELL_W > a.tcx)) continue;
+      // walled on the left by the hair in every row, and the hair hangs on below it
+      const rows = new Map(); for (const j of comp) { const x = j % CELL_W, y = (j / CELL_W) | 0; rows.set(y, Math.min(rows.get(y) ?? 99, x)); }
+      const walled = [...rows].filter(([y, x]) => { let l = y * CELL_W + x - 1; for (let n = 0; n < 2 && K[l] === LINE; n++) l--; return K[l] === HAIR; }).length;
+      const leftHair = walled >= 2 && walled >= rows.size - 1;   // one row may meet the arm instead
+      const yl = Math.max(...rows.keys()), xl = Math.min(...rows.values()), xr = Math.max(...comp.map((j) => j % CELL_W));
+      if (!leftHair || !hairBelow(yl + 2, xl - 3, xr + 1)) continue;
+      for (const t of comp) { C[t] = ramp[1]; K[t] = HAIR; SRC[t] = 255; CH[t] = 1; }
+    } }
   Object.assign(a, { hairX0: x0, hairX1: x1, hairY0: y0 });            // the new head's extent (the menu frames it)
 }
 
@@ -797,6 +817,30 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] > LINE && K[j] !== HAIR) { add.push(i); break; } }
   }
   for (const i of add) { C[i] = line; K[i] = LINE; }
+  if (style > 0 && a.lidX !== undefined) {
+    const gx = a.lidX;
+  // after the outline pass, where a design replaced the hair:
+    // the old hair's outline that is left standing alone (it edged hair that swung out over the back in a walk frame,
+    // a px off the body): a line with no hair, skin or cloth round it goes, over the head and shoulders
+    // first a lone px of cloth walled in by lines on all four sides behind the head (a nub of the shirt the old hair hid)
+    for (let y = Math.max(1, a.topY - 2); y < Math.min(CELL_H - 1, neckY + 14); y++) for (let x = 1; x < gx; x++) {
+      const i = y * CELL_W + x; if (K[i] !== CLOTH && K[i] !== LOWER) continue;
+      const nb = [i - 1, i + 1, i - CELL_W, i + CELL_W];
+      if (nb.every((n) => K[n] === LINE || K[n] === HAIR)) {   // walled by lines, or by the hair laid round it: it takes the hair's tone
+        const h = nb.find((n) => K[n] === HAIR);
+        if (h !== undefined) { C[i] = C[h]; K[i] = HAIR; } else { C[i] = -1; K[i] = EMPTY; } SRC[i] = 255; }
+    }
+    for (let pass = 0; pass < 4; pass++) {
+      const drop = [];
+      for (let y = Math.max(1, a.topY - 2); y < Math.min(CELL_H - 1, neckY + 14); y++) for (let x = 1; x < CELL_W - 1; x++) {
+        const i = y * CELL_W + x; if (K[i] !== LINE) continue;
+        let fill = false; for (let dy = -1; dy <= 1 && !fill; dy++) for (let dx = -1; dx <= 1; dx++) if (K[i + dy * CELL_W + dx] > LINE) { fill = true; break; }
+        if (!fill) drop.push(i);
+      }
+      if (!drop.length) break;
+      for (const i of drop) { C[i] = -1; K[i] = EMPTY; SRC[i] = 255; }
+    }
+  }
   // a blink: the near eye (a glint over the pupil, three rows) and the far eye (a line px four to the right).
   // Half-shut: the lid comes down over the glint. Shut: one lash line across the middle row, skin above and below.
   if (opt.blink) {
@@ -1035,6 +1079,8 @@ function drawPose(ui, F, f, x0, y0, flip = false, dim = false, lit = false) {
     ui.rect(X(x), Y + y, 1, 1, c); ui.rect(X(x + 1), Y + y, 1, 1, c);
   }
 }
+/** the idle's own first frame, unmoving (the menu's outfit cells) */
+const STILL = { row: ANIMS.anims.idle.row, col: 0, anim: 'idle', idle: 0, sw: 0, blink: 0 };
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, skin: st.skin, outfit: st.outfit, ...o });
 const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw, idle: f.idle, sink: f.sink, skin: L.skin });
 
@@ -1076,11 +1122,14 @@ function bakeAtlas(L) {
   g.putImageData(img, 0, 0);
   return cv.toDataURL('image/png');
 }
+// the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
+// shows every fix (bump it when compose() changes what a frame looks like)
+const ATLAS_V = 4;
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {
     localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 }));
-    localStorage.setItem('zabuza.atlas', JSON.stringify({ sex: st.sex, look: saved[st.sex], png: bakeAtlas(look()) }));
+    localStorage.setItem('zabuza.atlas', JSON.stringify({ v: ATLAS_V, sex: st.sex, look: saved[st.sex], png: bakeAtlas(look()) }));
   } catch { /* private mode, or no room */ }
 }
 let seed = 7;
@@ -1215,7 +1264,7 @@ const scene = (app) => ({
       const id = `outfit:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
       cellFrame(ui, b, dy, st.outfit === i, s);
       ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2);
-      const Fo = frameOf(look({ outfit: i }), idle);
+      const Fo = frameOf(look({ outfit: i }), STILL);                 // held still: the preview figure is the one that moves
       drawComposed(ui, Fo, Math.round(b.x + b.w / 2 - CELL_W / 2), b.y + dy + 2 - Math.min(Fo.a.topY, Fo.a.hairY0 ?? 99));   // from the hair down
       ui.unclip();
       uiText(ui, String(i + 1), b.x + 2, b.y + 2 + dy, theme, { font: FONT_TINY, color: st.outfit === i ? theme.accent : theme.textOff });
@@ -1253,6 +1302,13 @@ await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as
 }));
 await Promise.all([['najwa', 'sprites/najwa-atlas.png'], ['daffa', 'sprites/daffa-atlas.png'], ['najwa-guard', 'sprites/najwa-guard.png'], ['daffa-guard', 'sprites/daffa-guard.png']]
   .map(async ([k, url]) => { ATLAS[k] = await loadAtlas(url); }));
+try {   // a look the playground holds, baked by an older composer: bake it again
+  const w = JSON.parse(localStorage.getItem('zabuza.atlas') ?? 'null');
+  if (w && w.look && w.v !== ATLAS_V && typeof document !== 'undefined') {
+    const L = { sex: w.sex === 'male' ? 'male' : 'female', style: clamp6(w.look.style), color: clamp6(w.look.color), skin: clamp6(w.look.skin), outfit: clamp6(w.look.outfit) };
+    localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, v: ATLAS_V, png: bakeAtlas(L) }));
+  }
+} catch { /* none, or no room */ }
 
 /**
  * No WebGL2 (hardware acceleration off, a blocked GPU, some in-app browsers): the same menu on a 2D canvas, over the

@@ -197,7 +197,7 @@ async function main() {
   let t = +(QS.get('t') ?? 0), acc = 0, last = performance.now(), frameNo = 0, fpsT = 0, fpsN = 0;
   const fixedT = QS.has('t');
   function tick(dt) {
-    const input = { left: keys.has('KeyA') || keys.has('ArrowLeft'), right: keys.has('KeyD') || keys.has('ArrowRight'), run: keys.has('ShiftLeft') || keys.has('ShiftRight') };
+    const input = { left: keys.has('KeyA') || keys.has('ArrowLeft'), right: keys.has('KeyD') || keys.has('ArrowRight') };
     hero.update(input, dt, 24, WORLD_W - 24);
     const target = Math.max(0, Math.min(WORLD_W - VIEW_W, hero.x - VIEW_W / 2 + hero.facing * 24));
     camF += (target - camF) * Math.min(1, dt * 3.2);

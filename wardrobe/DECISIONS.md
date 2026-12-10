@@ -243,13 +243,25 @@ The user wants this look (night light on the figure + film grade) for the whole 
   sleeve; as the hand moved it read as an outline left behind. It is now beside and under the hand only.
 - The bag strap is removed from her body, but its brown end (513d32) by the hand was outside the removed box in some
   walk frames. That end is grown into as well, to the waist.
-- The walk's 1 px waist settle never cuts through a hand (its band ends 3 rows over the hand).
 
-## Walk: hairstyles swing like her own hair
+## Walk: the other hairstyles' faces
 - "animasi jalan pada kepala perempuan yang lain bug": the rule above that kept the walk's waist settle over the hands
   pushed the cut up into her chin, squashing the face on the settled frames. It is taken out again (the hand leftovers
   were the wrist line and the strap's end, both fixed apart from it).
-- "samain sama yang head utama": her own hair's back edge swings 1–2 px through the walk (27, 26, 26, 26, 27, 28, 28,
-  28 px). A design's back hair now takes the same swing, measured per frame from the sprite's own back hair against
-  the idle (both from the near eye): the part of each row behind the face slides, none at the crown, all of it from
-  the eye down; a gap at the face side is closed with the px beside it. The fringe and the face stay with the head.
+- "samain sama yang head utama" then "hairswingingnya gausah malah jd jelek": a swing of the design's back hair with
+  her own was tried and taken out at the user's word; the designs stay rigid with the head.
+- The playground's look is baked with a version (ATLAS_V); one baked before a fix is baked again when the wardrobe opens.
+- "outline pas walk masih ada … di kepala perempuan yang lain": after the last outline pass, on the back of the head
+  (left of the near eye, top of the head to 14 px below the neck), a lone shirt px walled by lines and the lines with no
+  body or hair beside them are taken out.
+- "yang disini charnya gausah beranimasi": the OUTFIT cells show the still idle frame; the hairstyle cells still breathe.
+
+## Long hair: the hole behind the back ("bolong rambutnya yg bagian belakang bawah")
+- The designs are drawn over the idle, whose back arm hides the hair behind it. In a step or a swing that arm moves
+  off and the background showed between the hanging hair and the back. Below the neck, per row: a gap of 1–4 px
+  between the last hair px and the first px of the body (left of the torso's centre) is filled with the hair's shade
+  tone (ramp step 1), and the outline pass closes its ends. The idle has no such gap, so it is unchanged.
+
+## Playground: no run ("hapus run … yang dipakai cuma yang ada di wardrobe")
+- Shift no longer runs; the hero idles and walks, as the wardrobe plays them. The baked atlas keeps its run row (the
+  atlas layout), nothing reads it.

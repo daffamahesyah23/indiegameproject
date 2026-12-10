@@ -40,7 +40,7 @@ export class Character {
     this.anim = 'idle'; this.t = 0;
     this.sprites = new Map();   // key → { img, tex, footRow, w, h }
     this.key = 'najwa';
-    this.walkSpeed = 46; this.runSpeed = 96;
+    this.walkSpeed = 46;   // walk only: the playground plays the wardrobe's own animations, no run
   }
 
   add(key, img, tex) {
@@ -49,16 +49,15 @@ export class Character {
 
   get sprite() { return this.sprites.get(this.key); }
 
-  /** @param {{ left: boolean, right: boolean, run: boolean }} input @param {number} dt */
+  /** @param {{ left: boolean, right: boolean }} input @param {number} dt */
   update(input, dt, minX, maxX) {
     const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-    const speed = input.run ? this.runSpeed : this.walkSpeed;
-    const target = dir * speed;
+    const target = dir * this.walkSpeed;
     this.vx += (target - this.vx) * Math.min(1, dt * 14);
     if (Math.abs(this.vx) < 1 && !dir) this.vx = 0;
     this.x = Math.max(minX, Math.min(maxX, this.x + this.vx * dt));
     if (dir) this.facing = dir;
-    const next = dir ? (input.run ? 'run' : 'walk') : 'idle';
+    const next = dir ? 'walk' : 'idle';
     if (next !== this.anim) { this.anim = next; this.t = 0; }
     this.t += dt;
   }

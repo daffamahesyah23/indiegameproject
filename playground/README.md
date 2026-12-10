@@ -13,7 +13,7 @@ then open http://localhost:8000/playground/ . Online: https://daffamahesyah23.gi
 
 ## Controls
 
-- A / D or ← / → walk, hold Shift to run; the camera follows.
+- A / D or ← / → walk; the camera follows. There is no run: the playground plays only the animations the wardrobe shows.
 - 1–9 presets, C before/after compare (drag the divider), H hide the panel, F fullscreen, R reset the preset.
 - The panel: presets, every slider (double-click one to reset it), effect toggles, scene colours and light strengths,
   character choice, Reset preset / Reset all, Export / Copy / Import JSON, fullscreen and an FPS counter. Settings are
