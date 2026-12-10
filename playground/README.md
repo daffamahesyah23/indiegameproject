@@ -48,3 +48,6 @@ description from its own scene. Everything runs at the art resolution (384×216)
 - **Character night-style light** (Light group): every scene lights the character the way a lamp does at night: the
   surroundings' light pulled down on the figure, a warm key beside it (the campfire's colour) and a rim on the outline.
 - Point lights reach the play plane fully, the mid trees only faintly and the far layers not at all.
+- No WebGL2 in the browser (hardware acceleration off, a blocked GPU): the playground falls back to a CPU renderer in
+  a 2D canvas (`src/fx/renderer2d.js`) with the same lighting, character light, fog, grade, vignette and grain; cast
+  shadows, god rays and bloom halos are left out. `?gl=0` forces it.

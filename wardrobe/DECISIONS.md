@@ -236,3 +236,11 @@ darkest skin shade, with hair left, right and over it: a dot on the brow. The bu
 present.js, `renderer.setFilm`) grades the presented frame per art px: contrast 1.06, cool lifted shadows, warm lights,
 a vignette and grain held 1/12 s. The menu panel's rect is left as drawn so its text stays clean. `?film=0` turns it off.
 The user wants this look (night light on the figure + film grade) for the whole game.
+
+## Hands in the walk (female)
+"animasi perempuan kayak ada outline ketinggalan kalo gerak di bagian tangan": two leftovers by the swinging hand.
+- The line drawn round her hands (so they read on a white dress) also ran over the wrist, between the hand and its own
+  sleeve; as the hand moved it read as an outline left behind. It is now beside and under the hand only.
+- The bag strap is removed from her body, but its brown end (513d32) by the hand was outside the removed box in some
+  walk frames. That end is grown into as well, to the waist.
+- The walk's 1 px waist settle never cuts through a hand (its band ends 3 rows over the hand).

@@ -366,11 +366,22 @@ function bodyCell(sex, ak, anim, col, level) {
   const key = `${ak}|${anim}|${col}|${level}`; let M = IDLE_CELLS.get(key); if (M) return M;
   const A = ATLAS[ak], I = cellOf(A, ANIMS.anims.idle.row, 0), P = cellOf(A, ANIMS.anims[anim].row, col);
   let topY = CELL_H; for (let i = 0; i < I.length; i++) if (I[i] !== 255) { topY = (i / CELL_W) | 0; break; }
+  // the walk's cut stays above the hands: a hand cut through moves its top and leaves its old outline below the cut
+  // ("outline ketinggalan di tangan"), so the band ends over the hand's outline: 3 rows over its highest skin px (the
+  // first skin row after the gap under the chin)
+  let handTop = CELL_H;
+  if (anim !== 'idle') {
+    const skinRow = (y) => { for (let x = 0; x < CELL_W; x++) { const k = P[y * CELL_W + x]; if (k !== 255 && SKIN.has(A.pal[k])) return true; } return false; };
+    let prev = true;
+    for (let y = topY + WAIST[sex][0]; y < CELL_H; y++) { const on = skinRow(y); if (on && !prev) { handTop = y; break; } prev = on; }
+  }
   const [w0, w1] = WAIST[sex], sink = (Q, b, probe) => {
     // the waist band first, then any band lower down the torso (an arm across the waist can block it); never the neck
     for (const o of [0, ...Array.from({ length: 11 }, (_, i) => i - 3).filter((o) => o)]) {
       if (anim === 'idle' && o) break;
-      const { cost, path } = cutBetween(shiftCell(Q, probe), Q, topY + w0 + o, topY + w1 + o);
+      const lo = topY + w0 + o, hi = Math.min(topY + w1 + o, handTop - 3);
+      if (hi < lo) continue;
+      const { cost, path } = cutBetween(shiftCell(Q, probe), Q, lo, hi);
       if (cost < 0.5) return joinCell(shiftCell(Q, b), Q, path);
     }
     return Q;
@@ -589,11 +600,13 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   // no bag (female body, at the user's word): the strap is its own brown and the hair's darks, a diagonal across the
   // torso; find it from its brown px, grow it through the dark px touching it, and fill it with the shirt beside it
   if (sex === 'female') {
-    const STRAP = 0x6e4c38, T0s = a.gtx0, x0 = T0s + 3, x1 = T0s + 11, y0 = neckY - 1, y1 = waistY + 1;
+    // the strap's end by the hand (its brown dark 513d32) is grown into as well, a row or two past the waist, so the
+    // walk leaves no chip of it beside the swinging hand
+    const STRAP = 0x6e4c38, STRAP_DK = 0x513d32, T0s = a.gtx0, x0 = T0s + 3, x1 = T0s + 12, y0 = neckY - 1, y1 = waistY + 2;
     const mark = new Uint8Array(CN);
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * CELL_W + x; if (SRC[i] !== 255 && A.pal[SRC[i]] === STRAP) mark[i] = 1; }
-    for (let pass = 0; pass < 3; pass++) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const i = y * CELL_W + x; if (mark[i] || K[i] !== HAIR) continue;
+    for (let pass = 0; pass < 4; pass++) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const i = y * CELL_W + x; if (mark[i] || !(K[i] === HAIR || (SRC[i] !== 255 && A.pal[SRC[i]] === STRAP_DK && y < waistY))) continue;
       for (let dy = -1; dy <= 1 && !mark[i]; dy++) for (let dx = -1; dx <= 1; dx++) { const j = at(x + dx, y + dy); if (j >= 0 && mark[j]) { mark[i] = 1; break; } }
     }
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
@@ -761,7 +774,9 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
     const edge = [];
     for (let y = neckY + 2; y < footY; y++) for (let x = 1; x < CELL_W - 1; x++) {
       const i = y * CELL_W + x; if (K[i] !== CLOTH && K[i] !== LOWER) continue;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] === SKINK) { edge.push(i); break; } }
+      // beside and under the hand only: a line over it would sit on the wrist, between the hand and its own sleeve, and
+      // reads as an outline left behind when the arm swings ("outline ketinggalan kalo gerak di bagian tangan")
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, -1]]) { const j = at(x + dx, y + dy); if (j >= 0 && K[j] === SKINK) { edge.push(i); break; } }
     }
     for (const i of edge) { C[i] = B.outline; K[i] = LINE; }
   }

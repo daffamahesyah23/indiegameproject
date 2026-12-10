@@ -7,6 +7,7 @@ import { buildWorld, VIEW_W, VIEW_H, WORLD_W, FOOT_Y, FLAG } from './world/envir
 import { Character, CHARACTERS, loadImage } from './world/character.js';
 import { Particles } from './world/particles.js';
 import { createRenderer } from './fx/renderer.js';
+import { createRenderer2D } from './fx/renderer2d.js';
 import { lookOf, valuesOf, defaultValues, PRESETS, PRESET_ORDER } from './fx/settings.js';
 import { createPanel } from './ui/panel.js';
 
@@ -15,25 +16,28 @@ const QS = new URLSearchParams(location.search);
 
 async function main() {
   const canvas = document.getElementById('view');
-  const { gl, floatRT } = createContext(canvas);
+  // WebGL2 when the browser has it; else the same frame composed on the CPU in a 2D canvas (fx/renderer2d.js)
+  let gl = null, floatRT = false;
+  if (QS.get('gl') !== '0') try { ({ gl, floatRT } = createContext(canvas)); } catch (e) { console.warn('WebGL2 unavailable, using the 2D fallback:', e.message); }
+  const tex2 = gl ? (c) => texFromCanvas(gl, c) : (c) => c;
   const meta = await (await fetch(new URL('anims.json', SPRITES))).json();
 
   // ---- world and character ----------------------------------------------------------------------------------------
   const world = buildWorld(7);
-  const layerTex = world.layers.map((L) => ({ ...L, tex: texFromCanvas(gl, L.albedo), emisTex: L.emissive ? texFromCanvas(gl, L.emissive) : null, h: L.albedo.height }));
+  const layerTex = world.layers.map((L) => ({ ...L, tex: tex2(L.albedo), emisTex: L.emissive ? tex2(L.emissive) : null, h: L.albedo.height }));
   const objectsTex = layerTex.find((L) => L.name === 'objects').tex;
-  const flameTex = texFromCanvas(gl, world.flames.canvas);
+  const flameTex = tex2(world.flames.canvas);
   const hero = new Character(meta);
   const loadChar = async (key) => {
     if (hero.sprites.has(key)) return;
     const C = CHARACTERS[key], img = await loadImage(C.data ?? new URL(C.file, SPRITES).href);
-    hero.add(key, img, texture(gl, img.width, img.height, { data: img }));
+    hero.add(key, img, gl ? texture(gl, img.width, img.height, { data: img }) : img);
   };
   const startChar = CHARACTERS[QS.get('char')] ? QS.get('char') : CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
   await loadChar(startChar); hero.key = startChar;
   hero.x = +(QS.get('x') ?? 560);
   const particles = new Particles(world, { w: VIEW_W, h: VIEW_H });
-  const renderer = createRenderer(gl, floatRT, VIEW_W, VIEW_H);
+  const renderer = gl ? createRenderer(gl, floatRT, VIEW_W, VIEW_H) : createRenderer2D(canvas, VIEW_W, VIEW_H);
 
   // ---- settings state -----------------------------------------------------------------------------------------------
   const startPreset = PRESETS[QS.get('preset')] ? QS.get('preset') : 'night';
