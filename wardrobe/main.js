@@ -242,6 +242,18 @@ const COLORS = [
   { name: 'Honey', t: { h: 38, s: 0.58, l: 1.6 } },
 ];
 const SKIN = new Set(['b67457', 'e7ae88', 'f4cf9f', 'f7dbb0', '965c4b'].map(hex));
+/** skin tones: the sprite's four skin steps (shade → light) in each; the eye's glint stays as drawn */
+const SKIN_STEPS = ['965c4b', 'b67457', 'e7ae88', 'f4cf9f'].map(hex);
+const SKINS = [
+  { name: 'Original', r: null },
+  { name: 'Fair', r: ['a8695a', 'c98a74', 'f2c4a8', 'fbe0c8'] },
+  { name: 'Rosy', r: ['9a5650', 'bc6e66', 'eba696', 'f8cbb8'] },
+  { name: 'Tan', r: ['8a5038', 'a8643f', 'd39668', 'e6b382'] },
+  { name: 'Brown', r: ['6e3e2c', '8a4f34', 'b8774f', 'cf9466'] },
+  { name: 'Deep', r: ['4a281f', '63362a', '8e5a3e', 'a87250'] },
+].map((t) => ({ name: t.name, r: t.r && t.r.map(hex) }));
+/** a skin tone's step for one of the sprite's skin colours (unchanged if it is none of them) */
+const skinOf = (c, skin) => { const R = SKINS[skin ?? 0].r, k = R ? SKIN_STEPS.indexOf(c) : -1; return k >= 0 ? R[k] : c; };
 const SWORD = new Set(['3c3530', '715b40', '555f61', 'c9ad6b', 'd3b880', '957449', 'c1c7b9', 'f0e4bb', 'bda67b'].map(hex));
 const BODY = {
   female: { label: 'FEMALE', sprite: 'najwa', outline: 0x302526, hair: ['472b2c', '693a34', '894a3d', 'a65d48', 'cc8063'],
@@ -500,7 +512,7 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
  * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
 function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   const bladeFront = !!opt.front;
-  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ?? ''}|${opt.sink ?? 0}`; let F = COMPOSED.get(key); if (F) return F;
+  const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ?? ''}|${opt.sink ?? 0}|${opt.skin ?? 0}`; let F = COMPOSED.get(key); if (F) return F;
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
   const TWL = opt.tw && ANIMS.anims[anim] ? tweensOf(ak, row, col, ANIMS.anims[anim].frames) : [];
@@ -785,6 +797,8 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   { const px = a.tcx + 1, py = a.neckY + 3; let best = -1, bx = px + 12, by = py;
     for (let i = 0; i < CN; i++) if (K[i] === BLADE) { const x = i % CELL_W, y = (i / CELL_W) | 0, d = (x - px) ** 2 + (y - py) ** 2; if (d > best) { best = d; bx = x; by = y; } }
     Object.assign(a, { pivX: px, pivY: py, tipX: bx, tipY: by }); }
+  // the skin tone: every skin px of the finished frame (the sprite's, a design face's, a bare arm's, a shut eye's lid)
+  if (opt.skin) for (let i = 0; i < CN; i++) if (K[i] === SKINK) C[i] = skinOf(C[i], opt.skin);
   // runs
   const runs = [], cols = [];
   for (let y = 0; y < CELL_H; y++) {
@@ -814,14 +828,14 @@ const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk'];   // heavy attack an
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
-  style: clamp6(QS.get('style')), color: clamp6(QS.get('color')), outfit: clamp6(QS.get('outfit')),
+  style: clamp6(QS.get('style')), color: clamp6(QS.get('color')), skin: clamp6(QS.get('skin')), outfit: clamp6(QS.get('outfit')),
   anim: Math.max(0, PREVIEW.indexOf(QS.get('anim') ?? 'idle')), saved: 0, picked: '',
 };
-const saved = { female: { style: 0, color: 0, outfit: 0 }, male: { style: 0, color: 0, outfit: 0 } };
+const saved = { female: { style: 0, color: 0, skin: 0, outfit: 0 }, male: { style: 0, color: 0, skin: 0, outfit: 0 } };
 try { Object.assign(saved, JSON.parse(localStorage.getItem('zabuza.look') ?? '{}')); } catch { /* none yet */ }
 // a look saved before these hairstyles (or while the old, dropped ones existed) keeps its colour and outfit, not its style
 if (!saved.hairdo) for (const sx of ['female', 'male']) saved[sx].style = 0;
-for (const sx of ['female', 'male']) saved[sx].style = clamp6(saved[sx].style);
+for (const sx of ['female', 'male']) { saved[sx].style = clamp6(saved[sx].style); saved[sx].skin = clamp6(saved[sx].skin); }   // a look saved before skin tones: the sprite's own
 
 /** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
@@ -927,8 +941,8 @@ function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
     ui.rect(X(x), Y + y, 1, 1, c); ui.rect(X(x + 1), Y + y, 1, 1, c);
   }
 }
-const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, outfit: st.outfit, ...o });
-const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw, idle: f.idle, sink: f.sink });
+const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, skin: st.skin, outfit: st.outfit, ...o });
+const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw, idle: f.idle, sink: f.sink, skin: L.skin });
 
 // ---- the UI --------------------------------------------------------------------------------------------------------
 const INK = 0x120c12;
@@ -936,23 +950,26 @@ const theme = createUiTheme({ ink: INK, fill: 0x221a22, cell: 0x16101a, frame: 0
   text: 0xe6d6b4, textHi: 0xfff2d2, textDim: 0xa08c6e, textOff: 0x5e5048, accent: 0xf2b648, keyCap: 0x2e2430 });
 const hits = createUiHits({ theme });
 const PX0 = 166, PY0 = 6, PW = 146, PH = 168, IX = PX0 + 6;
-const ROW = { tabs: 25, hairL: 44, style: 52, color: 77, outL: 89, outfit: 98, btn: 157 };
+const ROW = { tabs: 25, hairL: 44, style: 52, color: 77, skin: 90, outL: 104, outfit: 113, btn: 157 };
+const OUT_H = 41;   // an outfit cell: the figure from the hair down to the knees
 hits.add('tab:female', IX, ROW.tabs, 66, 13); hits.add('tab:male', IX + 68, ROW.tabs, 66, 13);
 for (let i = 0; i < 6; i++) hits.add(`style:${i}`, IX + i * 22, ROW.style, 21, 23);
 for (let i = 0; i < 6; i++) hits.add(`color:${i}`, IX + i * 22, ROW.color, 21, 7);
-for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21, 52);
+for (let i = 0; i < 6; i++) hits.add(`skin:${i}`, IX + 28 + i * 18, ROW.skin - 1, 16, 9);
+for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21, OUT_H);
 hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
 hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
 let seed = 7;
 function onClick(/** @type {string} */ id) {
   const [k, v] = id.split(':');
-  if (k === 'tab' && v !== st.sex) { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; st.sex = v; Object.assign(st, saved[v]); }
+  if (k === 'tab' && v !== st.sex) { saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit }; st.sex = v; Object.assign(st, { skin: 0 }, saved[v]); }
   else if (k === 'style') st.style = +v;
   else if (k === 'color') st.color = +v;
+  else if (k === 'skin') st.skin = +v;
   else if (k === 'outfit') st.outfit = +v;
-  else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
-  else if (k === 'reset') { st.style = 0; st.color = 0; st.outfit = 0; }
-  else if (k === 'done') { saved[st.sex] = { style: st.style, color: st.color, outfit: st.outfit }; try { localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 })); } catch { /* private mode */ } st.saved = 90; }
+  else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.skin = Math.floor(h01(seed, 5) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
+  else if (k === 'reset') { st.style = 0; st.color = 0; st.skin = 0; st.outfit = 0; }
+  else if (k === 'done') { saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit }; try { localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 })); } catch { /* private mode */ } st.saved = 90; }
   else if (k === 'anim') st.anim = (st.anim + (v === 'next' ? 1 : PREVIEW.length - 1)) % PREVIEW.length;
   st.picked = id;
 }
@@ -979,7 +996,7 @@ function drawGrid(ui, t) {
     for (let r = 0; r < 3; r++) keys.forEach((f, c) => drawPose(ui, frameOf(look({ outfit: set * 3 + r }), f), f, 4 + c * (an === 'light' ? 44 : 31) - 26, 4 + r * 58));
     return;
   }
-  const rows = QS.get('hs') ? [['style', 'idle', 0], ['style', 'walk', 2], ['style', 'walk', 6]] : [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
+  const rows = QS.get('sk') ? [['skin', 'idle', 0], ['skin', 'walk', 2], ['skin', 'light', 0]] : QS.get('hs') ? [['style', 'idle', 0], ['style', 'walk', 2], ['style', 'walk', 6]] : [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
   rows.forEach(([what, anim, col], r) => { for (let i = 0; i < 6; i++) {
     const L = look({ [what]: i });
     drawComposed(ui, frameOf(L, { row: ANIMS.anims[anim].row, col, anim }), 12 + i * 50 - 20, 4 + r * 58);
@@ -991,7 +1008,7 @@ const rt = { t: 0, /** @type {any} */ input: null };
 const scene = (app) => ({
   camera: { x: 0, y: 0 },
   update() {
-    hits.setDisabled('reset', st.color === 0 && st.outfit === 0);
+    hits.setDisabled('reset', st.style === 0 && st.color === 0 && st.skin === 0 && st.outfit === 0);
     if (app) rt.input = app.input;
     // a finger: phones send pointerleave right after pointerup, often between two ticks, so the engine reads the tap
     // as outside the view and the button never sees it. While a finger presses, holds or lifts inside the frame, it is in.
@@ -1054,6 +1071,13 @@ const scene = (app) => ({
       cellFrame(ui, b, dy, st.color === i, s);
       for (let k = 0; k < 4; k++) ui.rect(b.x + 2 + k * 4 + (k > 1 ? 1 : 0), b.y + 2 + dy, 4, 3, R[k + 1]);
     }
+    divider(ui, IX, ROW.skin - 4, PW - 12, theme.frameLo);
+    uiText(ui, 'SKIN', IX, ROW.skin, theme);
+    for (let i = 0; i < 6; i++) {                               // the tones: the light step over the shade step
+      const id = `skin:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
+      cellFrame(ui, b, dy, st.skin === i, s);
+      ui.rect(b.x + 2, b.y + 2 + dy, b.w - 4, 3, skinOf(0xf4cf9f, i)); ui.rect(b.x + 2, b.y + 5 + dy, b.w - 4, 2, skinOf(0xe7ae88, i));
+    }
     divider(ui, IX, ROW.outL - 3, PW - 12, theme.frameLo);
     uiText(ui, 'OUTFIT', IX, ROW.outL, theme);
     uiText(ui, outfitOf(st.sex, st.outfit).name.toUpperCase(), PX0 + PW - 7, ROW.outL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
@@ -1061,7 +1085,8 @@ const scene = (app) => ({
       const id = `outfit:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
       cellFrame(ui, b, dy, st.outfit === i, s);
       ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2);
-      drawComposed(ui, frameOf(look({ outfit: i }), idle), Math.round(b.x + b.w / 2 - CELL_W / 2), b.y + dy + b.h - 3 - 52);
+      const Fo = frameOf(look({ outfit: i }), idle);
+      drawComposed(ui, Fo, Math.round(b.x + b.w / 2 - CELL_W / 2), b.y + dy + 2 - Math.min(Fo.a.topY, Fo.a.hairY0 ?? 99));   // from the hair down
       ui.unclip();
       uiText(ui, String(i + 1), b.x + 2, b.y + 2 + dy, theme, { font: FONT_TINY, color: st.outfit === i ? theme.accent : theme.textOff });
     }
@@ -1076,7 +1101,7 @@ const scene = (app) => ({
     const ptr = rt.input?.pointer;                              // a finger needs no arrow under it
     if (ptr && ptr.type !== 'touch') drawPointer(ui, ptr, theme);
   },
-  inspect: () => ({ warnings: B.warnings, sex: st.sex, style: STYLES[st.sex][st.style].name, color: COLORS[st.color].name,
+  inspect: () => ({ warnings: B.warnings, sex: st.sex, style: STYLES[st.sex][st.style].name, color: COLORS[st.color].name, skin: SKINS[st.skin].name,
     outfit: outfitOf(st.sex, st.outfit).name, anim: PREVIEW[st.anim], picked: st.picked, hover: hits.hover, focus: hits.focus }),
   boxes: () => [
     { name: 'hero', x: HERO_X - 14, y: FEET - 44, w: 28, h: 45 },
@@ -1085,7 +1110,7 @@ const scene = (app) => ({
 });
 
 await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as ramp steps of the body's own hair
-  const A = await loadAtlas(`sprites/hair-${sx}.png?v=31`), B = BODY[sx], hs = B.hair.map(hex);
+  const A = await loadAtlas(`sprites/hair-${sx}.png?v=32`), B = BODY[sx], hs = B.hair.map(hex);
   for (let s = 1; s < STYLES[sx].length; s++) {
     const H = new Int8Array(CN).fill(-1), U = new Int32Array(CN).fill(-1);
     for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {

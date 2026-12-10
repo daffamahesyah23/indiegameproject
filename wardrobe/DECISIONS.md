@@ -185,3 +185,23 @@ hitam".
   - walk and light attack sheets;
   - `--strict` 0 errors.
 - **What cannot match:** the design's glint is less than a px in some styles; at sprite size it is one whole px.
+
+## Skin tone ("sama buat opsi ganti warna kulit")
+- **Tones:** Original (the sprite's), Fair, Rosy, Tan, Brown, Deep. Each tone is 4 steps that replace the sprite's 4
+  skin steps (965c4b, b67457, e7ae88, f4cf9f). The eye's glint (f7dbb0) stays as drawn.
+- **Applied last in `compose`,** to every SKINK px of the finished frame. That covers:
+  - the sprite's skin and a design face;
+  - the bare arms of short sleeves;
+  - his face, built from hers;
+  - a shut eye's lid.
+  
+  The code before that compares and writes the sprite's own skin colours, so nothing else had to change.
+- **Menu:** a SKIN row between HAIR and OUTFIT: 6 swatches, the light step over the shade step.
+  - The outfit cells are now 41 px tall and show the figure from the hair down to the knees.
+  - Random, Reset and Done include the tone.
+  - A look saved before tones existed gets Original.
+- **Review sheet:** `?grid=1&sk=1` (idle, walk, light per tone).
+
+## Brow tip (male Tail, Swept)
+"itu jidatnya loh maksud gw yg di kuncir cowok": a forehead seen through a gap in the fringe ended in 1 px of the
+darkest skin shade, with hair left, right and over it: a dot on the brow. The build now makes that px hair.

@@ -131,6 +131,13 @@ for sx,nm in [('fem','najwa'),('male','daffa')]:
         under=(oldhair|oldol)&(new<0)&(F<0)&np.isin(D,OKC)&(np.arange(56)[:,None]>=25)   # a chin, the shirt's back: never above the eyes
         F=np.where(under,D,F)
         new[EB]=-1; F[EB]=D[EB]          # the eye's brown is the face's, as in the sprite
+        # a forehead seen through a gap in the fringe ends, after the downsizing, in one px of the darkest skin shade with
+        # hair left, right and over it: a dot on the brow ("itu jidatnya loh maksud gw yg di kuncir cowok"). It is hair
+        for y in range(1,23):
+            for x in range(1,79):
+                if F[y,x] in (0xb67457,0x965c4b) and new[y-1,x]>=0 and new[y,x-1]>=0 and new[y,x+1]>=0:
+                    new[y,x]=new[y-1,x]; F[y,x]=-1   # the hair over it, carried down: no light dot either
+                    print(sx,k+1,'brow tip to hair',(x,y),'%06x'%new[y,x])
         if k==0: new[:]=-1; F[:]=-1
         res[sx].append((new,F,dx,dy,D,neck))
         print(sx,k+1,'shift',dx,dy,'glint',g,'hair',int((new>=0).sum()),'face',int(face.sum()),'lines',int(fl.sum()),'under',int(under.sum()),'neck',neck)
