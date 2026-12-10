@@ -230,3 +230,9 @@ darkest skin shade, with hair left, right and over it: a dot on the brow. The bu
 - "gabungin": PLAY (top left) and DONE bake the look's idle, walk and run rows into an atlas laid out like the game's
   (same cells and rows) and keep it in localStorage (`zabuza.atlas`); PLAY then opens `../playground/?char=wardrobe`,
   where it is the default character and lit by every scene. The playground's panel links back here.
+
+## Film grade
+"efek visualnya kayak lighting dan film grades gitu juga terapin di wardrobe": the present pass (engine/gfx/passes/
+present.js, `renderer.setFilm`) grades the presented frame per art px: contrast 1.06, cool lifted shadows, warm lights,
+a vignette and grain held 1/12 s. The menu panel's rect is left as drawn so its text stays clean. `?film=0` turns it off.
+The user wants this look (night light on the figure + film grade) for the whole game.

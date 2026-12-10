@@ -643,6 +643,7 @@ export function createRenderer(canvas, opts = {}) {
   /** @type {ReturnType<typeof createCompositePass>} */ let composite;
   /** @type {ReturnType<typeof createGradePass>} */ let grade;
   /** @type {ReturnType<typeof createPresentPass>} */ let present;
+  /** @type {any} */ let filmOpts = null;
   /** @type {import('./gl.js').Target} */ let capTarget;
   /** @type {WebGLTexture} */ let white;
   /** @type {WebGLTexture} */ let black;
@@ -1765,6 +1766,8 @@ export function createRenderer(canvas, opts = {}) {
      * @param {number} k @param {number} [cx] @param {number} [cy]
      */
     setZoom(k, cx, cy) { present.setZoom(k, cx, cy); },
+    /** Film grade over the presented frame (passes/present.js setFilm); call after the renderer is ready. */
+    setFilm(o) { filmOpts = o; if (present) present.setFilm(o); },
     get zoom() { return present.zoom; },
 
     /**
@@ -2053,6 +2056,8 @@ export function createRenderer(canvas, opts = {}) {
 
       // 9 present
       passBegin(P_PRESENT);
+      if (filmOpts && present.film.a[0] === 0 && (filmOpts.amount ?? 1) > 0) present.setFilm(filmOpts);
+      present.film.a[3] = E.time[0];
       present.render(finalTex, viewHasUi(r.debugView) ? /** @type {any} */ (ui.target).tex[0] : null, gbuffer.classes,
         gl.drawingBufferWidth, gl.drawingBufferHeight, forcedScale, letterbox, subpixel, shake);
       draws++;

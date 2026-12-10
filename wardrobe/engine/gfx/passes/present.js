@@ -37,7 +37,14 @@ uniform vec2 u_shake;          // displacement of the world image, view px
 uniform vec3 u_zoom;           // punch-in: xy = view px of the window's top-left, z = whole factor (1 = off)
 uniform int u_clsCount;
 uniform int u_clsWorld;
+// film grade over the presented frame, per ART px (crisp): amount, vignette, grain, time · contrast, saturation ·
+// shadow tint (added to the darks) · highlight tint (multiplies the lights) · a rect of view px it leaves alone (a menu)
+uniform vec4 u_film;
+uniform vec2 u_filmCS;
+uniform vec3 u_filmLift, u_filmGain;
+uniform vec4 u_filmKeep;
 out vec4 o;
+float filmHash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 
 vec2 sharp(vec2 t, float s) {
   vec2 seam = floor(t + 0.5);
@@ -72,7 +79,24 @@ void main() {
   vec2 ts = found ? hitTs : weak ? weakTs : worldTs;
   vec3 col = textureLod(u_final, (ts + 1.0) / u_bufSize, 0.0).rgb;
   vec4 ui = textureLod(u_ui, sharp(v, u_view.z) / u_viewSize, 0.0);
-  o = vec4(col * (1.0 - ui.a) + ui.rgb, 1.0);
+  vec3 c = col * (1.0 - ui.a) + ui.rgb;
+  if (u_film.x > 0.0) {
+    vec2 ap = clamp(floor(v), vec2(0.0), u_viewSize - 1.0);
+    bool keep = ap.x >= u_filmKeep.x && ap.y >= u_filmKeep.y && ap.x < u_filmKeep.x + u_filmKeep.z && ap.y < u_filmKeep.y + u_filmKeep.w;
+    if (!keep) {
+      float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      vec3 g = mix(vec3(l), c, u_filmCS.y);                         // saturation
+      g = (g - 0.5) * u_filmCS.x + 0.5;                             // contrast about mid grey
+      g += u_filmLift * (1.0 - smoothstep(0.0, 0.6, l));            // cool shadows
+      g *= mix(vec3(1.0), u_filmGain, smoothstep(0.25, 0.9, l));    // warm lights
+      vec2 q = (ap + 0.5) / u_viewSize - 0.5; q.x *= u_viewSize.x / u_viewSize.y * 0.7;
+      g *= 1.0 - u_film.y * smoothstep(0.3, 0.85, length(q) * 1.25);   // vignette
+      float n = filmHash(ap + floor(u_film.w * 12.0) * vec2(37.0, 17.0)) - 0.5;  // grain, held 1/12 s
+      g += n * u_film.z * (0.5 + 0.5 * (1.0 - l));
+      c = mix(c, clamp(g, 0.0, 1.0), u_film.x);
+    }
+  }
+  o = vec4(c, 1.0);
 }
 `;
 
@@ -97,6 +121,9 @@ export function createPresentPass(gl, view, buf) {
   /** punch-in: view px of the window's top-left (x, y) and the whole factor k (1 = off) */
   const zoom3 = new Float32Array([0, 0, 1]);
 
+  /** the film grade (setFilm); amount 0 = off */
+  const film = { a: new Float32Array(4), cs: new Float32Array([1, 1]), lift: new Float32Array(3), gain: new Float32Array([1, 1, 1]), keep: new Float32Array([0, 0, 0, 0]) };
+
   /** Where the view sits on the canvas (device px, y down). Updated by render(). */
   const layout = { scale: 1, x: 0, y: 0, w: view.width, h: view.height, canvasW: 0, canvasH: 0, integer: true };
 
@@ -113,12 +140,25 @@ export function createPresentPass(gl, view, buf) {
     gl.uniform3fv(L.u_zoom, zoom3);
     gl.uniform1i(L.u_clsCount, cls.count);
     gl.uniform1i(L.u_clsWorld, cls.world);
+    gl.uniform4fv(L.u_film, film.a); gl.uniform2fv(L.u_filmCS, film.cs); gl.uniform3fv(L.u_filmLift, film.lift);
+    gl.uniform3fv(L.u_filmGain, film.gain); gl.uniform4fv(L.u_filmKeep, film.keep);
     gl.bindVertexArray(null);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   return {
     layout,
+    film,
+    /**
+     * Film grade over the whole presented frame (the UI layer included), per art px.
+     * @param {{ amount?: number, vignette?: number, grain?: number, contrast?: number, saturation?: number,
+     *   lift?: ArrayLike<number>, gain?: ArrayLike<number>, keep?: ArrayLike<number> }} o  keep: [x, y, w, h] view px left alone
+     */
+    setFilm(o) {
+      film.a[0] = o.amount ?? 1; film.a[1] = o.vignette ?? 0; film.a[2] = o.grain ?? 0;
+      film.cs[0] = o.contrast ?? 1; film.cs[1] = o.saturation ?? 1;
+      film.lift.set(o.lift ?? [0, 0, 0]); film.gain.set(o.gain ?? [1, 1, 1]); film.keep.set(o.keep ?? [0, 0, 0, 0]);
+    },
     /** The punch-in as set: [window x, window y (view px), k]. */
     zoom: zoom3,
     /**

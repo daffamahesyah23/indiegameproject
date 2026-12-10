@@ -1123,6 +1123,10 @@ const scene = (app) => ({
   enter() {
     const baked = bakeScene({ seed: 1, view: [W, H], size: [W, H], layers: [{ name: 'surface', z: Z.SURFACE, parallax: 1 }], stages: [paintRoom] });
     app.renderer.setEnvironment(ENV);
+    // the film grade (cool lifted shadows, warm lights, a vignette and held grain) over the room and the figure; the
+    // menu panel is left as drawn so its text stays clean (?film=0: off)
+    if (QS.get('film') !== '0') app.renderer.setFilm({ amount: 1, vignette: 0.32, grain: 0.03, contrast: 1.06, saturation: 0.97,
+      lift: [0.006, 0.014, 0.03], gain: [1.08, 1.02, 0.93], keep: [PX0, PY0, PW, PH] });
     app.renderer.preloadPalette('room');
     app.setLayers(baked);
   },
