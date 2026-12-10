@@ -12,6 +12,7 @@ export const SLIDERS = [
   { group: 'Light', key: 'shadow', label: 'Shadow intensity', min: 0, max: 1, step: 0.01, def: 0.6 },
   { group: 'Light', key: 'radius', label: 'Light radius', min: 0.3, max: 2, step: 0.01, def: 1 },
   { group: 'Light', key: 'rim', label: 'Character rim light', min: 0, max: 2, step: 0.01, def: 0.7 },
+  { group: 'Light', key: 'charKey', label: 'Character night-style light', min: 0, max: 1, step: 0.01, def: 0.8 },
   { group: 'Light', key: 'lightSteps', label: 'Pixel light steps', min: 3, max: 24, step: 1, def: 8 },
   { group: 'Light', key: 'bloom', label: 'Bloom intensity', min: 0, max: 2, step: 0.01, def: 0.5 },
   { group: 'Light', key: 'godrays', label: 'God rays intensity', min: 0, max: 2, step: 0.01, def: 0.5 },
@@ -111,7 +112,7 @@ export const PRESETS = {
       window: { strength: 1.05, color: '#ffb458' }, emissive: 1.0, rays: '#a8c4ff', rain: '#6a7c98',
       split: { shadows: '#163848', highlights: '#ffb070', amount: 0.3 },
     },
-    values: { exposure: 0.15, brightness: 0, contrast: 1.12, saturation: 1.05, temperature: -0.05, ambient: 0.4, shadow: 0.75, radius: 1.1, rim: 1.2, bloom: 1.0, godrays: 0.8, fog: 0.45, grain: 0.25, vignette: 0.5, particles: 1,
+    values: { charKey: 0.35, exposure: 0.15, brightness: 0, contrast: 1.12, saturation: 1.05, temperature: -0.05, ambient: 0.4, shadow: 0.75, radius: 1.1, rim: 1.2, bloom: 1.0, godrays: 0.8, fog: 0.45, grain: 0.25, vignette: 0.5, particles: 1,
       dust: true, fireflies: true, rain: false, embers: true, leaves: false, dither: false },
   },
   fantasy: {
@@ -164,7 +165,7 @@ export const PRESETS = {
   neutral: {
     label: 'Neutral / original graphics',
     look: { fire: { strength: 0, color: '#ff9a40' }, window: { strength: 0, color: '#ffc070' }, emissive: 0 },
-    values: { exposure: 0, brightness: 0, contrast: 1, saturation: 1, temperature: 0, ambient: 1, shadow: 0, radius: 1, rim: 0, bloom: 0, godrays: 0, fog: 0, grain: 0, vignette: 0, particles: 1,
+    values: { exposure: 0, brightness: 0, contrast: 1, saturation: 1, temperature: 0, ambient: 1, shadow: 0, radius: 1, rim: 0, charKey: 0, bloom: 0, godrays: 0, fog: 0, grain: 0, vignette: 0, particles: 1,
       lighting: false, shadows: false, pixelLight: false, flicker: false, rimLight: false, bloomOn: false, godraysOn: false, volumes: false, grade: false, fogOn: false, grainOn: false, vignetteOn: false, dither: false,
       dust: false, fireflies: false, rain: false, embers: false, leaves: false },
   },

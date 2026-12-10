@@ -14,6 +14,7 @@ uniform sampler2D uAlb, uEmi, uShd;
 uniform vec2 uRes, uSunDir; uniform vec3 uAmb, uSun;
 uniform int uN; uniform vec4 uLP[${MAX_LIGHTS}]; uniform vec4 uLC[${MAX_LIGHTS}];
 uniform float uShadow, uRim, uRimOn, uENC, uOn, uSteps;
+uniform vec4 uCK; uniform vec3 uCKC;   // the character's own key light: x, y, radius, amount; colour
 out vec4 o;
 int flagAt(ivec2 p) { return int(texelFetch(uEmi, p, 0).a * 4.0 + 0.5); }
 void main() {
@@ -25,7 +26,9 @@ void main() {
   bool recv = f == 2 || f == 3;
   vec3 sh = recv ? S.rgb * uShadow : vec3(0.0);
   float ao = recv ? 1.0 - S.a * uShadow * 0.6 : 1.0;
-  float near = 1.0 - smoothstep(0.25, 0.85, A.a);
+  // how much a point light on the play plane reaches this layer: fully on the play plane, a faint spill on the mid
+  // trees (they stand well behind the lamp), nothing farther back
+  float near = (1.0 - 0.9 * smoothstep(0.22, 0.5, A.a)) * (1.0 - smoothstep(0.5, 0.7, A.a));
   vec3 L = uAmb + uSun * (1.0 - sh.b);
   bool rim = f == 4 && uRimOn > 0.5;
   if (rim && length(uSun) > 0.01) {                               // the sun's rim
@@ -59,6 +62,19 @@ void main() {
     }
     L = base + add;
   }
+  // the night look on the character in any scene: the surroundings' light pulled down on the figure and a warm key
+  // beside it that models one side and rims the outline facing it, as a lamp does at night
+  if (f == 4 && uRimOn > 0.5 && uCK.w > 0.0) {
+    vec2 d = P - uCK.xy; float dist = length(d);
+    float a = clamp(1.0 - dist / uCK.z, 0.0, 1.0); a = a * a * (3.0 - 2.0 * a);
+    vec3 c = uCKC * a;
+    vec2 dir = -d / max(dist, 0.001);
+    ivec2 q = ip + ivec2(abs(dir.x) > 0.38 ? int(sign(dir.x)) : 0, abs(dir.y) > 0.38 ? -int(sign(dir.y)) : 0);
+    if (flagAt(q) != 4) c *= 1.0 + max(uRim, 0.6) * 1.6;
+    float m = max(max(c.r, c.g), c.b);
+    if (uSteps > 0.5 && m > 0.0) c *= (floor(m * uSteps + 0.5) / uSteps) / m;
+    L = mix(L, L * 0.42 + c, uCK.w);
+  }
   o = vec4(L * ao * uENC, 1.0);
 }`;
 
@@ -73,7 +89,8 @@ export function createLightPass(gl, geo) {
       for (let i = 0; i < n; i++) { const L = F.lights[i]; LP.set([L.x, L.y, L.z ?? 0, L.channel ?? 2], i * 4); LC.set([L.color[0], L.color[1], L.color[2], L.radius], i * 4); }
       bindTex(gl, 0, T.scene.tex[0]); bindTex(gl, 1, T.scene.tex[1]); bindTex(gl, 2, T.shadow.tex[0]);
       p.use().set({ uAlb: 0, uEmi: 1, uShd: 2, uRes: F.res, uAmb: F.ambient, uSun: F.sun, uSunDir: F.sunDir, uN: n, uLP: LP, uLC: LC,
-        uShadow: F.shadowAmt, uRim: F.rim, uRimOn: F.rimOn ? 1 : 0, uENC: T.enc, uOn: F.lightingOn ? 1 : 0, uSteps: F.values.pixelLight ? F.values.lightSteps : 0 });
+        uShadow: F.shadowAmt, uRim: F.rim, uRimOn: F.rimOn ? 1 : 0, uENC: T.enc, uOn: F.lightingOn ? 1 : 0, uSteps: F.values.pixelLight ? F.values.lightSteps : 0,
+        uCK: F.charKey ? F.charKey.pos : [0, 0, 1, 0], uCKC: F.charKey ? F.charKey.color : [0, 0, 0] });
       geo.fullscreen();
     },
   };

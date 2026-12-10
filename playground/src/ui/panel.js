@@ -32,6 +32,7 @@ export function createPanel(root, state, api) {
   const fps = el('span', { class: 'fps' }, '-- fps');
   const header = el('div', { class: 'head' },
     el('div', { class: 'title' }, 'VFX Playground'), fps,
+    el('a', { class: 'icon', href: '../wardrobe/', title: 'Back to the wardrobe: change the character' }, 'Wardrobe'),
     el('button', { class: 'icon', title: 'Hide panel (H)', onclick: () => api.togglePanel(false) }, '⟩'));
 
   // presets

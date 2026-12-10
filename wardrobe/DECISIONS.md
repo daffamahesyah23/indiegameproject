@@ -222,3 +222,11 @@ darkest skin shade, with hair left, right and over it: a dot on the brow. The bu
   It never crosses the face.
 - "jidatnya masih ada titik" (male Tail): a skin px walled in by hair above the eyes next to a light hair px is hair now,
   and that lone light px goes dark with it (male style 4 (43,21), (44,21); female style 4 had the same 1 px spike).
+
+## Night light on the figure; PLAY into the playground
+- "lightning karakter kena cahaya itu pas malem … gw mau nerapin di semua latar": the preview figure is lit as at
+  night: the room's cool dark over it (x0.5–0.66), the sconce's warm light modelling the side facing it and rimming the
+  outline there, in 6 held steps. Only the colours are multiplied; review sheets (`?grid=1`) and `?unlit=1` stay unlit.
+- "gabungin": PLAY (top left) and DONE bake the look's idle, walk and run rows into an atlas laid out like the game's
+  (same cells and rows) and keep it in localStorage (`zabuza.atlas`); PLAY then opens `../playground/?char=wardrobe`,
+  where it is the default character and lit by every scene. The playground's panel links back here.

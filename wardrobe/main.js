@@ -5,6 +5,7 @@
 // keeps the sprite's own value steps and takes a new hue, so the user's shading survives every option.
 //   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
 //   outfit  6 options: the sprite's own, 4 recolours, and the Royal Guard disguise (its own atlas)
+// PLAY saves the look and opens it in the playground (../playground/), lit by any of its scenes.
 // URL: ?sex=male · ?color=0..5 · ?outfit=0..5 · ?anim=idle|walk|run|light|guard|talk
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
   rampFrom, Z, createUiTheme, createUiHits, createUiMock, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
@@ -978,11 +979,35 @@ function smearOf(F, sm) {
 /** dust kicked up by the lunge: a few px clusters at the front foot and behind the back one, rising and thinning */
 const DUST = [[[1, 0, 0], [2, 0, 1], [-2, 0, 1]], [[1, -1, 0], [2, 0, 1], [3, -1, 1], [-2, -1, 1], [-3, 0, 1]],
   [[2, -1, 1], [3, -2, 0], [4, -1, 1], [-3, -1, 1], [-4, -2, 1]], [[3, -2, 1], [5, -2, 1], [-4, -2, 1]], [[4, -3, 1], [-5, -3, 1]]];
+/** the night look on the figure: the room's cool dark over it, and the sconce's warm light modelling the side that
+ * faces it and rimming the outline there, held in whole steps (the playground lights its character the same way).
+ * The sprite's own colours are only multiplied, never redrawn. */
+const KEY = { x: SCONCE.x, y: SCONCE.y + 12, r: 96 }, AMB = [0.5, 0.5, 0.66], WARM = [1.25, 0.86, 0.5], STEPS = 6;
+const LIT = new WeakMap();
+function litOf(F, x0, y0, flip) {
+  let m = LIT.get(F); if (!m) LIT.set(F, m = new Map()); const key = x0 + '|' + y0 + '|' + (flip ? 1 : 0); let out = m.get(key); if (out) return out;
+  const C = new Int32Array(CN).fill(-1), r = F.runs;
+  for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let n = 0; n < r[i + 2]; n++) C[r[i + 1] * CELL_W + r[i] + n] = F.cols[k];
+  out = [];
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
+    const c = C[y * CELL_W + x]; if (c < 0) continue;
+    const sx = x0 + (flip ? CELL_W - 1 - x : x) + 0.5, sy = y0 + y + 0.5, dx = KEY.x - sx, dy = KEY.y - sy, d = Math.hypot(dx, dy);
+    let a = Math.max(0, 1 - d / KEY.r); a = a * a * (3 - 2 * a);
+    const ux = (flip ? -dx : dx) / (d || 1), uy = dy / (d || 1);
+    const qx = x + (Math.abs(ux) > 0.38 ? Math.sign(ux) : 0), qy = y + (Math.abs(uy) > 0.38 ? Math.sign(uy) : 0);
+    const edge = qx < 0 || qy < 0 || qx >= CELL_W || qy >= CELL_H || C[qy * CELL_W + qx] < 0;
+    let k = a * (edge ? 2.6 : 1); k = Math.round(k * STEPS) / STEPS;
+    const ch = [c >> 16 & 255, c >> 8 & 255, c & 255].map((v, j) => Math.min(255, Math.round(v * (AMB[j] + WARM[j] * k))));
+    out.push(x, y, (ch[0] << 16) | (ch[1] << 8) | ch[2]);
+  }
+  m.set(key, out); return out;
+}
 /** a frame with its lean, settle, smear and dust; the smear behind the body so it never hides a face or a hand */
-function drawPose(ui, F, f, x0, y0, flip = false, dim = false) {
+function drawPose(ui, F, f, x0, y0, flip = false, dim = false, lit = false) {
   const dx = (f.dx ?? 0) * (flip ? -1 : 1), Y = y0 + (f.dy ?? 0), X = (x) => x0 + dx + (flip ? CELL_W - 1 - x : x), col = (c) => (dim ? dimOf(c) : c);
   if (f.smear) { const r = smearOf(F, f.smear); for (let i = 0; i < r.length; i += 3) ui.rect(X(r[i]), Y + r[i + 1], 1, 1, col(r[i + 2])); }
-  drawComposed(ui, F, x0 + dx, Y, flip, dim);
+  if (!lit || QS.get('unlit')) drawComposed(ui, F, x0 + dx, Y, flip, dim);
+  else { const L = litOf(F, x0 + dx, Y, flip); for (let i = 0; i < L.length; i += 3) ui.rect(x0 + dx + (flip ? CELL_W - 1 - L[i] : L[i]), Y + L[i + 1], 1, 1, L[i + 2]); }
   if (f.dust !== undefined) for (const [ox, oy, k] of DUST[f.dust]) {
     const x = ox > 0 ? F.a.lx1 + ox : F.a.lx0 + ox, y = F.a.footY + oy, c = col(k ? 0x8c7c6a : 0xb4a48e);
     ui.rect(X(x), Y + y, 1, 1, c); ui.rect(X(x + 1), Y + y, 1, 1, c);
@@ -1006,6 +1031,36 @@ for (let i = 0; i < 6; i++) hits.add(`skin:${i}`, IX + 28 + i * 18, ROW.skin - 1
 for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21, OUT_H);
 hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
 hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
+hits.add('play', 4, 4, 52, 13);
+/** the chosen look for the playground: its idle, walk and run rows composed into an atlas laid out like the game's
+ * own (same cells, same rows), kept with the look in localStorage; the playground reads it as its character */
+function bakeAtlas(L) {
+  const names = ['idle', 'walk', 'run'], rows = Math.max(...names.map((n) => ANIMS.anims[n].row)) + 1;
+  const cv = document.createElement('canvas'); cv.width = ANIMS.columns * CELL_W; cv.height = rows * CELL_H;
+  const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d')), img = g.createImageData(cv.width, cv.height), d = img.data;
+  for (const n of names) {
+    const A = ANIMS.anims[n];
+    for (let c = 0; c < A.frames; c++) {
+      // the idle: the redrawn breath (settled in the second half) and a blink at its end, as the preview breathes
+      const f = n === 'idle' ? { row: A.row, col: 0, anim: n, idle: c < A.frames / 2 ? 0 : 1, sw: c < A.frames / 2 ? 0 : -0.5, blink: c === A.frames - 1 ? 2 : 0 }
+        : { row: A.row, col: c, anim: n, sink: n === 'walk' && c % 4 === 2 ? 1 : 0 };
+      const F = frameOf(L, f), r = F.runs;
+      for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let m = 0; m < r[i + 2]; m++) {
+        const o = ((A.row * CELL_H + r[i + 1]) * cv.width + c * CELL_W + r[i] + m) * 4, col = F.cols[k];
+        d[o] = col >> 16 & 255; d[o + 1] = col >> 8 & 255; d[o + 2] = col & 255; d[o + 3] = 255;
+      }
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return cv.toDataURL('image/png');
+}
+function saveLook() {
+  saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
+  try {
+    localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 }));
+    localStorage.setItem('zabuza.atlas', JSON.stringify({ sex: st.sex, look: saved[st.sex], png: bakeAtlas(look()) }));
+  } catch { /* private mode, or no room */ }
+}
 let seed = 7;
 function onClick(/** @type {string} */ id) {
   const [k, v] = id.split(':');
@@ -1016,7 +1071,8 @@ function onClick(/** @type {string} */ id) {
   else if (k === 'outfit') st.outfit = +v;
   else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.skin = Math.floor(h01(seed, 5) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
   else if (k === 'reset') { st.style = 0; st.color = 0; st.skin = 0; st.outfit = 0; }
-  else if (k === 'done') { saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit }; try { localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 })); } catch { /* private mode */ } st.saved = 90; }
+  else if (k === 'done') { saveLook(); st.saved = 90; }
+  else if (k === 'play') { saveLook(); if (typeof location !== 'undefined') location.href = '../playground/?char=wardrobe'; }
   else if (k === 'anim') st.anim = (st.anim + (v === 'next' ? 1 : PREVIEW.length - 1)) % PREVIEW.length;
   st.picked = id;
 }
@@ -1089,7 +1145,8 @@ const scene = (app) => ({
     ui.clip(GLASS_R.x, GLASS_R.y, GLASS_R.w, GLASS_R.h);
     drawPose(ui, F, f, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
     ui.unclip();
-    drawPose(ui, F, f, HERO_X - CELL_W / 2, FEET - 52);
+    drawPose(ui, F, f, HERO_X - CELL_W / 2, FEET - 52, false, false, true);
+    { const b = hits.rect('play'); drawButton(ui, b.x, b.y, b.w, b.h, 'PLAY >', hits.state('play'), theme); }
     for (const [id, glyph] of [['anim:prev', '<'], ['anim:next', '>']]) { const b = hits.rect(id); drawButton(ui, b.x, b.y, b.w, b.h, glyph, hits.state(id), theme); }
     uiText(ui, PREVIEW[st.anim].toUpperCase(), HERO_X, 169, theme, { align: 'center', font: FONT_TINY, color: theme.textHi });
     // the panel

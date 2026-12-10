@@ -26,10 +26,10 @@ async function main() {
   const hero = new Character(meta);
   const loadChar = async (key) => {
     if (hero.sprites.has(key)) return;
-    const img = await loadImage(new URL(CHARACTERS[key].file, SPRITES).href);
+    const C = CHARACTERS[key], img = await loadImage(C.data ?? new URL(C.file, SPRITES).href);
     hero.add(key, img, texture(gl, img.width, img.height, { data: img }));
   };
-  const startChar = CHARACTERS[QS.get('char')] ? QS.get('char') : 'najwa';
+  const startChar = CHARACTERS[QS.get('char')] ? QS.get('char') : CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
   await loadChar(startChar); hero.key = startChar;
   hero.x = +(QS.get('x') ?? 560);
   const particles = new Particles(world, { w: VIEW_W, h: VIEW_H });
@@ -155,12 +155,21 @@ async function main() {
       casters, shadowLights, sunShadow: sunStr > 0 ? { shear: Math.max(-1.8, Math.min(1.8, (0.5 - body.x) * 3.2)), strength: Math.min(1, sunStr * 2.4) } : null,
       lights, ambient: rgb(L.ambient).map((c) => c * v.ambient), sun: kind ? rgb(L.sunLight.color).map((c) => c * sunStr * v.ambient) : [0, 0, 0], sunDir: [toSun[0] / tl, toSun[1] / tl],
       shadowAmt: v.shadow, rim: v.rim, rimOn: v.rimLight,
+      charKey: (v.charKey ?? 0) > 0 ? charKeyLight(L, v, cam, fl) : null,
       godSun: kind ? bodyPx : null, godCol: kind ? rgb(L.rays).map((c) => c * (kind === 2 ? 0.55 : 1)) : [0, 0, 0],
       emisGain: L.emissive,
       vol: { lamp: [world.lamp.x - cam, world.lamp.y + 5, lampS, 0], lampCol: rgb(L.lamp.color), win: [W0.x0 - cam, W0.y1 + 1, W0.x1 - cam, 0], winCol: [...rgb(L.window.color), winS] },
       groundY: world.groundTop, fogCol: rgb(L.fog), mist: L.mist,
       grade: { lift: L.lift, gamma: L.gamma, gain: L.gain, splitS: rgb(L.split.shadows), splitH: rgb(L.split.highlights), splitAmt: L.split.amount, tint: L.tint },
     };
+  }
+
+  // the character's own key light: a warm lamp a little in front of the figure at chest height (the campfire's
+  // colour, or the street lamp's when the fire is out), so every scene gets the night look on the character
+  function charKeyLight(L, v, cam, fl) {
+    const col = cssToRgb(L.fire.strength > 0 ? L.fire.color : L.lamp.color);
+    const warm = col.map((c, i) => (c * 0.75 + [1, 0.78, 0.52][i] * 0.25) * 0.95 * (0.94 + (fl - 0.9) * 0.6));
+    return { pos: [hero.x - cam + hero.facing * 13, FOOT_Y - 24, 30, Math.min(1, v.charKey)], color: warm };
   }
 
   // the clouds' three tones from the preset: white (the cloud tint) with the sky's own colour mixed into the shade

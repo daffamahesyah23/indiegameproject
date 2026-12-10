@@ -8,6 +8,12 @@ export const CHARACTERS = {
   'daffa-guard': { label: 'Daffa (guard)', file: 'daffa-guard.png' },
 };
 
+// the look made in the wardrobe (../wardrobe/: PLAY or DONE), kept as a baked atlas in localStorage
+export function wardrobeLook() {
+  try { const w = JSON.parse(localStorage.getItem('zabuza.atlas')); return w && w.png ? w : null; } catch { return null; }
+}
+{ const w = wardrobeLook(); if (w) CHARACTERS.wardrobe = { label: `Wardrobe look (${w.sex === 'male' ? 'Daffa' : 'Najwa'})`, data: w.png }; }
+
 export async function loadImage(src) {
   const img = new Image();
   img.decoding = 'async';

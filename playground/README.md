@@ -40,3 +40,11 @@ src/main.js    boot, input, camera, and the per-frame description handed to the 
 The renderer takes a plain frame description (sprites back to front, lights, shadow casters, particles, settings; see
 the `FrameInput` typedef in `src/fx/renderer.js`) and knows nothing about this world, so a game can build the same
 description from its own scene. Everything runs at the art resolution (384×216) and is upscaled once at the end.
+
+## Wardrobe and character light
+
+- Pick a look in the wardrobe (`/wardrobe/`), press **PLAY**: the playground opens with that character
+  (it stays the default until another is picked; the panel's **Wardrobe** button goes back).
+- **Character night-style light** (Light group): every scene lights the character the way a lamp does at night: the
+  surroundings' light pulled down on the figure, a warm key beside it (the campfire's colour) and a rim on the outline.
+- Point lights reach the play plane fully, the mid trees only faintly and the far layers not at all.

@@ -10,7 +10,7 @@ body.panel-open { --pw: 300px; }
 .panel { position: fixed; top: 0; right: 0; bottom: 0; width: 300px; background: var(--panel); border-left: 1px solid var(--line);
   display: flex; flex-direction: column; backdrop-filter: blur(4px); }
 .panel .head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.panel .title { font-weight: 600; letter-spacing: 0.04em; flex: 1; }
+.panel .title { font-weight: 600; letter-spacing: 0.04em; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .panel .fps { font: 11px ui-monospace, monospace; color: var(--dim); }
 .panel .body { overflow-y: auto; flex: 1; padding: 4px 0 16px; scrollbar-width: thin; }
 .sec { border-bottom: 1px solid var(--line); }
@@ -45,3 +45,5 @@ button.icon { padding: 2px 8px; }
 .error { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); max-width: 80vw; padding: 14px 18px; background: #3a1414;
   border: 1px solid #a33; border-radius: 6px; white-space: pre-wrap; font: 12px ui-monospace, monospace; }
 @media (max-width: 700px) { .panel { width: 260px; } body.panel-open { --pw: 0px; } }
+a.icon { font-size: 11px; color: var(--accent); text-decoration: none; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: #1c1d25; }
+select, textarea { box-sizing: border-box; }
