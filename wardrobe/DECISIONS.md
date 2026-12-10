@@ -244,3 +244,12 @@ The user wants this look (night light on the figure + film grade) for the whole 
 - The bag strap is removed from her body, but its brown end (513d32) by the hand was outside the removed box in some
   walk frames. That end is grown into as well, to the waist.
 - The walk's 1 px waist settle never cuts through a hand (its band ends 3 rows over the hand).
+
+## Walk: hairstyles swing like her own hair
+- "animasi jalan pada kepala perempuan yang lain bug": the rule above that kept the walk's waist settle over the hands
+  pushed the cut up into her chin, squashing the face on the settled frames. It is taken out again (the hand leftovers
+  were the wrist line and the strap's end, both fixed apart from it).
+- "samain sama yang head utama": her own hair's back edge swings 1–2 px through the walk (27, 26, 26, 26, 27, 28, 28,
+  28 px). A design's back hair now takes the same swing, measured per frame from the sprite's own back hair against
+  the idle (both from the near eye): the part of each row behind the face slides, none at the crown, all of it from
+  the eye down; a gap at the face side is closed with the px beside it. The fringe and the face stay with the head.

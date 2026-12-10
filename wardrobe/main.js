@@ -366,22 +366,11 @@ function bodyCell(sex, ak, anim, col, level) {
   const key = `${ak}|${anim}|${col}|${level}`; let M = IDLE_CELLS.get(key); if (M) return M;
   const A = ATLAS[ak], I = cellOf(A, ANIMS.anims.idle.row, 0), P = cellOf(A, ANIMS.anims[anim].row, col);
   let topY = CELL_H; for (let i = 0; i < I.length; i++) if (I[i] !== 255) { topY = (i / CELL_W) | 0; break; }
-  // the walk's cut stays above the hands: a hand cut through moves its top and leaves its old outline below the cut
-  // ("outline ketinggalan di tangan"), so the band ends over the hand's outline: 3 rows over its highest skin px (the
-  // first skin row after the gap under the chin)
-  let handTop = CELL_H;
-  if (anim !== 'idle') {
-    const skinRow = (y) => { for (let x = 0; x < CELL_W; x++) { const k = P[y * CELL_W + x]; if (k !== 255 && SKIN.has(A.pal[k])) return true; } return false; };
-    let prev = true;
-    for (let y = topY + WAIST[sex][0]; y < CELL_H; y++) { const on = skinRow(y); if (on && !prev) { handTop = y; break; } prev = on; }
-  }
   const [w0, w1] = WAIST[sex], sink = (Q, b, probe) => {
     // the waist band first, then any band lower down the torso (an arm across the waist can block it); never the neck
     for (const o of [0, ...Array.from({ length: 11 }, (_, i) => i - 3).filter((o) => o)]) {
       if (anim === 'idle' && o) break;
-      const lo = topY + w0 + o, hi = Math.min(topY + w1 + o, handTop - 3);
-      if (hi < lo) continue;
-      const { cost, path } = cutBetween(shiftCell(Q, probe), Q, lo, hi);
+      const { cost, path } = cutBetween(shiftCell(Q, probe), Q, topY + w0 + o, topY + w1 + o);
       if (cost < 0.5) return joinCell(shiftCell(Q, b), Q, path);
     }
     return Q;
@@ -487,6 +476,12 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
   if (!g) return;
   const ox = g[0] - I.gx, oy = g[1] - I.gy;
   a.lidX = g[0]; a.lidY = g[1];                                         // the design's near eye lands here: the blink shuts it
+  // the swing of the sprite's own back hair in this frame (its back edge below the eye, against the idle's, both
+  // measured from the near eye): the design's back hair swings with it, as the user's own head does in the walk
+  const cls0 = classes(sex, ak);
+  const backEdge = (isHair, gx, gy) => { let m = 99; for (let y = gy; y < gy + 14 && y < CELL_H; y++) for (let x = 0; x < gx; x++) if (isHair(y * CELL_W + x)) { m = Math.min(m, x); break; } return m === 99 ? null : m - gx; };
+  const eF = backEdge((i) => K[i] === HAIR, g[0], g[1]), eI = backEdge((i) => I.cell[i] !== 255 && cls0[I.cell[i]] === HAIR, I.gx, I.gy);
+  const swing = eF === null || eI === null ? 0 : Math.max(-2, Math.min(2, eF - eI));
   // the sprite's own hair goes, with the lines that only edged it
   const REM = new Uint8Array(CN);
   for (let i = 0; i < CN; i++) if (K[i] === HAIR) { C[i] = -1; K[i] = EMPTY; SRC[i] = 255; REM[i] = 1; }
@@ -520,8 +515,20 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
   // the design's hair: over the head, anything but a blade; below the neck, only where nothing of the body is
   const ramp = hairRamp(sex, color), line = B.outline;   // rigid with the head: a sheared fringe reads as a new shape
   let x0 = 99, x1 = -1, y0 = 99;
+  // the swing: the back part of each row (behind the face) slides by up to `swing` px, nothing at the crown, all of
+  // it from the eye down; a gap it opens at the face side is closed with the px beside it
+  const Hs = swing ? new Int8Array(CN).fill(-1) : H;
+  if (swing) {
+    const cut = I.gx - 3;                                               // design px left of this stay with the face
+    for (let y = 0; y < CELL_H; y++) {
+      const sh = Math.round(swing * Math.max(0, Math.min(1, (y - (I.gy - 5)) / 5)));
+      for (let x = 0; x < CELL_W; x++) { const h = H[y * CELL_W + x]; if (h < 0) continue;
+        const nx = x < cut ? x + sh : x; if (nx >= 0 && nx < CELL_W && (x < cut || Hs[y * CELL_W + nx] < 0)) Hs[y * CELL_W + nx] = h; }
+      if (sh < 0) for (let x = cut + sh; x < cut; x++) if (x >= 0 && Hs[y * CELL_W + x] < 0 && H[y * CELL_W + x] >= 0 && x - 1 >= 0 && Hs[y * CELL_W + x - 1] >= 0) Hs[y * CELL_W + x] = Hs[y * CELL_W + x - 1] === 5 ? H[y * CELL_W + x] : Hs[y * CELL_W + x - 1];
+    }
+  }
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
-    const h = H[y * CELL_W + x]; if (h < 0) continue;
+    const h = Hs[y * CELL_W + x]; if (h < 0) continue;
     const tx = x + ox, ty = y + oy, t = at(tx, ty); if (t < 0) continue;
     const k = K[t];
     if (k === BLADE) continue;
