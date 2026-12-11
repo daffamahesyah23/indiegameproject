@@ -642,6 +642,16 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
       for (let d = 1; d <= 4 && j < 0; d++) for (const dx of [-d, d]) { const q = at(x + dx, y); if (q >= 0 && !mark[q] && (K[q] === CLOTH || K[q] === LOWER)) { j = q; break; } }
       if (j >= 0) { C[i] = C[j]; K[i] = K[j]; SRC[i] = SRC[j]; }
     }
+    // the sprite's collar shows one px of neck between the strap's two runs: with the strap gone it is a lone dot of skin
+    // in the shirt ("bagian atasnya jg ada titik yg seperti warna kulit"); it is shirt as well
+    for (let y = neckY; y <= neckY + 1; y++) for (let x = x0; x <= x1; x++) {
+      const i = y * CELL_W + x; if (K[i] !== SKINK || K[i + CELL_W] !== CLOTH) continue;
+      let by = false; for (let dy = -1; dy <= 1 && !by; dy++) for (let dx = -1; dx <= 1; dx++) { const q = at(x + dx, y + dy); if (q >= 0 && mark[q]) { by = true; break; } }
+      if (!by) continue;
+      let j = -1;
+      for (let d = 1; d <= 4 && j < 0; d++) for (const dx of [-d, d]) { const q = at(x + dx, y); if (q >= 0 && K[q] === CLOTH) { j = q; break; } }
+      if (j >= 0) { C[i] = C[j]; K[i] = K[j]; SRC[i] = SRC[j]; }
+    }
   }
   // the male face: hers, under his own hair (below), with no nose and a sharper jaw (the back-lower corner of the face cut on a diagonal toward the
   // chin: outline where it is cut, the shade step inside). His eyes are the sprite's own, the same as hers.
@@ -1124,7 +1134,7 @@ function bakeAtlas(L) {
 }
 // the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
 // shows every fix (bump it when compose() changes what a frame looks like)
-const ATLAS_V = 4;
+const ATLAS_V = 5;
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {
@@ -1289,7 +1299,7 @@ const scene = (app) => ({
 });
 
 await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as ramp steps of the body's own hair
-  const A = await loadAtlas(`sprites/hair-${sx}.png?v=33`), B = BODY[sx], hs = B.hair.map(hex);
+  const A = await loadAtlas(`sprites/hair-${sx}.png?v=34`), B = BODY[sx], hs = B.hair.map(hex);
   for (let s = 1; s < STYLES[sx].length; s++) {
     const H = new Int8Array(CN).fill(-1), U = new Int32Array(CN).fill(-1);
     for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {

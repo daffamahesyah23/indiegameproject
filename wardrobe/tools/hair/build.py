@@ -148,6 +148,49 @@ for sx,nm in [('fem','najwa'),('male','daffa')]:
                         if c<0 or new[y-1,X]<0 or lum(c)<=lum(new[y,x]): continue
                         if any(new[Y2,X2]>=0 and lum(new[Y2,X2])>=lum(c) for Y2,X2 in ((y-1,X),(y+1,X),(y,X-1),(y,X+1)) if (Y2,X2)!=(y,x)): continue
                         new[y,X]=new[y-1,X]; print(sx,k+1,'lone light hair by it',(X,y),'%06x'%c,'->','%06x'%new[y,X])
+        # skin sampled as hair: the design's chin shade and ear came out in the hair's light tones, so they took the hair
+        # colour when it changed ("di bagian dagu dan telinga itu kalo ganti warna rambut dia berubah warna juga"). A light
+        # hair px below the eye where the sprite itself has skin is the sprite's skin, in the face layer (as in the other
+        # styles); a light px beside one in its row (the chin line's end over the old hair) is the chin's shade
+        light=hairc[3:]
+        moved=np.zeros((56,80),bool)
+        for y in range(24,56):
+            for x in range(80):
+                if new[y,x] in light and col[y,x] in SKIN: F[y,x]=col[y,x]; new[y,x]=-1; moved[y,x]=True
+        for y in range(24,56):
+            for x in range(80):
+                if not moved[y,x]: continue
+                for X in (x-1,x+1):
+                    while 0<=X<80 and new[y,X] in light:
+                        F[y,X]=0xb67457; new[y,X]=-1; moved[y,X]=True; print(sx,k+1,'chin shade',(X,y)); X+=X-x
+                print(sx,k+1,'skin out of the hair',(x,y),'%06x'%F[y,x])
+        # an ear left behind the face, walled in by the design's hair on every side (1-3 px of skin in the back of the
+        # head: "dibagian rambut belakang ada titik warnanya jadi warna kulit"): the hair goes over it, in the hair's tone
+        # beside it
+        seen=np.zeros((56,80),bool)
+        for y0 in range(22,44):
+            for x0 in range(1,36):
+                if seen[y0,x0] or F[y0,x0] not in SKIN: continue
+                comp=[(y0,x0)]; st=[(y0,x0)]; seen[y0,x0]=True
+                while st:
+                    y,x=st.pop()
+                    for a,b in N4:
+                        Y,X=y+a,x+b
+                        if 0<=Y<56 and 0<=X<80 and not seen[Y,X] and F[Y,X] in SKIN: seen[Y,X]=True; comp.append((Y,X)); st.append((Y,X))
+                rim=[(y+a,x+b) for y,x in comp for a,b in N4 if (y+a,x+b) not in comp]
+                if len(comp)>3 or not all(new[Y,X]>=0 for Y,X in rim): continue
+                tones=[new[Y,X] for Y,X in rim if new[Y,X] in hairc]
+                v=max(set(tones),key=tones.count) if tones else hairc[0]
+                for y,x in comp: new[y,x]=v; F[y,x]=-1
+                print(sx,k+1,'ear under the hair',[(x,y) for y,x in comp],'->','%06x'%v)
+        # a lone light px in the hair behind the face or low down (a braid's, a strand's end) reads as a dot of skin: it
+        # takes the lightest tone of the hair round it
+        for y in range(24,56):
+            for x in range(1,79):
+                if new[y,x] not in light or (y<28 and x>35): continue
+                nbv=[new[y+a,x+b] for a,b in N4 if 0<=y+a<56 and new[y+a,x+b] in hairc]
+                if nbv and not any(v in light for v in nbv):
+                    v=max(nbv,key=hairc.index); print(sx,k+1,'lone light hair',(x,y),'%06x'%new[y,x],'->','%06x'%v); new[y,x]=v
         if k==0: new[:]=-1; F[:]=-1
         res[sx].append((new,F,dx,dy,D,neck))
         print(sx,k+1,'shift',dx,dy,'glint',g,'hair',int((new>=0).sum()),'face',int(face.sum()),'lines',int(fl.sum()),'under',int(under.sum()),'neck',neck)

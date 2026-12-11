@@ -265,3 +265,17 @@ The user wants this look (night light on the figure + film grade) for the whole 
 ## Playground: no run ("hapus run … yang dipakai cuma yang ada di wardrobe")
 - Shift no longer runs; the hero idles and walks, as the wardrobe plays them. The baked atlas keeps its run row (the
   atlas layout), nothing reads it.
+
+## Chin and ear in the hair colour; dots of "skin" in the braid and on the collar
+- "di hair yang low bun, braid dan straight ada bug di bagian dagu dan telinga … kalo ganti warna rambut dia berubah
+  warna juga": the designs' chin shade and ear were sampled in the hair's light tones (a65d48, cc8063), so they went into
+  the hair layer and took the hair colour. tools/hair/build.py now moves a light hair px below the eye that lies on the
+  sprite's own skin into the face layer, in the sprite's skin colour (it follows the skin tone, as in the other styles),
+  and a light px beside one in its row (the chin line's end) becomes the chin's shade b67457. Bob's ear is fixed by the
+  same rule; on him, a px of neck in two styles.
+- "yang braid, dibagian rambut belakang ada titik warnanya jadi warna kulit": a lone light px low in the hair (y ≥ 28,
+  no light hair beside it) takes the lightest tone of the hair round it. A pocket of 1–3 px of skin by the ear, walled
+  all round by hair (y 22–43), was the sprite's ear showing through the design's hair: it becomes the hair tone most
+  common on its rim (Braid, Straight, Low Bun, Ponytail; one in the boy's style 2).
+- "di outfit female yg manapun bagian atasnya jg ada titik yg seperti warna kulit": the sprite's collar shows one px of
+  neck between the strap's runs; with the strap taken out it stood alone in the shirt. It is filled with the shirt.
