@@ -277,5 +277,9 @@ The user wants this look (night light on the figure + film grade) for the whole 
   no light hair beside it) takes the lightest tone of the hair round it. A pocket of 1–3 px of skin by the ear, walled
   all round by hair (y 22–43), was the sprite's ear showing through the design's hair: it becomes the hair tone most
   common on its rim (Braid, Straight, Low Bun, Ponytail; one in the boy's style 2).
+- "bread&bob hair when changing skin theres white spot pixel on the forehead": in Bob, Braid and Straight one px of
+  forehead in a gap of the fringe, just over the eye, was sampled as a lone light hair px (cc8063, a65d48), so it kept
+  its light tone on a darker skin. A lone light hair px above the eye with the face's skin under it is the face's, in
+  the sprite's skin: it follows the skin tone. The eye's glint (f7dbb0) stays as drawn on every skin, by design.
 - "di outfit female yg manapun bagian atasnya jg ada titik yg seperti warna kulit": the sprite's collar shows one px of
   neck between the strap's runs; with the strap taken out it stood alone in the shirt. It is filled with the shirt.

@@ -164,6 +164,15 @@ for sx,nm in [('fem','najwa'),('male','daffa')]:
                     while 0<=X<80 and new[y,X] in light:
                         F[y,X]=0xb67457; new[y,X]=-1; moved[y,X]=True; print(sx,k+1,'chin shade',(X,y)); X+=X-x
                 print(sx,k+1,'skin out of the hair',(x,y),'%06x'%F[y,x])
+        # the forehead in a gap of the fringe, sampled as a lone light hair px over the face: it kept its light tone when
+        # the skin changed ("when changing skin theres white spot pixel on the forehead"). It is the face's, in the
+        # sprite's skin (or the skin under it)
+        for y in range(10,24):
+            for x in range(1,79):
+                if new[y,x] not in light or F[y+1,x] not in SKIN: continue
+                if any(new[y+a,x+b] in light for a,b in N4): continue
+                F[y,x]=col[y,x] if col[y,x] in SKIN else F[y+1,x]; new[y,x]=-1
+                print(sx,k+1,'forehead in the fringe',(x,y),'%06x'%F[y,x])
         # an ear left behind the face, walled in by the design's hair on every side (1-3 px of skin in the back of the
         # head: "dibagian rambut belakang ada titik warnanya jadi warna kulit"): the hair goes over it, in the hair's tone
         # beside it

@@ -1134,7 +1134,7 @@ function bakeAtlas(L) {
 }
 // the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
 // shows every fix (bump it when compose() changes what a frame looks like)
-const ATLAS_V = 5;
+const ATLAS_V = 6;
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {
@@ -1299,7 +1299,7 @@ const scene = (app) => ({
 });
 
 await Promise.all(['female', 'male'].map(async (sx) => {   // the hairstyles, as ramp steps of the body's own hair
-  const A = await loadAtlas(`sprites/hair-${sx}.png?v=34`), B = BODY[sx], hs = B.hair.map(hex);
+  const A = await loadAtlas(`sprites/hair-${sx}.png?v=35`), B = BODY[sx], hs = B.hair.map(hex);
   for (let s = 1; s < STYLES[sx].length; s++) {
     const H = new Int8Array(CN).fill(-1), U = new Int32Array(CN).fill(-1);
     for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
