@@ -5,8 +5,11 @@
 // and embers, particles, fog, the colour grade, vignette and grain. Left out: cast shadows, god rays, bloom halos.
 // Nothing here changes a pixel of the art: it is multiplied by light, as on the GPU.
 
+const INV = Array.from({ length: 256 }, (_, k) => k / 255);   // a byte as 0..1
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 const hash = (x, y) => { let n = (x * 374761393 + y * 668265263) | 0; n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+/** the grade's soft shoulder over 0.8 */
+const shoulder = (c) => { c = Math.max(c, 0); return c > 0.8 ? 0.8 + 0.2 * (1 - Math.exp(-(c - 0.8) / 0.2)) : c; };
 const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 export function createRenderer2D(canvas, W, H) {
@@ -16,7 +19,18 @@ export function createRenderer2D(canvas, W, H) {
   const vg = view.getContext('2d'), img = vg.createImageData(W, H), out = img.data;
   const N = W * H;
   const alb = new Float32Array(N * 3), emi = new Float32Array(N * 3), dep = new Float32Array(N), flg = new Uint8Array(N), add = new Float32Array(N * 3);
+  const la = new Float64Array(N * 3);   // the lamps' light per pixel, this frame
   const pixCache = new WeakMap();
+  /** the vignette's factor per pixel, for one strength */
+  let vigTab = null, vigAmt = NaN;
+  function vignette(amt) {
+    if (amt === vigAmt) return vigTab;
+    vigAmt = amt; vigTab = new Float64Array(N);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const qx = (x + 0.5) / W - 0.5, qy = ((y + 0.5) / H - 0.5) * 0.82; vigTab[y * W + x] = 1 - sstep(0.32, 0.78, Math.hypot(qx, qy)) * amt * 0.8;
+    }
+    return vigTab;
+  }
   /** an image or canvas as RGBA bytes (read once) */
   function pixels(tex) {
     let p = pixCache.get(tex); if (p) return p;
@@ -26,7 +40,16 @@ export function createRenderer2D(canvas, W, H) {
     pixCache.set(tex, p); return p;
   }
 
+  // the sky changes only with the preset and, where there are stars, with their twinkle (2.5 steps a second): it is
+  // painted once per such change and copied in every frame
+  const skyAlb = new Float32Array(N * 3), skyEmi = new Float32Array(N * 3); let skyKey = '';
   function sky(F) {
+    const S = F.sky, key = [S.top, S.mid, S.hor, S.body, S.bodyCol, S.stars, S.stars > 0 ? Math.floor(F.time * 2.5) : 0].join('|');
+    if (key !== skyKey) { skyKey = key; paintSky(F); skyAlb.set(alb); skyEmi.set(emi); }
+    else { alb.set(skyAlb); emi.set(skyEmi); }
+    dep.fill(1); flg.fill(0);
+  }
+  function paintSky(F) {
     const S = F.sky, [bx, by, bs, kind] = S.body;
     for (let y = 0; y < H; y++) {
       const t = Math.min(1, y / (H * 0.8));
@@ -57,6 +80,26 @@ export function createRenderer2D(canvas, W, H) {
   function sprite(s) {
     const P = pixels(s.tex), E = s.emis ? pixels(s.emis) : null, [sx, sy, sw, sh] = s.src, [dx, dy, dw, dh] = s.dst;
     const x0 = Math.round(dx), y0 = Math.round(dy), tones = s.tones;
+    if (sw === dw && sh === dh) {   // drawn at its own size (every layer and the character): no scaling per pixel
+      const xa = Math.max(0, -x0), xb = Math.min(dw, W - x0), pw = P.w, d = P.d, ed = E ? E.d : null;
+      for (let yy = Math.max(0, -y0); yy < dh; yy++) {
+        const y = y0 + yy; if (y >= H) break;
+        const ty = sy + yy; if (ty < 0 || ty >= P.h) continue;
+        let tx = s.flip ? sx + sw - 1 - xa : sx + xa; tx = ((tx % pw) + pw) % pw;
+        const step = s.flip ? -1 : 1, row = ty * pw;
+        for (let xx = xa; xx < xb; xx++, tx += step) {
+          if (tx >= pw) tx -= pw; else if (tx < 0) tx += pw;
+          const o = (row + tx) * 4; if (d[o + 3] < 128) continue;
+          const i = y * W + x0 + xx, i3 = i * 3;
+          if (tones) { const k = Math.max(1, Math.min(3, Math.round(d[o] / 60))) - 1; alb[i3] = tones[k * 3]; alb[i3 + 1] = tones[k * 3 + 1]; alb[i3 + 2] = tones[k * 3 + 2]; }
+          else { alb[i3] = INV[d[o]]; alb[i3 + 1] = INV[d[o + 1]]; alb[i3 + 2] = INV[d[o + 2]]; }
+          dep[i] = s.depth; flg[i] = s.flag;
+          if (ed && ed[o + 3] > 0) { emi[i3] = INV[ed[o]]; emi[i3 + 1] = INV[ed[o + 1]]; emi[i3 + 2] = INV[ed[o + 2]]; }
+          else { emi[i3] = 0; emi[i3 + 1] = 0; emi[i3 + 2] = 0; }
+        }
+      }
+      return;
+    }
     for (let yy = 0; yy < dh; yy++) {
       const y = y0 + yy; if (y < 0 || y >= H) continue;
       const ty = sy + Math.floor(yy * sh / dh); if (ty < 0 || ty >= P.h) continue;
@@ -84,7 +127,7 @@ export function createRenderer2D(canvas, W, H) {
     }
   }
 
-  let shown = { scale: 1, off: [0, 0] };
+  let shown = { scale: 1, off: [0, 0] }, barW = 0, barH = 0;
   return {
     kind: '2d',
     render(F) {
@@ -100,21 +143,38 @@ export function createRenderer2D(canvas, W, H) {
       const fogOn = v.fogOn && v.fog > 0, fog = v.fog, fc = F.fogCol;
       const L = [0, 0, 0], volOn = v.volumes, gy = F.groundY;
       let glowN = 0; while (glowN < Ls.length && Ls[glowN].radius > 40) glowN++;   // the lamps (not the fireflies)
+      // the lamps' light, each over the box its radius covers only (most pixels lie outside most lights, the fireflies'
+      // above all), summed per pixel in the lights' order as before
+      la.fill(0);
+      if (lit) for (const l of Ls) {
+        const R = l.radius, R2 = R * R * 1.0001, ya = Math.max(0, Math.floor(l.y - R)), yb = Math.min(H - 1, Math.ceil(l.y + R)), xa = Math.max(0, Math.floor(l.x - R)), xb = Math.min(W - 1, Math.ceil(l.x + R));
+        for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
+          const i = y * W + x, d = dep[i]; if (d > 0.97) continue;
+          const near = (1 - 0.9 * sstep(0.22, 0.5, d)) * (1 - sstep(0.5, 0.7, d)); if (!(near > 0)) continue;
+          const f = flg[i], ddx = x + 0.5 - l.x, ddy = (y + 0.5 - l.y) * (f === 2 ? 2.2 : 1);
+          if (ddx * ddx + ddy * ddy > R2) continue;   // well outside: no need for the exact distance
+          const dist = Math.hypot(ddx, ddy); if (dist >= R) continue;
+          let a = 1 - dist / R; a = a * a * (3 - 2 * a) * near;
+          if (f === 4 && F.rimOn) { const ux = -ddx / (dist || 1), uy = -ddy / (dist || 1); if (flagAt(x + (Math.abs(ux) > 0.38 ? Math.sign(ux) : 0), y + (Math.abs(uy) > 0.38 ? Math.sign(uy) : 0)) !== 4) a *= 1 + F.rim * 1.6; }
+          la[i * 3] += l.color[0] * a; la[i * 3 + 1] += l.color[1] * a; la[i * 3 + 2] += l.color[2] * a;
+        }
+      }
+      // the glow round each lamp: the box it can reach
+      const GB = []; for (let k = 0; k < glowN; k++) { const l = Ls[k]; GB.push(l.x - 23, l.x + 23, l.y - 23, l.y + 23); }
+      // what the grade does is the same for every pixel: worked out once
+      const lift = G.lift ?? [0, 0, 0], gain = G.gain ?? [1, 1, 1], gm = G.gamma ?? 1, gam = Array.isArray(gm) ? gm : [gm, gm, gm];
+      const ig0 = 1 / gam[0], ig1 = 1 / gam[1], ig2 = 1 / gam[2], ex = Math.pow(2, v.exposure);
+      const kr = ex * (1 + temp * 0.1), kg = ex * (1 + temp * 0.015 - tint * 0.04), kb = ex * (1 - temp * 0.13);
+      const SS = G.splitS, SH = G.splitH, ls = SS ? SS[0] * 0.2126 + SS[1] * 0.7152 + SS[2] * 0.0722 : 0, lh = SH ? SH[0] * 0.2126 + SH[1] * 0.7152 + SH[2] * 0.0722 : 0;
+      const vig = v.vignetteOn ? vignette(v.vignette) : null;
+      let fogD = NaN, fogP = 0;
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
         const i = y * W + x, f = flg[i], d = dep[i], skyPx = d > 0.97;
         let r = alb[i * 3], gg = alb[i * 3 + 1], b = alb[i * 3 + 2];
         L[0] = 1; L[1] = 1; L[2] = 1;
         if (lit && !skyPx) {
-          const near = (1 - 0.9 * sstep(0.22, 0.5, d)) * (1 - sstep(0.5, 0.7, d));
           const b0 = amb[0] + sun[0], b1 = amb[1] + sun[1], b2 = amb[2] + sun[2];
-          let a0 = 0, a1 = 0, a2 = 0;
-          if (near > 0) for (const l of Ls) {
-            const ddx = x + 0.5 - l.x, ddy = (y + 0.5 - l.y) * (f === 2 ? 2.2 : 1), dist = Math.hypot(ddx, ddy);
-            if (dist >= l.radius) continue;
-            let a = 1 - dist / l.radius; a = a * a * (3 - 2 * a) * near;
-            if (f === 4 && F.rimOn) { const ux = -ddx / (dist || 1), uy = -ddy / (dist || 1); if (flagAt(x + (Math.abs(ux) > 0.38 ? Math.sign(ux) : 0), y + (Math.abs(uy) > 0.38 ? Math.sign(uy) : 0)) !== 4) a *= 1 + F.rim * 1.6; }
-            a0 += l.color[0] * a; a1 += l.color[1] * a; a2 += l.color[2] * a;
-          }
+          let a0 = la[i * 3], a1 = la[i * 3 + 1], a2 = la[i * 3 + 2];
           if (steps > 0) { const m = Math.max(a0, a1, a2); if (m > 0) { const dd = f === 4 ? 0.5 : 0.5 + (BAYER[(y & 3) * 4 + (x & 3)] - 0.5) * 0.4, q = (Math.floor(m * steps + dd) / steps) / m; a0 *= q; a1 *= q; a2 *= q; } }
           L[0] = b0 + a0; L[1] = b1 + a1; L[2] = b2 + a2;
           if (f === 4 && F.rimOn && ck && ck.pos[3] > 0) {   // the night look on the character (lighting.js)
@@ -147,6 +207,7 @@ export function createRenderer2D(canvas, W, H) {
             }
           }
           if (v.bloomOn) for (let k = 0; k < glowN; k++) {
+            if (x < GB[k * 4] || x > GB[k * 4 + 1] || y < GB[k * 4 + 2] || y > GB[k * 4 + 3]) continue;
             const l = Ls[k], dist = Math.hypot(x + 0.5 - l.x, y + 0.5 - l.y), R = 22;
             if (dist < R) { const a = (1 - dist / R) ** 2 * 0.22 * v.bloom; q0 += l.color[0] * a; q1 += l.color[1] * a; q2 += l.color[2] * a; }
           }
@@ -155,31 +216,26 @@ export function createRenderer2D(canvas, W, H) {
           r += q0; gg += q1; b += q2;
         }
         if (fogOn) {
-          const fa = Math.min(0.9, (skyPx ? 0.25 * sstep(0.45, 0.85, y / H) : Math.pow(d, 1.15)) * fog * 0.85);
+          if (d !== fogD) { fogD = d; fogP = Math.pow(d, 1.15); }   // a layer's depth is the same over its pixels
+          const fa = Math.min(0.9, (skyPx ? 0.25 * sstep(0.45, 0.85, y / H) : fogP) * fog * 0.85);
           const ex = Math.max(Math.max(L[0], L[1], L[2]) - 1, 0) * 0.25;
           r += (fc[0] * (1 + ex) - r) * fa; gg += (fc[1] * (1 + ex) - gg) * fa; b += (fc[2] * (1 + ex) - b) * fa;
         }
         if (grade) {
-          const e = Math.pow(2, v.exposure); r *= e * (1 + temp * 0.1); gg *= e * (1 + temp * 0.015 - tint * 0.04); b *= e * (1 - temp * 0.13);
-          const sh = (c) => { c = Math.max(c, 0); return c > 0.8 ? 0.8 + 0.2 * (1 - Math.exp(-(c - 0.8) / 0.2)) : c; };
-          r = (sh(r) - 0.5) * v.contrast + 0.5 + v.brightness; gg = (sh(gg) - 0.5) * v.contrast + 0.5 + v.brightness; b = (sh(b) - 0.5) * v.contrast + 0.5 + v.brightness;
+          r *= kr; gg *= kg; b *= kb;
+          r = (shoulder(r) - 0.5) * v.contrast + 0.5 + v.brightness; gg = (shoulder(gg) - 0.5) * v.contrast + 0.5 + v.brightness; b = (shoulder(b) - 0.5) * v.contrast + 0.5 + v.brightness;
           let l = r * 0.2126 + gg * 0.7152 + b * 0.0722;
           r = l + (r - l) * v.saturation; gg = l + (gg - l) * v.saturation; b = l + (b - l) * v.saturation;
-          const lift = G.lift ?? [0, 0, 0], gain = G.gain ?? [1, 1, 1], gm = G.gamma ?? 1, gam = Array.isArray(gm) ? gm : [gm, gm, gm];
-          r = Math.pow(Math.max(0, gain[0] * (r + lift[0] * (1 - r))), 1 / gam[0]);
-          gg = Math.pow(Math.max(0, gain[1] * (gg + lift[1] * (1 - gg))), 1 / gam[1]);
-          b = Math.pow(Math.max(0, gain[2] * (b + lift[2] * (1 - b))), 1 / gam[2]);
+          r = Math.max(0, gain[0] * (r + lift[0] * (1 - r))); if (ig0 !== 1) r = Math.pow(r, ig0);
+          gg = Math.max(0, gain[1] * (gg + lift[1] * (1 - gg))); if (ig1 !== 1) gg = Math.pow(gg, ig1);
+          b = Math.max(0, gain[2] * (b + lift[2] * (1 - b))); if (ig2 !== 1) b = Math.pow(b, ig2);
           if (G.splitAmt) {
             l = Math.max(0, Math.min(1, r * 0.2126 + gg * 0.7152 + b * 0.0722));
-            const S = G.splitS, Hh = G.splitH, ls = S[0] * 0.2126 + S[1] * 0.7152 + S[2] * 0.0722, lh = Hh[0] * 0.2126 + Hh[1] * 0.7152 + Hh[2] * 0.0722;
             const ws = (1 - l) * (1 - l) * G.splitAmt, wh = l * l * G.splitAmt;
-            r += (S[0] - ls) * ws + (Hh[0] - lh) * wh; gg += (S[1] - ls) * ws + (Hh[1] - lh) * wh; b += (S[2] - ls) * ws + (Hh[2] - lh) * wh;
+            r += (SS[0] - ls) * ws + (SH[0] - lh) * wh; gg += (SS[1] - ls) * ws + (SH[1] - lh) * wh; b += (SS[2] - ls) * ws + (SH[2] - lh) * wh;
           }
         }
-        if (v.vignetteOn) {
-          const qx = (x + 0.5) / W - 0.5, qy = ((y + 0.5) / H - 0.5) * 0.82, k = 1 - sstep(0.32, 0.78, Math.hypot(qx, qy)) * v.vignette * 0.8;
-          r *= k; gg *= k; b *= k;
-        }
+        if (vig) { const k = vig[i]; r *= k; gg *= k; b *= k; }
         if (v.grainOn) {
           const n = (hash(x + F.frame * 37, y + F.frame * 17) - 0.5) * v.grain * 0.11 * (1 - Math.min(1, Math.max(0, r * 0.2126 + gg * 0.7152 + b * 0.0722)) * 0.5);
           r += n; gg += n; b += n;
@@ -195,7 +251,7 @@ export function createRenderer2D(canvas, W, H) {
       let s = Math.floor(Math.min(cw / W, ch / H)); if (s < 1) s = Math.min(cw / W, ch / H);
       const w = Math.round(W * s), h = Math.round(H * s), x = Math.floor((cw - w) / 2), y = Math.floor((ch - h) / 2);
       g.imageSmoothingEnabled = false;
-      g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch);
+      if (cw !== barW || ch !== barH) { barW = cw; barH = ch; g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch); }   // the bars round the frame never change
       g.drawImage(view, x, y, w, h);
       shown = { scale: s, off: [x, y] };
       return shown;

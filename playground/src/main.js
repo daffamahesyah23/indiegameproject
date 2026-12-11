@@ -106,9 +106,13 @@ async function main() {
   let camX = Math.max(0, Math.min(WORLD_W - VIEW_W, hero.x - VIEW_W / 2)), camF = camX;
   const flick = (t) => { const k = Math.floor(t * 12); const h = (Math.sin(k * 127.1) * 43758.5453) % 1; return 0.86 + 0.07 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13.7 + 1.1) + 0.06 * Math.abs(h); };
 
+  // a preset's colours are css strings: each is parsed once, not every frame
+  const rgbCache = new Map();
+  const rgbOf = (c) => { let v = rgbCache.get(c); if (!v) { v = cssToRgb(c); rgbCache.set(c, v); } return v; };
+
   function describe(t, frameNo) {
     const v = state.values, L = state.look, cam = Math.round(camX);
-    const rgb = (c) => cssToRgb(c);
+    const rgb = rgbOf;
     const lightingOn = !!v.lighting;
     const fl = v.flicker ? flick(t) : 1;
     // sprites: the layers back to front, the flames and the character on the play plane
@@ -171,7 +175,7 @@ async function main() {
   // the character's own key light: a warm lamp a little in front of the figure at chest height (the campfire's
   // colour, or the street lamp's when the fire is out), so every scene gets the night look on the character
   function charKeyLight(L, v, cam, fl) {
-    const col = cssToRgb(L.fire.strength > 0 ? L.fire.color : L.lamp.color);
+    const col = rgbOf(L.fire.strength > 0 ? L.fire.color : L.lamp.color);
     const warm = col.map((c, i) => (c * 0.75 + [1, 0.78, 0.52][i] * 0.25) * 0.95 * (0.94 + (fl - 0.9) * 0.6));
     return { pos: [hero.x - cam + hero.facing * 13, FOOT_Y - 24, 30, Math.min(1, v.charKey)], color: warm };
   }
@@ -179,7 +183,7 @@ async function main() {
   // the clouds' three tones from the preset: white (the cloud tint) with the sky's own colour mixed into the shade
   const cloudToneBuf = new Float32Array(9);
   function cloudTones(L) {
-    const white = cssToRgb(L.clouds.tint), top = cssToRgb(L.sky[0]), mid = cssToRgb(L.sky[1]);
+    const white = rgbOf(L.clouds.tint), top = rgbOf(L.sky[0]), mid = rgbOf(L.sky[1]);
     const air = top.map((c, i) => c * 0.55 + mid[i] * 0.45), mixc = (a) => white.map((c, i) => c * (1 - a) + air[i] * a);
     cloudToneBuf.set([...mixc(0.5), ...mixc(0.05), ...white]);
     return cloudToneBuf;
@@ -210,15 +214,22 @@ async function main() {
 
   function resize() {
     const w = Math.floor(canvas.clientWidth * devicePixelRatio), h = Math.floor(canvas.clientHeight * devicePixelRatio);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
+    return false;
   }
+  // the world moves on a 1/60 s tick, so a display frame with no tick would draw the same picture again: on a 120 or
+  // 144 Hz screen only the frames after a tick are drawn (half the work or less, the same pictures)
   function frame(now) {
-    resize();
+    const resized = resize();
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (!fixedT) { acc += dt; while (acc >= STEP) { tick(STEP); acc -= STEP; } }
-    renderer.render(describe(t, frameNo++));
-    layout = renderer.present(canvas.width, canvas.height, state.compare, state.split);
-    fpsT += dt; fpsN++;
+    let ticked = false;
+    if (!fixedT) { acc += dt; while (acc >= STEP) { tick(STEP); acc -= STEP; ticked = true; } }
+    fpsT += dt;
+    if (ticked || fixedT || resized || frameNo === 0) {
+      renderer.render(describe(t, frameNo++));
+      layout = renderer.present(canvas.width, canvas.height, state.compare, state.split);
+      fpsN++;
+    }
     if (fpsT > 0.5) { panel.setFps(fpsN / fpsT); document.getElementById('fps').textContent = `${(fpsN / fpsT).toFixed(0)} FPS`; fpsT = 0; fpsN = 0; }
     requestAnimationFrame(frame);
   }

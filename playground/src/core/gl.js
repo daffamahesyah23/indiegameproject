@@ -2,7 +2,7 @@
 // Nothing here knows about the scene; every effect pass builds on these.
 
 export function createContext(canvas) {
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('WebGL2 is not available in this browser.');
   const floatRT = !!gl.getExtension('EXT_color_buffer_float');
   gl.getExtension('OES_texture_float_linear');

@@ -66,26 +66,41 @@ const clampI = (v, n) => Math.max(0, Math.min(n - 1, v));
 function paintClouds() {
   const w = 768, h = 96, P = new Plate(w, h), unit = [VIEW_W, VIEW_H];
   const tones = { under: 1, body: 2, cap: 3 };
-  // banks at three heights: big heaps high, smaller ones lower and farther, a few tiny puffs
-  cloudBank(P, { top: 4, bottom: 38, size: 11, gaps: 0.62, puff: 0.62, x0: 30, x1: 360, tones, seed: 11, unit });
-  cloudBank(P, { top: 8, bottom: 42, size: 13, gaps: 0.68, puff: 0.62, x0: 420, x1: 730, tones, seed: 23, unit });
-  cloudBank(P, { top: 48, bottom: 66, size: 6, gaps: 0.72, puff: 0.6, x0: 20, x1: 740, tones, seed: 37, unit });
-  cloudBank(P, { top: 74, bottom: 82, size: 3.5, gaps: 0.82, puff: 0.7, x0: 20, x1: 740, tones, seed: 51, unit });
-  // the base: the lowest row of each cloud is shade, and a shelf runs out past the body
-  const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : P.d[y * w + x]);
+  // banks at three heights: big heaps high, smaller ones lower and farther, a few tiny puffs. The layer wraps, so each
+  // bank is painted on a wider plate and what runs past the right edge is folded back to the left: a cloud crossing
+  // the seam goes on whole instead of ending in a cut. Nothing hangs below a bank's floor, over its whole width.
+  const PAD = 160;
+  for (const b of [
+    { top: 4, bottom: 38, size: 11, gaps: 0.62, puff: 0.62, x0: 30, x1: 360, tones, seed: 11, unit },
+    { top: 8, bottom: 42, size: 13, gaps: 0.68, puff: 0.62, x0: 420, x1: 730, tones, seed: 23, unit },
+    { top: 48, bottom: 66, size: 6, gaps: 0.72, puff: 0.6, x0: 20, x1: 740, tones, seed: 37, unit },
+    { top: 74, bottom: 82, size: 3.5, gaps: 0.82, puff: 0.7, x0: 20, x1: 740, tones, seed: 51, unit },
+  ]) {
+    const Q = new Plate(w + PAD, h), qw = w + PAD;
+    cloudBank(Q, b);
+    for (let y = 0; y < h; y++) for (let x = 0; x < qw; x++) {
+      const t = Q.d[y * qw + x]; if (!t || y >= b.bottom) continue;
+      P.d[y * w + (x % w)] = t;
+    }
+  }
+  // the base: the lowest row of each cloud is shade, and a shelf runs out past the body (round the seam too)
+  const at = (x, y) => (y < 0 || y >= h ? 0 : P.d[y * w + (((x % w) + w) % w)]);
   const shelf = [];
   for (let y = 1; y < h - 1; y++) {
-    let x = 0;
-    while (x < w) {
+    // start the scan at a column that is not a cloud's base, so a base across the seam is found as one run
+    let s0 = 0; while (s0 < w && at(s0, y) && !at(s0, y + 1)) s0++;
+    if (s0 === w) continue;
+    let x = s0;
+    while (x < s0 + w) {
       if (!(at(x, y) && !at(x, y + 1))) { x++; continue; }
-      let e = x; while (e + 1 < w && at(e + 1, y) && !at(e + 1, y + 1)) e++;
+      let e = x; while (e + 1 < s0 + w && at(e + 1, y) && !at(e + 1, y + 1)) e++;
       if (e - x >= 3) shelf.push([x, e, y]);
       x = e + 1;
     }
   }
   for (const [x0, x1, y] of shelf) {
     const len = x1 - x0, ext = Math.max(1, Math.round(len * 0.12));
-    for (let x = x0 - ext; x <= x1 + ext; x++) if (x >= 0 && x < w) { P.d[y * w + x] = 1; if (x > x0 + 1 && x < x1 - 1 && len > 10 && at(x, y - 1)) P.d[(y - 1) * w + x] = 1; }
+    for (let x = x0 - ext; x <= x1 + ext; x++) { const xx = ((x % w) + w) % w; P.d[y * w + xx] = 1; if (x > x0 + 1 && x < x1 - 1 && len > 10 && at(x, y - 1)) P.d[(y - 1) * w + xx] = 1; }
   }
   const px = new Pix(w, h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const t = P.d[y * w + x]; if (t) px.set(x, y, (t * 60) << 16); }

@@ -51,3 +51,14 @@ description from its own scene. Everything runs at the art resolution (384×216)
 - No WebGL2 in the browser (hardware acceleration off, a blocked GPU): the playground falls back to a CPU renderer in
   a 2D canvas (`src/fx/renderer2d.js`) with the same lighting, character light, fog, grade, vignette and grain; cast
   shadows, god rays and bloom halos are left out. `?gl=0` forces it.
+
+## Keeping it light
+
+- The world moves on a fixed 1/60 s tick, and a frame is drawn only after a tick: a 120 or 144 Hz screen draws the
+  same pictures with half the work or less.
+- The 2D fallback gives the same bytes as before, faster: the sky is painted once per preset (and per star twinkle
+  step), each lamp lights only the box its radius covers, the grade's constants and the vignette are worked out once,
+  layers are copied without per-pixel scaling, and the black bars round the frame are filled only when the canvas
+  changes size.
+- The clouds' layer wraps: each bank is painted on a wider plate and what runs past the right edge is folded back to
+  the left, so no cloud ends in a cut at the seam.
