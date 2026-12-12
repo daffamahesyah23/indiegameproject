@@ -371,11 +371,102 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 ---
 
+## 6A. STAGE 6: Detail naratif (berjalan)
+
+### 6A.1 Combat "Adu Peran" (konsep disetujui user)
+**Bentuk dasar**
+- Real-time dan side-scroll, hanya di panggung. Dunia nyata tanpa combat.
+- Sengaja bukan turn-based, supaya jauh dari OMORI dan supaya animasi yang sudah ada terpakai.
+
+**Pedang**
+- Pedang **properti teater dari kayu**. Sprite Najwa/Daffa tidak diubah.
+
+**Serangan musuh**
+- Musuh melontarkan **balon kata**, yaitu kalimat harapan atau naskah: "Kantor gimana?", "Kamu kan anak baik", dan sejenisnya.
+
+**Gerakan pemain**
+- **Guard:** menahan kalimat.
+- **Guard tepat waktu:** membalas. Kalimat memantul balik ke lawan.
+- **Light attack:** menyanggah, mengurangi keyakinan lawan.
+- **Jalan:** berpindah posisi di panggung.
+
+**Keyakinan**
+- Bar keyakinan menggantikan HP, di kedua pihak.
+- Menang ketika lawan "lupa naskah" dan keluar panggung.
+
+**Lampu sorot**
+- Di bawah sorotan: sanggahan lebih kuat, tapi kamu jadi sasaran.
+- Di bayangan: aman, tapi keyakinan pelan-pelan turun.
+- Arti mekaniknya: *diam itu aman tapi menggerogoti*.
+- Memakai sistem cahaya lampu yang sudah ada.
+
+**Tahu kebenaran = lawan melemah**
+- Kalimat musuh berasal dari persepsi protagonis (aturan 1).
+- Setelah kebenaran tentang orang nyatanya ditemukan di dunia nyata, kalimat palsu itu hilang dari serangan.
+- Menjelajah dunia nyata adalah cara naik level.
+
+**"Kalimat sendiri"**
+- Hal-hal jujur dari dunia nyata dan dari side quest jadi jurus spesial.
+- Membantu warga bersuara sendiri memberi jurus yang lebih kuat.
+
+**Boss**
+| Boss | Cara bertarung | Cara menang |
+|---|---|---|
+| **Si Mapan** | Cepat, kalimat mengilap dan sempurna. Pertarungan paling "biasa" | Seperti combat biasa |
+| **Yang Datang** | Hampir tidak menyerang, bercerita tentang hidupnya yang lebih baik | Menahan dan mendengarkan sampai ia selesai |
+| **Si Pendongeng** | Bukan lawan: puzzle ritme atau bercerita | Menyusun kembali cerita kaset |
+| **Yang Bicara** | Meniru semua gerakan pemain | Melepas pedang properti dan bicara dengan "kalimat sendiri" (memisahkan suara dari peran) |
+
+**Kalah**
+- Mengikuti aturan panggung 7.
+
+### 6A.2 Prolog dan Bab 1 (draf, PROVISIONAL)
+
+**Prolog: "Naskah" (±30–40 menit)**
+- **P0. Cold open** (usulan; keputusan pembuka masih TERBUKA). Layar hitam, suara anak dari kaset: "Selamat malam, pendengar Radio Kamar…", lalu *klik*.
+- **P1. Kamar kos, malam.**
+  - Tenggat pidato nikahan klien.
+  - Tutorial "menyusun naskah".
+  - Lingkungan bercerita: nota pesanan, kalender tenggat, foto keluarga dibalik.
+- **P2. SMS dari Bu Rahayu: "Kantor gimana?"**
+  - Tiga balasan, semuanya bohong.
+  - Pilihan keempat, "Bu, sebenarnya…", abu-abu dan tidak bisa dipilih.
+- **P3. Paket datang lewat ibu kos.**
+  - Bungkus kertas kantong "Warung Mbah Lestari – Stasiun Kalisunyi".
+  - Sisi B kaset berlabel "RAHASIA – JANGAN DIPUTAR".
+- **P4. Walkman pinjaman.** Sisi A diputar: siaran pura-pura, ditutup "Kalau nanti aku lupa mau jadi apa, putar ini ya."
+- **P5. Panggung pertama (tutorial).**
+  - Figuran Bu Rahayu, dan protagonis menjawab dengan dialog Si Mapan.
+  - Suara kaset memotong panggung, dan properti retak.
+  - SMS: "Bu, aku ambil cuti seminggu. Pulang, ya."
+- **P6. Kereta malam (pamer parallax).** NPC penumpang yang menulis surat (opsional). Tiba di Kalisunyi saat senja.
+
+**Bab 1: "Pulang" (±60–75 menit)**
+- **1.1 Stasiun sepi.** Raka menjemput naik motor bebek dan melirik sepatu murah protagonis (benih Bab 2).
+- **1.2 Jalan ke rumah.**
+  - Warnet Nugraha dari luar.
+  - Warung Mbah Lestari dikemasi. Kertas kantongnya sama dengan bungkus paket (kecurigaan ke nenek).
+- **1.3 Rumah.**
+  - Arunika belum pulang.
+  - Kardus berlabel "Teluk Nagara" di kamarnya: protagonis tahu Arunika akan pergi *dari benda*, sebelum ada yang memberi tahu.
+- **1.4 Makan malam.**
+  - Pengumuman pekerjaan Arunika, lalu semua mata beralih ke protagonis.
+  - Panggung meja makan: figuran Arunika diam.
+  - Mekanik peta orang mulai diperkenalkan.
+  - Kembali ke dunia nyata, Raka: "Kok bengong?"
+- **1.5 Malam.**
+  - Tidak ada yang mengaku mengirim paket.
+  - Buku catatan Bu Rahayu terlihat sekilas, lalu disimpan.
+- **1.6 Penutup.** Di teras, diam yang panjang. Arunika: "Kamu jadi lama di sini?"
+
+---
+
 ## 7. TERBUKA (untuk STAGE 6–7)
 - **Judul game.** Ditentukan user **setelah game selesai**. Kandidat yang sudah dibahas: *Sisi B / Side B*, *Senandika*, *Gladi Resik*, *Understudy*, *Sebelum Fajar*, *Kalisunyi*, *Unsaid*.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
-- Durasi per bab, porsi dunia nyata dan panggung per bab, dan bentuk mekanik "keyakinan" dalam combat.
+- Adegan pembuka game: cold open suara kaset (usulan), langsung di kamar kos, atau mulai di kereta.
+- Durasi per bab, porsi dunia nyata dan panggung per bab, dan angka-angka combat (kerusakan, kecepatan, sorotan).
 - Side quest 6–7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
 
