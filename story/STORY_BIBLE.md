@@ -271,7 +271,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 - **Kebenaran:** kakak.
 - **Pemain:**
   - Paket punya cap pos kota asal, label diisi petugas pos (tulisan rapi dan asing), dan tidak ada catatan.
-  - **Pengalih yang jujur:** bungkusnya kertas kantong warung nenek, jadi protagonis dan pemain mencurigai nenek dulu (Bab 1-2). Di Bab 3 nenek menyangkal, dan memang bukan dia.
+  - **Pengalih yang jujur:** bungkusnya kertas kantong warung nenek, jadi protagonis dan pemain mencurigai nenek dulu (Bab 1-2). Di Bab 2, Bu Rahayu ternyata memakai kertas yang sama untuk membungkus kue, jadi ibu ikut dicurigai. Di Bab 3 nenek menyangkal, dan memang bukan dia.
   - Petugas pos ingat "anak muda yang mau pergi jauh". Petunjuk ini opsional, bisa didapat di Bab 3.
 - **Tokoh:** hanya kakak yang tahu. Raka ikut tahu sejak Bab 5 (ia memutar sisi B), dan protagonis dikonfirmasi di Bab 7.
 - **Akhirnya:** rahasia ini **tetap milik tiga bersaudara**. Orang tua dan Mbah Lestari tak pernah tahu.
@@ -422,7 +422,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 **Kalah**
 - Mengikuti aturan panggung 7.
 
-### 6A.2 Prolog dan Bab 1 (draf, PROVISIONAL)
+### 6A.2 Prolog dan Bab 1 (disetujui user)
 
 **Prolog: "Naskah" (±30-40 menit)**
 - **P0. Cold open** (dipilih user). Layar hitam 10 sampai 15 detik, hanya suara anak dari kaset: "Selamat malam, pendengar Radio Kamar…", lalu *klik*, dan pindah ke kamar kos 2009.
@@ -460,6 +460,45 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - Tidak ada yang mengaku mengirim paket.
   - Buku catatan Bu Rahayu terlihat sekilas, lalu disimpan.
 - **1.6 Penutup.** Di teras, diam yang panjang. Arunika: "Kamu jadi lama di sini?"
+
+### 6A.3 Bab 2: "Si Mapan" (disetujui user, ±70-80 menit)
+
+**2.1 Pagi: antar kue Bu Rahayu**
+- Protagonis mengantar pesanan kue ke warga, sekaligus pengenalan peta kota.
+- Setiap warga bertanya "Kerja di mana sekarang? Kantor besar, ya?"
+- **Mekanik "pilihan abu-abu":** pilihan jujur selalu tampil abu-abu dan tidak bisa dipilih. Pilihan itu baru terbuka seiring protagonis menemukan suaranya, setiap kali adegan kunci dimenangkan.
+- **Petunjuk:** kue dibungkus kertas kantong yang sama dengan bungkus paket, karena Bu Rahayu membeli kertas dari warung Mbah Lestari. Tersangka pengirim jadi dua: nenek atau ibu.
+
+**2.2 Side quest pertama: pidato pensiun kepala stasiun**
+- Sistem side quest diperkenalkan.
+- Pilihan "tulis yang ingin ia dengar": cepat, tapi kosong.
+- Pilihan "bantu ia bicara sendiri": minigame wawancara sampai ia menemukan kata-katanya. Hadiahnya "kalimat sendiri" pertama.
+
+**2.3 Raka menemukan kebohongan**
+- Ponsel tertinggal di rumah, lalu masuk SMS klien: "Revisi pidatonya ya, DP setengah dulu."
+- Raka menyambungkannya dengan sepatu murah di Bab 1.
+- Sore hari, saat diantar beli pulsa, ia bertanya santai: "Kantornya namanya apa sih?"
+
+**2.4 Panggung: kantor dari kardus (boss Si Mapan, adegan kunci pertama)**
+- Si Mapan: protagonis yang sempurna, berkemeja rapi, selalu di bawah lampu sorot.
+- **Fase 1:** kalimat cepat dan mengilap ("Gajiku naik", "Aku dipromosikan"). Mudah dipantulkan karena kosong.
+- **Fase 2:** ia menyerang dengan balasan SMS yang dipilih pemain sendiri di prolog. Pemain harus merebut lampu sorot.
+
+**2.5 Hasil adegan kunci**
+- **Menang:**
+  - Protagonis jujur ke Raka: "Aku nggak kerja kantoran."
+  - Raka berjanji menyimpan rahasia.
+  - Pilihan abu-abu pertama terbuka, dan "kalimat sendiri" baru didapat.
+  - Raka langsung minta dituliskan esai kuliahnya.
+- **Kalah:**
+  - Protagonis berbohong lagi, dan Raka tahu itu bohong.
+  - Raka tetap menyimpan rahasia, tapi jadi dingin.
+  - Ia baru minta esai di Bab 3, dengan nada seperti transaksi.
+- **Sesuai canon** di kedua cabang: Raka tahu dan menyimpan rahasia itu.
+
+**2.6 Penutup**
+- Dua kertas kantong yang sama: bungkus paket dan bungkus kue.
+- Protagonis memutuskan bertanya ke Mbah Lestari besok.
 
 ---
 
