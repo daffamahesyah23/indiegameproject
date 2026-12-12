@@ -10,7 +10,7 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit putaran 1–2 selesai (§9) · STAGE 6 dan 8 belum dimulai.
+Tahap: STAGE 1–5 **CANON** (STAGE 3–5 dikunci user setelah audit putaran 1–2, §9) · STAGE 6 sedang berjalan · STAGE 8 belum dimulai.
 
 ---
 
@@ -65,8 +65,8 @@ Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit 
   - Pemain mengamati pola dan membangun teori.
   - Hindari moral "hidupmu yang sekarang sudah yang terbaik".
 
-### APPROVED-DRAFT (perlu audit)
-- Semua isi §3 (karakter), §4 (timeline dan kebenaran objektif), §5 (alur, ending, side quest).
+### CANON sejak audit (dulu APPROVED-DRAFT)
+- Semua isi §3 (karakter), §4 (timeline dan kebenaran objektif), §5 (alur, ending, side quest), dengan perbaikan audit §9.
 - **Twist utama** (§4.2): kakak sudah lebih dulu memilih tinggal. Rasa bersalah protagonis adalah *tafsiran* yang salah, bukan ingatan yang salah. User **memilih twist ini**, bukan versi yang lebih pahit.
 - **Pemicu pulang:** paket berisi **kaset rekaman masa kecil**, dikirim kakak tanpa catatan. Sebelumnya status ini TERBUKA dan ditunda; diisi oleh draf ini.
 
@@ -153,7 +153,7 @@ Lihat §7.
 
 ---
 
-## 3. STAGE 3: Character Bible (APPROVED-DRAFT)
+## 3. STAGE 3: Character Bible (CANON)
 
 Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, ayah, dan seterusnya) tetap dipakai supaya ringkas.
 
@@ -243,7 +243,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 
 ---
 
-## 4. STAGE 4: Timeline kebenaran objektif (APPROVED-DRAFT)
+## 4. STAGE 4: Timeline kebenaran objektif (CANON)
 
 ### 4.1 Kronologi
 | Waktu | Kejadian |
@@ -302,7 +302,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 
 ---
 
-## 5. STAGE 5: Alur (APPROVED-DRAFT, sekitar 11–13 jam)
+## 5. STAGE 5: Alur (CANON, sekitar 11–13 jam)
 
 | Bagian | Dunia nyata | Panggung | Reveal dan foreshadowing |
 |---|---|---|---|
