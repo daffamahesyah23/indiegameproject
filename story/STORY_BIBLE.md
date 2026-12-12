@@ -1,75 +1,191 @@
-# Story Bible: Penjaga Lampu (judul kerja)
+# Story Bible: The Lives We Never Lived (judul kerja, PROVISIONAL)
 
-Status: STAGE 1 (premis) CANON, disetujui user 2026-12-12. STAGE 2 (dunia dan wilayah) berikutnya.
-Cerita sebelumnya (mudik dan panggung teater) diarsipkan di `story/archive/STORY_BIBLE_mudik.md` atas permintaan user.
+Status: PHASE 1 (Story Foundation) selesai, 2026-12-12. PHASE 2 (Worldbuilding) berikutnya.
+Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/archive/STORY_BIBLE_penjaga_lampu.md`.
 
-## Cara kerja
-- Status setiap keputusan: **CANON** (disetujui user), **PROVISIONAL** (usulan, belum disetujui), **REJECTED**.
-- Tidak ada perubahan canon tanpa persetujuan user. Satu pertanyaan fokus per kali.
-- Tanpa en dash dan em dash di teks game dan dokumen.
+> "I wonder how many talented people never found out what they're capable of because they were too busy trying to survive."
 
-## Arah yang disetujui user
-- **CANON:** fantasy RPG dengan banyak boss fight.
-- **CANON:** dunia dibagi wilayah; satu boss per wilayah, plus boss akhir.
-- **CANON:** combat sederhana, real-time side-scroll: jalan, serang, tangkis. Prototipe di `combat/`.
+## Cara kerja dokumen ini
 
-## 1. Premis (CANON)
-- Tujuh tahun lalu matahari padam. Sisa cahayanya pecah jadi delapan api, kini dipegang delapan penguasa wilayah.
-- Protagonis: penjaga lampu terakhir dari sebuah desa kecil (tubuh Najwa atau Daffa, tampilan dari wardrobe).
-- Gurunya, penjaga lampu tua yang membesarkannya, menyuruhnya merebut kedelapan api dan membawanya pulang supaya
-  matahari bisa dinyalakan lagi.
+- Setiap keputusan berlabel **CANON**, **PROVISIONAL** atau **REJECTED**. Yang belum diputuskan ditandai **TERBUKA**.
+- Sumber setiap CANON dicatat di registri:
+  - *pilihan user*: user memilih di antara opsi;
+  - *pernyataan user*: user menyatakannya sendiri;
+  - *rekomendasi, disetujui umum*: rekomendasi Claude yang masuk canon karena user berkata "pakai rekomendasimu saja semua tak perlu konfirmasi lagi" (2026-12-12). Bisa dibalik kapan saja; cukup bilang.
+- Tidak menulis cerita penuh terlalu cepat. Tidak memaksa penjelasan. Kontinuitas dijaga lewat registri.
+- Referensi (Until Then, A Space for the Unbound, OMORI, Your Name) hanya inspirasi rasa. Plot, karakter, sistem, adegan ikonik, dialog dan struktur twist mereka tidak dipakai.
+- Tanpa tanda pisah panjang di teks game maupun dokumen.
 
-### Twist tengah cerita (CANON)
-- Para penguasa tidak mencuri api. Mereka menyembunyikannya dari sang guru, yang memadamkan matahari dan ingin
-  menelan cahayanya sendirian.
-- Setiap api yang direbut masuk ke lampu protagonis, dan lampu itu menyalurkannya ke guru. Protagonis tanpa sadar
-  menjadi kurirnya.
-- Petunjuk sejak awal: tidak ada boss yang pernah memukul lampu protagonis. Setiap boss yang kalah berkata
-  "Jangan bawa pulang", yang awalnya terdengar seperti ancaman.
-- Setelah twist, boss sisanya melawan untuk menghentikan, bukan membunuh. Boss yang diampuni datang membantu di
-  pertarungan terakhir.
-- Pembeda dari OMORI: protagonis bukan pelaku yang menyangkal, melainkan orang baik yang dipakai orang yang ia percaya.
+## Roadmap
 
-### Daftar boss (CANON, nama boleh diganti di STAGE 4)
-Dasarnya sama untuk semua: jalan, serang, tangkis. Tiap boss menambah satu aturan sendiri.
-
-| # | Boss | Mekanik khas |
+| Phase | Isi | Status |
 |---|---|---|
-| 1 | Penjaga Gerbang | tutorial: baca aba-aba, tangkis, serang saat ia diam |
-| 2 | Ratu Kabut | tak terlihat dalam kabut; hanya lingkar cahaya lampu yang menampakkannya |
-| 3 | Pandai Besi | tiga tangkisan memecah pertahanan; ayunannya harus dihindari |
-| 4 | Si Kembar | dua boss; yang satu menyembuhkan yang lain kalau tidak dipukul hampir bersamaan |
-| 5 | Pemukul Lonceng | menyerang mengikuti irama lonceng (boss ritme) |
-| 6 | Raja Tikus | bersembunyi di tengah kawanan; cari satu tikus yang membawa api |
-| 7 | Penjaga Pasang | arena tergenang lalu surut; pijakan berubah |
-| 8 | Anak Mercusuar | tidak mau bertarung; menang dengan bertahan sampai ia percaya |
-| Akhir | Guru | merebut lampu, arena gelap; cahaya hanya dari wilayah yang dinyalakan lagi dan boss yang diampuni |
-
-## Tahap
-1. Premis (3 kalimat): siapa, mau apa, apa yang menghalangi.
-2. Dunia dan wilayah: nama, suasana, cahaya, musuh biasa.
-3. Tokoh: protagonis, teman, penjahat utama.
-4. Daftar boss: satu per wilayah, pola serangan, cara menang.
-5. Alur per wilayah.
-6. Audit: celah logika, tempo, jumlah boss.
+| 1 | Story Foundation | selesai |
+| 2 | Worldbuilding | berikutnya |
+| 3 | Character Bible | belum |
+| 4 | Master Timeline (kebenaran objektif semua misteri) | belum |
+| 5 | Main Story (per act, per bab) | belum |
+| 6 | Narrative Details (dialog, foreshadowing, benda) | belum |
+| 7 | Continuity Audit | belum |
+| 8 | Implementation Docs | belum |
 
 ## Registri canon
-| Hal | Status | Catatan |
+
+| # | Keputusan | Status | Sumber |
+|---|---|---|---|
+| C1 | Game: RPG fantasy side-scrolling 2D, cerita misteri, emosional, psikologis. Durasi 10 sampai 12 jam (maks 14). | CANON | pernyataan user (brief) |
+| C2 | Tema: potensi yang tak pernah sempat ditemukan karena sibuk bertahan hidup. Prinsip: tidak semua orang harus hebat; tragedinya adalah tidak pernah dapat kesempatan mencari tahu. Hidup biasa tetap berharga. Tanpa menggurui. | CANON | pernyataan user (brief) |
+| C3 | Satu protagonis, laki laki atau perempuan, tampilan dari wardrobe. | CANON | pernyataan user (brief) |
+| C4 | Protagonis mulai tanpa harapan, membantu orang lain menemukan harapan, belajar bahwa dirinya juga layak dapat kesempatan. | CANON | pernyataan user (brief) |
+| C5 | Batas sensitif: kematian tidak pernah jadi hadiah atau tiket; tidak ada glorifikasi menyakiti diri; tidak ada sembuh instan; protagonis tetap menghadapi hidup nyata saat pulang. | CANON | pernyataan user (brief) |
+| C6 | Dunia fantasi: aneh, hangat, berwarna, tidak generik. Nada bergerak dari hangat, ke janggal, ke surreal dan meresahkan, ke personal. Tidak ada horor mendadak. | CANON | pernyataan user (brief) |
+| C7 | Asal usul dunia tidak pernah dijelaskan. Bukan "ternyata cuma mimpi". Isinya boleh acak dan absurd. | CANON | pernyataan user |
+| C8 | Absurd tapi konsisten: isi dunia bebas, tapi kejanggalan utama mengikuti pola yang bisa diamati. Yang dijelaskan hanya "apa", tidak pernah "kenapa". | CANON | pilihan user |
+| C9 | Empat pola The Unfinished (lihat bagian Dunia). | CANON | pilihan user ("A + senja dari B") |
+| C10 | Siklus hari memakai semua preset color grading yang ada. | CANON | pilihan user |
+| C11 | The Wanderer = "Yang tidak pulang". | CANON | rekomendasi, disetujui umum |
+| C12 | Pintu ke dunia fantasi terjadi di malam krisis sebelum ada tindakan apa pun: tertidur kelelahan, listrik padam, lagu lama terputar. | CANON | rekomendasi, disetujui umum |
+| C13 | Foto keluarga dengan satu orang terhapus diganti kursi makan yang selalu disiapkan untuk satu orang yang tidak pernah datang. | CANON | rekomendasi, disetujui umum |
+| C14 | Benda di meja saat ending adalah benda nyata yang dulu diabaikan dan kini dilihat dengan mata baru, bukan benda mustahil yang terbawa dari dunia fantasi. | CANON | rekomendasi, disetujui umum |
+| C15 | Combat = menghadapi yang hampir ada sampai tuntas. Yang kalah mengendap jadi benda, tidak mati. | CANON | rekomendasi, disetujui umum |
+| P1 | Judul kerja "The Lives We Never Lived". | PROVISIONAL | draft user |
+| P2 | Nama dunia "The Somewhere"; nama "The Dream Between" dari brief. | PROVISIONAL | draft user |
+| P3 | Struktur prolog, Act I sampai IV, klimaks, ending sesuai draft user. | PROVISIONAL | draft user |
+| P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." | PROVISIONAL | draft user |
+| P5 | Pemetaan color grading ke act (lihat Player experience). | PROVISIONAL | rekomendasi |
+| R1 | Premis "Penjaga Lampu" dan twist lamanya (terlalu dekat dengan Shadow of the Colossus). | REJECTED | diganti brief baru |
+| R2 | Foto keluarga dengan satu wajah terhapus (terlalu dekat dengan OMORI). | REJECTED | diganti C13 |
+| R3 | Wanderer sebagai versi lain atau alter ego protagonis (twist yang sudah sangat sering dipakai). | REJECTED | rekomendasi, disetujui umum |
+
+---
+
+# PHASE 1: Story Foundation
+
+## Premise
+
+Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan tertidur kelelahan di kamarnya. Ia terbangun di padang rumput di bawah pulau pulau yang melayang. Di dunia ini, hidup yang hampir terjadi milik para penghuninya muncul sebagai sesuatu yang bisa dilihat dan disentuh. Sambil menolong mereka berdamai dengan hidup yang tak pernah sempat mereka jalani, ia didekati seseorang yang juga dulu datang dari dunia nyata, dan tidak pernah pulang.
+
+## Tema dan prinsip
+
+- Pertanyaan inti: berapa banyak orang yang tidak pernah tahu bisa jadi apa, karena terlalu sibuk bertahan.
+- Game tidak berkata "kamu pasti bisa jadi hebat". Yang dikatakan: kamu layak dapat kesempatan untuk mencari tahu, dan hidup biasa yang kamu jalani juga nyata dan berharga.
+- Yang hampir ada tidak dibuang. Ia diakui, lalu dilepas.
+- Tidak menggurui: pesan datang dari pilihan, benda, dan orang, bukan dari ceramah.
+
+## Emotional core
+
+- Rasa utama: kehilangan sesuatu yang tidak pernah dimiliki.
+- Penyeimbang: hangat dan lucu. Penghuni punya hidup sendiri, lelucon sendiri, urusan sepele sendiri. "Dunia ini harus terasa hidup, bukan museum berisi orang orang sedih."
+- Kalimat kunci Act III: "Kadang orang hanya butuh ditemani."
+
+## Protagonis
+
+- **Kontradiksi:** pandai menyalakan harapan orang lain, tidak bisa membayangkan masa depannya sendiri.
+- **Kelemahan (dipakai bertahap di cerita):**
+  - merasa bertanggung jawab atas bahagia semua orang;
+  - tidak bisa menerima bahwa ia tidak bisa menolong semua;
+  - mengabaikan perasaannya sendiri;
+  - mendorong harapan pada orang yang hanya ingin didengar.
+- **Arc:** dari "aku menolong supaya tidak perlu melihat diriku" ke "aku juga layak dapat kesempatan".
+- **Kejadian spesifik yang membuatnya kehilangan harapan:** TERBUKA (PHASE 3). Syaratnya: biasa, bisa dikenali banyak orang, bukan tragedi besar yang dramatis.
+
+## Opening (penanganan sensitif)
+
+- Prolog di dunia nyata, bercerita lewat lingkungan: kamar, tumpukan barang, pesan yang tak dibalas.
+- Malam krisis digambarkan berat dan jujur, tanpa detail cara menyakiti diri.
+- Pintu ke dunia fantasi (C12): ia tertidur kelelahan, listrik padam, lagu lama terputar dari ponsel. Tidak ada tindakan yang menjadi tiket.
+- Dunia fantasi bukan pelarian yang menyelesaikan masalah. Krisisnya tetap menunggu di kamar saat ia pulang (C5).
+- Catatan produksi: tampilkan info layanan bantuan krisis di menu dan di layar awal. Rinciannya di PHASE 8.
+
+## Dunia
+
+Nama kerja: The Somewhere (PROVISIONAL). Asal usul tidak dijelaskan (C7).
+
+**Absurd tapi konsisten (C8).** Isi dunia boleh aneh tanpa alasan: rumah di punggung ikan, hujan yang turun ke atas pada hari Selasa. Yang wajib konsisten hanya The Unfinished.
+
+**Empat pola The Unfinished (C9):**
+1. Hidup yang hampir terjadi muncul secara fisik di dekat orang yang menyesalinya.
+2. Kalau dibiarkan, ia perlahan menimpa ingatan orang itu.
+3. Kalau dihadapi sampai tuntas, ia mengendap jadi benda kecil, dan orang itu utuh kembali.
+4. Setiap senja, semua penghuni menatap ke satu arah: The Last Unwritten Place.
+
+Pemain hanya pernah tahu "apa". "Kenapa" tidak pernah dijawab.
+
+## Central conflict: The Wanderer, "Yang tidak pulang" (C11)
+
+- Seseorang dari dunia nyata yang datang bertahun tahun lalu, di malam yang sama beratnya, dan tidak pernah kembali.
+- Ia menahan yang hampir ada supaya tidak mengendap, karena baginya melepas berarti kehilangan untuk kedua kali.
+- Ia ingin protagonis tinggal. Motifnya bukan jahat: ia kesepian, dan ia sungguh percaya tinggal itu lebih baik.
+- Klimaks: tinggal atau pulang.
+- Batas sensitif:
+  - tidak pernah dikatakan ia sudah mati;
+  - hidup nyatanya "berhenti", dan itu tidak digambarkan indah;
+  - pilihan tinggal tidak pernah digambarkan sebagai ending yang damai.
+- Ia bukan versi lain protagonis (R3).
+
+## Central mystery
+
+Hanya kebenaran yang sudah diputuskan yang diisi. Sisanya TERBUKA sampai PHASE 4.
+
+| Misteri | Objective truth | Player knowledge | Character knowledge | Revelation point |
+|---|---|---|---|---|
+| The Unfinished | Empat pola C9. Kenapa ada: tidak pernah dijelaskan. | Act I: hal janggal kecil. Act II: pola 1 dan 3 terlihat. Act III: pola 2 terlihat pada penghuni. | Penghuni menganggapnya cuaca biasa. Wanderer tahu keempat pola. | Pola terlihat bertahap, tidak ada adegan penjelasan. |
+| NPC yang "pernah bertemu" protagonis | TERBUKA | Act I: NPC menyapa seperti kenalan lama. | TERBUKA | TERBUKA |
+| Kursi untuk satu orang (C13) | TERBUKA | Act I: kursi selalu disiapkan, tidak ada yang datang. | Keluarga itu tidak bisa bilang untuk siapa. | TERBUKA |
+| Anak yang menggambar tempat sebelum ditemukan | TERBUKA | Act I: gambar cocok dengan tempat yang belum dikunjungi. | TERBUKA | TERBUKA |
+| Kamar replika berisi barang yang tak pernah dimiliki | Hidup yang hampir terjadi milik protagonis sendiri (pola 1 berlaku juga padanya). Isinya: TERBUKA. | Act III. | Protagonis tidak mengenali barangnya, lalu mengenali. | Act III. |
+| Identitas Wanderer | "Yang tidak pulang". Siapa ia di dunia nyata: TERBUKA. Hubungannya dengan protagonis: TERBUKA. | Act II: ia muncul dan bertanya. Act IV: ia ternyata dari dunia nyata. | Ia sendiri mulai lupa hidup nyatanya (pola 2 pada dirinya). | Act IV. |
+
+## Player experience
+
+**Tiga lapisan:**
+1. Petualangan: eksplorasi, boss, benda.
+2. Misteri: kejanggalan yang polanya bisa ditebak pemain yang teliti.
+3. Kisah manusia: penghuni dengan hidup, humor dan penyesalan sendiri.
+
+**Progresi nada dan color grading (P5):**
+
+| Bagian | Nada | Preset |
 |---|---|---|
-| Genre fantasy RPG, banyak boss | CANON | permintaan user |
-| Combat: jalan, serang, tangkis | CANON | permintaan user ("make it simple") |
-| Premis Penjaga Lampu, 8 api, 8 boss + guru | CANON | disetujui user 2026-12-12 |
-| Twist: guru pemadam matahari, lampu = saluran | CANON | disetujui user 2026-12-12 |
-| Tiap boss punya mekanik sendiri | CANON | permintaan user ("tiap boss beda beda mekaniknya") |
-| Boss yang diampuni membantu di akhir | CANON | disetujui user 2026-12-12 |
+| Prolog (dunia nyata) | berat, sunyi | Vintage untuk kilasan, Neutral untuk kamar |
+| Act I | hangat, lucu | Natural, Golden |
+| Kejanggalan pertama | janggal | Sunset |
+| Act II | aneh, melankolis | Night, Rainy |
+| Act III dan IV | surreal, meresahkan, personal | Dark fantasy, Dreamlike |
+| Ending (dunia nyata) | jujur, kecil | Neutral |
 
-## Yang dipakai ulang
-- Sprite user: Najwa dan Daffa (sudah memegang pedang), versi ancient, versi guard (`assets/characters/`). Tidak digambar ulang.
-- Wardrobe: rambut, warna, kulit, pakaian.
-- Tampilan: preset Dark fantasy di playground, cahaya malam pada karakter, film grade.
-- Engine combat `combat/` dan animator `playground/src/world/animator.js`.
+Siklus hari di dunia fantasi memakai semua preset (C10). Senja selalu jadi momen pola 4.
 
-## Terbuka
-- Judul (Penjaga Lampu hanya judul kerja), nama dunia, nama dan suasana 8 wilayah.
-- Cara mengampuni boss (pilihan setelah menang, atau cara menang tertentu).
-- Sprite boss khusus: digambar user setelah daftar boss disetujui. Sampai itu boss memakai atlas user yang sudah ada.
+## Gameplay yang terhubung cerita
+
+- **Combat (C15):** menghadapi yang hampir ada sampai tuntas. Yang kalah mengendap jadi benda kecil, tidak mati, tidak berdarah.
+- **Boss:** hidup yang hampir terjadi milik NPC penting. Mekaniknya diambil dari hidup itu (misal ksatria yang ingat pernah jadi musisi: serangan berirama, tangkis tepat ketukan). Daftar boss: PHASE 3 dan 5.
+- **Benda endapan:** collectible yang membuka ingatan NPC dan dialog baru.
+- **Pilihan "hanya menemani":** beberapa penghuni tidak butuh dilawankan apa pun, hanya butuh ditemani. Memaksa combat pada mereka adalah kelemahan protagonis yang bisa dimainkan.
+- Prototipe `combat/` tetap dipakai; boss di dalamnya placeholder.
+
+## Ending (draft user, PROVISIONAL selain C14)
+
+- Pulang ke kamar yang tidak berubah. Masalahnya masih ada.
+- Tindakan kecil: membuka jendela, menghubungi seseorang, mencoba lagi hobi lama.
+- Benda di meja: benda nyata yang dulu diabaikan, kini dilihat dengan mata baru (C14).
+- Tidak terlalu mudah, tidak terlalu sentimental.
+- Kalimat penutup P4.
+
+## Kritik yang sudah diterapkan
+
+- Foto dengan satu wajah terhapus diganti kursi untuk satu orang (R2, C13).
+- Wanderer bukan alter ego protagonis (R3).
+- Benda ending dibuat nyata, bukan benda mustahil (C14).
+- Pintu ke dunia fantasi tidak memakai tindakan menyakiti diri (C12).
+
+## TERBUKA untuk phase berikutnya
+
+- Judul final.
+- Nama dunia final.
+- Wilayah dan geografi (PHASE 2).
+- Kejadian spesifik protagonis (PHASE 3).
+- NPC utama dan hidup yang hampir terjadi milik masing masing (PHASE 3).
+- Siapa Wanderer di dunia nyata (PHASE 3 dan 4).
+- Apakah protagonis dan Wanderer terhubung di dunia nyata (PHASE 4).
+- Kebenaran objektif misteri yang masih TERBUKA (PHASE 4).
