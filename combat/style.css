@@ -1,0 +1,5 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#view, #hud { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; image-rendering: pixelated; }
+#hud { pointer-events: none; }
+.hidden { display: none !important; }
+.error { position: fixed; left: 16px; right: 16px; top: 16px; padding: 12px; background: #3a1418; color: #f4d6d6; font: 14px sans-serif; border-radius: 4px; }

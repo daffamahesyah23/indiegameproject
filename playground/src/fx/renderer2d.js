@@ -79,7 +79,7 @@ export function createRenderer2D(canvas, W, H) {
 
   function sprite(s) {
     const P = pixels(s.tex), E = s.emis ? pixels(s.emis) : null, [sx, sy, sw, sh] = s.src, [dx, dy, dw, dh] = s.dst;
-    const x0 = Math.round(dx), y0 = Math.round(dy), tones = s.tones;
+    const x0 = Math.round(dx), y0 = Math.round(dy), tones = s.tones, tint = s.tint;   // tint: the albedo multiplied, as on the GPU
     if (sw === dw && sh === dh) {   // drawn at its own size (every layer and the character): no scaling per pixel
       const xa = Math.max(0, -x0), xb = Math.min(dw, W - x0), pw = P.w, d = P.d, ed = E ? E.d : null;
       for (let yy = Math.max(0, -y0); yy < dh; yy++) {
@@ -92,6 +92,7 @@ export function createRenderer2D(canvas, W, H) {
           const o = (row + tx) * 4; if (d[o + 3] < 128) continue;
           const i = y * W + x0 + xx, i3 = i * 3;
           if (tones) { const k = Math.max(1, Math.min(3, Math.round(d[o] / 60))) - 1; alb[i3] = tones[k * 3]; alb[i3 + 1] = tones[k * 3 + 1]; alb[i3 + 2] = tones[k * 3 + 2]; }
+          else if (tint) { alb[i3] = INV[d[o]] * tint[0]; alb[i3 + 1] = INV[d[o + 1]] * tint[1]; alb[i3 + 2] = INV[d[o + 2]] * tint[2]; }
           else { alb[i3] = INV[d[o]]; alb[i3 + 1] = INV[d[o + 1]]; alb[i3 + 2] = INV[d[o + 2]]; }
           dep[i] = s.depth; flg[i] = s.flag;
           if (ed && ed[o + 3] > 0) { emi[i3] = INV[ed[o]]; emi[i3 + 1] = INV[ed[o + 1]]; emi[i3 + 2] = INV[ed[o + 2]]; }

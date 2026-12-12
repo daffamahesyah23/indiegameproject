@@ -12,7 +12,7 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 selesai (Prolog, Bab 1-8, Epilog disetujui user) · STAGE 7 audit putaran 3 diterapkan (§9) · STAGE 8 (persiapan implementasi) berikutnya, belum dimulai.
+Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 selesai (Prolog, Bab 1-8, Epilog disetujui user) · STAGE 7 audit putaran 3 diterapkan (§9) · STAGE 8 berjalan: prototipe combat `combat/` dan spesifikasi sprite `story/SPRITE_SPEC.md`.
 
 ---
 
@@ -841,7 +841,9 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Side quest 6-7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
 
-## 8. Catatan implementasi (belum dikerjakan)
+## 8. Catatan implementasi (STAGE 8 berjalan)
+- **Prototipe combat:** `combat/` (satu pertarungan melawan Si Mapan, aturan §6A.1). Lihat `combat/README.md`.
+- **Spesifikasi sprite tokoh baru** untuk digambar user: `story/SPRITE_SPEC.md`.
 - **Sprite yang ada:** Najwa dan Daffa sebagai protagonis yang bisa dipilih, dengan wardrobe di awal game.
 - **Sprite baru:** Arunika, Raka, Pak Rangga, Bu Rahayu, Mbah Lestari, Nugraha, dan warga.
 - **Pemeran pengganti** memakai wujud protagonis pilihan pemain (wajah dan skin tone sama), dibedakan lewat gaya rambut, pakaian, dan postur.
