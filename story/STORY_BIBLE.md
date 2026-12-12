@@ -363,6 +363,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | "Kalau nanti aku lupa mau jadi apa, putar ini ya" | Si Pendongeng di Bab 5, dan penyatuan di semua ending |
 | Ayah tinggal demi nenek (Bab 3) | Kakak juga tinggal demi nenek (Bab 7). Nenek tak pernah meminta keduanya |
 | Arunika melipat kertas protagonis mengikuti bekas lipatan lamanya (Bab 5) | Bab 7: ia sudah menemukan kertas itu sejak 2002 |
+| Wajah Arunika kosong di kilas balik rapat 2002 (Bab 6) | Bab 7: ingatan dibangun ulang dengan wajah aslinya |
 | Figuran kakak yang tidak pernah bicara | Bab 7: ia bicara setelah protagonis mendengar sisi kakak (aturan 1) |
 | Nenek: "kakakmu memilih menemaniku" | Bab 7: kakak memang memilih, dan nenek tidak pernah meminta |
 | Sisi B kaset: mimpi melaut | Arunika menerima pekerjaan di Teluk Nagara, kota pelabuhan |
@@ -630,6 +631,45 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Pak Rangga mengumumkan rapat keluarga hari Minggu: siapa yang mengurus rumah. (pengantar Bab 6)
 
 **Catatan canon:** tambahan kecil yang disetujui: bekas kotak di rak gudang, lipatan kertas, dan orang tua sedang kondangan (agar rahasia tetap milik tiga bersaudara). Aturan 1 aman: Si Pendongeng dari Sisi A, Yang Bicara dari kertas milik protagonis sendiri.
+
+### 6A.7 Bab 6: "Rapat Keluarga" (disetujui user, ±60-70 menit)
+**Tujuan bab:** meja yang sama dengan 2002, pertanyaan yang hampir sama. Pemain bisa menjawab, atau mengulang diam lama dalam bentuk baru: mengucapkan naskah.
+
+**6.1 Sabtu: esai Raka (side quest 5)**
+- Batas pendaftaran kuliah Raka tinggal dua hari.
+- **Tulis:** esai rapi dan meyakinkan; Raka lolos dengan kalimat orang lain.
+- **Bersuara:** minigame wawancara seperti Bab 2. Raka menulis sendiri: ia mau kuliah, tapi bukan karena ingin pergi.
+- **Efek di rapat:** kalau Raka dibantu bersuara, ia mengirim SMS dari bawah meja: "Kamu boleh bilang nggak." Ini membuka satu "kalimat sendiri" tambahan di adegan kunci.
+
+**6.2 Minggu: kursi yang sama (kilas balik 2002)**
+- Duduk di kursi lamanya membuat protagonis melamun. Kilas balik *vintage*, tanpa combat.
+- Rapat 2002: orang tua mengumumkan kakak tinggal dan protagonis kuliah ke kota. Pemain mengendalikan protagonis umur 18, tangan menggenggam kertas di saku. Semua pilihan abu-abu; satu-satunya tindakan adalah diam.
+- **Aturan 1 terlihat:** wajah Arunika tidak tergambar, kosong seperti figuran, karena dulu protagonis tidak pernah berani menatapnya. Terbayar di Bab 7.
+- Narasi batin: "Kalau waktu itu aku bilang sesuatu, kakak yang berangkat." Tafsiran yang salah, dibongkar di Bab 7.
+
+**6.3 Panggung: meja rapat (adegan kunci, aturan 7)**
+- Meja makan Bab 1 kembali, dengan naskah figuran yang sebagian sudah berubah:
+  - Ayah: "Bapak juga pernah ragu." (Bab 3)
+  - Nenek: "Aku nggak pernah minta siapa-siapa tinggal." (Bab 3)
+  - Ibu: masih naskah lama, "Kamu kan bisa kerja dari sini." (protagonis belum tahu apa-apa tentang ibu)
+  - Kakak: tetap diam.
+- **Yang Bicara** duduk di kursi protagonis dan menyerang bersama figuran: "Ucapkan saja. Aku tinggal. Itu yang berani."
+- **Menang:** bertahan di sorotan, membalas kalimat palsu, lalu memakai "kalimat sendiri" untuk menjawab, bukan menyerang. Yang Bicara tidak kalah; ia mundur dan tersenyum: "Masih ada makan malam terakhir."
+
+**6.4 Rapat nyata: hasil adegan kunci**
+- Pak Rangga: "Kerjaanmu bisa dari sini, kan? Rumah ini butuh orang."
+- **Menang:**
+  - "Aku belum bisa jawab. Aku nggak mau jawab cuma karena kalian berharap. Kasih aku waktu sampai Arunika berangkat."
+  - Rahasia pekerjaan belum dibuka (M3 di Bab 8).
+  - Ibu diam, lalu melirik bukunya. Epilog ibu lebih hangat.
+- **Kalah** (naskah):
+  - "Iya, aku tinggal." Keluarga lega, ibu memeluknya, protagonis merasa kosong. Di kaca jendela bayangannya tersenyum lebih dulu.
+  - Yang Bicara jauh lebih kuat di Bab 8. Cabang besar tetap ditentukan di Bab 8, tapi protagonis harus menarik kembali kata "iya".
+
+**6.5 Malam**
+- Arunika mengetuk pintu tanpa masuk: "Besok sore ikut aku ke ujung rel, ya." (pengantar Bab 7)
+
+**Catatan canon:** kemenangan Bab 6 sengaja bukan "tidak", melainkan menolak menjawab dari naskah, supaya cabang besar tetap di Bab 8.
 
 ---
 
