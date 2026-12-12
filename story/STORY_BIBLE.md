@@ -1,4 +1,4 @@
-# Sisi B (Side B): Story Bible
+# Story Bible (judul belum ada)
 
 Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + user).
 **Belum ada kode untuk cerita ini.** Setiap keputusan punya status. Canon hanya berubah dengan persetujuan eksplisit user.
@@ -18,7 +18,7 @@ Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit 
 
 ### CANON
 - **Format.** Story-driven RPG, 2D side-scrolling, kota kecil fiktif, dunia nyata dan dunia surreal, tone balanced (hangat, nostalgik, emosional, kadang mengusik), tema **identitas**, combat simbolik, ending **bittersweet**, durasi 10–14 jam.
-- **Judul.** ***Sisi B*** (*Side B*). Sisi kaset berlabel "RAHASIA" yang menyimpan kebenaran: sisi kakak yang tak pernah didengar, dan sisi lain diri sendiri. ("ZABUZA" bukan judul game.)
+- **Judul.** Belum ada (TERBUKA, §7). "ZABUZA" bukan judul game.
 - **Inti.** *The Self We Could Have Been*: "Apakah kita masih diri kita kalau dulu memilih berbeda?"
 - **Alternate Self.** Selalu punya tiga lapisan:
   - **Unchosen** (asal): sebuah persimpangan nyata;
@@ -370,6 +370,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 ---
 
 ## 7. TERBUKA (untuk STAGE 6–7)
+- **Judul game.** Kandidat: *Sisi B* (Side B), dan saran lain sedang dibahas.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
 - **Audit putaran 2:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
