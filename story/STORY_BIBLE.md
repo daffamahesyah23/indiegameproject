@@ -370,7 +370,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 ---
 
 ## 7. TERBUKA (untuk STAGE 6–7)
-- **Judul game.** Kandidat: *Sisi B* (Side B), dan saran lain sedang dibahas.
+- **Judul game.** Ditentukan user **setelah game selesai**. Kandidat yang sudah dibahas: *Sisi B / Side B*, *Senandika*, *Gladi Resik*, *Understudy*, *Sebelum Fajar*, *Kalisunyi*, *Unsaid*.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
 - **Audit putaran 2:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
