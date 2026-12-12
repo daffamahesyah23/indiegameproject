@@ -362,6 +362,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Label "RAHASIA" di sisi B | Bab 5: adik memutarnya. Protagonis yang patuh tak pernah berani |
 | "Kalau nanti aku lupa mau jadi apa, putar ini ya" | Si Pendongeng di Bab 5, dan penyatuan di semua ending |
 | Ayah tinggal demi nenek (Bab 3) | Kakak juga tinggal demi nenek (Bab 7). Nenek tak pernah meminta keduanya |
+| Arunika melipat kertas protagonis mengikuti bekas lipatan lamanya (Bab 5) | Bab 7: ia sudah menemukan kertas itu sejak 2002 |
 | Figuran kakak yang tidak pernah bicara | Bab 7: ia bicara setelah protagonis mendengar sisi kakak (aturan 1) |
 | Nenek: "kakakmu memilih menemaniku" | Bab 7: kakak memang memilih, dan nenek tidak pernah meminta |
 | Sisi B kaset: mimpi melaut | Arunika menerima pekerjaan di Teluk Nagara, kota pelabuhan |
@@ -585,6 +586,50 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 **Catatan canon:**
 - **Alasan naik kereta lebih awal** (menghindari kalimatnya sendiri) adalah tambahan yang disetujui. Ini diam yang sama dengan kertas "Biar kakak saja yang berangkat, aku tinggal", dan tidak mengubah M2.
+
+### 6A.6 Bab 5: "Pita Kaset" (disetujui user, bab tengah, ±80-90 menit)
+**Tujuan bab:** rahasia bocor lewat tangan yang tidak patuh, pemain mendengar suara kakak untuk pertama kali, dan Yang Bicara mulai menawarkan "keberanian" yang sebenarnya jebakan.
+
+**5.1 Siang: gudang warung**
+- Nenek minta tolong mengambil sisa barang. Arunika meminjamkan kunci gudang sambil lalu.
+- Di rak berdebu ada bekas kotak kecil yang sudah tidak ada, seukuran kotak kaset. Di sebelahnya bertumpuk kertas kantong yang sama dengan bungkus paket.
+- Pemain bisa menyimpulkan sendiri: yang memegang kunci hanya satu orang. Protagonis belum mau mengucapkannya.
+- **Opsional:** side quest 3, surat nenek untuk kawan lamanya, ditulis di gudang yang sama.
+
+**5.2 Malam: Raka memutar sisi B**
+- Orang tua sedang kondangan, di rumah hanya tiga bersaudara. Arunika sedang mandi.
+- Raka menemukan kaset di tas protagonis dan memutarnya di radio tape lama, walau berlabel "RAHASIA! JANGAN DIPUTAR".
+- **Cabang Bab 2:** menang, Raka penasaran: "Kita kan saudara." Kalah, ia setengah menyindir: "Kamu kan suka rahasia."
+- **Isi sisi B:** suara Arunika umur 13. Ia ingin melaut, naik kapal sampai ujung peta, melihat kota yang lampunya di atas air. Penutup: "Jangan bilang siapa-siapa ya. Nanti aku malu."
+- Raka langsung mengenalinya: "Ini Kak Arunika." Sejak ini Raka ikut tahu (M1).
+
+**5.3 Kertas yang jatuh**
+- Protagonis buru-buru merebut tape, tasnya tumpah, dan kertasnya jatuh: "Biar kakak saja yang berangkat, aku tinggal."
+- Arunika keluar dari kamar mandi, memungut, membaca, lalu mengembalikannya tanpa kata.
+- Protagonis dan pemain mengira kakak baru tahu malam itu.
+- **Petunjuk jujur:** tangan Arunika tidak gemetar, dan ia melipat kertas itu persis mengikuti bekas lipatan lamanya. Terbayar di Bab 7.
+- Ketiganya sepakat tanpa diucapkan: orang tua tidak perlu tahu.
+
+**5.4 Panggung: studio radio (Si Pendongeng)**
+- "Radio Kamar" versi 1995 dari kardus, antena jemuran, dan lampu belajar.
+- Si Pendongeng: protagonis umur 11, ceria, menyiarkan cerita ke pendengar yang tidak ada.
+- **Teka-teki bercerita, bukan pertarungan:**
+  - Potongan cerita Sisi A tercecer, dan pemain menyusunnya mengikuti putaran pita dengan tempo yang pas.
+  - Kalimat "naskah" yang rapi membuat Si Pendongeng bosan dan pitanya kusut.
+  - "Kalimat sendiri" dari side quest membuat ceritanya hidup.
+- **Sadar:** di akhir ia bertanya, "Kenapa kamu berhenti?" Jawaban jujur masih abu-abu. Ia belum menyatu; penyatuan terjadi di semua ending.
+
+**5.5 Yang Bicara melangkah maju**
+- Siluet dari Bab 4 keluar dari bayangan: protagonis umur 18, tahun 2002, memegang kertas yang sama.
+- Ia mengucapkan kalimat di kertas itu dengan lantang, lalu menawarkan: "Kali ini kita ucapkan. Kakak pergi, kamu tinggal. Itu yang berani, kan?"
+- Tawaran ini harus terasa *benar* di titik ini. Jebakannya baru terlihat di Bab 7-8.
+
+**5.6 Pagi berikutnya**
+- Arunika bersikap biasa dan membuatkan teh untuk semua.
+- Bu Rahayu bertanya soal suara radio semalam. Raka menjawab duluan: "Aku dengerin lagu."
+- Pak Rangga mengumumkan rapat keluarga hari Minggu: siapa yang mengurus rumah. (pengantar Bab 6)
+
+**Catatan canon:** tambahan kecil yang disetujui: bekas kotak di rak gudang, lipatan kertas, dan orang tua sedang kondangan (agar rahasia tetap milik tiga bersaudara). Aturan 1 aman: Si Pendongeng dari Sisi A, Yang Bicara dari kertas milik protagonis sendiri.
 
 ---
 
