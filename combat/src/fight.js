@@ -9,6 +9,7 @@
 // conviction slowly drains and the stand-in performs unopposed, getting his back.
 
 import { rng } from '../../playground/src/core/pixel.js';
+import { lengthOf, markOf } from '../../playground/src/world/animator.js';
 import { linesOf } from './lines.js';
 
 export const STEP = 1 / 60;
@@ -17,7 +18,7 @@ export const ARENA = { left: 44, right: 340, foot: 190, chest: 162 };
 export const TUNE = {
   walk: 52,                 // px/s
   attackRange: 38,          // px in front of the player
-  attackHit: [0.09, 0.26],  // seconds into the light attack when it lands
+  attackHit: markOf('light', 'hit'),  // seconds into the light attack when it lands: its thrust frames (animator.js)
   attackDmg: 5,
   spotMul: 1.5,             // rebuttals in the spotlight
   perfect: 0.18,            // a guard started this soon before a line lands throws it back
@@ -44,8 +45,8 @@ export function spotX(t) {
   return Math.round(P.center + P.swing * Math.sin((t * 2 * Math.PI) / P.period));
 }
 
-/** the length of a one-shot animation, s */
-export const animLen = (anims, name) => anims[name].frames / anims[name].fps;
+/** the length of a one-shot animation, s: the same whole ticks the figures are drawn on (animator.js) */
+export const animLen = (anims, name) => lengthOf({ anims }, name);
 
 /**
  * @param {{ anims: object, cast: object, seed?: number, truth?: boolean }} o
@@ -207,13 +208,12 @@ export function autopilot(S) {
   const inp = { left: false, right: false, guard: false, guardPressed: false, attackPressed: false, specialPressed: false };
   if (S.result) return inp;
   const incoming = S.bubbles.find((b) => b.kind === 'line' && !b.pop && Math.sign(P.x - b.x) === Math.sign(b.vx));
-  if (incoming) {
-    const eta = Math.abs(incoming.x - P.x) / Math.abs(incoming.vx);
-    if (eta < 0.12) { inp.guard = true; inp.guardPressed = P.anim !== 'guard'; return inp; }
-  }
+  const eta = incoming ? Math.abs(incoming.x - P.x) / Math.abs(incoming.vx) : 99;
+  if (eta < 0.12) { inp.guard = true; inp.guardPressed = P.anim !== 'guard'; return inp; }
   if (P.meter >= 100) { inp.specialPressed = true; return inp; }
   const dx = (F.x - P.x) * P.facing;
-  if (dx > 0 && dx < TUNE.attackRange - 4 && P.lock === 0) { inp.attackPressed = true; return inp; }
+  // a rebuttal locks the body for its whole swing: start one only if no line lands before it ends
+  if (dx > 0 && dx < TUNE.attackRange - 4 && P.lock === 0 && eta > animLen(S.anims, 'light') + 0.1) { inp.attackPressed = true; return inp; }
   const goal = Math.abs(F.x - spot) < 60 ? F.x - Math.sign(F.x - P.x || 1) * 30 : spot;
   if (Math.abs(goal - P.x) > 3) { if (goal > P.x) inp.right = true; else inp.left = true; }
   return inp;

@@ -1110,31 +1110,39 @@ for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21,
 hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
 hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
 hits.add('play', 4, 4, 52, 13);
-/** the chosen look for the playground: its idle, walk and run rows composed into an atlas laid out like the game's
- * own (same cells, same rows), kept with the look in localStorage; the playground reads it as its character */
+/** the chosen look for the playground and the combat stage: every row of the game's atlas, composed with the look and
+ * laid out like the user's own (same cells, same rows), kept in localStorage. The idle, sit and talk rows keep the
+ * user's layout (pose A in cols 0-3, pose B in 4-6, pose A with the eyes shut in col 7) and add col 8, pose A
+ * half-shut, so the game's animator (playground/src/world/animator.js) can blink half, shut, half. */
 function bakeAtlas(L) {
-  const names = ['idle', 'walk', 'run'], rows = Math.max(...names.map((n) => ANIMS.anims[n].row)) + 1;
+  const names = Object.keys(ANIMS.anims), rows = Math.max(...names.map((n) => ANIMS.anims[n].row)) + 1;
   const cv = document.createElement('canvas'); cv.width = ANIMS.columns * CELL_W; cv.height = rows * CELL_H;
   const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d')), img = g.createImageData(cv.width, cv.height), d = img.data;
+  const put = (F, row, c) => {
+    const r = F.runs;
+    for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let m = 0; m < r[i + 2]; m++) {
+      const o = ((row * CELL_H + r[i + 1]) * cv.width + c * CELL_W + r[i] + m) * 4, col = F.cols[k];
+      d[o] = col >> 16 & 255; d[o + 1] = col >> 8 & 255; d[o + 2] = col & 255; d[o + 3] = 255;
+    }
+  };
   for (const n of names) {
     const A = ANIMS.anims[n];
     for (let c = 0; c < A.frames; c++) {
-      // the idle: the redrawn breath (settled in the second half) and a blink at its end, as the preview breathes
-      const f = n === 'idle' ? { row: A.row, col: 0, anim: n, idle: c < A.frames / 2 ? 0 : 1, sw: c < A.frames / 2 ? 0 : -0.5, blink: c === A.frames - 1 ? 2 : 0 }
+      // the idle: the redrawn breath (pose A level, pose B settled 1 px, its cloth lifted) and the shut eye on pose A
+      const f = n === 'idle' ? { row: A.row, col: 0, anim: n, idle: c >= 4 && c < 7 ? 1 : 0, sw: c >= 4 && c < 7 ? -0.5 : 0, blink: c === 7 ? 2 : 0 }
         : { row: A.row, col: c, anim: n, sink: n === 'walk' && c % 4 === 2 ? 1 : 0 };
-      const F = frameOf(L, f), r = F.runs;
-      for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let m = 0; m < r[i + 2]; m++) {
-        const o = ((A.row * CELL_H + r[i + 1]) * cv.width + c * CELL_W + r[i] + m) * 4, col = F.cols[k];
-        d[o] = col >> 16 & 255; d[o + 1] = col >> 8 & 255; d[o + 2] = col & 255; d[o + 3] = 255;
-      }
+      put(frameOf(L, f), A.row, c);
     }
+    // pose A half-shut: the in-between of the blink
+    if (n === 'idle') put(frameOf(L, { row: A.row, col: 0, anim: n, idle: 0, sw: 0, blink: 1 }), A.row, 8);
+    else if (n === 'talk' || n === 'sit') put(frameOf(L, { row: A.row, col: 0, anim: n, blink: 1 }), A.row, 8);
   }
   g.putImageData(img, 0, 0);
   return cv.toDataURL('image/png');
 }
 // the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
 // shows every fix (bump it when compose() changes what a frame looks like)
-const ATLAS_V = 6;
+const ATLAS_V = 7;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {

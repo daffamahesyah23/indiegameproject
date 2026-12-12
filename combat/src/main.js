@@ -4,7 +4,7 @@
 
 import { createContext, texFromCanvas, texture } from '../../playground/src/core/gl.js';
 import { cssToRgb } from '../../playground/src/core/pixel.js';
-import { Character, CHARACTERS, loadImage } from '../../playground/src/world/character.js';
+import { Character, CHARACTERS, loadImage, wardrobeLook } from '../../playground/src/world/character.js';
 import { createRenderer } from '../../playground/src/fx/renderer.js';
 import { createRenderer2D } from '../../playground/src/fx/renderer2d.js';
 import { lookOf, valuesOf } from '../../playground/src/fx/settings.js';
@@ -12,6 +12,7 @@ import { buildStage, VIEW_W, VIEW_H, FOOT_Y, FLOOR_Y, FLAG } from './stage.js';
 import { createFight, step, autopilot, spotX, STEP } from './fight.js';
 import { SI_MAPAN } from './lines.js';
 import { createHud } from './hud.js';
+import { buildSmear } from './smear.js';
 
 const SPRITES = new URL('../../wardrobe/sprites/', import.meta.url);   // the user's own atlases, read as they are
 const QS = new URLSearchParams(location.search);
@@ -27,13 +28,25 @@ async function main() {
   const stage = buildStage(11);
   const layers = stage.layers.map((L) => ({ ...L, tex: tex2(L.albedo), emisTex: L.emissive ? tex2(L.emissive) : null, h: L.albedo.height }));
   const propsTex = layers.find((L) => L.name === 'props').tex;
-  const key = CHARACTERS[QS.get('char')] ? QS.get('char') : CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
-  const C = CHARACTERS[key], img = await loadImage(C.data ?? new URL(C.file, SPRITES).href);
+  // the look from the wardrobe when its bake holds every row the fight plays (a bake older than version 7 holds idle,
+  // walk and run only: then the user's own atlas of the same body)
+  const USED = ['idle', 'walk', 'talk', 'guard', 'light', 'hurt', 'defeat'];
+  const hero = new Character(meta), mapan = new Character(meta);
+  let key = CHARACTERS[QS.get('char')] ? QS.get('char') : CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
+  let img = await loadImage(CHARACTERS[key].data ?? new URL(CHARACTERS[key].file, SPRITES).href);
+  hero.add(key, img, null); hero.key = key;
+  if (!hero.hasAnims(USED)) {
+    console.warn(`the atlas "${key}" lacks some of ${USED.join(', ')}: open the wardrobe once to bake the look again; using the sprite's own atlas`);
+    key = key === 'wardrobe' && wardrobeLook()?.sex === 'male' ? 'daffa' : 'najwa';
+    img = await loadImage(new URL(CHARACTERS[key].file, SPRITES).href);
+  }
   const tex = gl ? texture(gl, img.width, img.height, { data: img }) : img;
   // Si Mapan is the protagonist's own figure (a stand-in, story bible §8): the same atlas, drawn as it is, mirrored,
   // under a colder light. A costume of his own (a pressed shirt) comes later from the wardrobe.
-  const hero = new Character(meta), mapan = new Character(meta);
   hero.add(key, img, tex); hero.key = key; mapan.add(key, img, tex); mapan.key = key;
+  mapan.phase = 131;   // he breathes and blinks on his own time
+  // the rebuttal's smear, read from the same atlas (null if the blade cannot be found: then none)
+  const smear = buildSmear(img, meta), smearTex = smear ? tex2(smear.canvas) : null;
   const renderer = gl ? createRenderer(gl, floatRT, VIEW_W, VIEW_H) : createRenderer2D(canvas, VIEW_W, VIEW_H);
   const hud = createHud(VIEW_W, VIEW_H), og = over.getContext('2d');
 
@@ -47,7 +60,8 @@ async function main() {
   // ---- the fight ---------------------------------------------------------------------------------------------------
   const truth = QS.get('truth') === '1', seed = +(QS.get('seed') ?? 1), demo = QS.get('demo') === '1' || QS.has('t');
   let S = createFight({ anims: meta.anims, cast: SI_MAPAN, seed, truth });
-  let shake = 0, paused = false;
+  let shake = 0, paused = false, lastReflect = -9;
+  const FLASH = [1.75, 1.7, 1.65], GOLD = [1.45, 1.3, 0.85];   // the albedo multiplied for a few ticks: a hit, a reflect
 
   // ---- input: held keys, and presses kept until the next tick reads them --------------------------------------------
   const held = new Set(), pressed = new Set();
@@ -78,11 +92,21 @@ async function main() {
     const sprites = [];
     const lay = (L) => sprites.push({ tex: L.tex, emis: L.emisTex, src: [0, 0, VIEW_W, L.h], dst: [sx, L.y, VIEW_W, L.h], depth: L.depth, flag: L.flag });
     for (const L of layers) if (!L.front) lay(L);
+    // a figure: the cell its animation shows now (animator.js), and what lives on top of the user's px without
+    // touching them: a recoil in whole px and a 3-tick flash when hit (the albedo multiplied), a gold flash on a
+    // reflect, the smear of a rebuttal behind the body
     const fig = (c, a, tint) => {
       c.x = a.x; c.facing = a.facing; c.anim = a.anim; c.t = t - a.at;
-      const fr = c.frame(), r = c.rect(0, FOOT_Y), s = c.sprite;
-      sprites.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x + sx, r.y, r.w, r.h], flip: a.facing < 0, depth: 0.19, flag: FLAG.character, tint });
-      return { tex: s.tex, src: [fr.sx, fr.sy, fr.sw, s.footRow + 1], foot: [Math.round(a.x) + sx, FOOT_Y], size: [fr.sw, s.footRow + 1], flip: a.facing < 0, contact: 14 };
+      const fr = c.frame(), r = c.rect(0, FOOT_Y), s = c.sprite, k = Math.floor((t - a.at) * 60 + 1e-6);
+      let dx = 0;
+      if (a.anim === 'hurt') { dx = -a.facing * [2, 3, 2, 1][fr.step]; if (k < 3) tint = FLASH; }
+      if (a === P && t - lastReflect < 5 / 60) tint = GOLD;
+      if (a.anim === 'light' && smear && smear.cells[fr.sx / fr.sw] !== undefined) {
+        const cx = smear.cells[fr.sx / fr.sw] * fr.sw;
+        sprites.push({ tex: smearTex, emis: smearTex, src: [cx, 0, fr.sw, fr.sh], dst: [r.x + sx, r.y, r.w, r.h], flip: a.facing < 0, depth: 0.19, flag: FLAG.world });
+      }
+      sprites.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x + dx + sx, r.y, r.w, r.h], flip: a.facing < 0, depth: 0.19, flag: FLAG.character, tint });
+      return { tex: s.tex, src: [fr.sx, fr.sy, fr.sw, s.footRow + 1], foot: [Math.round(a.x) + dx + sx, FOOT_Y], size: [fr.sw, s.footRow + 1], flip: a.facing < 0, contact: 14 };
     };
     const casters = [];
     if (!F.gone) casters.push(fig(mapan, F, [0.86, 0.92, 1.04]));
@@ -123,7 +147,10 @@ async function main() {
   function tick() {
     if (paused) return;
     step(S, readInput(), STEP);
-    for (const e of S.events) if (e === 'hit' || e === 'ownHit' || e === 'reflectHit') shake = e === 'hit' ? 2 : 1.5;
+    for (const e of S.events) {
+      if (e === 'hit' || e === 'ownHit' || e === 'reflectHit') shake = e === 'hit' ? 2 : 1.5;
+      if (e === 'reflect') lastReflect = S.t;
+    }
     shake = Math.max(0, shake - STEP * 8);
   }
   if (fixedT) { const end = +QS.get('t'); while (S.t < end) tick(); }

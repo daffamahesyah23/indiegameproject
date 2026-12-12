@@ -283,3 +283,16 @@ The user wants this look (night light on the figure + film grade) for the whole 
   the sprite's skin: it follows the skin tone. The eye's glint (f7dbb0) stays as drawn on every skin, by design.
 - "di outfit female yg manapun bagian atasnya jg ada titik yg seperti warna kulit": the sprite's collar shows one px of
   neck between the strap's runs; with the strap taken out it stood alone in the shirt. It is filled with the shirt.
+
+## The game's animator (round 5)
+- Played straight at the fps in anims.json, the playground's and the combat stage's figures stuttered (9 fps is 6.67
+  ticks: holds of 7, 7, 6) and the eyes stayed shut 0.55 s: the idle's col 7 (the user's pose A with the eyes shut)
+  was held a whole frame at 1.8 fps. The baked atlas also held idle, walk and run only, so on the combat stage the
+  figure vanished in every other row.
+- `playground/src/world/animator.js` now picks the cell on whole 60 Hz ticks for both: the idle breathes in 1.2 s
+  (pose A 36, pose B 36, as the preview), a blink every third breath (half 3, shut 6, half 3; every second one
+  doubled), talk 8 ticks a mouth frame with a blink every second pass, walk 5 ticks a frame, the light attack 25
+  ticks with its thrust held (the combat hit window is read from it), hurt 19, defeat quickening.
+- The bake (ATLAS_V 7) holds every row of the atlas in the user's layout, and col 8 of idle, talk and sit: pose A
+  half-shut. A raw atlas has no col 8: there the eye goes straight to shut for the 6 ticks.
+
