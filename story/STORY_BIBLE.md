@@ -671,6 +671,43 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 **Catatan canon:** kemenangan Bab 6 sengaja bukan "tidak", melainkan menolak menjawab dari naskah, supaya cabang besar tetap di Bab 8.
 
+### 6A.8 Bab 7: "Sisi Kakak" (disetujui user, ±60-70 menit, twist utama M2)
+**Tujuan bab:** ingatan yang benar ternyata ditafsirkan salah. Kakak yang "tidak pandai bicara" akhirnya bicara, dan protagonis harus belajar mendengarkan.
+
+**7.1 Pagi: warung yang sudah kosong**
+- Mbah Lestari menyerahkan papan nama warung untuk disimpan protagonis.
+- "Diam bersama" dengan nenek. Arc nenek selesai di sini: "Bapakmu dulu tinggal untukku. Kakakmu juga. Aku nggak pernah minta satu pun." Jeda. "Jangan kamu juga."
+- Kalimat ini mulai menggoyang tawaran Yang Bicara, walau pemain belum tahu kenapa.
+
+**7.2 Sore: ujung jalur ketiga bersama Arunika**
+- Berjalan di atas rel berdampingan, permainan masa kecil: minigame keseimbangan santai, tempo jalan harus sama.
+- **Diam bersama** (Bab 3 dan 4) jadi kunci: didesak, Arunika tertawa dan mengalihkan; ditunggu, ia bicara sedikit demi sedikit.
+- **Pengakuannya, terbata, dengan kata-katanya sendiri:**
+  - Ia bilang ke orang tua "aku yang tinggal" **sebelum** rapat 2002, karena takut pada dunia luar dan sayang pada nenek.
+  - Ia menemukan kertas protagonis di tasnya waktu itu dan memilih diam (lipatan di Bab 5).
+  - Ia merasa bersalah karena membiarkan adiknya "dikirim".
+  - Dialah pengirim kaset: ditemukan saat mengosongkan gudang, dibungkus kertas warung, tanpa catatan karena tidak tahu harus menulis apa (M1 dikonfirmasi).
+  - "Aku cuma mau kamu dengar suaramu sendiri. Bukan supaya kamu pulang dan ambil kursiku."
+  - Satu kalimat soal pekerjaan (M3): "Kerjaanmu di kota nggak usah cerita sekarang. Aku juga lama nggak cerita."
+- Pilihan jawaban protagonis bergantung pada jumlah adegan kunci yang dimenangkan. Banyak kalah: hanya "Maaf". Ini warna, bukan cabang.
+
+**7.3 Panggung runtuh dan dibangun ulang**
+- Matahari turun, protagonis melamun di ujung rel. Seluruh panggung kota roboh.
+- **Sekuens tanpa combat:** pemain menyusun ulang rapat 2002 dari sisi yang baru diketahui. Wajah Arunika kini tergambar.
+- **Figuran kakak akhirnya bicara:** "Aku yang minta tinggal. Aku takut."
+- Studio radio 1995 dibangun ulang dengan dua mikrofon, bukan satu.
+
+**7.4 Yang Bicara berganti kostum**
+- Alasan lamanya runtuh: kakak tidak butuh digantikan.
+- Ia pindah pijakan: "Kakak nggak butuh kamu. Tapi rumah butuh. Ibu butuh." Pola lama, kostum baru, dan kini pemain mulai bisa melihatnya. (pengantar Bab 8)
+
+**7.5 Malam: tiga bersaudara**
+- Di atap rumah, mereka memutar Sisi A lalu Sisi B pelan-pelan supaya orang tua tidak bangun.
+- Raka: "Ini rahasia kita bertiga, ya." (M1, akhir)
+- Arunika mengembalikan kaset: "Punyamu. Sisi B-nya juga."
+
+**Catatan canon:** "Jangan kamu juga" dari nenek dan kostum baru Yang Bicara adalah tambahan yang disetujui; keduanya tidak menambah twist.
+
 ---
 
 ## 7. TERBUKA (untuk STAGE 6-7)
