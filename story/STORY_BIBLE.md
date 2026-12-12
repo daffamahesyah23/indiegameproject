@@ -10,7 +10,7 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit putaran 1 selesai (§9) · STAGE 6 dan 8 belum dimulai.
+Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit putaran 1–2 selesai (§9) · STAGE 6 dan 8 belum dimulai.
 
 ---
 
@@ -271,7 +271,8 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
   - Paket punya cap pos kota asal, label diisi petugas pos (tulisan rapi dan asing), dan tidak ada catatan.
   - **Pengalih yang jujur:** bungkusnya kertas kantong warung nenek, jadi protagonis dan pemain mencurigai nenek dulu (Bab 1–2). Di Bab 3 nenek menyangkal, dan memang bukan dia.
   - Petugas pos ingat "anak muda yang mau pergi jauh". Petunjuk ini opsional, bisa didapat di Bab 3.
-- **Tokoh:** hanya kakak yang tahu.
+- **Tokoh:** hanya kakak yang tahu. Raka ikut tahu sejak Bab 5 (ia memutar sisi B), dan protagonis dikonfirmasi di Bab 7.
+- **Akhirnya:** rahasia ini **tetap milik tiga bersaudara**. Orang tua dan Mbah Lestari tak pernah tahu.
 - **Terungkap:** Bab 5, saat adik memutar sisi B, dan dikonfirmasi di Bab 7.
 
 **M2. Siapa yang menentukan siapa tinggal pada 2002? (twist utama)**
@@ -374,7 +375,6 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - **Judul game.** Ditentukan user **setelah game selesai**. Kandidat yang sudah dibahas: *Sisi B / Side B*, *Senandika*, *Gladi Resik*, *Understudy*, *Sebelum Fajar*, *Kalisunyi*, *Unsaid*.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
-- **Audit putaran 2:** reaksi keluarga saat tahu kakak yang mengirim kaset.
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan bentuk mekanik "keyakinan" dalam combat.
 - Side quest 6–7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
@@ -405,3 +405,4 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 ### Putaran 2
 1. **Apakah Arunika tahu protagonis gagal?** Ya, ia curiga lewat SMS yang disalin ibu, tapi tak pernah bertanya. Di Bab 7 cukup satu kalimat, bukan twist baru. Ini memperkuat cermin dua bersaudara yang sama-sama diam.
+2. **Apakah keluarga tahu siapa pengirim kaset?** Tidak. Hanya Arunika, protagonis, dan Raka yang tahu. Kaset itu jadi rahasia bersama yang milik mereka sendiri, bukan milik harapan keluarga. Bab 8 tidak ditambah konfrontasi.
