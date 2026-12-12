@@ -15,7 +15,7 @@ Default Bahasa Indonesia (semua dialog di `MAIN_STORY.md` ditulis dalam bahasa I
 
 | Bab | Lokasi | Lingkungan yang perlu dibangun | Preset (`playground/src/fx/settings.js`) | Interaksi |
 |---|---|---|---|---|
-| 0 | minimarket, jalan, rumah petak, kamar | interior kecil, jalan malam | `neutral`, `vintage` untuk kilasan | periksa benda, UI chat |
+| 0 | minimarket, jalan, rumah petak, kamar | interior kecil, jalan malam | `neutral`, `vintage` untuk kilasan; cutscene "Malam Itu" `neutral` lalu gelap total | periksa benda, UI chat, cutscene tanpa kontrol |
 | 1 | Padang Gantung | padang, pulau melayang bertali, tiang jemuran | `natural`, `sunset` | menambat pulau, senja |
 | 2 | Kampung Jam Tujuh | warung, jemuran, jam jam | `golden`, `sunset` | Duduk, combat |
 | 3 | Alun-alun | lampion, panggung, lapak, hujan lokal | `night`, `rainy` | dialog |
@@ -104,6 +104,8 @@ User menggambar sendiri; dokumen ini hanya daftar kebutuhan. Baris animasi mengi
 | Damar yang pulang | idle | | Kelana yang menghadap ke kiri, tint pucat |
 | Ibu, Ayah, Nala | idle, talk, sit | | Nala perlu sprite untuk 11a (duduk di samping ranjang) |
 
+Cutscene "Malam Itu" (bab 0) memakai baris `sit` (duduk bersandar) dan untuk merosot ke lantai bisa memakai baris `defeat` yang diperlambat; kalau nadanya terasa seperti combat, user menggambar baris baru. Bungkusan obat: siluet polos tanpa label, digambar sebagai benda lingkungan, bukan bagian sprite user. Efek pandangan kabur: pixel yang luruh dalam langkah tick utuh, bukan blur.
+
 Adegan rumah sakit (11a) butuh protagonis berbaring. Baris berbaring belum ada di atlas; karena sprite user tidak boleh digambar ulang, pilihannya: user menggambar baris baru, atau adegan dibingkai dari sudut pandang protagonis (langit langit, lalu duduk di ranjang memakai baris `sit`).
 
 Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
@@ -121,7 +123,9 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 
   > Peringatan konten
   >
-  > Game ini membahas depresi, pikiran bunuh diri, dan percobaan bunuh diri (overdosis). Tidak ada adegan yang memperlihatkan caranya, tapi temanya hadir sepanjang cerita.
+  > Game ini membahas depresi, pikiran bunuh diri, dan percobaan bunuh diri (overdosis), termasuk satu adegan percobaan bunuh diri di akhir prolog. Temanya hadir sepanjang cerita.
+  >
+  > [ ] Lewati adegan sensitif (bisa diubah kapan saja di menu)
   >
   > Kalau kamu sedang merasa tidak aman, kamu tidak harus menghadapinya sendirian. Hubungi orang yang kamu percaya atau layanan bantuan di bawah ini.
   >

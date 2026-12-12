@@ -87,7 +87,9 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C40 | Empat boss utama (Juru Masak Kota, Pemusik Panggung, Penari Tumpuk, Yang Ditahan) dan empat mini boss (Pelari, Awan Panitia, Tukang Pindahan, Pelaut Simpul). | CANON | rekomendasi, disetujui umum |
 | C41 | Info layanan bantuan krisis di layar awal, menu, dan setelah kredit. Nomor diverifikasi sebelum rilis. | CANON | rekomendasi, disetujui umum |
 | C42 | Penyebab protagonis tiba di Antahberantah: percobaan bunuh diri dengan overdosis obat. Saat kehilangan kesadaran, ia terbangun di sana. | CANON | pernyataan user ("percobaan bunuh diri ia meminum banyak obat berencana membuatnya overdose saat kehilangan kesadaran dia terbangun disana") |
-| C43 | Penanganan C42: tindakan tidak pernah ditampilkan di layar; jenis, jumlah dan asal obat tidak pernah disebut; prolog memotong ke gelap. Kebenarannya terungkap bertahap (bab 7, bab 9) dan dipastikan di rumah sakit (bab 11). Antahberantah tidak pernah digambarkan sebagai hadiah atau jalan keluar. | CANON | rekomendasi, disetujui umum |
+| C43 | Penanganan C42: jenis, jumlah dan asal obat tidak pernah disebut atau terbaca; tidak ada close up; tidak interaktif. Antahberantah tidak pernah digambarkan sebagai hadiah atau jalan keluar. | CANON | rekomendasi, disetujui umum |
+| C45 | Percobaan ditampilkan sebagai cutscene gelap di akhir prolog ("Malam Itu"), dalam batas C43. | CANON | pernyataan user ("tampilkan aja sebagai cutscene percobaannya biar dark") |
+| C46 | Opsi "Lewati adegan sensitif" di peringatan konten dan menu: cutscene C45 diganti layar gelap dengan suara saja. | CANON | rekomendasi, disetujui umum |
 | C44 | Peringatan konten (trigger warning) di awal game: depresi, percobaan bunuh diri, overdosis. | CANON | pernyataan user ("kasih triggerwarn aja nanti") |
 | P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." Versi Indonesia di `MAIN_STORY.md`; bahasa final teks game belum diputuskan. | PROVISIONAL | draft user |
 | P5 | Pemetaan color grading per adegan (lihat `IMPLEMENTATION.md`). | PROVISIONAL | rekomendasi |
@@ -133,11 +135,15 @@ Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan menc
 - **Peringatan konten (C44)** sebelum game dimulai, dengan info layanan bantuan krisis (C41).
 - Prolog di dunia nyata, bercerita lewat lingkungan.
 - **Penyebab (C42):** percobaan bunuh diri dengan overdosis obat. Ia kehilangan kesadaran dan terbangun di Antahberantah.
-- **Cara menampilkannya (C43), mengikuti pedoman umum penggambaran bunuh diri yang aman:**
-  - tindakannya tidak pernah ditampilkan; layar memotong ke gelap setelah "Besok mau ngapain?";
-  - jenis, jumlah dan asal obat tidak pernah disebut atau diperlihatkan, di mana pun di dalam game;
+- **Cutscene "Malam Itu" (C45)** di akhir prolog: gelap dan berat, ditampilkan apa adanya. Detail adegannya di `MAIN_STORY.md` bab 0.
+- **Batas yang tetap dipegang (C43):**
+  - jenis, jumlah dan asal obat tidak pernah disebut, tidak ada label yang terbaca, tidak ada hitungan;
+  - tidak ada close up obat di tangan atau saat menelan; kamera lebar, siluet;
+  - cutscene, bukan gameplay: pemain tidak pernah menekan tombol untuk tindakan itu;
+  - musik tidak membesar atau terdengar indah; lagu lama terdengar tipis dan pecah;
   - tidak ada kata "berhasil" atau "gagal" untuk percobaan itu;
-  - kebenarannya terungkap bertahap: bunyi monitor rumah sakit menembus Antahberantah (bab 7), Kelana menyebutnya pelan (bab 9), protagonis bangun di rumah sakit (bab 11).
+  - opsi melewati adegan (C46).
+- **Setelahnya:** bunyi monitor menembus Antahberantah (bab 7), Kelana menyebutnya pelan (bab 9), protagonis bangun di rumah sakit (bab 11).
 - **Antahberantah bukan hadiah.** Dunianya hangat, tapi Kelana adalah bukti bahwa tidak pulang itu tidak indah. Kunjungan umur 9 (C29), yang terjadi karena tertidur sendirian, menunjukkan dunia ini tidak hanya didatangi lewat percobaan.
 - **Pilihan tinggal** sekarang berarti tidak bangun. Karena itu ia tetap bukan ending (C35), dan sekuensnya tidak boleh indah.
 - **Krisisnya tetap menunggu saat ia pulang (C5):** rumah sakit, keluarga yang ketakutan, kerja yang hilang, dan bantuan yang dimulai, bukan sembuh.
@@ -179,7 +185,7 @@ Kebenaran lengkap dan kronologinya di `TIMELINE.md`.
 | Kursi untuk satu orang | Untuk Nek Sumi sendiri, versi yang dulu jadi ke kota belajar masak. | Petunjuk: kursi ukuran remaja, nasi uduk kesukaan masa remaja, nama jalan kota. | Nek Sumi tidak tahu. Warga menjadikannya lelucon. | Bab 2, setelah Juru Masak Kota mengendap. |
 | Upik menggambar tempat | Upik belum punya "hampir"; ia menggambar tempat yang akan didatangi seseorang. Kenapa ia bisa: tidak dijelaskan (C30). | Bab 2 gambar alun-alun; bab 6 gambar kamar di puncak tumpukan; klimaks gambar kamar nyata dengan jendela terbuka. | Upik menganggapnya biasa: "Upik cuma gambar yang kelihatan." | Bertahap; puncaknya di klimaks. |
 | Kamar replika | Hidup yang hampir terjadi milik protagonis: versi yang jadi komikus. Ia mengikuti protagonis dan makin dekat. | Bab 4: lapak kosong "Gambar Tempat Khayalan". Bab 8: kamar replika. | Protagonis menolak mengenalinya, lalu mengenali. | Bab 8, tuntas di klimaks. |
-| Kenapa protagonis bisa ada di Antahberantah | Percobaan bunuh diri, overdosis obat (C42). Ia tidak sadar di rumah sakit selama seluruh petualangan. | Prolog memotong ke gelap. Bab 7: bunyi monitor dan bau antiseptik. Bab 9: Kelana menyebutnya. | Protagonis tahu tapi menghindar. Kelana tahu sejak awal. Penghuni tidak tahu dan tidak bertanya. | Bab 9 diucapkan, bab 11 dipastikan. |
+| Kenapa protagonis bisa ada di Antahberantah | Percobaan bunuh diri, overdosis obat (C42). Ia tidak sadar di rumah sakit selama seluruh petualangan. | Prolog: cutscene "Malam Itu". Bab 7: bunyi monitor dan bau antiseptik. Bab 9: Kelana menyebutnya. | Protagonis tahu tapi menghindar. Kelana tahu sejak awal. Penghuni tidak tahu dan tidak bertanya. | Pemain tahu sejak prolog; bab 9 diucapkan di Antahberantah, bab 11 bangun. |
 | Identitas Wanderer | Damar, dari dunia nyata, dulu pengantar pulang. The Unfinished miliknya: Damar yang pulang. | Bab 3 muncul; bab 5 "Sayang, ya"; bab 8 mengajak tinggal; bab 9 pesan suara dan nama asli. | Ia lupa hampir seluruh hidup nyatanya (pola 2 pada dirinya), kecuali pesan suara adiknya. | Bab 9. |
 | Kenapa Bang Simpul "nggak ada yang nyangkut" | Hidupnya yang hampir jadi pelaut sudah lama ditahan Kelana, jadi tidak pernah muncul di dekatnya. | Bab 1 ia bilang begitu dan bersenandung lagu laut; bab 9 Pelaut Simpul. | Bang Simpul tidak tahu. | Bab 9. |
 
