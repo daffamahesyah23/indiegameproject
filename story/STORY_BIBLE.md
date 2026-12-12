@@ -1,6 +1,6 @@
 # Story Bible: The Lives We Never Lived (judul kerja, PROVISIONAL)
 
-Status: PHASE 1 (Story Foundation) selesai, 2026-12-12. PHASE 2 (Worldbuilding) berikutnya.
+Status: PHASE 1 (Story Foundation) selesai, 2026-12-12. PHASE 2 (Worldbuilding) berjalan: nama dunia dan lima wilayah sudah canon.
 Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/archive/STORY_BIBLE_penjaga_lampu.md`.
 
 > "I wonder how many talented people never found out what they're capable of because they were too busy trying to survive."
@@ -21,7 +21,7 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | Phase | Isi | Status |
 |---|---|---|
 | 1 | Story Foundation | selesai |
-| 2 | Worldbuilding | berikutnya |
+| 2 | Worldbuilding | berjalan |
 | 3 | Character Bible | belum |
 | 4 | Master Timeline (kebenaran objektif semua misteri) | belum |
 | 5 | Main Story (per act, per bab) | belum |
@@ -48,14 +48,17 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C13 | Foto keluarga dengan satu orang terhapus diganti kursi makan yang selalu disiapkan untuk satu orang yang tidak pernah datang. | CANON | rekomendasi, disetujui umum |
 | C14 | Benda di meja saat ending adalah benda nyata yang dulu diabaikan dan kini dilihat dengan mata baru, bukan benda mustahil yang terbawa dari dunia fantasi. | CANON | rekomendasi, disetujui umum |
 | C15 | Combat = menghadapi yang hampir ada sampai tuntas. Yang kalah mengendap jadi benda, tidak mati. | CANON | rekomendasi, disetujui umum |
+| C16 | Nama dunia: **Antahberantah**. | CANON | pilihan user |
+| C17 | Lima wilayah: Padang Gantung, Kampung Jam Tujuh, Alun-alun Pesta yang Batal, Rumah Tumpuk, Tempat yang Belum Ditulis (lihat PHASE 2). | CANON | rekomendasi, disetujui umum |
+| C18 | Bumbu absurd kehidupan sehari-hari: cuaca menurut hari, uang berupa kancing baju, surat diantar angin dan kadang nyasar. | CANON | rekomendasi, disetujui umum |
 | P1 | Judul kerja "The Lives We Never Lived". | PROVISIONAL | draft user |
-| P2 | Nama dunia "The Somewhere"; nama "The Dream Between" dari brief. | PROVISIONAL | draft user |
 | P3 | Struktur prolog, Act I sampai IV, klimaks, ending sesuai draft user. | PROVISIONAL | draft user |
 | P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." | PROVISIONAL | draft user |
 | P5 | Pemetaan color grading ke act (lihat Player experience). | PROVISIONAL | rekomendasi |
 | R1 | Premis "Penjaga Lampu" dan twist lamanya (terlalu dekat dengan Shadow of the Colossus). | REJECTED | diganti brief baru |
 | R2 | Foto keluarga dengan satu wajah terhapus (terlalu dekat dengan OMORI). | REJECTED | diganti C13 |
 | R3 | Wanderer sebagai versi lain atau alter ego protagonis (twist yang sudah sangat sering dipakai). | REJECTED | rekomendasi, disetujui umum |
+| R4 | Nama dunia "The Somewhere", "The Dream Between" dan usulan "Negeri Entah". | REJECTED | diganti C16 |
 
 ---
 
@@ -99,7 +102,7 @@ Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan tert
 
 ## Dunia
 
-Nama kerja: The Somewhere (PROVISIONAL). Asal usul tidak dijelaskan (C7).
+Nama: Antahberantah (C16). Asal usul tidak dijelaskan (C7).
 
 **Absurd tapi konsisten (C8).** Isi dunia boleh aneh tanpa alasan: rumah di punggung ikan, hujan yang turun ke atas pada hari Selasa. Yang wajib konsisten hanya The Unfinished.
 
@@ -179,11 +182,39 @@ Siklus hari di dunia fantasi memakai semua preset (C10). Senja selalu jadi momen
 - Benda ending dibuat nyata, bukan benda mustahil (C14).
 - Pintu ke dunia fantasi tidak memakai tindakan menyakiti diri (C12).
 
+---
+
+# PHASE 2: Worldbuilding (berjalan)
+
+## Antahberantah
+
+- Nama dari ungkapan "negeri antah-berantah": tempat yang tidak diketahui letaknya. Cocok dengan C7, asal usulnya tidak pernah dijelaskan.
+- Penghuni menyebutnya biasa saja, seperti orang menyebut kampungnya sendiri. Tidak ada yang merasa tinggal di tempat ajaib.
+
+## Kehidupan sehari-hari (C18)
+
+Bumbu, bukan sistem. Boleh ditambah kapan saja selama tidak menabrak empat pola The Unfinished.
+- Cuaca menurut hari: misalnya hujan turun ke atas setiap Selasa.
+- Uang berupa kancing baju.
+- Surat diantar angin, dan kadang nyasar ke orang yang salah.
+
+## Lima wilayah (C17)
+
+| Wilayah | Act | Ciri absurd | Pola yang ditonjolkan | Preset |
+|---|---|---|---|---|
+| Padang Gantung | akhir prolog, Act I | Pulau melayang yang ditambatkan ke tiang jemuran | belum ada, hanya senja (pola 4) | Natural |
+| Kampung Jam Tujuh | Act I | Semua jam menunjuk pukul tujuh, warga selalu "baru mau sarapan". Di sini ada kursi untuk satu orang (C13) | pola 1, samar | Golden, Sunset |
+| Alun-alun Pesta yang Batal | Act II | Dekorasi festival yang tak pernah terjadi, terpasang abadi. Ksatria yang ingat pernah jadi musisi | pola 1 dan 3, jelas | Night, Rainy |
+| Rumah Tumpuk | Act III | Rumah saling menumpuk, pintunya tertukar antar penghuni. Kamar replika protagonis ada di sini | pola 2, meresahkan tapi pelan | Dark fantasy |
+| Tempat yang Belum Ditulis | Act IV | Lanskap yang belum selesai, seperti sketsa | pola 4 terjawab "apa"-nya | Dreamlike |
+
+- Satu boss per wilayah. Boss Tempat yang Belum Ditulis berkaitan dengan Wanderer; bentuknya TERBUKA.
+- Catatan kritik: Kampung Jam Tujuh berisiko jadi trope kota dengan waktu berhenti. Jamnya tidak boleh punya makna simbolis yang dijelaskan; itu hanya kebiasaan kampung yang absurd.
+
 ## TERBUKA untuk phase berikutnya
 
 - Judul final.
-- Nama dunia final.
-- Wilayah dan geografi (PHASE 2).
+- Aturan detail per wilayah dan geografi antar wilayah (PHASE 2).
 - Kejadian spesifik protagonis (PHASE 3).
 - NPC utama dan hidup yang hampir terjadi milik masing masing (PHASE 3).
 - Siapa Wanderer di dunia nyata (PHASE 3 dan 4).
