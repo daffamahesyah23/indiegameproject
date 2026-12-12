@@ -1,4 +1,4 @@
-# Story Bible (judul belum ada)
+# Sisi B (Side B): Story Bible
 
 Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + user).
 **Belum ada kode untuk cerita ini.** Setiap keputusan punya status. Canon hanya berubah dengan persetujuan eksplisit user.
@@ -18,7 +18,7 @@ Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit 
 
 ### CANON
 - **Format.** Story-driven RPG, 2D side-scrolling, kota kecil fiktif, dunia nyata dan dunia surreal, tone balanced (hangat, nostalgik, emosional, kadang mengusik), tema **identitas**, combat simbolik, ending **bittersweet**, durasi 10–14 jam.
-- **Judul.** Belum ada. "ZABUZA" **bukan** judul game.
+- **Judul.** ***Sisi B*** (*Side B*). Sisi kaset berlabel "RAHASIA" yang menyimpan kebenaran: sisi kakak yang tak pernah didengar, dan sisi lain diri sendiri. ("ZABUZA" bukan judul game.)
 - **Inti.** *The Self We Could Have Been*: "Apakah kita masih diri kita kalau dulu memilih berbeda?"
 - **Alternate Self.** Selalu punya tiga lapisan:
   - **Unchosen** (asal): sebuah persimpangan nyata;
@@ -30,7 +30,21 @@ Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit 
   - Ada kilas balik pendek tanpa combat.
   - Pemain memilih wujud (Najwa/Daffa) dan penampilan lewat wardrobe di awal game, lalu memberi nama sendiri.
   - Cerita sama untuk semua pilihan, dengan latar belakang netral gender. Sprite yang tidak dipilih **tidak muncul**.
-- **Karakter kedua.** Tokoh baru (sprite baru) yang dulu memilih tetap tinggal, dan kini bersiap pergi.
+- **Karakter kedua.** Tokoh baru (sprite baru) yang dulu memilih tetap tinggal, dan kini bersiap pergi: **kakak perempuan, Arunika**.
+- **Nama.**
+
+  | Peran | Nama | Makna / payoff |
+  |---|---|---|
+  | Kota asal | **Kalisunyi** | "Sungai yang sunyi": kota yang makin sepi |
+  | Kakak (P) | **Arunika** | "Cahaya matahari terbit": ia berangkat saat epilog *Fajar* |
+  | Adik (L) | **Raka** | Dalam bahasa Jawa halus berarti "kakak": si bungsu yang disiapkan jadi pengganti berikutnya |
+  | Ayah | **Pak Rangga** | |
+  | Ibu | **Bu Rahayu** | "Selamat, sejahtera": ibu yang paling berharap anaknya berhasil |
+  | Nenek | **Mbah Lestari** | "Abadi, terjaga": ironis, ia justru sedang menutup warung dan merelakan |
+  | Sahabat | **Nugraha** | "Anugerah" |
+  | Kota tujuan Arunika | **Teluk Nagara** | Kota pelabuhan. Diubah dari "Teluknaga" karena itu nama tempat nyata |
+
+  Protagonis memakai nama bawaan **Najwa / Daffa**, atau nama dari pemain.
 - **Inti emosi.** Pola protagonis **membentuk diri demi harapan orang lain**, berpusat pada satu momen konkret yang juga mengubah hidup orang lain.
 - **Tiga lapis misteri.**
   1. Pemicu pulang.
@@ -106,7 +120,7 @@ Lihat §7.
 - **Sinyal di lembah buruk.** Tanpa smartphone, protagonis harus bertanya langsung ke warga.
 - **Masa kecil: 1990-an**, hanya muncul lewat kilas balik dan benda.
 
-### 2.2 Kota
+### 2.2 Kota: Kalisunyi
 - **Kota persimpangan dua jalur kereta** di lembah pegunungan. Latarnya memakai konsep parallax yang sudah ada: gunung, hutan, rumah, lampu jalan.
 - **Dulu ramai, sekarang menyusut.** Jalur cepat yang baru melewati kota lain, kereta makin jarang berhenti, dan anak mudanya pergi.
 - **Jalur ketiga** dulu direncanakan menuju kota yang dijanjikan makmur. Relnya berhenti di tengah lembah dan berakhir di hutan. Bagi warga itu pemandangan biasa, tempat main anak-anak.
@@ -141,7 +155,7 @@ Lihat §7.
 
 ## 3. STAGE 3: Character Bible (APPROVED-DRAFT)
 
-Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
+Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, ayah, dan seterusnya) tetap dipakai supaya ringkas.
 
 ### Protagonis
 - Nama dan wujud diatur pemain. Lahir 1984, umur 25 pada 2009.
@@ -160,26 +174,27 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 - **Motivasi:** tidak merepotkan siapa pun, dan tidak membuat siapa pun kecewa.
 - **Arc:** **diam → bersuara.** Ia belajar mengucapkan kata-katanya sendiri, walaupun itu mengecewakan orang yang ia sayangi. Pilihan tinggal atau pergi baru diambil *setelah* ia bersuara.
 
-### Kakak (karakter kedua, sprite baru)
-- Lahir 1982, umur 27.
+### Arunika (kakak, perempuan, karakter kedua, sprite baru)
+- Lahir 1982, umur 27. Anak sulung perempuan.
 - **Anak yang "benar":** tinggal, memikul rumah, menjaga nenek, dan selalu dipuji.
 - **Mimpi masa kecil:** melaut.
-- **2009:** menerima pekerjaan di kota pelabuhan yang jauh dan berangkat dalam 30 hari.
+- **2009:** menerima pekerjaan di **Teluk Nagara**, kota pelabuhan yang jauh, dan berangkat dalam 30 hari.
 - **Motivasi sendiri:** untuk pertama kalinya memilih hidupnya, dan memastikan adik-adiknya tidak mewarisi peran yang ia tanggung.
 - **Rahasia (twist, §4.2):**
   - Ia sudah lebih dulu memilih tinggal, sebelum rapat keluarga 2002.
   - Ia pernah menemukan kertas protagonis dan memilih diam.
   - Dialah yang mengirim kaset.
 - **Arc:** dari peran yang ia pilih karena takut menjadi pilihan yang ia ambil dengan sadar. Ia juga belajar bicara, karena ia sama pendiamnya.
+- **Gema tiga generasi:** ia tinggal demi nenek seperti ayah dulu, lalu akhirnya pergi seperti nenek dulu datang sendirian.
 
-### Ayah
+### Pak Rangga (ayah)
 - Mantan petugas sinyal di stasiun. Identitasnya ikut meredup bersama stasiun.
 - Pendiam dan keras kepala.
 - **Persimpangan sendiri:** waktu muda ia menolak dipindah ke jalur kota besar demi ibunya (nenek). Ia tidak pernah tahu apakah itu pilihan yang benar.
 - **Motivasi:** rumah tetap utuh.
 - **Arc:** mengakui persimpangannya sendiri di depan anak-anaknya (Bab 3).
 
-### Ibu
+### Bu Rahayu (ibu)
 - Usaha kue dan katering pesanan dari rumah. Dialah suara "harapan" di keluarga.
 - **Rahasia:**
   - Ia menyalin setiap SMS protagonis ke sebuah buku.
@@ -187,14 +202,14 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 - **Motivasi:** keluarganya "berhasil" di mata kota.
 - **Arc:** melepaskan cerita yang ia butuhkan (Bab 8).
 
-### Nenek
+### Mbah Lestari (nenek)
 - Datang ke kota ini sendirian waktu muda. Ia orang yang pernah memilih dirinya sendiri.
 - Membuka warung di stasiun pada masa ramainya, dan kini sedang menutupnya.
 - Satu-satunya yang bicara apa adanya.
 - **Motivasi:** menutup warung dengan caranya sendiri, dan tidak menjadi alasan siapa pun untuk tinggal.
 - **Arc:** sudah selesai dengan dirinya sendiri, tapi baru sadar bahwa dua orang tinggal "untuknya": ayah dulu, dan kakak sekarang. Ia tidak pernah meminta keduanya (Bab 3 dan Bab 7).
 
-### Adik
+### Raka (adik, laki-laki)
 - Lahir 1992, umur 17, kelas akhir SMA.
 - **Cermin masa kini:** keluarga ingin ia kuliah ke kota seperti protagonis, padahal ia ingin tinggal.
 - Ia menemukan kebohongan protagonis (Bab 2) dan menyimpannya.
@@ -202,7 +217,7 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 - **Motivasi:** tidak diperlakukan sebagai anak kecil, dan punya pilihan sendiri.
 - **Arc:** tergantung apakah protagonis menulis untuknya atau membantunya bersuara.
 
-### Sahabat masa kecil
+### Nugraha (sahabat masa kecil)
 - Mengelola warnet terakhir di kota dan radio amatir.
 - **2002:** mereka berdua berencana membuat radio komunitas. Pada minggu keberangkatan, sahabat menunggu di stasiun, tapi protagonis menghindar dengan naik kereta lebih awal.
 - **Sekarang:** hidupnya penuh dan punya tujuan sendiri. Ia akan menjual warnetnya dan **tidak menunggu siapa pun**.
@@ -232,9 +247,9 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 ### 4.1 Kronologi
 | Waktu | Kejadian |
 |---|---|
-| Puluhan tahun lalu | Kota dibangun sebagai persimpangan, dan jalur ketiga dihentikan. Nenek datang sendirian dan membuka warung di stasiun. |
+| Puluhan tahun lalu | Kalisunyi dibangun sebagai persimpangan, dan jalur ketiga dihentikan. Nenek datang sendirian dan membuka warung di stasiun. |
 | Ayah muda | Menolak dipindah ke jalur kota besar demi nenek. |
-| 1982 / 1984 / 1992 | Kakak, protagonis, dan adik lahir. |
+| 1982 / 1984 / 1992 | Arunika, protagonis, dan Raka lahir. |
 | ±1995 | Kakak (13) dan protagonis (11) merekam "siaran radio" di kaset. Sisi A: protagonis bercerita dan menyebut mimpinya jadi pendongeng radio, lalu ditutup dengan *"Kalau nanti aku lupa mau jadi apa, putar ini ya."* Sisi B: kakak menyebut mimpinya melaut. Kakak menempel label **"RAHASIA – JANGAN DIPUTAR"** di sisi B. Kaset disimpan di gudang warung nenek. |
 | Akhir 1990-an | Jalur cepat baru melewati kota lain, dan stasiun mulai sepi. |
 | 2000 | Kakak lulus SMA dan bekerja membantu di warung nenek. Tabungan keluarga baru cukup untuk satu biaya kuliah, dan itu pun baru terkumpul pada 2002. |
@@ -345,7 +360,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Ayah tinggal demi nenek (Bab 3) | Kakak juga tinggal demi nenek (Bab 7). Nenek tak pernah meminta keduanya |
 | Figuran kakak yang tidak pernah bicara | Bab 7: ia bicara setelah protagonis mendengar sisi kakak (aturan 1) |
 | Nenek: "kakakmu memilih menemaniku" | Bab 7: kakak memang memilih, dan nenek tidak pernah meminta |
-| Sisi B kaset: mimpi melaut | Kakak menerima pekerjaan di kota pelabuhan |
+| Sisi B kaset: mimpi melaut | Arunika menerima pekerjaan di Teluk Nagara, kota pelabuhan |
+| Nama Arunika ("fajar") | Epilog *Fajar*: ia berangkat pagi-pagi |
 | Buku catatan ibu | Bab 8: salinan semua SMS |
 | Persimpangan ayah (Bab 3) | Ayah memahami pilihan anak-anaknya di ending |
 | Jalur ketiga yang buntu | Ending "Suara, lalu pergi": jalur ketiga tetap kosong, dan itu bukan kegagalan |
@@ -354,9 +370,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 ---
 
 ## 7. TERBUKA (untuk STAGE 6–7)
-- Judul game.
-- Nama karakter, nama kota, nama negara fiktif, dan nama kota pelabuhan tujuan kakak.
-- Di mana kaset itu disimpan selama 14 tahun, dan kenapa kakak baru menemukannya sekarang.
+- Nama negara fiktif.
+- Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
 - **Audit putaran 2:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
 - **Audit putaran 2:** reaksi keluarga saat tahu kakak yang mengirim kaset.
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan bentuk mekanik "keyakinan" dalam combat.
@@ -365,7 +380,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 ## 8. Catatan implementasi (belum dikerjakan)
 - **Sprite yang ada:** Najwa dan Daffa sebagai protagonis yang bisa dipilih, dengan wardrobe di awal game.
-- **Sprite baru:** kakak, ayah, ibu, nenek, adik, sahabat, dan warga.
+- **Sprite baru:** Arunika, Raka, Pak Rangga, Bu Rahayu, Mbah Lestari, Nugraha, dan warga.
 - **Pemeran pengganti** memakai wujud protagonis pilihan pemain (wajah dan skin tone sama), dibedakan lewat gaya rambut, pakaian, dan postur.
 - **Teks:** dialog memakai variabel `{nama}`. Sapaan seperti Mas/Mbak ditukar sesuai pilihan pemain, atau diganti "Kak".
 - **Preset VFX** yang sudah ada:
@@ -385,3 +400,4 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 7. **Ibu curiga tapi tetap berharap protagonis tinggal.** Konsisten: kalau anaknya tak benar-benar mapan, pulang terasa jalan terbaik baginya.
 8. **Gema tiga generasi.** Ayah dan kakak sama-sama tinggal demi nenek tanpa diminta. Arc nenek dipertajam.
 9. Tidak ada pelanggaran aturan panggung di Bab 6 dan 7.
+10. **Kaset selama 14 tahun** tersimpan di gudang warung nenek, dan baru ditemukan Arunika saat warung ditutup (H-30). Ini menutup pertanyaan terbuka yang tersisa.
