@@ -370,6 +370,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Nama Arunika ("fajar") | Epilog *Fajar*: ia berangkat pagi-pagi |
 | Buku catatan ibu | Bab 8: salinan semua SMS |
 | Siluet diam di ujung peron panggung (Bab 4) | Bab 5: Yang Bicara mulai menunjukkan agendanya. Bab 8: lawan terakhir |
+| Perintah "Lepas pedang" abu-abu di menu combat sejak Bab 1 | Bab 8: terbuka di fase 2 melawan Yang Bicara |
+| Kertas "Biar kakak saja yang berangkat, aku tinggal" | Bab 8: tulisannya memudar jadi kertas kosong untuk kalimatnya sendiri |
 | Persimpangan ayah (Bab 3) | Ayah memahami pilihan anak-anaknya di ending |
 | Jalur ketiga yang buntu | Ending "Suara, lalu pergi": jalur ketiga tetap kosong, dan itu bukan kegagalan |
 | "Kok bengong?" dari warga | Pola melamun protagonis terlihat dari luar, tanpa penjelasan lore |
@@ -443,6 +445,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - **P5. Panggung pertama (tutorial).**
   - Figuran Bu Rahayu, dan protagonis menjawab dengan dialog Si Mapan.
   - Suara kaset memotong panggung, dan properti retak.
+  - Menu combat sudah memuat perintah **"Lepas pedang"** yang abu-abu, tanpa penjelasan. Terbuka di Bab 8.
   - SMS: "Bu, aku ambil cuti seminggu. Pulang, ya."
 - **P6. Kereta malam (pamer parallax).** NPC penumpang yang menulis surat (opsional). Tiba di Kalisunyi saat senja.
 
@@ -708,6 +711,48 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 **Catatan canon:** "Jangan kamu juga" dari nenek dan kostum baru Yang Bicara adalah tambahan yang disetujui; keduanya tidak menambah twist.
 
+### 6A.9 Bab 8: "Yang Bicara" (disetujui user, ±80-90 menit)
+**Tujuan bab:** memisahkan suara dari peran: mengambil keberanian Yang Bicara, menolak naskahnya, lalu memilih jalan hidup dengan suara sendiri.
+
+**8.1 Siang: persiapan makan malam perpisahan**
+- Seisi rumah memasak untuk Arunika. Om, tante, dan sepupu datang; rumah ramai.
+- Side quest yang tersisa bisa diselesaikan. Ini kesempatan terakhir sebelum titik tanpa kembali.
+- Nugraha mampir mengantar radio tape yang sudah ia perbaiki. Sikapnya hangat atau tertutup sesuai Bab 4.
+
+**8.2 Malam: meja makan, lalu seluruh kota jadi panggung**
+- Di tengah makan, Bu Rahayu: "Jadi kerjaanmu nanti diurus dari sini?" Protagonis melamun.
+- **Seluruh Kalisunyi menjadi panggung:** perjalanan terakhir lewat warung, rumah sinyal, warnet, peron, dan jalur ketiga.
+- **Payoff "peta orang":**
+  - Figuran yang kebenarannya sudah ditemukan kini berdiri di pihak protagonis; kalimat aslinya jadi perisai.
+  - Warga yang dibantu bersuara sendiri di side quest ikut muncul dan menahan balon kata musuh.
+  - Warga yang hanya dituliskan kalimatnya tetap figuran kosong.
+- Si Pendongeng muncul di studio radio dan memberi kalimat pertama dari kaset: "Selamat malam, pendengar."
+
+**8.3 Boss: Yang Bicara (adegan kunci penentu)**
+- **Fase 1, cermin:** ia meniru semua gerakan. Serangan dipantulkan, tangkisan ditiru, keyakinan keduanya terkuras bersama. Tidak bisa dimenangkan dengan pedang.
+- **Fase tambahan (kalau Bab 6 kalah):** ia melempar balik "Iya, aku tinggal" milik protagonis sendiri, yang harus ditarik kembali dengan kalimat sendiri.
+- **Fase 2, lepas pedang:** perintah **"Lepas pedang"** yang abu-abu di menu combat sejak Bab 1 akhirnya terbuka. Tanpa pedang properti, Yang Bicara tidak punya gerakan untuk ditiru. Ia menyerang dengan kostum terakhir: "Rumah butuh. Ibu butuh. Siapa lagi kalau bukan kamu?"
+- **Fase 3, kalimat sendiri:** semua "kalimat sendiri" yang dikumpulkan dipakai untuk menjawab. Penutup: "Aku mau bicara. Tapi bukan pakai naskah siapa pun, termasuk naskahmu."
+- **Menang:** Yang Bicara tersenyum tanpa kemenangan dan menyerahkan kertas 2002. Tulisannya memudar sampai kosong, siap diisi kalimatnya sendiri. Keberanian dikembalikan, peran ditinggalkan.
+- **Kalah:** Yang Bicara duduk di kursi protagonis di meja makan nyata. Menuju ending **Naskah**.
+
+**8.4 Kembali ke meja makan: M3**
+- **Menang:**
+  - "Aku nggak kerja kantoran. Aku nulis pesanan orang. Sudah tiga tahun."
+  - Bu Rahayu membuka bukunya: salinan semua SMS sejak 2007, bertanggal. "Ibu tahu dari lama. Ibu cuma nunggu kamu yang cerita."
+  - Pak Rangga: "Bapak dulu tinggal dan nggak nyesel. Kamu boleh pergi dan nggak nyesel juga." (payoff persimpangan ayah)
+- **Kalah:**
+  - Naskah: "Iya, kerjaanku bisa dari sini, aku tinggal."
+  - Setelah semua tidur, hanya pemain yang melihat Bu Rahayu menyalin kalimat itu ke bukunya. M3 terungkap untuk pemain, tidak untuk protagonis.
+
+**8.5 Pilihan akhir (hanya kalau menang)**
+- Keluarga bertanya sekali lagi; dua jawaban jujur sama-sama terbuka:
+  - **"Aku tinggal."** Alasannya radio komunitas bersama Nugraha, bukan "rumah butuh orang". Menuju ending Suara, lalu tinggal.
+  - **"Aku pulang ke kota, nulis atas namaku sendiri."** Menuju ending Suara, lalu pergi.
+- **Pembeda visual:** "aku tinggal" di ending Naskah tampil dengan huruf balon kata Yang Bicara; di ending Suara, dengan tulisan tangan protagonis. Kalimatnya sama, suaranya beda.
+
+**Catatan canon:** perintah "Lepas pedang" yang abu-abu sejak Bab 1 dan kertas yang memudar jadi kosong adalah tambahan yang disetujui. Penyatuan Si Pendongeng dan pelepasan Yang Datang terjadi di epilog, karena berlaku di semua ending.
+
 ---
 
 ## 7. TERBUKA (untuk STAGE 6-7)
@@ -729,6 +774,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - *vintage* untuk kilas balik;
   - *dream / fantasy* untuk panggung.
 - Latar memakai konsep parallax yang sudah ada.
+- **Menu combat:** perintah "Lepas pedang" tampil abu-abu sejak Bab 1 dan baru aktif di Bab 8. Dua gaya huruf dialog: balon kata naskah dan tulisan tangan protagonis.
 
 ## 9. Log audit (STAGE 7)
 ### Putaran 1 (disetujui user, diterapkan)
