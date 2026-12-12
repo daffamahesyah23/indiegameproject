@@ -184,6 +184,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
   - Ia sudah lebih dulu memilih tinggal, sebelum rapat keluarga 2002.
   - Ia pernah menemukan kertas protagonis dan memilih diam.
   - Dialah yang mengirim kaset.
+  - Ia **sudah lama curiga** kisah "kantor mapan" protagonis tidak benar: waktu ikut membaca SMS yang disalin ibu, kalimatnya terasa "seperti ditulis orang lain". Ia tak pernah bertanya. Kaset itu juga berarti: "aku tahu kamu sedang memerankan seseorang."
 - **Arc:** dari peran yang ia pilih karena takut menjadi pilihan yang ia ambil dengan sadar. Ia juga belajar bicara, karena ia sama pendiamnya.
 - **Gema tiga generasi:** ia tinggal demi nenek seperti ayah dulu, lalu akhirnya pergi seperti nenek dulu datang sendirian.
 
@@ -290,7 +291,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 - **Terungkap:** Bab 7, percakapan di ujung jalur ketiga.
 
 **M3. Apakah keluarga tahu kebohongan soal pekerjaan?**
-- **Kebenaran:** adik tahu sejak Bab 2. Ibu sudah lama curiga.
+- **Kebenaran:** adik tahu sejak Bab 2. Ibu sudah lama curiga. Arunika juga curiga (dari SMS yang disalin ibu), dan menyinggungnya dengan satu kalimat di Bab 7.
 - **Pemain:** buku catatan ibu terlihat sekilas di Bab 1 dan 4.
 - **Terungkap:** Bab 8.
 
@@ -373,7 +374,6 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - **Judul game.** Ditentukan user **setelah game selesai**. Kandidat yang sudah dibahas: *Sisi B / Side B*, *Senandika*, *Gladi Resik*, *Understudy*, *Sebelum Fajar*, *Kalisunyi*, *Unsaid*.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
-- **Audit putaran 2:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
 - **Audit putaran 2:** reaksi keluarga saat tahu kakak yang mengirim kaset.
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan bentuk mekanik "keyakinan" dalam combat.
 - Side quest 6–7, dan bentuk persimpangan kecil lain per bab.
@@ -401,4 +401,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 7. **Ibu curiga tapi tetap berharap protagonis tinggal.** Konsisten: kalau anaknya tak benar-benar mapan, pulang terasa jalan terbaik baginya.
 8. **Gema tiga generasi.** Ayah dan kakak sama-sama tinggal demi nenek tanpa diminta. Arc nenek dipertajam.
 9. Tidak ada pelanggaran aturan panggung di Bab 6 dan 7.
+### Putaran 2
+1. **Apakah Arunika tahu protagonis gagal?** Ya, ia curiga lewat SMS yang disalin ibu, tapi tak pernah bertanya. Di Bab 7 cukup satu kalimat, bukan twist baru. Ini memperkuat cermin dua bersaudara yang sama-sama diam.
+
 10. **Kaset selama 14 tahun** tersimpan di gudang warung nenek, dan baru ditemukan Arunika saat warung ditutup (H-30). Ini menutup pertanyaan terbuka yang tersisa.
