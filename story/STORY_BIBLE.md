@@ -1,0 +1,370 @@
+# Story Bible (judul belum ada)
+
+Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + user).
+**Belum ada kode untuk cerita ini.** Setiap keputusan punya status. Canon hanya berubah dengan persetujuan eksplisit user.
+
+| Status | Arti |
+|---|---|
+| **CANON** | Disetujui eksplisit dan dikunci |
+| **APPROVED-DRAFT** | Disetujui sebagai arah ("sesuai rekomendasi"), tapi belum lewat audit continuity (STAGE 7). Bisa berubah lewat audit, dengan izin user |
+| **TERBUKA** | Belum diputuskan |
+| **REJECTED** | Diputuskan tidak dipakai |
+
+Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 6–8 belum dimulai.
+
+---
+
+## 0. Canon Registry
+
+### CANON
+- **Format.** Story-driven RPG, 2D side-scrolling, kota kecil fiktif, dunia nyata dan dunia surreal, tone balanced (hangat, nostalgik, emosional, kadang mengusik), tema **identitas**, combat simbolik, ending **bittersweet**, durasi 10–14 jam.
+- **Judul.** Belum ada. "ZABUZA" **bukan** judul game.
+- **Inti.** *The Self We Could Have Been*: "Apakah kita masih diri kita kalau dulu memilih berbeda?"
+- **Alternate Self.** Selalu punya tiga lapisan:
+  - **Unchosen** (asal): sebuah persimpangan nyata;
+  - **Imagined** (wujud): dibentuk dari bayangan;
+  - **Unfinished** (jiwa): sifat atau keinginan yang ditinggalkan.
+- **Kesadaran Alternate Self bertingkat** mengikuti tingkat realitasnya. Satu Alternate Self sadar penuh sejak awal.
+- **Protagonis.**
+  - Dewasa muda, umur sekitar 25–28, pulang ke kota asal.
+  - Ada kilas balik pendek tanpa combat.
+  - Pemain memilih wujud (Najwa/Daffa) dan penampilan lewat wardrobe di awal game, lalu memberi nama sendiri.
+  - Cerita sama untuk semua pilihan, dengan latar belakang netral gender. Sprite yang tidak dipilih **tidak muncul**.
+- **Karakter kedua.** Tokoh baru (sprite baru) yang dulu memilih tetap tinggal, dan kini bersiap pergi.
+- **Inti emosi.** Pola protagonis **membentuk diri demi harapan orang lain**, berpusat pada satu momen konkret yang juga mengubah hidup orang lain.
+- **Tiga lapis misteri.**
+  1. Pemicu pulang.
+  2. Apa sebenarnya Alternate Self.
+  3. Apa arti momen itu bagi orang lain yang terlibat.
+- **Dunia.**
+  - Negara fiktif ala Indonesia, berbahasa Indonesia, dengan merek, mata uang, kereta, dan pos fiktif.
+  - Cerita berlatar akhir 2000-an, masa kecil protagonis di 1990-an. Peristiwa sejarah besar tidak dijadikan poros plot.
+- **Kota.**
+  - Kota persimpangan rel di lembah, dulu ramai lalu menyusut setelah jalur baru melewati kota lain.
+  - Rel **jalur ketiga** yang tak pernah selesai berakhir di hutan.
+- **Fenomena: psikologis murni.**
+  - Di dunia nyata tidak ada yang gaib. Setiap kejanggalan punya penjelasan manusiawi.
+  - Dunia surreal adalah **panggung latihan** di batin protagonis, ditambah mekanik **peta orang**.
+- **Aturan panggung.** Tujuh aturan, lihat §2.3.
+- **Prinsip.**
+  - Lore tidak dijelaskan lewat dialog atau dokumen.
+  - Pemain mengamati pola dan membangun teori.
+  - Hindari moral "hidupmu yang sekarang sudah yang terbaik".
+
+### APPROVED-DRAFT (perlu audit)
+- Semua isi §3 (karakter), §4 (timeline dan kebenaran objektif), §5 (alur, ending, side quest).
+- **Twist utama** (§4.2): kakak sudah lebih dulu memilih tinggal. Rasa bersalah protagonis adalah *tafsiran* yang salah, bukan ingatan yang salah. User **memilih twist ini**, bukan versi yang lebih pahit.
+- **Pemicu pulang:** paket berisi **kaset rekaman masa kecil**, dikirim kakak tanpa catatan. Sebelumnya status ini TERBUKA dan ditunda; diisi oleh draf ini.
+
+### TERBUKA
+Lihat §7.
+
+### REJECTED
+- Protagonis salah ingat tragedi masa lalu (terlalu dekat dengan OMORI).
+- Masuk ke mimpi teman yang koma (klise).
+- Wardrobe sebagai bagian cerita. Wardrobe hanya untuk penampilan di awal game.
+- Karakter yang tidak dipilih menjadi Alternate Self atau saudara (terlalu mirip kembar di Genshin), dan sprite yang tidak dipilih muncul di cerita.
+- Model "lembah yang menyimpan" (supernatural), termasuk penjelasan asal-usulnya.
+- Model psikologis dengan tepi ambigu.
+- Elemen khas OMORI:
+  - dunia mimpi sebagai pelarian;
+  - masuk lewat tidur;
+  - trauma dipendam yang terungkap sebagai twist;
+  - persona alter-ego yang menguasai dunia batin;
+  - tampilan imut yang berubah jadi horor.
+- Pitch awal "Penjaga Lampu", "Sampai Pagi", "Dua Malam", dan kota yang akan ditenggelamkan waduk. Tergantikan; boleh dipakai sebagai bahan kalau user minta.
+- Tradisi menulis pilihan yang tak diambil di tiket lama. Ditunda; bisa dibuka lagi dalam bentuk jauh lebih halus.
+
+---
+
+## 1. STAGE 1: Pondasi (CANON)
+
+**Logline**
+> Seorang dewasa muda yang seumur hidup membentuk dirinya sesuai harapan orang lain pulang ke kota asal yang lama ia hindari. Di panggung dalam batinnya ia bertemu versi-versi dirinya yang lahir dari pilihan-pilihan yang tak pernah ia ambil, dan untuk pertama kalinya ia harus memutuskan apakah akan bicara dengan suaranya sendiri.
+
+**Pertanyaan tematik**
+- "Apakah kita masih diri kita kalau dulu memilih berbeda?"
+- Pertanyaan pribadinya: "Siapa aku kalau bukan bentukan harapan orang lain?"
+
+**Inti emosi**
+- Bukan satu keputusan, tapi sebuah *pola*: diam dan menyesuaikan diri.
+- Pusatnya satu momen konkret, yaitu kalimat yang tidak diucapkan (§4).
+
+**Identitas naratif**
+- **Dunia nyata:** hangat, sehari-hari, nostalgik.
+- **Panggung:** indah tapi janggal.
+- **Combat:** penampilan, bukan kekerasan. Tidak semua konflik selesai dengan bertarung; ada yang harus dipahami, diterima, atau dilepaskan.
+- **Ending:** memilih satu diri berarti melepas yang lain, dan sebagian yang dilepas memang lebih baik.
+
+---
+
+## 2. STAGE 2: Dunia (CANON)
+
+### 2.1 Negara dan era
+- **Negara fiktif ala Indonesia.** Warung, angkot, seragam sekolah, jajanan, pos, dan kereta semuanya terasa akrab, tapi nama-namanya fiktif.
+- **Masa kini: 2009.** HP lipat dan HP kamera pertama, SMS dan pulsa, warnet, kaset yang mulai tergeser MP3.
+- **Sinyal di lembah buruk.** Tanpa smartphone, protagonis harus bertanya langsung ke warga.
+- **Masa kecil: 1990-an**, hanya muncul lewat kilas balik dan benda.
+
+### 2.2 Kota
+- **Kota persimpangan dua jalur kereta** di lembah pegunungan. Latarnya memakai konsep parallax yang sudah ada: gunung, hutan, rumah, lampu jalan.
+- **Dulu ramai, sekarang menyusut.** Jalur cepat yang baru melewati kota lain, kereta makin jarang berhenti, dan anak mudanya pergi.
+- **Jalur ketiga** dulu direncanakan menuju kota yang dijanjikan makmur. Relnya berhenti di tengah lembah dan berakhir di hutan. Bagi warga itu pemandangan biasa, tempat main anak-anak.
+- **Di panggung,** jalur ketiga mengarah ke "kota yang seharusnya", yaitu masa depan yang protagonis bayangkan.
+
+### 2.3 Fenomena: panggung latihan (psikologis murni)
+**Dasarnya** kebiasaan nyata: melatih percakapan di kepala dan memutar ulang "bagaimana kalau". Protagonis melakukannya sepanjang hidup.
+
+**Bentuk panggung:** kota versi teater. Latarnya properti, warganya figuran, dan ada naskah untuk setiap momen.
+
+**Tujuh aturan**
+1. **Panggung hanya berisi apa yang protagonis tahu atau yakini.** Tidak pernah ada informasi baru. Semua kebenaran tentang orang lain ditemukan di dunia nyata.
+2. **Pemicu masuk:**
+   - keputusan atau percakapan penting, benda dari masa kecil, tempat masa kecil;
+   - selalu dalam keadaan terjaga, **bukan tidur**;
+   - di dunia nyata hanya beberapa detik melamun, dan warga bisa menegur ("kok bengong?").
+3. **Panggung tumbuh mengikuti kota nyata.** Tempat yang belum didatangi lagi masih berupa properti setengah jadi.
+4. **Figuran adalah warga menurut persepsi protagonis**, dan mereka membawakan naskah yang ia kira akan mereka ucapkan. Setelah kebenaran tentang orang nyatanya ditemukan, naskah itu berubah. Mekanik "peta orang": pemain membandingkan figuran dengan orang nyata.
+5. **Pemeran pengganti (Alternate Self):**
+   - lahir dari persimpangan nyata dan punya tiga lapisan;
+   - tingkat realitasnya sebesar seberapa banyak yang protagonis benar-benar tahu tentang hidup itu;
+   - kesadarannya bertingkat;
+   - tidak bisa tahu apa pun yang protagonis tidak tahu. Kalau tampak tahu, itu sesuatu yang protagonis tahu tapi enggan akui.
+6. **Combat adalah penampilan.** "HP" diganti **keyakinan**. Yang menang adalah yang paling meyakinkan.
+7. **Kalah:**
+   - pertarungan biasa cukup diulang;
+   - di **adegan kunci**, cerita tetap jalan dengan akibat berbeda: kalah berarti protagonis mengucapkan "naskah" di dunia nyata.
+
+**Aturan bayangan orang lain:** orang lain tidak bisa masuk ke panggung. Yang membentuk wujud Alternate Self adalah *bayangan protagonis tentang harapan orang lain*, dan bayangan itu bisa salah.
+
+---
+
+## 3. STAGE 3: Character Bible (APPROVED-DRAFT)
+
+Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
+
+### Protagonis
+- Nama dan wujud diatur pemain. Lahir 1984, umur 25 pada 2009.
+- **Posisi:** anak tengah dari tiga bersaudara, dalam rumah tiga generasi.
+- **Hidup sekarang:**
+  - penulis pesanan lepas di kota besar: pidato pernikahan, surat, sambutan, kata pengantar, kadang tugas kuliah orang lain;
+  - mengejar tenggat dan harga per halaman;
+  - fasih dengan suara orang lain, kehilangan suaranya sendiri.
+- **Masa lalu:**
+  - **2002:** dikirim kuliah ke kota besar sesuai rencana keluarga ("mengangkat nama keluarga"). Ia menerima tanpa protes, kecuali satu malam ketika ia hampir menolak (§4).
+  - Lulus, gagal di pekerjaan kantor, lalu menjadi penulis pesanan.
+- **Rahasia:**
+  - Keluarga mengira ia kerja kantoran yang mapan.
+  - Bertahun-tahun ia "menulis" versi itu lewat SMS dan telepon.
+  - Ia menyimpan secarik kertas: *"Biar kakak saja yang berangkat, aku tinggal."*
+- **Motivasi:** tidak merepotkan siapa pun, dan tidak membuat siapa pun kecewa.
+- **Arc:** **diam → bersuara.** Ia belajar mengucapkan kata-katanya sendiri, walaupun itu mengecewakan orang yang ia sayangi. Pilihan tinggal atau pergi baru diambil *setelah* ia bersuara.
+
+### Kakak (karakter kedua, sprite baru)
+- Lahir 1982, umur 27.
+- **Anak yang "benar":** tinggal, memikul rumah, menjaga nenek, dan selalu dipuji.
+- **Mimpi masa kecil:** melaut.
+- **2009:** menerima pekerjaan di kota pelabuhan yang jauh dan berangkat dalam 30 hari.
+- **Motivasi sendiri:** untuk pertama kalinya memilih hidupnya, dan memastikan adik-adiknya tidak mewarisi peran yang ia tanggung.
+- **Rahasia (twist, §4.2):**
+  - Ia sudah lebih dulu memilih tinggal, sebelum rapat keluarga 2002.
+  - Ia pernah menemukan kertas protagonis dan memilih diam.
+  - Dialah yang mengirim kaset.
+- **Arc:** dari peran yang ia pilih karena takut menjadi pilihan yang ia ambil dengan sadar. Ia juga belajar bicara, karena ia sama pendiamnya.
+
+### Ayah
+- Mantan petugas sinyal di stasiun. Identitasnya ikut meredup bersama stasiun.
+- Pendiam dan keras kepala.
+- **Persimpangan sendiri:** waktu muda ia menolak dipindah ke jalur kota besar demi ibunya (nenek). Ia tidak pernah tahu apakah itu pilihan yang benar.
+- **Motivasi:** rumah tetap utuh.
+- **Arc:** mengakui persimpangannya sendiri di depan anak-anaknya (Bab 3).
+
+### Ibu
+- Usaha kue dan katering pesanan dari rumah. Dialah suara "harapan" di keluarga.
+- **Rahasia:**
+  - Ia menyalin setiap SMS protagonis ke sebuah buku.
+  - Sudah lama ia curiga kisah kantor itu karangan, tapi ikut berpura-pura karena takut pada kebenarannya, dan karena kisah itu juga membuatnya bangga di depan tetangga.
+- **Motivasi:** keluarganya "berhasil" di mata kota.
+- **Arc:** melepaskan cerita yang ia butuhkan (Bab 8).
+
+### Nenek
+- Datang ke kota ini sendirian waktu muda. Ia orang yang pernah memilih dirinya sendiri.
+- Membuka warung di stasiun pada masa ramainya, dan kini sedang menutupnya.
+- Satu-satunya yang bicara apa adanya.
+- **Motivasi:** menutup warung dengan caranya sendiri, dan tidak menjadi alasan siapa pun untuk tinggal.
+- **Arc:** sudah selesai dengan dirinya sendiri, tapi baru sadar bahwa kakak tinggal "untuknya". Ia tidak pernah meminta itu (Bab 3 dan Bab 7).
+
+### Adik
+- Lahir 1992, umur 17, kelas akhir SMA.
+- **Cermin masa kini:** keluarga ingin ia kuliah ke kota seperti protagonis, padahal ia ingin tinggal.
+- Ia menemukan kebohongan protagonis (Bab 2) dan menyimpannya.
+- Ia meminta protagonis menuliskan esai pendaftaran kuliahnya.
+- **Motivasi:** tidak diperlakukan sebagai anak kecil, dan punya pilihan sendiri.
+- **Arc:** tergantung apakah protagonis menulis untuknya atau membantunya bersuara.
+
+### Sahabat masa kecil
+- Mengelola warnet terakhir di kota dan radio amatir.
+- **2002:** mereka berdua berencana membuat radio komunitas. Pada minggu keberangkatan, sahabat menunggu di stasiun, tapi protagonis menghindar dengan naik kereta lebih awal.
+- **Sekarang:** hidupnya penuh dan punya tujuan sendiri. Ia akan menjual warnetnya dan **tidak menunggu siapa pun**.
+- **Motivasi:** menutup bab hidupnya dengan baik.
+- **Arc:** bukan menunggu dimaafkan, tapi memaafkan diri karena pernah menunggu.
+
+### NPC warga (bahan side quest)
+- Kepala stasiun yang akan pensiun.
+- Janda yang anaknya merantau.
+- Kawan lama nenek.
+- Om, tante, dan sepupu yang sering mampir ke rumah.
+
+### Pemeran pengganti (Alternate Self)
+| Nama | Unchosen (asal) | Imagined (wujud) | Unfinished (jiwa) | Realitas dan kesadaran |
+|---|---|---|---|---|
+| **Si Mapan** | Diri kantoran yang ia karang lewat SMS | Bayangan bangga keluarga menurut protagonis | Keinginan dianggap berhasil | Hampir seluruhnya fantasi. **Tidak sadar**, sempurna dengan cara yang janggal |
+| **Yang Datang** | Datang ke stasiun dan tinggal untuk radio | Hidup kecil yang hangat | Kesetiaan dan kehangatan | Cukup nyata. **Sadar pelan-pelan.** Hidupnya *memang lebih baik* dalam beberapa hal |
+| **Si Pendongeng** | Tidak berhenti bercerita | Pendongeng radio dari kaset 1995 | Suara sendiri dan kegembiraan bercerita | Kekanakan, lalu sadar dan bertanya: "kenapa kamu berhenti?" |
+| **Yang Bicara** | Mengucapkan kalimat itu pada 2002 dan tinggal | Anak yang dibutuhkan keluarga | Keberanian, yang dipakai untuk harapan orang lain | **Sadar penuh sejak awal.** Agendanya: hidup sekarang, yaitu tinggal dan menggantikan kakak. Ia mengenal protagonis lebih baik daripada protagonis sendiri. |
+
+**Inti antagonis:** Yang Bicara adalah jebakan tema. Ia tampak seperti "keberanian", padahal ia pola lama yang memakai kostum baru, yaitu tetap menyesuaikan diri dengan harapan keluarga. Penyelesaiannya bukan mengalahkan, tapi **memisahkan suara dari peran**: protagonis mengambil keberaniannya dan menolak perannya.
+
+---
+
+## 4. STAGE 4: Timeline kebenaran objektif (APPROVED-DRAFT)
+
+### 4.1 Kronologi
+| Waktu | Kejadian |
+|---|---|
+| Puluhan tahun lalu | Kota dibangun sebagai persimpangan, dan jalur ketiga dihentikan. Nenek datang sendirian dan membuka warung di stasiun. |
+| Ayah muda | Menolak dipindah ke jalur kota besar demi nenek. |
+| 1982 / 1984 / 1992 | Kakak, protagonis, dan adik lahir. |
+| ±1995 | Kakak (13) dan protagonis (11) merekam "siaran radio" di kaset. Sisi A: protagonis bercerita dan menyebut mimpinya jadi pendongeng radio. Sisi B: kakak menyebut mimpinya melaut. |
+| Akhir 1990-an | Jalur cepat baru melewati kota lain, dan stasiun mulai sepi. |
+| 2002, sebelum rapat | Kakak (20) diam-diam berkata ke orang tua, **"aku yang tinggal"**, karena takut pada dunia luar dan sayang pada nenek. Kakak menemukan kertas protagonis di tasnya, lalu memilih diam. |
+| 2002, rapat keluarga | Orang tua mengumumkan rencana: kakak tinggal, protagonis kuliah ke kota. Protagonis memegang kertasnya dan **diam**. |
+| 2002, minggu keberangkatan | Sahabat menunggu di stasiun untuk rencana radio mereka. Protagonis naik kereta lebih awal. |
+| 2002–2006 | Kuliah. |
+| 2006–2007 | Gagal di pekerjaan kantor. Mulai menulis pesanan. Kebohongan lewat SMS dimulai. |
+| 2007–2009 | Ibu menyalin SMS ke buku dan mulai curiga. |
+| 2009, H-30 | Kakak menerima pekerjaan di kota pelabuhan. Saat berkemas ia menemukan kaset itu, lalu mengirimkannya **tanpa catatan** karena ia juga tidak bisa merangkai kata. Maksudnya: "dengar suaramu sendiri sebelum kamu menggantikanku." Kakak tidak memberi tahu keluarga soal kaset itu. |
+| 2009, H-30 | Keluarga sengaja belum memberi tahu protagonis soal kepergian kakak, karena ingin memintanya tinggal secara langsung. |
+| 2009, mulai cerita | Kaset tiba. Protagonis SMS ibu bahwa ia "ambil cuti" lalu pulang. Keluarga mengira itu kebetulan yang menguntungkan. |
+
+### 4.2 Misteri: kebenaran dan pengetahuan
+**M1. Siapa yang mengirim kaset?**
+- **Kebenaran:** kakak.
+- **Pemain:** label paket bertulisan tangan, cap pos kota asal, tidak ada catatan. Bab 2: tulisan di label bisa dibandingkan dengan tulisan kakak di catatan belanja rumah.
+- **Tokoh:** hanya kakak yang tahu. Protagonis setengah mengenali tulisannya tapi menghindari pikiran itu, sesuai polanya.
+- **Terungkap:** Bab 5, saat sisi B diputar, dan dikonfirmasi di Bab 7.
+
+**M2. Siapa yang menentukan siapa tinggal pada 2002? (twist utama)**
+- **Kebenaran:** kakak memilih tinggal *sebelum* rapat. Diamnya protagonis tidak mengubah keputusan itu.
+  - Tetapi diam itu tetap nyata: ia tidak pernah bertanya.
+  - Kakak memikul rasa bersalah karena membiarkan protagonis "dikirim".
+  - Ingatan keduanya benar. Yang salah adalah **tafsirannya**.
+- **Pemain:**
+  - Bab 1–6: versi protagonis.
+  - Bab 3: nenek menyebut "kakakmu memilih menemaniku". Pemain bisa membacanya sebagai basa-basi.
+  - Bab 5: sisi B kaset (mimpi kakak melaut).
+  - Bab 6: kilas balik rapat, dalam batas yang protagonis tahu (aturan 1).
+- **Tokoh:**
+  - Kakak tahu semuanya.
+  - Orang tua tahu kakak meminta tinggal, tapi tidak tahu soal kertas itu.
+  - Nenek tahu sebagian, dan mengira kakak tinggal demi dirinya.
+- **Terungkap:** Bab 7, percakapan di ujung jalur ketiga.
+
+**M3. Apakah keluarga tahu kebohongan soal pekerjaan?**
+- **Kebenaran:** adik tahu sejak Bab 2. Ibu sudah lama curiga.
+- **Pemain:** buku catatan ibu terlihat sekilas di Bab 1 dan 4.
+- **Terungkap:** Bab 8.
+
+**M4. Apa sebenarnya panggung itu?**
+- **Kebenaran:** batin protagonis sendiri (§2.3). Tidak pernah dijelaskan lewat dialog.
+- **Pemain:** menyimpulkan dari pola. Panggung tidak pernah tahu lebih dari protagonis, dan naskah figuran berubah setelah kebenaran ditemukan.
+
+---
+
+## 5. STAGE 5: Alur (APPROVED-DRAFT, sekitar 11–13 jam)
+
+| Bagian | Dunia nyata | Panggung | Reveal dan foreshadowing |
+|---|---|---|---|
+| **Prolog: Naskah** | Menulis pidato pernikahan klien. Mengirim SMS palsu ke ibu. Kaset datang dan ia mendengar suaranya sendiri waktu kecil. Perjalanan kereta ke lembah. | Tutorial melamun dan penampilan | Kaset tanpa nama |
+| **1. Pulang** | Stasiun, rumah, ternyata kakak akan pergi. Makan malam keluarga. | Meja makan, figuran keluarga membacakan naskah. **Figuran kakak tidak pernah bicara.** | Tidak ada yang mengaku mengirim. Buku ibu terlihat sekilas. |
+| **2. Si Mapan** | Warga bertanya soal pekerjaannya. Side quest menulis untuk warga dimulai. Adik menemukan kebohongan. | Kantor di panggung. Boss: **Si Mapan**. **Adegan kunci:** jujur kepada adik. | Tulisan di label paket ↔ catatan belanja kakak |
+| **3. Stasiun** | Ayah dan stasiun. Warung nenek tutup. Pertama kali ke jalur ketiga bersama adik. | Halaman rel, figuran ayah yang keras. | Persimpangan ayah sendiri. Naskah figuran ayah berubah. Ucapan nenek, "memilih menemaniku". |
+| **4. Yang Menunggu** | Warnet sahabat. Diminta menulis pengumuman penutupan. | Stasiun malam. Boss: **Yang Datang**. **Adegan kunci:** mengakui kenapa ia naik kereta lebih awal. | Hidup "yang datang" memang lebih baik dalam beberapa hal |
+| **5. Pita Kaset** (tengah) | Sisi B kaset berisi suara kakak kecil. Kertas protagonis jatuh di depan kakak. | Studio radio, **Si Pendongeng** (bukan lawan, melainkan teka-teki untuk bercerita lagi). | M1 hampir terjawab. **Yang Bicara** mulai menunjukkan agendanya. |
+| **6. Rapat Keluarga** | Rapat soal siapa yang mengurus rumah. Kilas balik 2002 (*vintage*, tanpa combat, hanya sejauh yang protagonis tahu). | **Adegan kunci (aturan 7):** kalah berarti protagonis menjawab "iya, aku tinggal". | |
+| **7. Sisi Kakak** | Percakapan di ujung jalur ketiga. | Panggung runtuh dan dibangun ulang. **Figuran kakak akhirnya berbicara.** | **M2, twist utama** |
+| **8. Yang Bicara** | Makan malam perpisahan. | Seluruh kota jadi panggung. Lawan: **Yang Bicara**. **Adegan kunci penentu.** Menangnya dengan memisahkan suara dari peran. | M3: ibu dan buku SMS-nya |
+| **Epilog: Fajar** | Pagi keberangkatan kakak (*golden*). | | |
+
+### 5.1 Ending (semua bittersweet)
+**Penentunya:**
+- Adegan kunci **Bab 8** menentukan cabang besar.
+- Adegan kunci **Bab 2, 4, dan 6**, ditambah pilihan di side quest, mewarnai epilog: adik, sahabat, ibu, dan warga.
+
+**Naskah** (kalah di Bab 8)
+- Protagonis tinggal karena mengucapkan naskah.
+- Keluarga tenang, dan kakak pergi tanpa beban.
+- Adegan terakhir: ia menulis pidato orang lain di meja kakak, dan Yang Bicara tersenyum.
+
+**Suara, lalu tinggal**
+- Ia jujur, lalu *memilih* tinggal dengan caranya sendiri dan menghidupkan radio komunitas bersama sahabat.
+- Kakak pergi dengan bebas, tapi adik ikut pergi, dan hubungan dengan ibu jadi canggung.
+
+**Suara, lalu pergi**
+- Ia jujur dan kembali ke kota untuk menulis atas namanya sendiri.
+- Rumah akan dijual, dan nenek pindah.
+- Gambar terakhir: dua kereta, kakak dan protagonis, berangkat dari persimpangan ke arah yang berlawanan, sementara jalur ketiga tetap kosong.
+
+**Di setiap ending:**
+- **Si Pendongeng menyatu kembali** dengan protagonis.
+- **Yang Datang harus dilepas**, walaupun hidupnya lebih baik. Di situlah rasa pahitnya.
+
+### 5.2 Side quest: menulis untuk warga (6–8)
+Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang**, atau **membantu warga itu bersuara sendiri**. Pilihan ini memengaruhi epilog.
+1. Pidato pensiun kepala stasiun.
+2. Surat janda untuk anaknya di rantau.
+3. Surat nenek untuk kawan lamanya.
+4. Pengumuman penutupan warnet (Bab 4).
+5. **Esai kuliah adik** (pusat arc adik).
+6. Sambutan untuk acara kota (TERBUKA).
+7. Tambahan lain (TERBUKA).
+
+---
+
+## 6. Foreshadowing → payoff
+| Setup | Payoff |
+|---|---|
+| Kaset tanpa catatan, dan kakak yang "tidak pandai bicara" | Bab 7: kakak tidak bisa merangkai kata, makanya mengirim suara |
+| Tulisan di label paket | Bab 2 bisa dicocokkan, Bab 5 dan 7 dikonfirmasi |
+| Figuran kakak yang tidak pernah bicara | Bab 7: ia bicara setelah protagonis mendengar sisi kakak (aturan 1) |
+| Nenek: "kakakmu memilih menemaniku" | Bab 7: kakak memang memilih, dan nenek tidak pernah meminta |
+| Sisi B kaset: mimpi melaut | Kakak menerima pekerjaan di kota pelabuhan |
+| Buku catatan ibu | Bab 8: salinan semua SMS |
+| Persimpangan ayah (Bab 3) | Ayah memahami pilihan anak-anaknya di ending |
+| Jalur ketiga yang buntu | Ending "Suara, lalu pergi": jalur ketiga tetap kosong, dan itu bukan kegagalan |
+| "Kok bengong?" dari warga | Pola melamun protagonis terlihat dari luar, tanpa penjelasan lore |
+
+---
+
+## 7. TERBUKA (untuk STAGE 6–7)
+- Judul game.
+- Nama karakter, nama kota, nama negara fiktif, dan nama kota pelabuhan tujuan kakak.
+- Di mana kaset itu disimpan selama 14 tahun, dan kenapa kakak baru menemukannya sekarang.
+- **Audit:** kalau protagonis setengah mengenali tulisan kakak di label, kenapa ia tidak langsung bertanya? (Jawaban sementara: polanya menghindar. Perlu diuji.)
+- **Audit:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
+- **Audit:** kenapa protagonis baru memutar sisi B kaset di Bab 5, bukan di prolog?
+- **Audit:** reaksi keluarga saat tahu kakak yang mengirim kaset.
+- Durasi per bab, porsi dunia nyata dan panggung per bab, dan bentuk mekanik "keyakinan" dalam combat.
+- Side quest 6–7, dan bentuk persimpangan kecil lain per bab.
+- Peran om, tante, dan sepupu.
+
+## 8. Catatan implementasi (belum dikerjakan)
+- **Sprite yang ada:** Najwa dan Daffa sebagai protagonis yang bisa dipilih, dengan wardrobe di awal game.
+- **Sprite baru:** kakak, ayah, ibu, nenek, adik, sahabat, dan warga.
+- **Pemeran pengganti** memakai wujud protagonis pilihan pemain (wajah dan skin tone sama), dibedakan lewat gaya rambut, pakaian, dan postur.
+- **Teks:** dialog memakai variabel `{nama}`. Sapaan seperti Mas/Mbak ditukar sesuai pilihan pemain, atau diganti "Kak".
+- **Preset VFX** yang sudah ada:
+  - *night / golden / sunset / rainy* untuk dunia nyata;
+  - *vintage* untuk kilas balik;
+  - *dream / fantasy* untuk panggung.
+- Latar memakai konsep parallax yang sudah ada.
