@@ -401,7 +401,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 7. **Ibu curiga tapi tetap berharap protagonis tinggal.** Konsisten: kalau anaknya tak benar-benar mapan, pulang terasa jalan terbaik baginya.
 8. **Gema tiga generasi.** Ayah dan kakak sama-sama tinggal demi nenek tanpa diminta. Arc nenek dipertajam.
 9. Tidak ada pelanggaran aturan panggung di Bab 6 dan 7.
+10. **Kaset selama 14 tahun** tersimpan di gudang warung nenek, dan baru ditemukan Arunika saat warung ditutup (H-30). Ini menutup pertanyaan terbuka yang tersisa.
+
 ### Putaran 2
 1. **Apakah Arunika tahu protagonis gagal?** Ya, ia curiga lewat SMS yang disalin ibu, tapi tak pernah bertanya. Di Bab 7 cukup satu kalimat, bukan twist baru. Ini memperkuat cermin dua bersaudara yang sama-sama diam.
-
-10. **Kaset selama 14 tahun** tersimpan di gudang warung nenek, dan baru ditemukan Arunika saat warung ditutup (H-30). Ini menutup pertanyaan terbuka yang tersisa.
