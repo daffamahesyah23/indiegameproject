@@ -367,6 +367,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Sisi B kaset: mimpi melaut | Arunika menerima pekerjaan di Teluk Nagara, kota pelabuhan |
 | Nama Arunika ("fajar") | Epilog *Fajar*: ia berangkat pagi-pagi |
 | Buku catatan ibu | Bab 8: salinan semua SMS |
+| Siluet diam di ujung peron panggung (Bab 4) | Bab 5: Yang Bicara mulai menunjukkan agendanya. Bab 8: lawan terakhir |
 | Persimpangan ayah (Bab 3) | Ayah memahami pilihan anak-anaknya di ending |
 | Jalur ketiga yang buntu | Ending "Suara, lalu pergi": jalur ketiga tetap kosong, dan itu bukan kegagalan |
 | "Kok bengong?" dari warga | Pola melamun protagonis terlihat dari luar, tanpa penjelasan lore |
@@ -536,12 +537,62 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Bu Rahayu dari dapur: "Nanti kamu yang di kamar Arunika ya." Kalimat biasa yang terasa seperti penggantian.
 - Penutup: protagonis memutar Sisi A sampai "Kalau nanti aku lupa mau jadi apa, putar ini ya", lalu menatap Sisi B yang belum berani diputar.
 
+### 6A.5 Bab 4: "Yang Menunggu" (disetujui user, ±70-80 menit)
+**Tujuan bab:** pemain bertemu hidup yang bisa saja dijalani protagonis, dan hidup itu memang lebih baik dalam beberapa hal. Menangnya bukan mengalahkan, tapi mendengarkan sampai selesai, lalu jujur.
+
+**4.1 Pagi: buku ibu (sekilas)**
+- Buku catatan Bu Rahayu terbuka di meja makan. Protagonis sempat melihat kolom tanggal dan nama panggilannya sendiri.
+- Ibu menutupnya santai: "Catatan arisan." Tidak ada dialog lanjutan. (benih M3, terbayar di Bab 8)
+
+**4.2 Siang: warnet Nugraha**
+- Warnet terakhir di Kalisunyi: anak-anak main game, bapak-bapak mencetak formulir, sopir truk menumpang cek e-mail.
+- Nugraha menyambut hangat, tanpa sindiran. Justru itu yang membuat protagonis tidak nyaman.
+- Ia menjual warnetnya bulan depan dan tidak tampak sedih.
+- "Kamu kan dari kecil jago nulis. Bikinin pengumuman penutupan, ya." (side quest 4)
+- Bisa dijelajahi: antena radio amatir di atap, buku log pendengar, stiker "RADIO KAMAR" pudar di monitor lama.
+
+**4.3 Malam: siaran radio amatir**
+- Protagonis ikut duduk saat Nugraha siaran. Penelepon tetap: penjaga malam stasiun, ibu penjual nasi goreng, anak SMA yang malu-malu.
+- Di udara, ringan: "Dulu ada yang janji bikin radio bareng. Nggak apa-apa, radionya tetap jalan."
+- **Aturan 1:** semua yang dilihat di sini menjadi bahan Yang Datang. Panggung tidak mengarang, hanya memakai apa yang baru disaksikan.
+
+**4.4 Panggung: stasiun malam 2002 (boss Yang Datang)**
+- Peron 2002, kereta pagi menunggu dengan pintu terbuka.
+- Yang Datang duduk di bangku peron: versi protagonis yang turun lagi dan tinggal, penyiar radio komunitas bersama Nugraha, dan pendengar memanggil namanya.
+- **Cara bertarung:**
+  - Ia hampir tidak menyerang. Balon katanya adalah cerita, satu kenangan per babak: siaran pertama, penelepon tengah malam, siaran semalam suntuk saat banjir.
+  - Menyanggah atau membalas memutus ceritanya, dan ia mulai lagi dari awal.
+  - Satu-satunya cara maju adalah **menahan** sambil berdiri di sorotan. Di bayangan keyakinan turun, karena mendengar dari jauh tidak dihitung.
+- **Sadar pelan-pelan:** di babak terakhir ia berhenti bercerita dan bertanya: "Kenapa kamu naik kereta pagi itu?"
+
+**4.5 Adegan kunci: pengakuan di peron nyata**
+- Peron Kalisunyi, malam. Nugraha menanyakan hal yang sama, tanpa marah.
+- **Menang** (jawaban jujur terbuka):
+  - "Kalau aku ketemu kamu, aku bakal bilang yang sebenarnya: aku mau tinggal. Dan kalau aku bilang ke kamu, aku harus bilang ke rumah juga. Jadi aku kabur dari kalimatku sendiri."
+  - Nugraha diam lama: "Aku nunggu sampai kereta terakhir. Tapi itu pilihanku, bukan salahmu." (arc Nugraha: memaafkan diri karena pernah menunggu)
+  - "Kalimat sendiri" baru.
+- **Kalah** (naskah):
+  - "Jadwal keretanya dimajukan."
+  - Nugraha tersenyum dan menerima. Hubungan tetap baik tapi tertutup, dan epilog sahabat lebih dingin.
+
+**4.6 Pengumuman penutupan (side quest 4)**
+- **Rapi:** pengumuman manis, cepat, dan kosong.
+- **Bersuara:** protagonis membantu Nugraha mengucapkannya sendiri di siaran terakhir warnet. Lebih berat, tapi memberi jurus terkuat sejauh ini.
+
+**4.7 Penutup**
+- Pulang lewat stasiun. Di ujung peron panggung yang masih setengah jadi, satu sosok berdiri diam dan tidak ikut naskah.
+- Benih pertama **Yang Bicara**, sebelum ia menunjukkan agendanya di Bab 5.
+
+**Catatan canon:**
+- **Alasan naik kereta lebih awal** (menghindari kalimatnya sendiri) adalah tambahan yang disetujui. Ini diam yang sama dengan kertas "Biar kakak saja yang berangkat, aku tinggal", dan tidak mengubah M2.
+
 ---
 
 ## 7. TERBUKA (untuk STAGE 6-7)
 - **Judul game.** Ditentukan user **setelah game selesai**. Kandidat yang sudah dibahas: *Sisi B / Side B*, *Senandika*, *Gladi Resik*, *Understudy*, *Sebelum Fajar*, *Kalisunyi*, *Unsaid*.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
+- Nama warnet Nugraha dan para penelepon siaran radio amatir (Bab 4).
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan angka-angka combat (kerusakan, kecepatan, sorotan).
 - Side quest 6-7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
