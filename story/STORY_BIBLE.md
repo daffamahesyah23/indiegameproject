@@ -56,7 +56,7 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C9 | Empat pola The Unfinished (lihat Dunia). | CANON | pilihan user ("A + senja dari B") |
 | C10 | Siklus hari memakai semua preset color grading yang ada. | CANON | pilihan user |
 | C11 | The Wanderer = "Yang tidak pulang". | CANON | rekomendasi, disetujui umum |
-| C12 | Pintu ke dunia fantasi terjadi di malam krisis sebelum ada tindakan apa pun: tertidur kelelahan, listrik padam, lagu lama terputar. | CANON | rekomendasi, disetujui umum |
+| C12 | Pintu ke dunia fantasi: tertidur kelelahan sebelum ada tindakan apa pun. | REJECTED | diganti C42 (pernyataan user) |
 | C13 | Kursi makan yang selalu disiapkan untuk satu orang yang tidak pernah datang (pengganti foto terhapus). | CANON | rekomendasi, disetujui umum |
 | C14 | Benda di meja saat ending adalah benda nyata yang dulu diabaikan dan kini dilihat dengan mata baru. | CANON | rekomendasi, disetujui umum |
 | C15 | Combat = menghadapi yang hampir ada sampai tuntas. Yang kalah mengendap jadi benda, tidak mati. | CANON | rekomendasi, disetujui umum |
@@ -70,8 +70,8 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C23 | Judul: "The Lives We Never Lived". | CANON | draft user, disetujui umum |
 | C24 | Struktur: prolog, Act I sampai IV, klimaks, ending, pasca kredit. Judul act dari draft user. Kira kira 11,5 jam. | CANON | draft user, disetujui umum |
 | C25 | Alun-alun Pesta yang Batal: hujan hanya di alun-alun, Pak Gagah, boss Pemusik Panggung berirama, endapan pick gitar, festival kecil akhirnya terjadi, Kelana muncul pertama kali. | CANON | rekomendasi, disetujui umum ("udah gas aja semua") |
-| C26 | Protagonis: nama diisi pemain (default "Ara"), 24 tahun, kerja shift ganda di minimarket sejak lulus SMA untuk keluarga, adik bernama Nala, hobi lama menggambar. | CANON | rekomendasi, disetujui umum |
-| C27 | Kejadian malam krisis: minimarket tutup (kehilangan kerja) di hari yang sama Nala diterima kuliah. Tujuan yang ia kejar tercapai, dan ia tidak punya tujuan untuk dirinya sendiri. | CANON | rekomendasi, disetujui umum |
+| C26 | Protagonis: nama diisi pemain, **tanpa nama default** karena bisa laki laki atau perempuan (pernyataan user). 24 tahun, kerja shift ganda di minimarket sejak lulus SMA untuk keluarga, adik bernama Nala, hobi lama menggambar. | CANON | rekomendasi, disetujui umum |
+| C27 | Kejadian malam krisis: minimarket tutup (kehilangan kerja) di hari yang sama Nala diterima kuliah. Tujuan yang ia kejar tercapai, dan ia tidak punya tujuan untuk dirinya sendiri. Malam itu terjadi percobaan bunuh diri (C42). | CANON | rekomendasi, disetujui umum |
 | C28 | Benda di meja (C14): set pena gambar hadiah ulang tahun dari Nala, masih terbungkus plastik. | CANON | rekomendasi, disetujui umum |
 | C29 | Protagonis pernah ke Antahberantah umur 9, malam ayahnya masuk rumah sakit. Bang Simpul mengajarinya simpul tambat; Kelana mengantarnya pulang. | CANON | rekomendasi, disetujui umum |
 | C30 | Upik: satu satunya penghuni yang belum punya "hampir". Menggambar tempat yang akan didatangi. Gambar terakhirnya: kamar protagonis dengan jendela terbuka, yang masih bisa terjadi. | CANON | rekomendasi, disetujui umum |
@@ -80,12 +80,15 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C33 | Tempat yang Belum Ditulis: lanskap sketsa berisi semua yang ditahan; boss Yang Ditahan memakai jurus semua boss sebelumnya. | CANON | rekomendasi, disetujui umum |
 | C34 | Klimaks: duduk menemani versi komikus diri sendiri, ia mengendap jadi pena. Protagonis tidak memaksa Kelana pulang; Kelana: "Mungkin nanti." | CANON | rekomendasi, disetujui umum |
 | C35 | Pilihan "tinggal" tersedia tapi bukan ending: senja yang sama berulang dan memudar, lalu kembali ke pilihan. Tidak indah, tidak menghukum, bukan kematian. | CANON | rekomendasi, disetujui umum |
-| C36 | Ending: pagi, kerja tetap hilang. Buka jendela, balas Nala dengan jujur, sarapan di kursi yang ibu siapkan, buka set pena, satu garis. Kalimat penutup draft user. | CANON | draft user dan rekomendasi, disetujui umum |
+| C36 | Ending dua bagian. (a) Rumah sakit: bangun, ibu tertidur di kursi samping ranjang, Nala datang dan hanya menemani; ada jadwal kontrol ke psikolog. (b) Seminggu kemudian, kamar yang sama: kerja tetap hilang; buka jendela, bicara jujur pada Nala, buka set pena, satu garis, sarapan di kursi yang ibu siapkan. Kalimat penutup draft user. | CANON | draft user dan rekomendasi, disetujui umum |
 | C37 | Pasca kredit: saat senja semua menatap ke kanan; Kelana, untuk pertama kali, menatap ke kiri. | CANON | rekomendasi, disetujui umum |
 | C38 | Mekanik Duduk: tombol di dekat bangku atau orang, waktu berjalan, dialog terbuka. Cara menghadapi tanpa combat. | CANON | rekomendasi, disetujui umum |
 | C39 | Menghadapi tidak harus bertarung: yang hampir ada juga bisa mengendap pelan kalau ditemani setiap hari (Bu Ratmi). Combat terjadi ketika pola 2 sudah berbahaya. | CANON | rekomendasi, disetujui umum |
 | C40 | Empat boss utama (Juru Masak Kota, Pemusik Panggung, Penari Tumpuk, Yang Ditahan) dan empat mini boss (Pelari, Awan Panitia, Tukang Pindahan, Pelaut Simpul). | CANON | rekomendasi, disetujui umum |
-| C41 | Info layanan bantuan krisis di layar awal dan menu. Nomor diverifikasi sebelum rilis. | CANON | rekomendasi, disetujui umum |
+| C41 | Info layanan bantuan krisis di layar awal, menu, dan setelah kredit. Nomor diverifikasi sebelum rilis. | CANON | rekomendasi, disetujui umum |
+| C42 | Penyebab protagonis tiba di Antahberantah: percobaan bunuh diri dengan overdosis obat. Saat kehilangan kesadaran, ia terbangun di sana. | CANON | pernyataan user ("percobaan bunuh diri ia meminum banyak obat berencana membuatnya overdose saat kehilangan kesadaran dia terbangun disana") |
+| C43 | Penanganan C42: tindakan tidak pernah ditampilkan di layar; jenis, jumlah dan asal obat tidak pernah disebut; prolog memotong ke gelap. Kebenarannya terungkap bertahap (bab 7, bab 9) dan dipastikan di rumah sakit (bab 11). Antahberantah tidak pernah digambarkan sebagai hadiah atau jalan keluar. | CANON | rekomendasi, disetujui umum |
+| C44 | Peringatan konten (trigger warning) di awal game: depresi, percobaan bunuh diri, overdosis. | CANON | pernyataan user ("kasih triggerwarn aja nanti") |
 | P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." Versi Indonesia di `MAIN_STORY.md`; bahasa final teks game belum diputuskan. | PROVISIONAL | draft user |
 | P5 | Pemetaan color grading per adegan (lihat `IMPLEMENTATION.md`). | PROVISIONAL | rekomendasi |
 | P6 | Detail mini boss (nama, jurus, endapan). | PROVISIONAL | rekomendasi |
@@ -102,7 +105,7 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 
 ## Premise
 
-Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan tertidur kelelahan di kamarnya. Ia terbangun di padang rumput di bawah pulau pulau yang melayang. Di dunia ini, hidup yang hampir terjadi milik para penghuninya muncul sebagai sesuatu yang bisa dilihat dan disentuh. Sambil menolong mereka berdamai dengan hidup yang tak pernah sempat mereka jalani, ia didekati seseorang yang juga dulu datang dari dunia nyata, dan tidak pernah pulang.
+Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan mencoba mengakhiri hidupnya. Saat kesadarannya hilang, ia terbangun di padang rumput di bawah pulau pulau yang melayang. Di dunia ini, hidup yang hampir terjadi milik para penghuninya muncul sebagai sesuatu yang bisa dilihat dan disentuh. Sambil menolong mereka berdamai dengan hidup yang tak pernah sempat mereka jalani, ia didekati seseorang yang juga dulu datang dari dunia nyata, dan tidak pernah pulang.
 
 ## Tema dan prinsip
 
@@ -127,11 +130,17 @@ Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan tert
 
 ## Opening (penanganan sensitif)
 
+- **Peringatan konten (C44)** sebelum game dimulai, dengan info layanan bantuan krisis (C41).
 - Prolog di dunia nyata, bercerita lewat lingkungan.
-- Malam krisis digambarkan berat dan jujur, tanpa detail cara menyakiti diri, tanpa pikiran tentang cara mati. Yang ditampilkan adalah kosong dan lelah: "Besok mau ngapain?"
-- Pintu ke dunia fantasi (C12): tertidur kelelahan, listrik padam, lagu lama terputar. Tidak ada tindakan yang menjadi tiket.
-- Krisisnya tetap menunggu saat ia pulang (C5).
-- Info layanan bantuan krisis (C41).
+- **Penyebab (C42):** percobaan bunuh diri dengan overdosis obat. Ia kehilangan kesadaran dan terbangun di Antahberantah.
+- **Cara menampilkannya (C43), mengikuti pedoman umum penggambaran bunuh diri yang aman:**
+  - tindakannya tidak pernah ditampilkan; layar memotong ke gelap setelah "Besok mau ngapain?";
+  - jenis, jumlah dan asal obat tidak pernah disebut atau diperlihatkan, di mana pun di dalam game;
+  - tidak ada kata "berhasil" atau "gagal" untuk percobaan itu;
+  - kebenarannya terungkap bertahap: bunyi monitor rumah sakit menembus Antahberantah (bab 7), Kelana menyebutnya pelan (bab 9), protagonis bangun di rumah sakit (bab 11).
+- **Antahberantah bukan hadiah.** Dunianya hangat, tapi Kelana adalah bukti bahwa tidak pulang itu tidak indah. Kunjungan umur 9 (C29), yang terjadi karena tertidur sendirian, menunjukkan dunia ini tidak hanya didatangi lewat percobaan.
+- **Pilihan tinggal** sekarang berarti tidak bangun. Karena itu ia tetap bukan ending (C35), dan sekuensnya tidak boleh indah.
+- **Krisisnya tetap menunggu saat ia pulang (C5):** rumah sakit, keluarga yang ketakutan, kerja yang hilang, dan bantuan yang dimulai, bukan sembuh.
 
 ## Dunia
 
@@ -170,6 +179,7 @@ Kebenaran lengkap dan kronologinya di `TIMELINE.md`.
 | Kursi untuk satu orang | Untuk Nek Sumi sendiri, versi yang dulu jadi ke kota belajar masak. | Petunjuk: kursi ukuran remaja, nasi uduk kesukaan masa remaja, nama jalan kota. | Nek Sumi tidak tahu. Warga menjadikannya lelucon. | Bab 2, setelah Juru Masak Kota mengendap. |
 | Upik menggambar tempat | Upik belum punya "hampir"; ia menggambar tempat yang akan didatangi seseorang. Kenapa ia bisa: tidak dijelaskan (C30). | Bab 2 gambar alun-alun; bab 6 gambar kamar di puncak tumpukan; klimaks gambar kamar nyata dengan jendela terbuka. | Upik menganggapnya biasa: "Upik cuma gambar yang kelihatan." | Bertahap; puncaknya di klimaks. |
 | Kamar replika | Hidup yang hampir terjadi milik protagonis: versi yang jadi komikus. Ia mengikuti protagonis dan makin dekat. | Bab 4: lapak kosong "Gambar Tempat Khayalan". Bab 8: kamar replika. | Protagonis menolak mengenalinya, lalu mengenali. | Bab 8, tuntas di klimaks. |
+| Kenapa protagonis bisa ada di Antahberantah | Percobaan bunuh diri, overdosis obat (C42). Ia tidak sadar di rumah sakit selama seluruh petualangan. | Prolog memotong ke gelap. Bab 7: bunyi monitor dan bau antiseptik. Bab 9: Kelana menyebutnya. | Protagonis tahu tapi menghindar. Kelana tahu sejak awal. Penghuni tidak tahu dan tidak bertanya. | Bab 9 diucapkan, bab 11 dipastikan. |
 | Identitas Wanderer | Damar, dari dunia nyata, dulu pengantar pulang. The Unfinished miliknya: Damar yang pulang. | Bab 3 muncul; bab 5 "Sayang, ya"; bab 8 mengajak tinggal; bab 9 pesan suara dan nama asli. | Ia lupa hampir seluruh hidup nyatanya (pola 2 pada dirinya), kecuali pesan suara adiknya. | Bab 9. |
 | Kenapa Bang Simpul "nggak ada yang nyangkut" | Hidupnya yang hampir jadi pelaut sudah lama ditahan Kelana, jadi tidak pernah muncul di dekatnya. | Bab 1 ia bilang begitu dan bersenandung lagu laut; bab 9 Pelaut Simpul. | Bang Simpul tidak tahu. | Bab 9. |
 

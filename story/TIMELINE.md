@@ -20,9 +20,10 @@ Tahun dihitung mundur dari malam krisis (T).
 | T-1 | Nala memberi set pena gambar untuk ulang tahun ke 23. Masih terbungkus plastik di meja, tertimbun tagihan. | |
 | beberapa bulan sebelum T | | Yang ditahan terlalu banyak dan mulai bocor ke Rumah Tumpuk. Pola 2 di sana makin parah. Hidup Juru Masak Kota dan Pemusik Panggung mulai menimpa pemiliknya. |
 | T, sore | Shift terakhir. Minimarket tutup permanen. | |
-| T, malam | Nala: "Kak, aku keterima!!" Protagonis membalas "selamat ya". Duduk dalam gelap. Listrik padam. Lagu lama terputar dari ponsel. Ia tertidur kelelahan. | Protagonis bangun di Padang Gantung. |
-| T, malam (waktu Antahberantah: sekitar 9 hari) | | Seluruh isi game, bab 1 sampai klimaks. |
-| T+1, pagi | Protagonis bangun. Listrik menyala. Kamar sama. Kerja tetap hilang. Ending. | |
+| T, malam | Nala: "Kak, aku keterima!!" Protagonis membalas "selamat ya". Duduk dalam gelap. Percobaan bunuh diri dengan overdosis obat (C42; jenis dan jumlah tidak pernah disebut). Listrik padam; lagu lama terputar dari ponsel. Ia kehilangan kesadaran. Ibu menemukannya; ia dibawa ke rumah sakit. | Protagonis bangun di Padang Gantung. |
+| T, malam sampai T+1 (waktu Antahberantah: sekitar 9 hari) | Protagonis tidak sadar di rumah sakit. Ibu di kursi samping ranjang. Nala datang pagi pagi, membawa set pena dari kamar. | Seluruh isi game, bab 1 sampai klimaks. Bunyi monitor menembus di bab 7. |
+| T+1, pagi | Protagonis bangun di rumah sakit. Ending (a). Jadwal kontrol ke psikolog dibuat sebelum pulang. | |
+| T+8 | Pulang ke kamar yang sama. Kerja tetap hilang. Ending (b). | |
 | tidak diketahui | | Pasca kredit: senja. Kelana menatap ke kiri. |
 
 ## Aturan waktu
@@ -40,5 +41,6 @@ Tahun dihitung mundur dari malam krisis (T).
 | Kursi untuk satu orang | Untuk Nek Sumi yang jadi ke kota. | Kenapa kursi itu disiapkan tanpa ia sadari. |
 | Upik | Belum punya "hampir"; menggambar tempat yang akan didatangi. | Kenapa ia bisa. |
 | Kamar replika | The Unfinished milik protagonis (pola 1 berlaku juga untuk tamu dari dunia nyata). Ia mengikuti protagonis dan makin dekat: lapak kosong di alun-alun (Act II), kamar di atas tempat ia berada (Act III), duduk di sebelahnya (Act IV). | Kenapa ia muncul pelan pelan, bukan langsung. |
+| Penyebab protagonis tiba | Percobaan bunuh diri, overdosis obat (C42). | Kenapa itu membawanya ke Antahberantah, dan kenapa umur 9 ia bisa datang hanya karena tertidur. |
 | Kelana | Damar, pengantar yang berhenti melepas. Ia mengenali protagonis sejak pertemuan pertama di alun-alun dan menyembunyikannya sampai bab 9. | Apa yang terjadi padanya di dunia nyata; apakah ia masih bisa pulang. |
 | Pulau di gambar masa kecil | Protagonis pernah menggambar pulau yang ditambat ke tiang jemuran. | Apakah ia menggambar dari ingatan T-15, atau dunia itu yang mirip gambarnya. Tidak pernah dijawab (R5 melarang dunia itu jadi buatannya). |

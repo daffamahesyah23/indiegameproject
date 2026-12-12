@@ -26,7 +26,8 @@ Default Bahasa Indonesia (semua dialog di `MAIN_STORY.md` ditulis dalam bahasa I
 | 8 | puncak Rumah Tumpuk | kamar replika | `fantasy`, makin gelap | combat yang tidak bisa dimenangkan, Duduk otomatis |
 | 9 | Tempat yang Belum Ditulis | lanskap sketsa, sosok sosok diam | `dream` | combat, pesan suara |
 | 10 | sama, lalu Padang Gantung | sama | `dream` | combat, Duduk menggambar, pilihan, jalan ke kiri |
-| 11 | kamar, dapur | kamar bab 0, pagi | `neutral` | jendela, chat, kardus, pena, sarapan |
+| 11a | kamar rumah sakit | ranjang, kursi samping, jendela tertutup | `neutral` | dialog singkat, kamera |
+| 11b | kamar, dapur | kamar bab 0, pagi | `neutral` | jendela, chat, kardus, pena, sarapan |
 | pasca kredit | Padang Gantung | senja | `sunset` | kamera saja |
 
 Siklus hari di Antahberantah melewati semua preset (C10). Senja selalu memicu pola 4: semua NPC berhenti dan menghadap kanan.
@@ -101,7 +102,9 @@ User menggambar sendiri; dokumen ini hanya daftar kebutuhan. Baris animasi mengi
 | Pak Rusdi | idle, walk, talk | tukang pindahan | kardus di tangan |
 | Kelana | idle, walk, talk, sit | tidak bertarung | jaket lusuh, ponsel tua |
 | Damar yang pulang | idle | | Kelana yang menghadap ke kiri, tint pucat |
-| Ibu, Ayah, Nala | idle, talk (ayah: sit) | | Nala hanya di chat; sprite opsional |
+| Ibu, Ayah, Nala | idle, talk, sit | | Nala perlu sprite untuk 11a (duduk di samping ranjang) |
+
+Adegan rumah sakit (11a) butuh protagonis berbaring. Baris berbaring belum ada di atlas; karena sprite user tidak boleh digambar ulang, pilihannya: user menggambar baris baru, atau adegan dibingkai dari sudut pandang protagonis (langit langit, lalu duduk di ranjang memakai baris `sit`).
 
 Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 
@@ -111,14 +114,29 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 - Ketukan gendang Pemusik Panggung harus terdengar jelas di atas musik.
 - Pesan suara adik Kelana: satu kalimat.
 
-## 7. Layanan bantuan krisis (C41)
+## 7. Peringatan konten (C44)
+
+- Muncul sekali sebelum prolog, wajib dibaca pertama kali (bisa dilewati di permainan berikutnya), dan selalu bisa dibuka lagi dari menu.
+- Draft teks:
+
+  > Peringatan konten
+  >
+  > Game ini membahas depresi, pikiran bunuh diri, dan percobaan bunuh diri (overdosis). Tidak ada adegan yang memperlihatkan caranya, tapi temanya hadir sepanjang cerita.
+  >
+  > Kalau kamu sedang merasa tidak aman, kamu tidak harus menghadapinya sendirian. Hubungi orang yang kamu percaya atau layanan bantuan di bawah ini.
+  >
+  > [daftar layanan, lihat bagian 8]
+
+- Tanpa ikon tengkorak atau gaya horor. Latar polos, huruf yang sama dengan menu.
+
+## 8. Layanan bantuan krisis (C41)
 
 - Muncul di layar sebelum menu utama (satu layar, bisa dilewati), di menu (selalu bisa dibuka), dan setelah kredit.
 - Isi: kalimat singkat bahwa game ini menyentuh tema depresi dan krisis, dan bahwa bantuan tersedia.
 - Nomor dan layanan **wajib diverifikasi sebelum rilis**, karena bisa berubah. Kandidat untuk Indonesia: layanan kesehatan jiwa SEJIWA di 119 ekstensi 8. Untuk pemain luar Indonesia: arahkan ke direktori layanan krisis internasional yang masih aktif saat rilis.
 - Tidak dijadikan bagian cerita dan tidak muncul di tengah adegan.
 
-## 8. Urutan kerja yang disarankan
+## 9. Urutan kerja yang disarankan
 
 1. **Irisan vertikal bab 2** (Kampung Jam Tujuh): Duduk, dialog, Pelari, Juru Masak Kota, endapan, kursi. Memakai combat dan animator yang sudah ada; hasilnya membuktikan nada game.
 2. Ganti kartu akhir combat jadi "MENGENDAP" dan efek endapan.

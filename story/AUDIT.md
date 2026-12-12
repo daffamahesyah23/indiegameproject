@@ -47,13 +47,14 @@ Status tiap temuan: **diperbaiki** (sudah diterapkan di file), **diterima** (sen
 
 | Batas | Cek | Status |
 |---|---|---|
-| Kematian bukan hadiah atau tiket | Pintu adalah tertidur kelelahan (C12). Status Kelana tidak pernah diungkap. "Tinggal" bukan kematian dan bukan ending. | ok |
-| Tidak ada glorifikasi menyakiti diri | Prolog tidak memuat cara, niat, atau benda yang mengarah ke sana. Batin yang ditampilkan: "Besok mau ngapain?" | ok |
-| Tidak ada sembuh instan | Ending: kerja tetap hilang, hanya satu garis, Nala hanya bilang "nanti malem aku telepon". | ok |
-| Menghadapi hidup nyata | Ending terjadi di kamar yang sama, pagi berikutnya. | ok |
-| Risiko: "orang datang ke Antahberantah di malam berat" bisa terbaca seolah malam berat adalah pintu ke tempat ajaib | Antahberantah tidak digambarkan sebagai hadiah; Kelana adalah contoh orang yang tidak pulang dan itu tidak indah. | **perlu playtest** dengan pembaca sensitivitas |
+| Kematian bukan hadiah atau tiket | **Berubah 2026-12-12:** pintu sekarang percobaan bunuh diri (C42, keputusan user). Penanganan C43: tindakan tidak ditampilkan, cara tidak disebut, Antahberantah tidak digambarkan sebagai hadiah, Kelana sebagai bukti bahwa tidak pulang itu tidak indah, kunjungan umur 9 lewat tertidur menunjukkan dunia ini bukan "portal" percobaan. "Tinggal" sekarang berarti tidak bangun; tetap bukan ending dan tidak indah. | ok, **perlu playtest** |
+| Tidak ada glorifikasi menyakiti diri | Prolog memotong ke gelap; tidak ada obat, botol, atau jumlah yang diperlihatkan di mana pun. Obat ayah dihapus dari prolog supaya tidak ada petunjuk sarana. Aturan dialog C43 di `MAIN_STORY.md`. | ok |
+| Tidak ada sembuh instan | Ending 11a: rumah sakit, keluarga ketakutan, jadwal kontrol ke psikolog. 11b: kerja tetap hilang, tagihan rumah sakit, hanya satu garis. | ok |
+| Menghadapi hidup nyata | Ending di rumah sakit, lalu kamar yang sama seminggu kemudian. Bantuan profesional dimulai, tidak selesai. | ok |
+| Risiko terbesar sejak C42: percobaan bunuh diri bisa terbaca sebagai pintu ke tempat ajaib yang hangat | Antahberantah tidak digambarkan sebagai hadiah; Kelana adalah contoh orang yang tidak pulang dan itu tidak indah. | **perlu playtest** dengan pembaca sensitivitas |
 | Risiko: sekuens "tinggal" bisa dibaca sebagai metafora tidak bangun lagi | Dibuat pudar, berulang, tidak indah, kembali ke pilihan. Suara Nala lembut, bukan menyalahkan. | **perlu playtest** dengan pembaca sensitivitas |
-| Info bantuan krisis | Layar awal, menu, setelah kredit (C41). Nomor wajib diverifikasi sebelum rilis. | terbuka sampai rilis |
+| Info bantuan krisis dan peringatan konten | Peringatan konten (C44) sebelum prolog; info bantuan di layar awal, menu, setelah kredit (C41). Nomor wajib diverifikasi sebelum rilis. | terbuka sampai rilis |
+| Kontinuitas C42 | Ibu menemukan protagonis; Nala membawa set pena ke rumah sakit; bunyi monitor bab 7 sama dengan bab 11a; status protagonis di dunia nyata (tidak sadar) cocok dengan sembilan hari di Antahberantah. | ok |
 
 ## 5. Kemiripan dengan referensi
 

@@ -10,11 +10,11 @@ Alasan batal tiap tokoh sengaja beragam, supaya tema tidak monoton: keluarga, na
 
 ## Dunia nyata
 
-### Protagonis (default "Ara")
-- **Dasar:** 24 tahun, laki laki atau perempuan sesuai pilihan pemain, tampilan dari wardrobe. Nama diisi pemain.
+### Protagonis
+- **Dasar:** 24 tahun, laki laki atau perempuan sesuai pilihan pemain, tampilan dari wardrobe. Nama diisi pemain; **tidak ada nama default** (C26). Dialog ditulis netral gender: penghuni memanggil "Nak", "kamu", atau nama yang diisi pemain; Nala memanggil "Kak".
 - **Hidup:** sejak lulus SMA kerja shift ganda di minimarket dekat rumah. Ayah sakit dan tidak bisa kerja lagi, ibu menerima jahitan. Gajinya membiayai sekolah Nala.
 - **Hobi lama:** menggambar tempat tempat khayalan di buku sketsa. Berhenti umur 17, saat mulai kerja paruh waktu. Buku sketsanya di kardus di bawah kasur.
-- **Kejadian krisis (C27):** minimarket tutup permanen di shift terakhirnya. Malam yang sama, Nala mengirim kabar diterima kuliah. Yang ia kejar selama enam tahun tercapai, dan ia sadar tidak ada lagi yang ia tuju untuk dirinya sendiri.
+- **Kejadian krisis (C27):** minimarket tutup permanen di shift terakhirnya. Malam yang sama, Nala mengirim kabar diterima kuliah. Yang ia kejar selama enam tahun tercapai, dan ia sadar tidak ada lagi yang ia tuju untuk dirinya sendiri. Malam itu ia mencoba bunuh diri dengan overdosis obat (C42). Ia tidak sadar di rumah sakit selama seluruh petualangan di Antahberantah.
 - **Kontradiksi:** pandai menyalakan harapan orang lain, tidak bisa membayangkan masa depannya sendiri.
 - **Kelemahan, dan di mana dimainkan:**
   - mendorong harapan pada orang yang hanya ingin didengar: Nek Sumi (bab 2);
@@ -31,15 +31,16 @@ Alasan batal tiap tokoh sengaja beragam, supaya tema tidak monoton: keluarga, na
 - **Dasar:** adik protagonis, 18 tahun. Baru diterima kuliah.
 - **Hidup:** cerewet di chat, pendiam di rumah. Tahu kakaknya berkorban, tidak tahu cara bilang terima kasih tanpa terdengar kasihan.
 - **Hadiah:** set pena gambar untuk ulang tahun kakaknya tahun lalu (C28). Ia memperhatikan buku sketsa di kardus dan tidak pernah bilang.
-- **Peran:** muncul lewat pesan di prolog dan ending, dan sebagai suara samar di sekuens "tinggal" (C35).
+- **Peran:** muncul lewat pesan di prolog; suara samar di sekuens "tinggal" (C35); di ending (a) datang ke rumah sakit, duduk, dan hanya menemani, membalik kalimat kunci Act III. Ia membawa set pena dari kamar kakaknya.
 - **Humor:** mengirim foto kucing tetangga sebagai jawaban semua pertanyaan.
 
 ### Ibu
 - Penjahit di rumah. Setiap pagi menyiapkan piring sarapan untuk protagonis, yang selalu dilewati karena buru buru shift. Gema nyata dari kursi Nek Sumi; tidak pernah dijelaskan di dalam game.
-- Hanya muncul di ending, satu kalimat: "Sarapan dulu."
+- Yang menemukan protagonis malam itu. Di ending (a) ia tertidur di kursi samping ranjang rumah sakit, semalaman. Ia tidak marah dan tidak berceramah; ia ketakutan, dan itu terlihat dari caranya memegang tangan.
+- Di ending (b): "Sarapan dulu."
 
 ### Ayah
-- Sakit menahun sejak protagonis umur 9 (malam ia masuk rumah sakit adalah malam kunjungan pertama ke Antahberantah). Tidak bisa kerja. Muncul di prolog sebagai suara batuk dan obat di meja. Bukan tokoh tragis; di ending ia sedang menonton TV dan mengomentari berita dengan salah.
+- Sakit menahun sejak protagonis umur 9 (malam ia masuk rumah sakit adalah malam kunjungan pertama ke Antahberantah). Tidak bisa kerja. Muncul di prolog sebagai suara batuk dari kamar. Bukan tokoh tragis; di ending ia sedang menonton TV dan mengomentari berita dengan salah.
 
 ---
 
