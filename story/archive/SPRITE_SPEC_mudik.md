@@ -1,3 +1,5 @@
+> Diarsipkan: diganti fantasy RPG atas permintaan user (2026-12-12). Disimpan supaya bisa diambil lagi.
+
 # Spesifikasi sprite tokoh baru (untuk digambar user)
 
 Pegangan untuk menggambar tokoh di luar protagonis. Gaya, outline, dan cara shading mengikuti atlas Najwa dan Daffa
