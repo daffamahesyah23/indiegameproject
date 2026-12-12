@@ -12,7 +12,7 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 sedang berjalan · STAGE 8 belum dimulai.
+Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 selesai (Prolog, Bab 1-8, Epilog disetujui user) · STAGE 7 audit putaran 3 berikutnya · STAGE 8 belum dimulai.
 
 ---
 
@@ -372,13 +372,15 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Siluet diam di ujung peron panggung (Bab 4) | Bab 5: Yang Bicara mulai menunjukkan agendanya. Bab 8: lawan terakhir |
 | Perintah "Lepas pedang" abu-abu di menu combat sejak Bab 1 | Bab 8: terbuka di fase 2 melawan Yang Bicara |
 | Kertas "Biar kakak saja yang berangkat, aku tinggal" | Bab 8: tulisannya memudar jadi kertas kosong untuk kalimatnya sendiri |
+| Cold open "Selamat malam, pendengar Radio Kamar" | Epilog, ending Suara, lalu tinggal: "Selamat pagi, pendengar Radio Kamar" |
+| "Nanti kamu yang di kamar Arunika ya" (Bab 3) | Ending Naskah: ia pindah ke kamar itu |
 | Persimpangan ayah (Bab 3) | Ayah memahami pilihan anak-anaknya di ending |
 | Jalur ketiga yang buntu | Ending "Suara, lalu pergi": jalur ketiga tetap kosong, dan itu bukan kegagalan |
 | "Kok bengong?" dari warga | Pola melamun protagonis terlihat dari luar, tanpa penjelasan lore |
 
 ---
 
-## 6A. STAGE 6: Detail naratif (berjalan)
+## 6A. STAGE 6: Detail naratif (selesai)
 
 ### 6A.1 Combat "Adu Peran" (konsep disetujui user)
 **Bentuk dasar**
@@ -753,6 +755,37 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 **Catatan canon:** perintah "Lepas pedang" yang abu-abu sejak Bab 1 dan kertas yang memudar jadi kosong adalah tambahan yang disetujui. Penyatuan Si Pendongeng dan pelepasan Yang Datang terjadi di epilog, karena berlaku di semua ending.
 
+### 6A.10 Epilog: "Fajar" (disetujui user, ±20-30 menit, *golden*)
+**Tujuan:** pagi keberangkatan Arunika. Tiga ending berbagi kerangka yang sama, diwarnai semua pilihan sebelumnya.
+
+**E.1 Subuh: dua perpisahan di panggung (semua ending)**
+- Protagonis bangun sebelum fajar dan melamun untuk terakhir kali. Panggung sepi, lampunya dimatikan satu per satu.
+- **Si Pendongeng menyatu kembali:** ia menyerahkan mikrofon kardusnya, lalu memudar ke dalam protagonis. "Jangan lupa lagi, ya."
+- **Yang Datang dilepas:** ia duduk di bangku peron 2002 bersama pendengarnya. "Hidupku memang lebih baik dalam beberapa hal. Tapi bukan punyamu." Pemain harus berjalan pergi tanpa menoleh.
+  - Di ending Suara, lalu tinggal, ia menambahkan: "Radiomu nanti beda dari radioku. Nggak apa-apa."
+
+**E.2 Malam sebelumnya (kilas singkat): hadiah untuk Arunika**
+- **Ending Suara:** protagonis dan Raka merekam kaset baru, "Radio Kamar, siaran perpisahan": cerita tentang laut, dengan suara protagonis sendiri.
+- **Ending Naskah:** kartu ucapan yang rapi dan indah, tanpa suara.
+
+**E.3 Pagi: peron Kalisunyi**
+- Pak Rangga meminta izin menarik tuas sinyal untuk kereta Arunika, terakhir kali sebagai mantan petugas (callback Bab 3). Di ending Suara: "Pilihanmu ya pilihanmu."
+- Arunika berangkat membawa kaset atau kartu itu.
+
+| Siapa | Menang atau dibantu bersuara | Kalah atau hanya dituliskan |
+|---|---|---|
+| **Raka** (Bab 2 dan esai) | Memberi tahu orang tua sendiri soal rencananya, di peron | Melambai dari jauh, dingin |
+| **Nugraha** (Bab 4 dan pengumuman) | Pengeras suara stasiun menyiarkan "untuk yang berangkat pagi ini" lewat radionya | Radionya hanya memutar lagu |
+| **Ibu** (Bab 6) | Menyerahkan bukunya: "Mulai sekarang kamu yang nulis." | Memeluk erat, tanpa kata |
+| **Warga** (side quest) | Mengantar dan bicara dengan kata-kata sendiri | Membawa kalimat rapi yang dulu ditulis protagonis |
+
+**E.4 Gambar penutup**
+- **Naskah:** protagonis pindah ke kamar Arunika (Bab 3) dan menulis pidato orang lain di meja kakak. Di kaca jendela, Yang Bicara tersenyum. Kaset tergeletak di laci, tidak diputar.
+- **Suara, lalu tinggal:** protagonis dan Nugraha memindahkan antena dari warnet yang sudah dijual ke rumah. Siaran pertama radio komunitas dibuka dengan suara dewasanya: "Selamat pagi, pendengar Radio Kamar." Pahitnya: Raka ikut berangkat kuliah beberapa minggu kemudian, dan suasana dengan ibu masih canggung.
+- **Suara, lalu pergi:** dua kereta berangkat dari persimpangan ke arah berlawanan, Arunika ke Teluk Nagara dan protagonis ke kota. Jalur ketiga tetap kosong, dan itu bukan kegagalan. Di kereta, protagonis mengisi kertas kosong dari Bab 8 dengan kalimat pertama ceritanya sendiri, atas namanya sendiri. Pahitnya: rumah akan dijual, Mbah Lestari pindah.
+
+**Catatan canon:** "Selamat pagi" sebagai jawaban cold open, kaset siaran perpisahan, dan buku ibu yang diserahkan adalah tambahan yang disetujui, tanpa mengubah §5.1. Tempat pindah Mbah Lestari (sementara: ikut om) masih PROVISIONAL.
+
 ---
 
 ## 7. TERBUKA (untuk STAGE 6-7)
@@ -760,6 +793,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
 - Nama warnet Nugraha dan para penelepon siaran radio amatir (Bab 4).
+- Tempat tinggal Mbah Lestari di ending Suara, lalu pergi (sementara: ikut om).
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan angka-angka combat (kerusakan, kecepatan, sorotan).
 - Side quest 6-7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
