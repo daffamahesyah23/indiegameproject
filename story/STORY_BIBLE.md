@@ -1,6 +1,8 @@
 # Story Bible (judul belum ada)
 
 Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + user).
+
+**Aturan gaya penulisan (dari user, berlaku sepanjang pembuatan game):** jangan pakai tanda pisah en dash atau em dash di teks game maupun dokumen, karena terasa seperti tulisan AI. Pakai koma, titik dua, titik, kurung, atau tanda hubung biasa (-) untuk rentang angka.
 **Belum ada kode untuk cerita ini.** Setiap keputusan punya status. Canon hanya berubah dengan persetujuan eksplisit user.
 
 | Status | Arti |
@@ -10,14 +12,14 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1–5 **CANON** (STAGE 3–5 dikunci user setelah audit putaran 1–2, §9) · STAGE 6 sedang berjalan · STAGE 8 belum dimulai.
+Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 sedang berjalan · STAGE 8 belum dimulai.
 
 ---
 
 ## 0. Canon Registry
 
 ### CANON
-- **Format.** Story-driven RPG, 2D side-scrolling, kota kecil fiktif, dunia nyata dan dunia surreal, tone balanced (hangat, nostalgik, emosional, kadang mengusik), tema **identitas**, combat simbolik, ending **bittersweet**, durasi 10–14 jam.
+- **Format.** Story-driven RPG, 2D side-scrolling, kota kecil fiktif, dunia nyata dan dunia surreal, tone balanced (hangat, nostalgik, emosional, kadang mengusik), tema **identitas**, combat simbolik, ending **bittersweet**, durasi 10-14 jam.
 - **Judul.** Belum ada (TERBUKA, §7). "ZABUZA" bukan judul game.
 - **Inti.** *The Self We Could Have Been*: "Apakah kita masih diri kita kalau dulu memilih berbeda?"
 - **Alternate Self.** Selalu punya tiga lapisan:
@@ -26,7 +28,7 @@ Tahap: STAGE 1–5 **CANON** (STAGE 3–5 dikunci user setelah audit putaran 1�
   - **Unfinished** (jiwa): sifat atau keinginan yang ditinggalkan.
 - **Kesadaran Alternate Self bertingkat** mengikuti tingkat realitasnya. Satu Alternate Self sadar penuh sejak awal.
 - **Protagonis.**
-  - Dewasa muda, umur sekitar 25–28, pulang ke kota asal.
+  - Dewasa muda, umur sekitar 25-28, pulang ke kota asal.
   - Ada kilas balik pendek tanpa combat.
   - Pemain memilih wujud (Najwa/Daffa) dan penampilan lewat wardrobe di awal game, lalu memberi nama sendiri.
   - Cerita sama untuk semua pilihan, dengan latar belakang netral gender. Sprite yang tidak dipilih **tidak muncul**.
@@ -251,15 +253,15 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 | Puluhan tahun lalu | Kalisunyi dibangun sebagai persimpangan, dan jalur ketiga dihentikan. Nenek datang sendirian dan membuka warung di stasiun. |
 | Ayah muda | Menolak dipindah ke jalur kota besar demi nenek. |
 | 1982 / 1984 / 1992 | Arunika, protagonis, dan Raka lahir. |
-| ±1995 | Kakak (13) dan protagonis (11) merekam "siaran radio" di kaset. Sisi A: protagonis bercerita dan menyebut mimpinya jadi pendongeng radio, lalu ditutup dengan *"Kalau nanti aku lupa mau jadi apa, putar ini ya."* Sisi B: kakak menyebut mimpinya melaut. Kakak menempel label **"RAHASIA – JANGAN DIPUTAR"** di sisi B. Kaset disimpan di gudang warung nenek. |
+| ±1995 | Kakak (13) dan protagonis (11) merekam "siaran radio" di kaset. Sisi A: protagonis bercerita dan menyebut mimpinya jadi pendongeng radio, lalu ditutup dengan *"Kalau nanti aku lupa mau jadi apa, putar ini ya."* Sisi B: kakak menyebut mimpinya melaut. Kakak menempel label **"RAHASIA! JANGAN DIPUTAR"** di sisi B. Kaset disimpan di gudang warung nenek. |
 | Akhir 1990-an | Jalur cepat baru melewati kota lain, dan stasiun mulai sepi. |
 | 2000 | Kakak lulus SMA dan bekerja membantu di warung nenek. Tabungan keluarga baru cukup untuk satu biaya kuliah, dan itu pun baru terkumpul pada 2002. |
 | 2002, sebelum rapat | Kakak (20) diam-diam berkata ke orang tua, **"aku yang tinggal"**, karena takut pada dunia luar dan sayang pada nenek. Kakak menemukan kertas protagonis di tasnya, lalu memilih diam. |
 | 2002, rapat keluarga | Rapat diadakan karena uang kuliah untuk satu anak akhirnya terkumpul. Orang tua mengumumkan rencana: kakak tinggal, protagonis kuliah ke kota. Protagonis memegang kertasnya dan **diam**. |
 | 2002, minggu keberangkatan | Sahabat menunggu di stasiun untuk rencana radio mereka. Protagonis naik kereta lebih awal. |
-| 2002–2006 | Kuliah. |
-| 2006–2007 | Gagal di pekerjaan kantor. Mulai menulis pesanan. Kebohongan lewat SMS dimulai. |
-| 2007–2009 | Ibu menyalin SMS ke buku dan mulai curiga. |
+| 2002-2006 | Kuliah. |
+| 2006-2007 | Gagal di pekerjaan kantor. Mulai menulis pesanan. Kebohongan lewat SMS dimulai. |
+| 2007-2009 | Ibu menyalin SMS ke buku dan mulai curiga. |
 | 2009, H-30 | Kakak menerima pekerjaan di kota pelabuhan. Saat membantu nenek mengosongkan gudang warung, ia menemukan kaset itu. Ia membungkusnya dengan **kertas kantong warung nenek**, lalu mengirimkannya lewat kantor pos **tanpa catatan**, karena ia juga tidak bisa merangkai kata. Label alamat **diisi petugas pos**, dengan alamat yang ia salin dari buku ibu (ibu sering mengirim kue ke kota). Maksudnya: "dengar suaramu sendiri sebelum kamu menggantikanku." Kakak tidak memberi tahu keluarga soal kaset itu. |
 | 2009, H-30 | Keluarga sengaja belum memberi tahu protagonis soal kepergian kakak, karena ingin memintanya tinggal secara langsung. |
 | 2009, mulai cerita | Kaset tiba. Protagonis SMS ibu bahwa ia "ambil cuti" lalu pulang. Keluarga mengira itu kebetulan yang menguntungkan. |
@@ -269,7 +271,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 - **Kebenaran:** kakak.
 - **Pemain:**
   - Paket punya cap pos kota asal, label diisi petugas pos (tulisan rapi dan asing), dan tidak ada catatan.
-  - **Pengalih yang jujur:** bungkusnya kertas kantong warung nenek, jadi protagonis dan pemain mencurigai nenek dulu (Bab 1–2). Di Bab 3 nenek menyangkal, dan memang bukan dia.
+  - **Pengalih yang jujur:** bungkusnya kertas kantong warung nenek, jadi protagonis dan pemain mencurigai nenek dulu (Bab 1-2). Di Bab 3 nenek menyangkal, dan memang bukan dia.
   - Petugas pos ingat "anak muda yang mau pergi jauh". Petunjuk ini opsional, bisa didapat di Bab 3.
 - **Tokoh:** hanya kakak yang tahu. Raka ikut tahu sejak Bab 5 (ia memutar sisi B), dan protagonis dikonfirmasi di Bab 7.
 - **Akhirnya:** rahasia ini **tetap milik tiga bersaudara**. Orang tua dan Mbah Lestari tak pernah tahu.
@@ -281,7 +283,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
   - Kakak memikul rasa bersalah karena membiarkan protagonis "dikirim".
   - Ingatan keduanya benar. Yang salah adalah **tafsirannya**.
 - **Pemain:**
-  - Bab 1–6: versi protagonis.
+  - Bab 1-6: versi protagonis.
   - Bab 3: nenek menyebut "kakakmu memilih menemaniku". Pemain bisa membacanya sebagai basa-basi.
   - Bab 5: sisi B kaset (mimpi kakak melaut).
   - Bab 6: kilas balik rapat, dalam batas yang protagonis tahu (aturan 1).
@@ -302,7 +304,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 
 ---
 
-## 5. STAGE 5: Alur (CANON, sekitar 11–13 jam)
+## 5. STAGE 5: Alur (CANON, sekitar 11-13 jam)
 
 | Bagian | Dunia nyata | Panggung | Reveal dan foreshadowing |
 |---|---|---|---|
@@ -340,7 +342,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 - **Si Pendongeng menyatu kembali** dengan protagonis.
 - **Yang Datang harus dilepas**, walaupun hidupnya lebih baik. Di situlah rasa pahitnya.
 
-### 5.2 Side quest: menulis untuk warga (6–8)
+### 5.2 Side quest: menulis untuk warga (6-8)
 Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang**, atau **membantu warga itu bersuara sendiri**. Pilihan ini memengaruhi epilog.
 1. Pidato pensiun kepala stasiun.
 2. Surat janda untuk anaknya di rantau.
@@ -422,8 +424,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 ### 6A.2 Prolog dan Bab 1 (draf, PROVISIONAL)
 
-**Prolog: "Naskah" (±30–40 menit)**
-- **P0. Cold open** (usulan; keputusan pembuka masih TERBUKA). Layar hitam, suara anak dari kaset: "Selamat malam, pendengar Radio Kamar…", lalu *klik*.
+**Prolog: "Naskah" (±30-40 menit)**
+- **P0. Cold open** (dipilih user). Layar hitam 10 sampai 15 detik, hanya suara anak dari kaset: "Selamat malam, pendengar Radio Kamar…", lalu *klik*, dan pindah ke kamar kos 2009.
 - **P1. Kamar kos, malam.**
   - Tenggat pidato nikahan klien.
   - Tutorial "menyusun naskah".
@@ -432,8 +434,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - Tiga balasan, semuanya bohong.
   - Pilihan keempat, "Bu, sebenarnya…", abu-abu dan tidak bisa dipilih.
 - **P3. Paket datang lewat ibu kos.**
-  - Bungkus kertas kantong "Warung Mbah Lestari – Stasiun Kalisunyi".
-  - Sisi B kaset berlabel "RAHASIA – JANGAN DIPUTAR".
+  - Bungkus kertas kantong "Warung Mbah Lestari, Stasiun Kalisunyi".
+  - Sisi B kaset berlabel "RAHASIA! JANGAN DIPUTAR".
 - **P4. Walkman pinjaman.** Sisi A diputar: siaran pura-pura, ditutup "Kalau nanti aku lupa mau jadi apa, putar ini ya."
 - **P5. Panggung pertama (tutorial).**
   - Figuran Bu Rahayu, dan protagonis menjawab dengan dialog Si Mapan.
@@ -441,7 +443,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - SMS: "Bu, aku ambil cuti seminggu. Pulang, ya."
 - **P6. Kereta malam (pamer parallax).** NPC penumpang yang menulis surat (opsional). Tiba di Kalisunyi saat senja.
 
-**Bab 1: "Pulang" (±60–75 menit)**
+**Bab 1: "Pulang" (±60-75 menit)**
 - **1.1 Stasiun sepi.** Raka menjemput naik motor bebek dan melirik sepatu murah protagonis (benih Bab 2).
 - **1.2 Jalan ke rumah.**
   - Warnet Nugraha dari luar.
@@ -461,13 +463,12 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 ---
 
-## 7. TERBUKA (untuk STAGE 6–7)
+## 7. TERBUKA (untuk STAGE 6-7)
 - **Judul game.** Ditentukan user **setelah game selesai**. Kandidat yang sudah dibahas: *Sisi B / Side B*, *Senandika*, *Gladi Resik*, *Understudy*, *Sebelum Fajar*, *Kalisunyi*, *Unsaid*.
 - Nama negara fiktif.
 - Nama warga sampingan: kepala stasiun, petugas pos, janda, kawan lama nenek, om, tante, dan sepupu.
-- Adegan pembuka game: cold open suara kaset (usulan), langsung di kamar kos, atau mulai di kereta.
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan angka-angka combat (kerusakan, kecepatan, sorotan).
-- Side quest 6–7, dan bentuk persimpangan kecil lain per bab.
+- Side quest 6-7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
 
 ## 8. Catatan implementasi (belum dikerjakan)

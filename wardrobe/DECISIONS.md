@@ -13,8 +13,8 @@
 - **Planes:** one lit room plane (wall, window, wardrobe, mirror, floor, rug) at z SURFACE; a near drape and valance at
   z .24, ink-dark; and the UI on top. The darkest darks are in the drape and the panel ink. The lightest lights are
   the candle flame and the moon.
-- **Shapes:** stone wall (0–1 × 0–.84); arched window (.12–.33 × .1–.5); wardrobe (.33–.5 × .25–.84); mirror
-  (.34–.42 × .31–.81); rug ellipse at (.25, .87); drape at the left edge; panel (.52–.98 × .03–.97). Stone blocks
+- **Shapes:** stone wall (0-1 × 0-.84); arched window (.12-.33 × .1-.5); wardrobe (.33-.5 × .25-.84); mirror
+  (.34-.42 × .31-.81); rug ellipse at (.25, .87); drape at the left edge; panel (.52-.98 × .03-.97). Stone blocks
   are a hashed recipe, so no two are alike.
 - **Forms:** blocks are bevelled; the wardrobe doors have recessed panels; the mirror frame is a bead; the floor
   boards are flat planes.
@@ -31,7 +31,7 @@
   - Hair colour: 6 options (Original, Raven, Pink (light), Copper, Ash, Honey). Each is a palette swap in HSL that keeps
     the sprite's own value steps. The hair row shows the head itself in each colour, with its ramp under it.
   - Hairstyle: 6 options from the user's own designs (hair.zip, "buat opsi jenis rambut, ini designnya"). Style 1 is
-    the sprite's own hair, animated as drawn. Styles 2–6 are the designs' hair, worn over the sprite's own face. An
+    the sprite's own hair, animated as drawn. Styles 2-6 are the designs' hair, worn over the sprite's own face. An
     earlier hairstyle row (parts added, then whole heads redrawn, not from the user) was dropped at the user's word:
     "kepala pake yg sebelumnya aja, cuma ganti warna".
   - Outfit: 6 options, each a recolour plus garment parts that change the silhouette:
@@ -63,7 +63,7 @@
     `shot.mjs "index.html?bare=1" --t 0|0.125|0.25|0.375 --scale 1`
 
 ## Later changes (round 3)
-- Run preview removed; outfits are named Outfit 1–6; the ZABUZA title text is gone from the panel and the tab.
+- Run preview removed; outfits are named Outfit 1-6; the ZABUZA title text is gone from the panel and the tab.
 - Short sleeves follow the torso found in each frame (the run of shirt px through the neck's centre), so a lean never punches skin into the dress.
 - Female hands: a 1 px line in the sprite's own outline colour (#302526) on the cloth beside them.
 - Knight plate and belts are drawn on the torso only (the run of cloth through the spine, stopped by the sprite's lines), so an arm and its hand stay in front of the armour.
@@ -110,7 +110,7 @@
   (16,15) + (25,8) = (41,23); the same box).
   - Female: Long Waves (the sprite), Bob, Ponytail, Low Bun, Braid, Straight.
   - Male: Spiky (the sprite), Swept, Messy, Tail, Quiff, Bowl.
-- **Taking them to sprite px:** the designs are pixel art blown up about 12.4–12.9×, with blocks of uneven size (10–15
+- **Taking them to sprite px:** the designs are pixel art blown up about 12.4-12.9×, with blocks of uneven size (10-15
   px).
   - A uniform grid, and then a grid found from colour edges, both lost phase inside a figure. The user saw it: "kok
     jadi berubah", "cewek 5,6 dan cowok 3 masih ga mirip".
@@ -139,7 +139,7 @@
   - The bob covered the hand raised in the wind-up, and the blade was carried over it. Under a new style the blade's
     hidden stretch is carried over that style's hair, its edge lines and bare px only.
 - **Checked:** every style × idle, walk, talk, guard and light, both bodies, against style 1. Face px are identical;
-  the only differences left are 1–2 outline px at the hair's ends.
+  the only differences left are 1-2 outline px at the hair's ends.
 - **Menu:** the HAIR row is now 6 heads (the styles, in the chosen colour, each framed on its own head) over 6 colour
   strips. The label reads `STYLE / COLOUR`. Random, Reset and Done include the style. A look saved before this keeps
   its colour and outfit, and its style returns to 1.
@@ -149,8 +149,8 @@ The user's words: "lihat lah detil muka sama matanya banyak yg berubah dari desi
 tuh matanya jd berantakan", "MASIH beda harus persis", "liat yg perempuan kepang dan poni", "yang ini rambutnya
 kepotong sama ada 1 titik tuh diatas rambut", "pixel warna matanya juga belum sama, yg harusnya ada coklatnya jadi
 hitam".
-- **Sampling:** each head is sampled on its own grid of pixel edges (a DP over the design's colour edges, gaps of 9–16
-  design px), one median per block (`tools/hair/head.py`). The window is sprite px x 16–57, y 6–45: the old one
+- **Sampling:** each head is sampled on its own grid of pixel edges (a DP over the design's colour edges, gaps of 9-16
+  design px), one median per block (`tools/hair/head.py`). The window is sprite px x 16-57, y 6-45: the old one
   (x ≥ 24, y ≤ 40) cut off the ponytail and the ends of the straight hair.
 - **The eye:** every design draws the sprite's eye: a glint, a line right of it, two rows under them, and the lower
   right px brown (Najwa 693a34, Daffa 573333, both hair ramp steps, so the eye's brown follows the hair colour, as the
@@ -165,7 +165,7 @@ hitam".
 - **Two layers** per style in `sprites/hair-<body>.png` (400×112):
   - row 0, the hair;
   - row 1, the face (skin, the eye, its lines and brown) and what shows where the sprite's own hair was.
-  - Hair bits of 1–2 px are dropped (the dot above the ponytail). A strand thinner than a px in the design comes out as a 1 px line hanging in the
+  - Hair bits of 1-2 px are dropped (the dot above the ponytail). A strand thinner than a px in the design comes out as a 1 px line hanging in the
     air: a run of 2 px or more, 1 px wide, with nothing left, right or under it, is dropped (the tail's, "1 pix aja tuh
     di laki laki kuncir"; a 1 px tip such as the ponytail's stays). A highlight read as skin inside the hair above the
     eyes is filled (two dark dots in the ponytail and the bangs).
@@ -225,7 +225,7 @@ darkest skin shade, with hair left, right and over it: a dot on the brow. The bu
 
 ## Night light on the figure; PLAY into the playground
 - "lightning karakter kena cahaya itu pas malem … gw mau nerapin di semua latar": the preview figure is lit as at
-  night: the room's cool dark over it (x0.5–0.66), the sconce's warm light modelling the side facing it and rimming the
+  night: the room's cool dark over it (x0.5-0.66), the sconce's warm light modelling the side facing it and rimming the
   outline there, in 6 held steps. Only the colours are multiplied; review sheets (`?grid=1`) and `?unlit=1` stay unlit.
 - "gabungin": PLAY (top left) and DONE bake the look's idle, walk and run rows into an atlas laid out like the game's
   (same cells and rows) and keep it in localStorage (`zabuza.atlas`); PLAY then opens `../playground/?char=wardrobe`,
@@ -258,7 +258,7 @@ The user wants this look (night light on the figure + film grade) for the whole 
 
 ## Long hair: the hole behind the back ("bolong rambutnya yg bagian belakang bawah")
 - The designs are drawn over the idle, whose back arm hides the hair behind it. In a step or a swing that arm moves
-  off and the background showed between the hanging hair and the back. Below the neck, per row: a gap of 1–4 px
+  off and the background showed between the hanging hair and the back. Below the neck, per row: a gap of 1-4 px
   between the last hair px and the first px of the body (left of the torso's centre) is filled with the hair's shade
   tone (ramp step 1), and the outline pass closes its ends. The idle has no such gap, so it is unchanged.
 
@@ -274,8 +274,8 @@ The user wants this look (night light on the figure + film grade) for the whole 
   and a light px beside one in its row (the chin line's end) becomes the chin's shade b67457. Bob's ear is fixed by the
   same rule; on him, a px of neck in two styles.
 - "yang braid, dibagian rambut belakang ada titik warnanya jadi warna kulit": a lone light px low in the hair (y ≥ 28,
-  no light hair beside it) takes the lightest tone of the hair round it. A pocket of 1–3 px of skin by the ear, walled
-  all round by hair (y 22–43), was the sprite's ear showing through the design's hair: it becomes the hair tone most
+  no light hair beside it) takes the lightest tone of the hair round it. A pocket of 1-3 px of skin by the ear, walled
+  all round by hair (y 22-43), was the sprite's ear showing through the design's hair: it becomes the hair tone most
   common on its rim (Braid, Straight, Low Bun, Ponytail; one in the boy's style 2).
 - "bread&bob hair when changing skin theres white spot pixel on the forehead": in Bob, Braid and Straight one px of
   forehead in a gap of the fringe, just over the eye, was sampled as a lone light hair px (cc8063, a65d48), so it kept

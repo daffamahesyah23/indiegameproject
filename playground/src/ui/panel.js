@@ -89,7 +89,7 @@ export function createPanel(root, state, api) {
     el('div', { class: 'body' },
       section('Preset', true, presetSel, presetGrid),
       section('Compare', true,
-        el('label', { class: 'tog' }, cmp, el('span', {}, 'Before / after (C) — drag the divider')),
+        el('label', { class: 'tog' }, cmp, el('span', {}, 'Before / after (C): drag the divider')),
         el('label', { class: 'row' }, el('span', {}, 'Divider'), el('output', {}, ''), split)),
       ...Object.entries(groups).map(([g, rows], i) => section(g, i < 2, ...rows)),
       section('Effects', true, el('div', { class: 'toggles' }, ...toggles)),
@@ -105,7 +105,7 @@ export function createPanel(root, state, api) {
           el('button', { onclick: () => file.click() }, 'Import JSON'),
           el('button', { onclick: () => api.fullscreen() }, 'Fullscreen (F)')),
         paste, el('div', { class: 'btns' }, el('button', { onclick: () => { if (paste.value.trim()) api.importJSON(paste.value); } }, 'Apply pasted JSON')), file, msg),
-      el('div', { class: 'hint keys' }, 'Keys: 1–9 presets · C compare · H hide panel · F fullscreen · R reset preset'),
+      el('div', { class: 'hint keys' }, 'Keys: 1-9 presets · C compare · H hide panel · F fullscreen · R reset preset'),
     ),
   );
 
