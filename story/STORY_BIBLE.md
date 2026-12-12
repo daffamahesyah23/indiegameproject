@@ -10,7 +10,7 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 6–8 belum dimulai.
+Tahap: STAGE 1–2 **CANON** · STAGE 3–5 **APPROVED-DRAFT** · STAGE 7 audit putaran 1 selesai (§9) · STAGE 6 dan 8 belum dimulai.
 
 ---
 
@@ -192,7 +192,7 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 - Membuka warung di stasiun pada masa ramainya, dan kini sedang menutupnya.
 - Satu-satunya yang bicara apa adanya.
 - **Motivasi:** menutup warung dengan caranya sendiri, dan tidak menjadi alasan siapa pun untuk tinggal.
-- **Arc:** sudah selesai dengan dirinya sendiri, tapi baru sadar bahwa kakak tinggal "untuknya". Ia tidak pernah meminta itu (Bab 3 dan Bab 7).
+- **Arc:** sudah selesai dengan dirinya sendiri, tapi baru sadar bahwa dua orang tinggal "untuknya": ayah dulu, dan kakak sekarang. Ia tidak pernah meminta keduanya (Bab 3 dan Bab 7).
 
 ### Adik
 - Lahir 1992, umur 17, kelas akhir SMA.
@@ -235,24 +235,28 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 | Puluhan tahun lalu | Kota dibangun sebagai persimpangan, dan jalur ketiga dihentikan. Nenek datang sendirian dan membuka warung di stasiun. |
 | Ayah muda | Menolak dipindah ke jalur kota besar demi nenek. |
 | 1982 / 1984 / 1992 | Kakak, protagonis, dan adik lahir. |
-| ±1995 | Kakak (13) dan protagonis (11) merekam "siaran radio" di kaset. Sisi A: protagonis bercerita dan menyebut mimpinya jadi pendongeng radio. Sisi B: kakak menyebut mimpinya melaut. |
+| ±1995 | Kakak (13) dan protagonis (11) merekam "siaran radio" di kaset. Sisi A: protagonis bercerita dan menyebut mimpinya jadi pendongeng radio, lalu ditutup dengan *"Kalau nanti aku lupa mau jadi apa, putar ini ya."* Sisi B: kakak menyebut mimpinya melaut. Kakak menempel label **"RAHASIA – JANGAN DIPUTAR"** di sisi B. Kaset disimpan di gudang warung nenek. |
 | Akhir 1990-an | Jalur cepat baru melewati kota lain, dan stasiun mulai sepi. |
+| 2000 | Kakak lulus SMA dan bekerja membantu di warung nenek. Tabungan keluarga baru cukup untuk satu biaya kuliah, dan itu pun baru terkumpul pada 2002. |
 | 2002, sebelum rapat | Kakak (20) diam-diam berkata ke orang tua, **"aku yang tinggal"**, karena takut pada dunia luar dan sayang pada nenek. Kakak menemukan kertas protagonis di tasnya, lalu memilih diam. |
-| 2002, rapat keluarga | Orang tua mengumumkan rencana: kakak tinggal, protagonis kuliah ke kota. Protagonis memegang kertasnya dan **diam**. |
+| 2002, rapat keluarga | Rapat diadakan karena uang kuliah untuk satu anak akhirnya terkumpul. Orang tua mengumumkan rencana: kakak tinggal, protagonis kuliah ke kota. Protagonis memegang kertasnya dan **diam**. |
 | 2002, minggu keberangkatan | Sahabat menunggu di stasiun untuk rencana radio mereka. Protagonis naik kereta lebih awal. |
 | 2002–2006 | Kuliah. |
 | 2006–2007 | Gagal di pekerjaan kantor. Mulai menulis pesanan. Kebohongan lewat SMS dimulai. |
 | 2007–2009 | Ibu menyalin SMS ke buku dan mulai curiga. |
-| 2009, H-30 | Kakak menerima pekerjaan di kota pelabuhan. Saat berkemas ia menemukan kaset itu, lalu mengirimkannya **tanpa catatan** karena ia juga tidak bisa merangkai kata. Maksudnya: "dengar suaramu sendiri sebelum kamu menggantikanku." Kakak tidak memberi tahu keluarga soal kaset itu. |
+| 2009, H-30 | Kakak menerima pekerjaan di kota pelabuhan. Saat membantu nenek mengosongkan gudang warung, ia menemukan kaset itu. Ia membungkusnya dengan **kertas kantong warung nenek**, lalu mengirimkannya lewat kantor pos **tanpa catatan**, karena ia juga tidak bisa merangkai kata. Label alamat **diisi petugas pos**, dengan alamat yang ia salin dari buku ibu (ibu sering mengirim kue ke kota). Maksudnya: "dengar suaramu sendiri sebelum kamu menggantikanku." Kakak tidak memberi tahu keluarga soal kaset itu. |
 | 2009, H-30 | Keluarga sengaja belum memberi tahu protagonis soal kepergian kakak, karena ingin memintanya tinggal secara langsung. |
 | 2009, mulai cerita | Kaset tiba. Protagonis SMS ibu bahwa ia "ambil cuti" lalu pulang. Keluarga mengira itu kebetulan yang menguntungkan. |
 
 ### 4.2 Misteri: kebenaran dan pengetahuan
 **M1. Siapa yang mengirim kaset?**
 - **Kebenaran:** kakak.
-- **Pemain:** label paket bertulisan tangan, cap pos kota asal, tidak ada catatan. Bab 2: tulisan di label bisa dibandingkan dengan tulisan kakak di catatan belanja rumah.
-- **Tokoh:** hanya kakak yang tahu. Protagonis setengah mengenali tulisannya tapi menghindari pikiran itu, sesuai polanya.
-- **Terungkap:** Bab 5, saat sisi B diputar, dan dikonfirmasi di Bab 7.
+- **Pemain:**
+  - Paket punya cap pos kota asal, label diisi petugas pos (tulisan rapi dan asing), dan tidak ada catatan.
+  - **Pengalih yang jujur:** bungkusnya kertas kantong warung nenek, jadi protagonis dan pemain mencurigai nenek dulu (Bab 1–2). Di Bab 3 nenek menyangkal, dan memang bukan dia.
+  - Petugas pos ingat "anak muda yang mau pergi jauh". Petunjuk ini opsional, bisa didapat di Bab 3.
+- **Tokoh:** hanya kakak yang tahu.
+- **Terungkap:** Bab 5, saat adik memutar sisi B, dan dikonfirmasi di Bab 7.
 
 **M2. Siapa yang menentukan siapa tinggal pada 2002? (twist utama)**
 - **Kebenaran:** kakak memilih tinggal *sebelum* rapat. Diamnya protagonis tidak mengubah keputusan itu.
@@ -285,12 +289,12 @@ Nama karakter masih TERBUKA. Yang dipakai di sini sebutan peran.
 
 | Bagian | Dunia nyata | Panggung | Reveal dan foreshadowing |
 |---|---|---|---|
-| **Prolog: Naskah** | Menulis pidato pernikahan klien. Mengirim SMS palsu ke ibu. Kaset datang dan ia mendengar suaranya sendiri waktu kecil. Perjalanan kereta ke lembah. | Tutorial melamun dan penampilan | Kaset tanpa nama |
-| **1. Pulang** | Stasiun, rumah, ternyata kakak akan pergi. Makan malam keluarga. | Meja makan, figuran keluarga membacakan naskah. **Figuran kakak tidak pernah bicara.** | Tidak ada yang mengaku mengirim. Buku ibu terlihat sekilas. |
-| **2. Si Mapan** | Warga bertanya soal pekerjaannya. Side quest menulis untuk warga dimulai. Adik menemukan kebohongan. | Kantor di panggung. Boss: **Si Mapan**. **Adegan kunci:** jujur kepada adik. | Tulisan di label paket ↔ catatan belanja kakak |
-| **3. Stasiun** | Ayah dan stasiun. Warung nenek tutup. Pertama kali ke jalur ketiga bersama adik. | Halaman rel, figuran ayah yang keras. | Persimpangan ayah sendiri. Naskah figuran ayah berubah. Ucapan nenek, "memilih menemaniku". |
-| **4. Yang Menunggu** | Warnet sahabat. Diminta menulis pengumuman penutupan. | Stasiun malam. Boss: **Yang Datang**. **Adegan kunci:** mengakui kenapa ia naik kereta lebih awal. | Hidup "yang datang" memang lebih baik dalam beberapa hal |
-| **5. Pita Kaset** (tengah) | Sisi B kaset berisi suara kakak kecil. Kertas protagonis jatuh di depan kakak. | Studio radio, **Si Pendongeng** (bukan lawan, melainkan teka-teki untuk bercerita lagi). | M1 hampir terjawab. **Yang Bicara** mulai menunjukkan agendanya. |
+| **Prolog: Naskah** | Menulis pidato pernikahan klien. Mengirim SMS palsu ke ibu. Kaset datang dan ia mendengar sisi A, yang ditutup suaranya sendiri waktu kecil: *"Kalau nanti aku lupa mau jadi apa, putar ini ya."* Ia tidak memutar sisi B karena label "RAHASIA". Perjalanan kereta ke lembah. | Tutorial melamun dan penampilan | Kaset tanpa nama, bungkus kertas warung |
+| **1. Pulang** | Stasiun, rumah, ternyata kakak akan pergi. Makan malam keluarga. | Meja makan, figuran keluarga membacakan naskah. **Figuran kakak tidak pernah bicara.** | Tidak ada yang mengaku mengirim. Curiga ke nenek dimulai. Buku ibu terlihat sekilas. |
+| **2. Si Mapan** | Warga bertanya soal pekerjaannya. Side quest menulis untuk warga dimulai. Adik menemukan kebohongan. | Kantor di panggung. Boss: **Si Mapan**. **Adegan kunci:** jujur kepada adik. | Kertas kantong warung nenek → kecurigaan ke nenek makin kuat |
+| **3. Stasiun** | Ayah dan stasiun. Warung nenek tutup. Pertama kali ke jalur ketiga bersama adik. | Halaman rel, figuran ayah yang keras. | Persimpangan ayah sendiri. Naskah figuran ayah berubah. Nenek menyangkal mengirim kaset. Ucapan nenek, "memilih menemaniku". Petunjuk opsional dari petugas pos. |
+| **4. Yang Menunggu** | Warnet sahabat. Diminta menulis pengumuman penutupan. | Stasiun malam. Boss: **Yang Datang**. **Adegan kunci:** mengakui kenapa ia naik kereta lebih awal. | Hidup "yang datang" memang lebih baik dalam beberapa hal. Panggung membangunnya dari hidup sahabat yang nyata, yang baru dilihat protagonis di bab ini (aturan 1). |
+| **5. Pita Kaset** (tengah) | **Adik memutar sisi B tanpa izin**, dan isinya suara kakak kecil. Kertas protagonis jatuh di depan kakak. | Studio radio, **Si Pendongeng** (bukan lawan, melainkan teka-teki untuk bercerita lagi). | M1 hampir terjawab. **Yang Bicara** mulai menunjukkan agendanya. |
 | **6. Rapat Keluarga** | Rapat soal siapa yang mengurus rumah. Kilas balik 2002 (*vintage*, tanpa combat, hanya sejauh yang protagonis tahu). | **Adegan kunci (aturan 7):** kalah berarti protagonis menjawab "iya, aku tinggal". | |
 | **7. Sisi Kakak** | Percakapan di ujung jalur ketiga. | Panggung runtuh dan dibangun ulang. **Figuran kakak akhirnya berbicara.** | **M2, twist utama** |
 | **8. Yang Bicara** | Makan malam perpisahan. | Seluruh kota jadi panggung. Lawan: **Yang Bicara**. **Adegan kunci penentu.** Menangnya dengan memisahkan suara dari peran. | M3: ibu dan buku SMS-nya |
@@ -335,7 +339,10 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Setup | Payoff |
 |---|---|
 | Kaset tanpa catatan, dan kakak yang "tidak pandai bicara" | Bab 7: kakak tidak bisa merangkai kata, makanya mengirim suara |
-| Tulisan di label paket | Bab 2 bisa dicocokkan, Bab 5 dan 7 dikonfirmasi |
+| Bungkus kertas warung nenek (pengalih ke nenek) | Bab 3: nenek menyangkal. Bab 5 dan 7: kakak membungkusnya saat membantu nenek mengosongkan gudang |
+| Label "RAHASIA" di sisi B | Bab 5: adik memutarnya. Protagonis yang patuh tak pernah berani |
+| "Kalau nanti aku lupa mau jadi apa, putar ini ya" | Si Pendongeng di Bab 5, dan penyatuan di semua ending |
+| Ayah tinggal demi nenek (Bab 3) | Kakak juga tinggal demi nenek (Bab 7). Nenek tak pernah meminta keduanya |
 | Figuran kakak yang tidak pernah bicara | Bab 7: ia bicara setelah protagonis mendengar sisi kakak (aturan 1) |
 | Nenek: "kakakmu memilih menemaniku" | Bab 7: kakak memang memilih, dan nenek tidak pernah meminta |
 | Sisi B kaset: mimpi melaut | Kakak menerima pekerjaan di kota pelabuhan |
@@ -350,10 +357,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Judul game.
 - Nama karakter, nama kota, nama negara fiktif, dan nama kota pelabuhan tujuan kakak.
 - Di mana kaset itu disimpan selama 14 tahun, dan kenapa kakak baru menemukannya sekarang.
-- **Audit:** kalau protagonis setengah mengenali tulisan kakak di label, kenapa ia tidak langsung bertanya? (Jawaban sementara: polanya menghindar. Perlu diuji.)
-- **Audit:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
-- **Audit:** kenapa protagonis baru memutar sisi B kaset di Bab 5, bukan di prolog?
-- **Audit:** reaksi keluarga saat tahu kakak yang mengirim kaset.
+- **Audit putaran 2:** apakah kakak tahu protagonis gagal di pekerjaan kantor?
+- **Audit putaran 2:** reaksi keluarga saat tahu kakak yang mengirim kaset.
 - Durasi per bab, porsi dunia nyata dan panggung per bab, dan bentuk mekanik "keyakinan" dalam combat.
 - Side quest 6–7, dan bentuk persimpangan kecil lain per bab.
 - Peran om, tante, dan sepupu.
@@ -368,3 +373,15 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - *vintage* untuk kilas balik;
   - *dream / fantasy* untuk panggung.
 - Latar memakai konsep parallax yang sudah ada.
+
+## 9. Log audit (STAGE 7)
+### Putaran 1 (disetujui user, diterapkan)
+1. **Label paket.** Tulisan tangan kakak akan langsung dikenali dan misterinya runtuh. Sekarang label diisi petugas pos, dan petunjuknya pindah ke bungkus kertas warung nenek, yang jadi pengalih jujur ke nenek.
+2. **Sisi B baru diputar di Bab 5.** Label "RAHASIA" dari kakak kecil membuat protagonis yang patuh tak pernah memutarnya. Adik yang memutarnya.
+3. **Kaset cukup kuat untuk membuat pulang.** Sisi A ditutup *"Kalau nanti aku lupa mau jadi apa, putar ini ya."*
+4. **Yang Datang "lebih baik" tidak melanggar aturan 1.** Ia dibangun dari hidup sahabat yang nyata, yang dilihat di Bab 4.
+5. **Kenapa hanya satu anak dikirim.** Tabungan keluarga baru cukup untuk satu biaya kuliah pada 2002, sementara kakak sudah bekerja di warung sejak 2000.
+6. **Alamat protagonis.** Kakak menyalinnya dari buku ibu.
+7. **Ibu curiga tapi tetap berharap protagonis tinggal.** Konsisten: kalau anaknya tak benar-benar mapan, pulang terasa jalan terbaik baginya.
+8. **Gema tiga generasi.** Ayah dan kakak sama-sama tinggal demi nenek tanpa diminta. Arc nenek dipertajam.
+9. Tidak ada pelanggaran aturan panggung di Bab 6 dan 7.
