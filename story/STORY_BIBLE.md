@@ -12,7 +12,7 @@ Dokumen kerja cerita game. Disusun bersama lewat diskusi (narrative director + u
 | **TERBUKA** | Belum diputuskan |
 | **REJECTED** | Diputuskan tidak dipakai |
 
-Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 selesai (Prolog, Bab 1-8, Epilog disetujui user) · STAGE 7 audit putaran 3 berikutnya · STAGE 8 belum dimulai.
+Tahap: STAGE 1-5 **CANON** (STAGE 3-5 dikunci user setelah audit putaran 1-2, §9) · STAGE 6 selesai (Prolog, Bab 1-8, Epilog disetujui user) · STAGE 7 audit putaran 3 diterapkan (§9) · STAGE 8 (persiapan implementasi) berikutnya, belum dimulai.
 
 ---
 
@@ -216,7 +216,7 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 - Lahir 1992, umur 17, kelas akhir SMA.
 - **Cermin masa kini:** keluarga ingin ia kuliah ke kota seperti protagonis, padahal ia ingin tinggal.
 - Ia menemukan kebohongan protagonis (Bab 2) dan menyimpannya.
-- Ia meminta protagonis menuliskan esai pendaftaran kuliahnya.
+- Ia meminta protagonis menuliskan surat motivasi beasiswa kuliahnya, karena tanpa beasiswa keluarga tidak sanggup (gema tabungan 2002 yang hanya cukup untuk satu anak).
 - **Motivasi:** tidak diperlakukan sebagai anak kecil, dan punya pilihan sendiri.
 - **Arc:** tergantung apakah protagonis menulis untuknya atau membantunya bersuara.
 
@@ -262,9 +262,10 @@ Nama-nama di bawah sudah CANON (§0). Di teks lain, sebutan peran (kakak, adik, 
 | 2002-2006 | Kuliah. |
 | 2006-2007 | Gagal di pekerjaan kantor. Mulai menulis pesanan. Kebohongan lewat SMS dimulai. |
 | 2007-2009 | Ibu menyalin SMS ke buku dan mulai curiga. |
-| 2009, H-30 | Kakak menerima pekerjaan di kota pelabuhan. Saat membantu nenek mengosongkan gudang warung, ia menemukan kaset itu. Ia membungkusnya dengan **kertas kantong warung nenek**, lalu mengirimkannya lewat kantor pos **tanpa catatan**, karena ia juga tidak bisa merangkai kata. Label alamat **diisi petugas pos**, dengan alamat yang ia salin dari buku ibu (ibu sering mengirim kue ke kota). Maksudnya: "dengar suaramu sendiri sebelum kamu menggantikanku." Kakak tidak memberi tahu keluarga soal kaset itu. |
+| 2009, H-30 | Kakak menerima pekerjaan di kota pelabuhan dan mulai membantu nenek mengosongkan gudang warung menjelang penutupan. |
+| 2009, ±H-14 | Saat mengosongkan gudang, kakak menemukan kaset itu. Ia membungkusnya dengan **kertas kantong warung nenek**, lalu mengirimkannya lewat kantor pos **tanpa catatan**, karena ia juga tidak bisa merangkai kata. Label alamat **diisi petugas pos**, dengan alamat yang ia salin dari buku ibu (ibu sering mengirim kue ke kota). Maksudnya: "dengar suaramu sendiri sebelum kamu menggantikanku." Kakak tidak memberi tahu keluarga soal kaset itu. |
 | 2009, H-30 | Keluarga sengaja belum memberi tahu protagonis soal kepergian kakak, karena ingin memintanya tinggal secara langsung. |
-| 2009, mulai cerita | Kaset tiba. Protagonis SMS ibu bahwa ia "ambil cuti" lalu pulang. Keluarga mengira itu kebetulan yang menguntungkan. |
+| 2009, H-10 (mulai cerita) | Kaset tiba. Protagonis SMS ibu bahwa ia "ambil cuti dua minggu" lalu pulang. Keluarga mengira itu kebetulan yang menguntungkan. |
 
 ### 4.2 Misteri: kebenaran dan pengetahuan
 **M1. Siapa yang mengirim kaset?**
@@ -348,7 +349,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 2. Surat janda untuk anaknya di rantau.
 3. Surat nenek untuk kawan lamanya.
 4. Pengumuman penutupan warnet (Bab 4).
-5. **Esai kuliah adik** (pusat arc adik).
+5. **Surat motivasi beasiswa adik** (pusat arc adik).
 6. Sambutan untuk acara kota (TERBUKA).
 7. Tambahan lain (TERBUKA).
 
@@ -376,7 +377,8 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | "Nanti kamu yang di kamar Arunika ya" (Bab 3) | Ending Naskah: ia pindah ke kamar itu |
 | Persimpangan ayah (Bab 3) | Ayah memahami pilihan anak-anaknya di ending |
 | Jalur ketiga yang buntu | Ending "Suara, lalu pergi": jalur ketiga tetap kosong, dan itu bukan kegagalan |
-| "Kok bengong?" dari warga | Pola melamun protagonis terlihat dari luar, tanpa penjelasan lore |
+| "Kok bengong?" dari warga | Pola melamun protagonis terlihat dari luar, tanpa penjelasan lore. Bab 5: melamun di atas rel, Raka menariknya |
+| Kursi kosong bernaskah nama protagonis di setiap panggung (sejak Prolog) | Bab 6: Yang Bicara duduk di kursi itu |
 
 ---
 
@@ -432,10 +434,11 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 ### 6A.2 Prolog dan Bab 1 (disetujui user)
 
 **Prolog: "Naskah" (±30-40 menit)**
+- **Target hook (putaran 3):** P1 maksimal 5 menit, paket datang sekitar menit 8, panggung pertama sekitar menit 12-15.
 - **P0. Cold open** (dipilih user). Layar hitam 10 sampai 15 detik, hanya suara anak dari kaset: "Selamat malam, pendengar Radio Kamar…", lalu *klik*, dan pindah ke kamar kos 2009.
 - **P1. Kamar kos, malam.**
   - Tenggat pidato nikahan klien.
-  - Tutorial "menyusun naskah".
+  - Tutorial "menyusun naskah" versi singkat; sisanya diajarkan lewat side quest Bab 2.
   - Lingkungan bercerita: nota pesanan, kalender tenggat, foto keluarga dibalik.
 - **P2. SMS dari Bu Rahayu: "Kantor gimana?"**
   - Tiga balasan, semuanya bohong.
@@ -447,8 +450,9 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - **P5. Panggung pertama (tutorial).**
   - Figuran Bu Rahayu, dan protagonis menjawab dengan dialog Si Mapan.
   - Suara kaset memotong panggung, dan properti retak.
+  - Di pinggir panggung ada **kursi kosong** dengan naskah bertuliskan nama protagonis. Kursi ini ada di setiap panggung sampai Bab 6.
   - Menu combat sudah memuat perintah **"Lepas pedang"** yang abu-abu, tanpa penjelasan. Terbuka di Bab 8.
-  - SMS: "Bu, aku ambil cuti seminggu. Pulang, ya."
+  - SMS: "Bu, aku ambil cuti dua minggu. Pulang, ya."
 - **P6. Kereta malam (pamer parallax).** NPC penumpang yang menulis surat (opsional). Tiba di Kalisunyi saat senja.
 
 **Bab 1: "Pulang" (±60-75 menit)**
@@ -497,19 +501,24 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - Protagonis jujur ke Raka: "Aku nggak kerja kantoran."
   - Raka berjanji menyimpan rahasia.
   - Pilihan abu-abu pertama terbuka, dan "kalimat sendiri" baru didapat.
-  - Raka langsung minta dituliskan esai kuliahnya.
+  - Raka langsung minta dituliskan surat motivasi beasiswanya.
 - **Kalah:**
   - Protagonis berbohong lagi, dan Raka tahu itu bohong.
   - Raka tetap menyimpan rahasia, tapi jadi dingin.
-  - Ia baru minta esai di Bab 3, dengan nada seperti transaksi.
+  - Ia baru minta surat beasiswa di Bab 3, dengan nada seperti transaksi.
 - **Sesuai canon** di kedua cabang: Raka tahu dan menyimpan rahasia itu.
 
 **2.6 Penutup**
 - Dua kertas kantong yang sama: bungkus paket dan bungkus kue.
 - Protagonis memutuskan bertanya ke Mbah Lestari besok.
 
-### 6A.4 Bab 3: "Stasiun" (disetujui user, ±70-80 menit)
-**Tujuan bab:** pemain melihat bahwa ayah juga pernah berdiri di persimpangan, dan belajar aturan "tahu kebenaran = lawan melemah".
+### 6A.4 Bab 3: "Stasiun" (disetujui user, ±70-80 menit, struktur "kalah dulu")
+**Tujuan bab:** pemain melihat bahwa ayah juga pernah berdiri di persimpangan, dan belajar aturan "tahu kebenaran = lawan melemah" dengan cara kalah dulu.
+
+**3.0 Pembuka wajib: panggung halaman rel (kalah dulu)**
+- Malam hari ke-2, protagonis melamun di teras dan masuk panggung halaman rel.
+- Figuran ayah keras dan besar: "Kamu mengecewakan Bapak." Terlalu kuat; pertarungan tidak bisa dimenangkan.
+- Peluit kereta memotong, pemain terlempar keluar tanpa hukuman. Bab dibuka dengan kekalahan.
 
 **3.1 Pagi: warung Mbah Lestari**
 - **Minigame berkemas:** barang warung dipilah ke kardus "bawa" atau "tinggal": stoples kerupuk, foto stasiun waktu masih ramai, papan nama warung, setumpuk kertas kantong.
@@ -523,16 +532,14 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Ayah bercerita pernah ditawari pindah ke kota besar dan menolak karena ibunya sendirian di warung. "Bapak nggak nyesel. Cuma kadang mikir."
 - Protagonis boleh menarik tuas rel tua yang sudah tidak tersambung ke mana pun. Bunyinya keras, dan ayah tertawa untuk pertama kali di game.
 
-**3.3 Panggung: halaman rel**
-- Figuran ayah keras dan besar: "Kamu mengecewakan Bapak."
-- Masuk panggung **sebelum** 3.2: figuran terlalu kuat, pertarungan dipotong peluit kereta, pemain terlempar keluar tanpa hukuman.
-- **Sesudah** 3.2: kalimatnya menjadi "Bapak juga pernah ragu", serangannya melemah dan bisa dibalas.
-- Ini tutorial aturan: kebenaran dari dunia nyata menghapus kalimat palsu di panggung.
+**3.3 Panggung: halaman rel, kembali**
+- Kalimat figuran ayah kini "Bapak juga pernah ragu". Serangannya melemah dan bisa dibalas.
+- Ini tutorial aturan: kebenaran dari dunia nyata menghapus kalimat palsu di panggung. Pemain merasakannya karena sudah kalah di 3.0.
 
 **3.4 Sore: jalur ketiga bersama Raka**
 - Pertama kali ke ujung rel mati. Di bantalan kayu ada ukiran masa kecil: inisial tiga bersaudara dan "RADIO KAMAR".
 - Raka mengaku tidak ingin kuliah di kota. Ia ingin tinggal di Kalisunyi dan takut itu dianggap kalah.
-- **Cabang Bab 2:** kalau Bab 2 kalah, Raka meminta esai kuliahnya di sini, dengan nada transaksi.
+- **Cabang Bab 2:** kalau Bab 2 kalah, Raka meminta surat motivasi beasiswanya di sini, dengan nada transaksi.
 - "Kenapa dulu kamu pergi?" Jawaban jujur tampil abu-abu, hanya jawaban aman yang bisa dipilih.
 
 **3.5 Opsional**
@@ -544,21 +551,22 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Bu Rahayu dari dapur: "Nanti kamu yang di kamar Arunika ya." Kalimat biasa yang terasa seperti penggantian.
 - Penutup: protagonis memutar Sisi A sampai "Kalau nanti aku lupa mau jadi apa, putar ini ya", lalu menatap Sisi B yang belum berani diputar.
 
-### 6A.5 Bab 4: "Yang Menunggu" (disetujui user, ±70-80 menit)
+### 6A.5 Bab 4: "Yang Menunggu" (disetujui user, ±70-80 menit, satu malam penuh)
 **Tujuan bab:** pemain bertemu hidup yang bisa saja dijalani protagonis, dan hidup itu memang lebih baik dalam beberapa hal. Menangnya bukan mengalahkan, tapi mendengarkan sampai selesai, lalu jujur.
+- **Struktur (putaran 3):** seluruh bab berlangsung dalam satu malam, dari magrib sampai subuh, tanpa siang.
 
-**4.1 Pagi: buku ibu (sekilas)**
+**4.1 Magrib: buku ibu (sekilas)**
 - Buku catatan Bu Rahayu terbuka di meja makan. Protagonis sempat melihat kolom tanggal dan nama panggilannya sendiri.
 - Ibu menutupnya santai: "Catatan arisan." Tidak ada dialog lanjutan. (benih M3, terbayar di Bab 8)
 
-**4.2 Siang: warnet Nugraha**
-- Warnet terakhir di Kalisunyi: anak-anak main game, bapak-bapak mencetak formulir, sopir truk menumpang cek e-mail.
+**4.2 Malam: warnet Nugraha menjelang tutup**
+- Warnet terakhir di Kalisunyi, jam-jam terakhir sebelum tutup: anak-anak main game, bapak-bapak mencetak formulir, sopir truk menumpang cek e-mail.
 - Nugraha menyambut hangat, tanpa sindiran. Justru itu yang membuat protagonis tidak nyaman.
 - Ia menjual warnetnya bulan depan dan tidak tampak sedih.
 - "Kamu kan dari kecil jago nulis. Bikinin pengumuman penutupan, ya." (side quest 4)
 - Bisa dijelajahi: antena radio amatir di atap, buku log pendengar, stiker "RADIO KAMAR" pudar di monitor lama.
 
-**4.3 Malam: siaran radio amatir**
+**4.3 Tengah malam: siaran radio amatir**
 - Protagonis ikut duduk saat Nugraha siaran. Penelepon tetap: penjaga malam stasiun, ibu penjual nasi goreng, anak SMA yang malu-malu.
 - Di udara, ringan: "Dulu ada yang janji bikin radio bareng. Nggak apa-apa, radionya tetap jalan."
 - **Aturan 1:** semua yang dilihat di sini menjadi bahan Yang Datang. Panggung tidak mengarang, hanya memakai apa yang baru disaksikan.
@@ -573,7 +581,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - **Sadar pelan-pelan:** di babak terakhir ia berhenti bercerita dan bertanya: "Kenapa kamu naik kereta pagi itu?"
 
 **4.5 Adegan kunci: pengakuan di peron nyata**
-- Peron Kalisunyi, malam. Nugraha menanyakan hal yang sama, tanpa marah.
+- Peron Kalisunyi saat subuh, jam yang sama dengan kereta pagi 2002. Nugraha mengantar protagonis dan menanyakan hal yang sama, tanpa marah.
 - **Menang** (jawaban jujur terbuka):
   - "Kalau aku ketemu kamu, aku bakal bilang yang sebenarnya: aku mau tinggal. Dan kalau aku bilang ke kamu, aku harus bilang ke rumah juga. Jadi aku kabur dari kalimatku sendiri."
   - Nugraha diam lama: "Aku nunggu sampai kereta terakhir. Tapi itu pilihanku, bukan salahmu." (arc Nugraha: memaafkan diri karena pernah menunggu)
@@ -587,7 +595,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - **Bersuara:** protagonis membantu Nugraha mengucapkannya sendiri di siaran terakhir warnet. Lebih berat, tapi memberi jurus terkuat sejauh ini.
 
 **4.7 Penutup**
-- Pulang lewat stasiun. Di ujung peron panggung yang masih setengah jadi, satu sosok berdiri diam dan tidak ikut naskah.
+- Pulang saat langit mulai terang, lewat stasiun. Di ujung peron panggung yang masih setengah jadi, satu sosok berdiri diam dan tidak ikut naskah.
 - Benih pertama **Yang Bicara**, sebelum ia menunjukkan agendanya di Bab 5.
 
 **Catatan canon:**
@@ -635,20 +643,28 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Bu Rahayu bertanya soal suara radio semalam. Raka menjawab duluan: "Aku dengerin lagu."
 - Pak Rangga mengumumkan rapat keluarga hari Minggu: siapa yang mengurus rumah. (pengantar Bab 6)
 
+**5.7 Siang: rel (momen gelap, putaran 3)**
+- Memikirkan rapat dan tawaran Yang Bicara, protagonis berjalan di atas rel dan melamun.
+- Kereta barang datang. Peluitnya terdengar jauh, seperti dari panggung. Raka menariknya dengan keras dari rel.
+- Tidak ada yang terluka, tapi Raka gemetar dan tidak bicara sepanjang jalan pulang.
+- "Kok bengong?" yang selama ini lucu berubah jadi bahaya. Ini juga alasan SMS Raka di 6.1. Tetap psikologis murni: tidak ada yang gaib.
+
 **Catatan canon:** tambahan kecil yang disetujui: bekas kotak di rak gudang, lipatan kertas, dan orang tua sedang kondangan (agar rahasia tetap milik tiga bersaudara). Aturan 1 aman: Si Pendongeng dari Sisi A, Yang Bicara dari kertas milik protagonis sendiri.
 
 ### 6A.7 Bab 6: "Rapat Keluarga" (disetujui user, ±60-70 menit)
 **Tujuan bab:** meja yang sama dengan 2002, pertanyaan yang hampir sama. Pemain bisa menjawab, atau mengulang diam lama dalam bentuk baru: mengucapkan naskah.
 
-**6.1 Sabtu: esai Raka (side quest 5)**
-- Batas pendaftaran kuliah Raka tinggal dua hari.
-- **Tulis:** esai rapi dan meyakinkan; Raka lolos dengan kalimat orang lain.
+**6.1 Sabtu: surat beasiswa Raka (side quest 5)**
+- Batas pendaftaran beasiswa Raka tinggal dua hari.
+- **Tulis:** surat rapi dan meyakinkan; Raka lolos dengan kalimat orang lain.
 - **Bersuara:** minigame wawancara seperti Bab 2. Raka menulis sendiri: ia mau kuliah, tapi bukan karena ingin pergi.
 - **Efek di rapat:** kalau Raka dibantu bersuara, ia mengirim SMS dari bawah meja: "Kamu boleh bilang nggak." Ini membuka satu "kalimat sendiri" tambahan di adegan kunci.
 
 **6.2 Minggu: kursi yang sama (kilas balik 2002)**
 - Duduk di kursi lamanya membuat protagonis melamun. Kilas balik *vintage*, tanpa combat.
 - Rapat 2002: orang tua mengumumkan kakak tinggal dan protagonis kuliah ke kota. Pemain mengendalikan protagonis umur 18, tangan menggenggam kertas di saku. Semua pilihan abu-abu; satu-satunya tindakan adalah diam.
+- **Menekan, bukan horor (putaran 3):** setiap kali pemain mencoba memilih pilihan abu-abu, ruangan makin redup dan suara kaset di latar melambat dan memberat.
+- **Subuh 2002 (bukan combat):** protagonis 18 tahun mengendap ke stasiun membawa tas, menghindari pandangan figuran Nugraha yang menunggu di peron, lalu naik kereta lebih awal. Pemain memainkan penghindarannya sendiri (gema pengakuan Bab 4).
 - **Aturan 1 terlihat:** wajah Arunika tidak tergambar, kosong seperti figuran, karena dulu protagonis tidak pernah berani menatapnya. Terbayar di Bab 7.
 - Narasi batin: "Kalau waktu itu aku bilang sesuatu, kakak yang berangkat." Tafsiran yang salah, dibongkar di Bab 7.
 
@@ -656,13 +672,13 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Meja makan Bab 1 kembali, dengan naskah figuran yang sebagian sudah berubah:
   - Ayah: "Bapak juga pernah ragu." (Bab 3)
   - Nenek: "Aku nggak pernah minta siapa-siapa tinggal." (Bab 3)
-  - Ibu: masih naskah lama, "Kamu kan bisa kerja dari sini." (protagonis belum tahu apa-apa tentang ibu)
+  - Ibu: masih naskah lama, "Kamu kan bisa cari kerja di sini." (protagonis belum tahu apa-apa tentang ibu)
   - Kakak: tetap diam.
-- **Yang Bicara** duduk di kursi protagonis dan menyerang bersama figuran: "Ucapkan saja. Aku tinggal. Itu yang berani."
+- **Yang Bicara** akhirnya duduk di kursi kosong bernaskah nama protagonis, yang ada di setiap panggung sejak Prolog, lalu menyerang bersama figuran: "Ucapkan saja. Aku tinggal. Itu yang berani."
 - **Menang:** bertahan di sorotan, membalas kalimat palsu, lalu memakai "kalimat sendiri" untuk menjawab, bukan menyerang. Yang Bicara tidak kalah; ia mundur dan tersenyum: "Masih ada makan malam terakhir."
 
 **6.4 Rapat nyata: hasil adegan kunci**
-- Pak Rangga: "Kerjaanmu bisa dari sini, kan? Rumah ini butuh orang."
+- Pak Rangga: "Kamu bisa pindah kerja ke sini, kan? Rumah ini butuh orang."
 - **Menang:**
   - "Aku belum bisa jawab. Aku nggak mau jawab cuma karena kalian berharap. Kasih aku waktu sampai Arunika berangkat."
   - Rahasia pekerjaan belum dibuka (M3 di Bab 8).
@@ -722,7 +738,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 - Nugraha mampir mengantar radio tape yang sudah ia perbaiki. Sikapnya hangat atau tertutup sesuai Bab 4.
 
 **8.2 Malam: meja makan, lalu seluruh kota jadi panggung**
-- Di tengah makan, Bu Rahayu: "Jadi kerjaanmu nanti diurus dari sini?" Protagonis melamun.
+- Di tengah makan, Bu Rahayu: "Jadi nanti kamu pindah kerja ke sini?" Protagonis melamun.
 - **Seluruh Kalisunyi menjadi panggung:** perjalanan terakhir lewat warung, rumah sinyal, warnet, peron, dan jalur ketiga.
 - **Payoff "peta orang":**
   - Figuran yang kebenarannya sudah ditemukan kini berdiri di pihak protagonis; kalimat aslinya jadi perisai.
@@ -744,7 +760,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
   - Bu Rahayu membuka bukunya: salinan semua SMS sejak 2007, bertanggal. "Ibu tahu dari lama. Ibu cuma nunggu kamu yang cerita."
   - Pak Rangga: "Bapak dulu tinggal dan nggak nyesel. Kamu boleh pergi dan nggak nyesel juga." (payoff persimpangan ayah)
 - **Kalah:**
-  - Naskah: "Iya, kerjaanku bisa dari sini, aku tinggal."
+  - Naskah: "Iya, aku cari kerja di sini, aku tinggal."
   - Setelah semua tidur, hanya pemain yang melihat Bu Rahayu menyalin kalimat itu ke bukunya. M3 terungkap untuk pemain, tidak untuk protagonis.
 
 **8.5 Pilihan akhir (hanya kalau menang)**
@@ -774,17 +790,44 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 
 | Siapa | Menang atau dibantu bersuara | Kalah atau hanya dituliskan |
 |---|---|---|
-| **Raka** (Bab 2 dan esai) | Memberi tahu orang tua sendiri soal rencananya, di peron | Melambai dari jauh, dingin |
+| **Raka** (Bab 2 dan surat beasiswa) | Memberi tahu orang tua sendiri soal rencananya, di peron | Melambai dari jauh, dingin |
 | **Nugraha** (Bab 4 dan pengumuman) | Pengeras suara stasiun menyiarkan "untuk yang berangkat pagi ini" lewat radionya | Radionya hanya memutar lagu |
 | **Ibu** (Bab 6) | Menyerahkan bukunya: "Mulai sekarang kamu yang nulis." | Memeluk erat, tanpa kata |
 | **Warga** (side quest) | Mengantar dan bicara dengan kata-kata sendiri | Membawa kalimat rapi yang dulu ditulis protagonis |
 
 **E.4 Gambar penutup**
 - **Naskah:** protagonis pindah ke kamar Arunika (Bab 3) dan menulis pidato orang lain di meja kakak. Di kaca jendela, Yang Bicara tersenyum. Kaset tergeletak di laci, tidak diputar.
-- **Suara, lalu tinggal:** protagonis dan Nugraha memindahkan antena dari warnet yang sudah dijual ke rumah. Siaran pertama radio komunitas dibuka dengan suara dewasanya: "Selamat pagi, pendengar Radio Kamar." Pahitnya: Raka ikut berangkat kuliah beberapa minggu kemudian, dan suasana dengan ibu masih canggung.
+- **Suara, lalu tinggal:** protagonis dan Nugraha memindahkan antena dari warnet yang segera dijual ke rumah. Siaran pertama radio komunitas dibuka dengan suara dewasanya: "Selamat pagi, pendengar Radio Kamar." Pahitnya: Raka ikut berangkat kuliah beberapa minggu kemudian, dan suasana dengan ibu masih canggung.
 - **Suara, lalu pergi:** dua kereta berangkat dari persimpangan ke arah berlawanan, Arunika ke Teluk Nagara dan protagonis ke kota. Jalur ketiga tetap kosong, dan itu bukan kegagalan. Di kereta, protagonis mengisi kertas kosong dari Bab 8 dengan kalimat pertama ceritanya sendiri, atas namanya sendiri. Pahitnya: rumah akan dijual, Mbah Lestari pindah.
 
 **Catatan canon:** "Selamat pagi" sebagai jawaban cold open, kaset siaran perpisahan, dan buku ibu yang diserahkan adalah tambahan yang disetujui, tanpa mengubah §5.1. Tempat pindah Mbah Lestari (sementara: ikut om) masih PROVISIONAL.
+
+### 6A.11 Kalender dan momen ikonik (putaran 3)
+**Kalender cerita** (H = hari keberangkatan Arunika)
+| Hari | Waktu cerita | Bab |
+|---|---|---|
+| H-10, hari 1 | Tiba senja | Bab 1 |
+| Hari 2 | Siang sampai malam | Bab 2; malamnya 3.0 |
+| Hari 3 | Pagi sampai malam | Bab 3 |
+| Hari 4 sampai subuh hari 5 | Magrib sampai subuh | Bab 4 |
+| Hari 5 | Siang sampai malam | Bab 5.1-5.5 |
+| Hari 6 | Pagi dan siang | 5.6-5.7 |
+| Hari 7-8 (Sabtu, Minggu) | | Bab 6 |
+| Hari 9 | Pagi sampai malam | Bab 7 |
+| Hari 10 | Siang sampai malam | Bab 8 |
+| Hari 11 (H) | Subuh sampai pagi | Epilog |
+
+**Momen ikonik per bab** (satu gambar yang harus diingat)
+- Prolog: layar hitam, suara anak, lalu *klik*.
+- Bab 1: kardus "Teluk Nagara" sebelum ada yang memberi tahu.
+- Bab 2: Si Mapan menyerang dengan balasan SMS pemain sendiri.
+- Bab 3: kalah dulu, lalu tawa ayah di tuas rel tua.
+- Bab 4: boss yang dimenangkan dengan mendengar, dan pengakuan saat subuh.
+- Bab 5: suara Sisi B di rumah gelap; kereta barang dan tangan Raka.
+- Bab 6: wajah Arunika yang kosong.
+- Bab 7: dua mikrofon.
+- Bab 8: "Lepas pedang".
+- Epilog: "Selamat pagi" dan dua kereta.
 
 ---
 
@@ -821,8 +864,23 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 7. **Ibu curiga tapi tetap berharap protagonis tinggal.** Konsisten: kalau anaknya tak benar-benar mapan, pulang terasa jalan terbaik baginya.
 8. **Gema tiga generasi.** Ayah dan kakak sama-sama tinggal demi nenek tanpa diminta. Arc nenek dipertajam.
 9. Tidak ada pelanggaran aturan panggung di Bab 6 dan 7.
-10. **Kaset selama 14 tahun** tersimpan di gudang warung nenek, dan baru ditemukan Arunika saat warung ditutup (H-30). Ini menutup pertanyaan terbuka yang tersisa.
+10. **Kaset selama 14 tahun** tersimpan di gudang warung nenek, dan baru ditemukan Arunika saat gudang dikosongkan menjelang warung ditutup (±H-14, diperbaiki di putaran 3). Ini menutup pertanyaan terbuka yang tersisa.
 
 ### Putaran 2
 1. **Apakah Arunika tahu protagonis gagal?** Ya, ia curiga lewat SMS yang disalin ibu, tapi tak pernah bertanya. Di Bab 7 cukup satu kalimat, bukan twist baru. Ini memperkuat cermin dua bersaudara yang sama-sama diam.
 2. **Apakah keluarga tahu siapa pengirim kaset?** Tidak. Hanya Arunika, protagonis, dan Raka yang tahu. Kaset itu jadi rahasia bersama yang milik mereka sendiri, bukan milik harapan keluarga. Bab 8 tidak ditambah konfrontasi.
+
+### Putaran 3 (disetujui user, diterapkan): konsistensi dan "peak"
+**Konsistensi**
+1. **Timeline.** Kaset dikirim ±H-14 (bukan H-30), protagonis tiba H-10, dan cuti menjadi dua minggu. Kalender hari ada di §6A.11.
+2. **Anakronisme 2009.** "Kerja dari sini" diganti "pindah kerja ke sini" atau "cari kerja di sini".
+3. **Surat motivasi beasiswa** menggantikan esai kuliah Raka, menyambung ke tabungan keluarga yang hanya cukup untuk satu anak.
+4. **Warnet di epilog** "segera dijual", sesuai Bab 4.
+
+**Peak**
+1. **Momen gelap di dunia nyata:** melamun di atas rel di Bab 5.7, Raka menariknya.
+2. **Kilas balik Bab 6 menekan:** ruangan meredup tiap pilihan abu-abu dicoba, dan sekuens subuh 2002 menghindari Nugraha.
+3. **Hook awal:** target waktu prolog, panggung pertama sebelum menit 15.
+4. **Variasi struktur:** Bab 3 "kalah dulu", Bab 4 satu malam penuh.
+5. **Yang Bicara hadir sejak awal:** kursi kosong bernaskah nama protagonis di setiap panggung.
+6. **Momen ikonik per bab** dicatat di §6A.11.
