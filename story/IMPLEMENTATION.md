@@ -1,0 +1,130 @@
+# PHASE 8: Implementation Docs (draft 1)
+
+Bagian dari `story/STORY_BIBLE.md`. Ini kebutuhan produksi. **Kode belum disentuh**; semua di sini menunggu permintaan eksplisit user untuk mulai implementasi.
+
+Aturan teknis yang tetap berlaku:
+- Sprite karakter memakai atlas milik user (`assets/characters/`). Tidak pernah digambar ulang atau diubah; pixel tetap tajam, sampling nearest neighbor.
+- Animasi di tick utuh 60 Hz (`playground/src/world/animator.js`).
+- Tanpa tanda pisah panjang di semua teks game.
+
+## 1. Bahasa teks game
+
+Default Bahasa Indonesia (semua dialog di `MAIN_STORY.md` ditulis dalam bahasa Indonesia). Kalimat penutup versi Inggris dari draft user disimpan sebagai alternatif (P4).
+
+## 2. Adegan per bab
+
+| Bab | Lokasi | Lingkungan yang perlu dibangun | Preset (`playground/src/fx/settings.js`) | Interaksi |
+|---|---|---|---|---|
+| 0 | minimarket, jalan, rumah petak, kamar | interior kecil, jalan malam | `neutral`, `vintage` untuk kilasan | periksa benda, UI chat |
+| 1 | Padang Gantung | padang, pulau melayang bertali, tiang jemuran | `natural`, `sunset` | menambat pulau, senja |
+| 2 | Kampung Jam Tujuh | warung, jemuran, jam jam | `golden`, `sunset` | Duduk, combat |
+| 3 | Alun-alun | lampion, panggung, lapak, hujan lokal | `night`, `rainy` | dialog |
+| 4 | Alun-alun | sama | `rainy` | daftar tugas, Duduk, combat |
+| 5 | Alun-alun, festival kecil | lampion menyala | `night` | combat berirama |
+| 6 | Rumah Tumpuk | rumah bertumpuk, pintu antar ruang | `fantasy` | pintu tertukar, combat |
+| 7 | Rumah Tumpuk tengah | kamar jahit | `fantasy` | combat teleport |
+| 8 | puncak Rumah Tumpuk | kamar replika | `fantasy`, makin gelap | combat yang tidak bisa dimenangkan, Duduk otomatis |
+| 9 | Tempat yang Belum Ditulis | lanskap sketsa, sosok sosok diam | `dream` | combat, pesan suara |
+| 10 | sama, lalu Padang Gantung | sama | `dream` | combat, Duduk menggambar, pilihan, jalan ke kiri |
+| 11 | kamar, dapur | kamar bab 0, pagi | `neutral` | jendela, chat, kardus, pena, sarapan |
+| pasca kredit | Padang Gantung | senja | `sunset` | kamera saja |
+
+Siklus hari di Antahberantah melewati semua preset (C10). Senja selalu memicu pola 4: semua NPC berhenti dan menghadap kanan.
+
+## 3. Mekanik baru
+
+**Duduk (C38)**
+- Tombol S di dekat bangku, kursi, atau NPC yang mau ditemani.
+- Animasi `sit` (baris sudah ada di bake wardrobe v7).
+- Waktu berjalan cepat (preset bergeser), dialog NPC terbuka satu per satu.
+- Tidak bisa gagal, tidak ada timer.
+
+**Lelah (bab 4 dan 7)**
+- Kecepatan jalan turun bertahap sesuai panjang daftar tugas. Pulih setelah Duduk.
+- Tanpa animasi baru; cukup hold idle yang lebih panjang di antara langkah. Animator tetap tick utuh.
+
+**Daftar tugas yang memanjang (bab 4)**
+- Panel HUD yang menambah baris setiap kali protagonis menerima tugas. Duduk dengan Bu Ratmi menghapus semuanya.
+
+**Pintu tertukar (bab 6 dan 7)**
+- Setiap pintu menyimpan tujuan. Peta tujuan berubah setelah setiap combat di wilayah itu.
+
+**UI chat (bab 0 dan 11)**
+- Pemain menekan tombol untuk mengetik. Di bab 0 teks terhapus sendiri dan diganti; yang terkirim selalu "selamat ya". Di bab 11 teks tidak terhapus.
+
+**Menggambar bersama (bab 10)**
+- Satu garis sederhana digeser pemain di atas kertas. Tidak dinilai.
+
+**Pilihan Tinggal / Pulang (bab 10, C35)**
+- Tinggal: sekuens senja berulang tiga kali, saturasi turun tiap kali, suara samar "Kak?", lalu kembali ke pilihan. Tidak ada game over, tidak ada achievement untuk ini.
+
+**Jalan ke kiri (akhir bab 10)**
+- Satu satunya saat kamera dan tujuan mengarah ke kiri.
+
+## 4. Boss untuk `combat/src/bosses.js`
+
+Mesin combat yang ada: jalan, serang, tangkis; jurus `slash`, `shot`, `slam`, masing masing dengan tell. Boss adalah data.
+
+| Boss | Bab | HP | Jurus (bobot) | Kebutuhan baru | Endapan |
+|---|---|---|---|---|---|
+| Pelari (mini, tutorial) | 2 | 90 | slash 3 (dash cepat), shot 1 (surat) | tidak ada | nomor dada |
+| Juru Masak Kota | 2 | 160 | shot 3 (piring), slash 2 (pisau), slam 1 (panci) | tidak ada | kunci kos |
+| Awan Panitia (mini) | 4 | 120 | shot 3 (tetes hujan), slam 2 (petir) | tidak ada | peluit |
+| Pemusik Panggung | 5 | 200 | shot 2 (nada), slash 2 (gitar), slam 2 (gendang) | **ketukan:** tell dan jeda dibulatkan ke kelipatan satu ketukan (misal 30 tick = 120 BPM); ketukan terdengar dan terlihat | pick gitar |
+| Tukang Pindahan (mini) | 6 | 140 | shot 3 (kardus), slash 1 (dorong), slam 2 (lemari) | tidak ada | tiket |
+| Penari Tumpuk | 7 | 220 | slash 3 (putaran, dua kali berturut), slam 1 (perabot) | **pintu:** boss pindah ke pintu kiri atau kanan arena setelah tiap jurus; tell tetap dari posisi baru | selendang |
+| Pelaut Simpul (mini) | 9 | 160 | slash 2 (tali, jangkauan panjang), slam 2 (jangkar), shot 1 (simpul) | jangkauan slash per boss | jangkar |
+| Yang Ditahan | 10 | 320 | bergiliran: set jurus Juru Masak, Pemusik (dengan ketukan), Penari (dengan pintu), Pelaut | **fase:** set jurus berganti per ambang HP | tidak ada; pecah jadi banyak benda |
+| Versi komikus | 8 | tidak ada | tidak menyerang | **pertemuan tanpa menang:** serangan dan tangkis tidak berefek, adegan lari terpicu setelah beberapa detik | tidak di bab 8; pena di bab 10 lewat Duduk |
+
+Angka HP dan bobot PROVISIONAL (P6), disetel saat playtest. Aturan yang ada tetap: setiap jurus punya tell; slam tidak bisa ditangkis.
+
+**Rupa boss:** boss adalah hidup yang hampir terjadi milik seorang NPC. Ia digambar dengan **atlas NPC itu sendiri** ditambah kostum hidup yang lain, seperti `assets/characters/disguise/`, dan diberi tint. Tidak ada sprite yang digambar ulang dari milik user.
+
+**Saat boss kalah:** animasi `defeat`, lalu sosoknya mengecil dan memudar ke benda endapan (efek partikel di `playground/src/world/particles.js`). Tidak ada darah, tidak ada kata "mati" atau "tewas" di HUD. Kartu akhir combat yang sekarang ("<NAMA> TUMBANG.") diganti "<NAMA> MENGENDAP."
+
+## 5. Sprite yang perlu digambar user
+
+User menggambar sendiri; dokumen ini hanya daftar kebutuhan. Baris animasi mengikuti `assets/characters/anims.json`.
+
+| Tokoh | Baris minimum | Kostum "hampir" (untuk boss) | Catatan siluet |
+|---|---|---|---|
+| Protagonis | sudah ada lewat wardrobe | komikus (kemeja kebesaran, tas tabung gambar) | |
+| Bang Simpul | idle, walk, talk, sit | pelaut | gulungan tali di bahu |
+| Nek Sumi | idle, walk, talk, sit | juru masak kota (topi koki) | bungkuk, serbet di bahu |
+| Upik | idle, walk, talk, sit | tidak ada | kecil, krayon di tangan |
+| Pak Pos | idle, walk, talk | pelari | tas surat besar |
+| Pak Gagah | idle, walk, talk | pemusik (gitar) | zirah kebesaran |
+| Pak Lurah | idle, talk | panitia (awan di kepala) | map rapat |
+| Bu Ratmi | idle, talk, sit | tidak dipakai sebagai boss | penyanyi mini sebesar kucing di sebelahnya |
+| Mbak Tari | idle, walk, talk, sit | penari (selendang) | meteran jahit di leher |
+| Pak Rusdi | idle, walk, talk | tukang pindahan | kardus di tangan |
+| Kelana | idle, walk, talk, sit | tidak bertarung | jaket lusuh, ponsel tua |
+| Damar yang pulang | idle | | Kelana yang menghadap ke kiri, tint pucat |
+| Ibu, Ayah, Nala | idle, talk (ayah: sit) | | Nala hanya di chat; sprite opsional |
+
+Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
+
+## 6. Musik dan suara
+
+- "Lagu Jam Tujuh" (P7): lagu original, bukan lagu yang sudah ada. Dua versi: redup (bab 0) dan terang (akhir bab 10).
+- Ketukan gendang Pemusik Panggung harus terdengar jelas di atas musik.
+- Pesan suara adik Kelana: satu kalimat.
+
+## 7. Layanan bantuan krisis (C41)
+
+- Muncul di layar sebelum menu utama (satu layar, bisa dilewati), di menu (selalu bisa dibuka), dan setelah kredit.
+- Isi: kalimat singkat bahwa game ini menyentuh tema depresi dan krisis, dan bahwa bantuan tersedia.
+- Nomor dan layanan **wajib diverifikasi sebelum rilis**, karena bisa berubah. Kandidat untuk Indonesia: layanan kesehatan jiwa SEJIWA di 119 ekstensi 8. Untuk pemain luar Indonesia: arahkan ke direktori layanan krisis internasional yang masih aktif saat rilis.
+- Tidak dijadikan bagian cerita dan tidak muncul di tengah adegan.
+
+## 8. Urutan kerja yang disarankan
+
+1. **Irisan vertikal bab 2** (Kampung Jam Tujuh): Duduk, dialog, Pelari, Juru Masak Kota, endapan, kursi. Memakai combat dan animator yang sudah ada; hasilnya membuktikan nada game.
+2. Ganti kartu akhir combat jadi "MENGENDAP" dan efek endapan.
+3. Padang Gantung (bab 1) dan senja (pola 4) sebagai pembuka.
+4. Prolog dan ending (UI chat, kamar), karena paling sensitif dan perlu playtest awal.
+5. Alun-alun dengan mekanik ketukan.
+6. Rumah Tumpuk dengan pintu dan teleport.
+7. Tempat yang Belum Ditulis, klimaks, pilihan.
+8. Playtest dengan pembaca sensitivitas (lihat `AUDIT.md` bagian 4).

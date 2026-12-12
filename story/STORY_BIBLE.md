@@ -1,18 +1,29 @@
-# Story Bible: The Lives We Never Lived (judul kerja, PROVISIONAL)
+# Story Bible: The Lives We Never Lived
 
-Status: PHASE 1 (Story Foundation) selesai, 2026-12-12. PHASE 2 (Worldbuilding) berjalan: nama dunia dan lima wilayah sudah canon.
+Status: semua PHASE selesai sebagai **draft 1**, 2026-12-12 ("udah gas aja semua"). Semua bisa diubah user; tinggal sebut nomornya di registri.
 Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/archive/STORY_BIBLE_penjaga_lampu.md`.
 
 > "I wonder how many talented people never found out what they're capable of because they were too busy trying to survive."
 
+## Peta dokumen
+
+| File | Phase | Isi |
+|---|---|---|
+| `story/STORY_BIBLE.md` | 1, 2 | registri canon, fondasi, dunia, wilayah |
+| `story/CHARACTERS.md` | 3 | semua tokoh |
+| `story/TIMELINE.md` | 4 | kronologi objektif dan kebenaran semua misteri |
+| `story/MAIN_STORY.md` | 5, 6 | alur per bab, dialog kunci, foreshadowing |
+| `story/AUDIT.md` | 7 | cek kontinuitas dan hasilnya |
+| `story/IMPLEMENTATION.md` | 8 | kebutuhan produksi: adegan, boss, mekanik, sprite, preset |
+
 ## Cara kerja dokumen ini
 
-- Setiap keputusan berlabel **CANON**, **PROVISIONAL** atau **REJECTED**. Yang belum diputuskan ditandai **TERBUKA**.
+- Setiap keputusan berlabel **CANON**, **PROVISIONAL** atau **REJECTED**.
 - Sumber setiap CANON dicatat di registri:
   - *pilihan user*: user memilih di antara opsi;
   - *pernyataan user*: user menyatakannya sendiri;
-  - *rekomendasi, disetujui umum*: rekomendasi Claude yang masuk canon karena user berkata "pakai rekomendasimu saja semua tak perlu konfirmasi lagi" (2026-12-12). Bisa dibalik kapan saja; cukup bilang.
-- Tidak menulis cerita penuh terlalu cepat. Tidak memaksa penjelasan. Kontinuitas dijaga lewat registri.
+  - *rekomendasi, disetujui umum*: rekomendasi Claude yang masuk canon karena user berkata "pakai rekomendasimu saja semua tak perlu konfirmasi lagi" dan "udah gas aja semua" (2026-12-12). Bisa dibalik kapan saja; cukup bilang.
+- Tidak memaksa penjelasan. Kontinuitas dijaga lewat registri dan `AUDIT.md`.
 - Referensi (Until Then, A Space for the Unbound, OMORI, Your Name) hanya inspirasi rasa. Plot, karakter, sistem, adegan ikonik, dialog dan struktur twist mereka tidak dipakai.
 - Trope umum boleh. Yang penting absurditasnya terasa dan maknanya jelas. Jangan memaksa ide serba baru (C22). Kritik ide diarahkan ke kejelasan makna, bukan kebaruan. Yang tetap dilarang hanya menyalin karya tertentu.
 - Tanpa tanda pisah panjang di teks game maupun dokumen.
@@ -21,14 +32,14 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 
 | Phase | Isi | Status |
 |---|---|---|
-| 1 | Story Foundation | selesai |
-| 2 | Worldbuilding | berjalan |
-| 3 | Character Bible | belum |
-| 4 | Master Timeline (kebenaran objektif semua misteri) | belum |
-| 5 | Main Story (per act, per bab) | belum |
-| 6 | Narrative Details (dialog, foreshadowing, benda) | belum |
-| 7 | Continuity Audit | belum |
-| 8 | Implementation Docs | belum |
+| 1 | Story Foundation | draft 1 |
+| 2 | Worldbuilding | draft 1 |
+| 3 | Character Bible | draft 1 |
+| 4 | Master Timeline | draft 1 |
+| 5 | Main Story | draft 1 |
+| 6 | Narrative Details | draft 1 |
+| 7 | Continuity Audit | draft 1, perbaikan sudah diterapkan |
+| 8 | Implementation Docs | draft 1, kode belum disentuh |
 
 ## Registri canon
 
@@ -42,28 +53,48 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C6 | Dunia fantasi: aneh, hangat, berwarna, tidak generik. Nada bergerak dari hangat, ke janggal, ke surreal dan meresahkan, ke personal. Tidak ada horor mendadak. | CANON | pernyataan user (brief) |
 | C7 | Asal usul dunia tidak pernah dijelaskan. Bukan "ternyata cuma mimpi". Isinya boleh acak dan absurd. | CANON | pernyataan user |
 | C8 | Absurd tapi konsisten: isi dunia bebas, tapi kejanggalan utama mengikuti pola yang bisa diamati. Yang dijelaskan hanya "apa", tidak pernah "kenapa". | CANON | pilihan user |
-| C9 | Empat pola The Unfinished (lihat bagian Dunia). | CANON | pilihan user ("A + senja dari B") |
+| C9 | Empat pola The Unfinished (lihat Dunia). | CANON | pilihan user ("A + senja dari B") |
 | C10 | Siklus hari memakai semua preset color grading yang ada. | CANON | pilihan user |
 | C11 | The Wanderer = "Yang tidak pulang". | CANON | rekomendasi, disetujui umum |
 | C12 | Pintu ke dunia fantasi terjadi di malam krisis sebelum ada tindakan apa pun: tertidur kelelahan, listrik padam, lagu lama terputar. | CANON | rekomendasi, disetujui umum |
-| C13 | Foto keluarga dengan satu orang terhapus diganti kursi makan yang selalu disiapkan untuk satu orang yang tidak pernah datang. | CANON | rekomendasi, disetujui umum |
-| C14 | Benda di meja saat ending adalah benda nyata yang dulu diabaikan dan kini dilihat dengan mata baru, bukan benda mustahil yang terbawa dari dunia fantasi. | CANON | rekomendasi, disetujui umum |
+| C13 | Kursi makan yang selalu disiapkan untuk satu orang yang tidak pernah datang (pengganti foto terhapus). | CANON | rekomendasi, disetujui umum |
+| C14 | Benda di meja saat ending adalah benda nyata yang dulu diabaikan dan kini dilihat dengan mata baru. | CANON | rekomendasi, disetujui umum |
 | C15 | Combat = menghadapi yang hampir ada sampai tuntas. Yang kalah mengendap jadi benda, tidak mati. | CANON | rekomendasi, disetujui umum |
 | C16 | Nama dunia: **Antahberantah**. | CANON | pilihan user |
-| C17 | Lima wilayah: Padang Gantung, Kampung Jam Tujuh, Alun-alun Pesta yang Batal, Rumah Tumpuk, Tempat yang Belum Ditulis (lihat PHASE 2). | CANON | rekomendasi, disetujui umum |
-| C18 | Bumbu absurd kehidupan sehari-hari: cuaca menurut hari, uang berupa kancing baju, surat diantar angin dan kadang nyasar. | CANON | rekomendasi, disetujui umum |
-| C19 | Geografi: lima wilayah tersambung satu garis kiri ke kanan. Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit. | CANON | rekomendasi, disetujui umum |
-| C20 | Padang Gantung: pulau melayang ditambat ke tiang jemuran; NPC pertama Bang Simpul; senja pertama; belum ada combat. | CANON | rekomendasi, disetujui umum |
-| C21 | Kampung Jam Tujuh: Nek Sumi, kursi untuk dirinya yang dulu jadi ke kota, boss Juru Masak Kota, endapan kunci kamar kos, Upik si penggambar. | CANON | rekomendasi, disetujui umum |
-| C22 | Trope umum boleh dipakai; yang dinilai absurditas dan kejelasan makna, bukan kebaruan. | CANON | pernyataan user ("gapapasih udh umum jg yg penting absurditas dan maknanya jelas gaperlu ngide sendiri malah aneh") |
-| P1 | Judul kerja "The Lives We Never Lived". | PROVISIONAL | draft user |
-| P3 | Struktur prolog, Act I sampai IV, klimaks, ending sesuai draft user. | PROVISIONAL | draft user |
-| P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." | PROVISIONAL | draft user |
-| P5 | Pemetaan color grading ke act (lihat Player experience). | PROVISIONAL | rekomendasi |
-| R1 | Premis "Penjaga Lampu" dan twist lamanya (terlalu dekat dengan Shadow of the Colossus). | REJECTED | diganti brief baru |
+| C17 | Lima wilayah: Padang Gantung, Kampung Jam Tujuh, Alun-alun Pesta yang Batal, Rumah Tumpuk, Tempat yang Belum Ditulis. | CANON | rekomendasi, disetujui umum |
+| C18 | Bumbu kehidupan sehari-hari: cuaca menurut hari, uang kancing baju, surat diantar angin dan kadang nyasar. | CANON | rekomendasi, disetujui umum |
+| C19 | Geografi: lima wilayah satu garis kiri ke kanan; Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit. | CANON | rekomendasi, disetujui umum |
+| C20 | Padang Gantung: pulau ditambat ke tiang jemuran; Bang Simpul; senja pertama; tanpa combat. | CANON | rekomendasi, disetujui umum |
+| C21 | Kampung Jam Tujuh: Nek Sumi, kursi untuk dirinya yang dulu jadi ke kota, boss Juru Masak Kota, endapan kunci kamar kos, Upik. | CANON | rekomendasi, disetujui umum |
+| C22 | Trope umum boleh; yang dinilai absurditas dan kejelasan makna, bukan kebaruan. | CANON | pernyataan user ("gapapasih udh umum jg yg penting absurditas dan maknanya jelas gaperlu ngide sendiri malah aneh") |
+| C23 | Judul: "The Lives We Never Lived". | CANON | draft user, disetujui umum |
+| C24 | Struktur: prolog, Act I sampai IV, klimaks, ending, pasca kredit. Judul act dari draft user. Kira kira 11,5 jam. | CANON | draft user, disetujui umum |
+| C25 | Alun-alun Pesta yang Batal: hujan hanya di alun-alun, Pak Gagah, boss Pemusik Panggung berirama, endapan pick gitar, festival kecil akhirnya terjadi, Kelana muncul pertama kali. | CANON | rekomendasi, disetujui umum ("udah gas aja semua") |
+| C26 | Protagonis: nama diisi pemain (default "Ara"), 24 tahun, kerja shift ganda di minimarket sejak lulus SMA untuk keluarga, adik bernama Nala, hobi lama menggambar. | CANON | rekomendasi, disetujui umum |
+| C27 | Kejadian malam krisis: minimarket tutup (kehilangan kerja) di hari yang sama Nala diterima kuliah. Tujuan yang ia kejar tercapai, dan ia tidak punya tujuan untuk dirinya sendiri. | CANON | rekomendasi, disetujui umum |
+| C28 | Benda di meja (C14): set pena gambar hadiah ulang tahun dari Nala, masih terbungkus plastik. | CANON | rekomendasi, disetujui umum |
+| C29 | Protagonis pernah ke Antahberantah umur 9, malam ayahnya masuk rumah sakit. Bang Simpul mengajarinya simpul tambat; Kelana mengantarnya pulang. | CANON | rekomendasi, disetujui umum |
+| C30 | Upik: satu satunya penghuni yang belum punya "hampir". Menggambar tempat yang akan didatangi. Gambar terakhirnya: kamar protagonis dengan jendela terbuka, yang masih bisa terjadi. | CANON | rekomendasi, disetujui umum |
+| C31 | Wanderer memperkenalkan diri sebagai Kelana; nama aslinya Damar. Dulu pengantar pulang, lalu berhenti melepas dan mulai menahan. The Unfinished miliknya: Damar yang pulang. Status hidup nyatanya tidak pernah diungkap. | CANON | rekomendasi, disetujui umum |
+| C32 | Rumah Tumpuk: Mbak Tari, boss Penari Tumpuk, endapan selendang, kamar replika protagonis; yang ditahan Kelana bocor dan salah masuk pintu. | CANON | rekomendasi, disetujui umum |
+| C33 | Tempat yang Belum Ditulis: lanskap sketsa berisi semua yang ditahan; boss Yang Ditahan memakai jurus semua boss sebelumnya. | CANON | rekomendasi, disetujui umum |
+| C34 | Klimaks: duduk menemani versi komikus diri sendiri, ia mengendap jadi pena. Protagonis tidak memaksa Kelana pulang; Kelana: "Mungkin nanti." | CANON | rekomendasi, disetujui umum |
+| C35 | Pilihan "tinggal" tersedia tapi bukan ending: senja yang sama berulang dan memudar, lalu kembali ke pilihan. Tidak indah, tidak menghukum, bukan kematian. | CANON | rekomendasi, disetujui umum |
+| C36 | Ending: pagi, kerja tetap hilang. Buka jendela, balas Nala dengan jujur, sarapan di kursi yang ibu siapkan, buka set pena, satu garis. Kalimat penutup draft user. | CANON | draft user dan rekomendasi, disetujui umum |
+| C37 | Pasca kredit: saat senja semua menatap ke kanan; Kelana, untuk pertama kali, menatap ke kiri. | CANON | rekomendasi, disetujui umum |
+| C38 | Mekanik Duduk: tombol di dekat bangku atau orang, waktu berjalan, dialog terbuka. Cara menghadapi tanpa combat. | CANON | rekomendasi, disetujui umum |
+| C39 | Menghadapi tidak harus bertarung: yang hampir ada juga bisa mengendap pelan kalau ditemani setiap hari (Bu Ratmi). Combat terjadi ketika pola 2 sudah berbahaya. | CANON | rekomendasi, disetujui umum |
+| C40 | Empat boss utama (Juru Masak Kota, Pemusik Panggung, Penari Tumpuk, Yang Ditahan) dan empat mini boss (Pelari, Awan Panitia, Tukang Pindahan, Pelaut Simpul). | CANON | rekomendasi, disetujui umum |
+| C41 | Info layanan bantuan krisis di layar awal dan menu. Nomor diverifikasi sebelum rilis. | CANON | rekomendasi, disetujui umum |
+| P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." Versi Indonesia di `MAIN_STORY.md`; bahasa final teks game belum diputuskan. | PROVISIONAL | draft user |
+| P5 | Pemetaan color grading per adegan (lihat `IMPLEMENTATION.md`). | PROVISIONAL | rekomendasi |
+| P6 | Detail mini boss (nama, jurus, endapan). | PROVISIONAL | rekomendasi |
+| P7 | Lagu lama di malam krisis: lagu original buatan sendiri, judul kerja "Lagu Jam Tujuh". | PROVISIONAL | rekomendasi |
+| R1 | Premis "Penjaga Lampu" dan twistnya (terlalu dekat dengan Shadow of the Colossus). | REJECTED | diganti brief baru |
 | R2 | Foto keluarga dengan satu wajah terhapus (terlalu dekat dengan OMORI). | REJECTED | diganti C13 |
-| R3 | Wanderer sebagai versi lain atau alter ego protagonis (twist yang sudah sangat sering dipakai). | REJECTED | rekomendasi, disetujui umum |
-| R4 | Nama dunia "The Somewhere", "The Dream Between" dan usulan "Negeri Entah". | REJECTED | diganti C16 |
+| R3 | Wanderer sebagai versi lain atau alter ego protagonis. | REJECTED | rekomendasi, disetujui umum |
+| R4 | Nama dunia "The Somewhere", "The Dream Between", "Negeri Entah". | REJECTED | diganti C16 |
+| R5 | Antahberantah sebagai pikiran protagonis atau dunia buatannya. | REJECTED | melanggar C7 dan terlalu dekat dengan referensi |
 
 ---
 
@@ -83,177 +114,173 @@ Di malam terberatnya, seseorang yang sudah berhenti membayangkan masa depan tert
 ## Emotional core
 
 - Rasa utama: kehilangan sesuatu yang tidak pernah dimiliki.
-- Penyeimbang: hangat dan lucu. Penghuni punya hidup sendiri, lelucon sendiri, urusan sepele sendiri. "Dunia ini harus terasa hidup, bukan museum berisi orang orang sedih."
+- Penyeimbang: hangat dan lucu. "Dunia ini harus terasa hidup, bukan museum berisi orang orang sedih."
 - Kalimat kunci Act III: "Kadang orang hanya butuh ditemani."
+- Pembeda halus yang dipegang seluruh game: **yang hampir terjadi** (masa lalu, dilepas) dan **yang masih bisa terjadi** (masa depan, gambar terakhir Upik).
 
-## Protagonis
+## Protagonis (ringkas; lengkap di `CHARACTERS.md`)
 
 - **Kontradiksi:** pandai menyalakan harapan orang lain, tidak bisa membayangkan masa depannya sendiri.
-- **Kelemahan (dipakai bertahap di cerita):**
-  - merasa bertanggung jawab atas bahagia semua orang;
-  - tidak bisa menerima bahwa ia tidak bisa menolong semua;
-  - mengabaikan perasaannya sendiri;
-  - mendorong harapan pada orang yang hanya ingin didengar.
+- **Kelemahan:** merasa bertanggung jawab atas bahagia semua orang; tidak bisa menerima tidak bisa menolong semua; mengabaikan perasaannya sendiri; mendorong harapan pada orang yang hanya ingin didengar.
 - **Arc:** dari "aku menolong supaya tidak perlu melihat diriku" ke "aku juga layak dapat kesempatan".
-- **Kejadian spesifik yang membuatnya kehilangan harapan:** TERBUKA (PHASE 3). Syaratnya: biasa, bisa dikenali banyak orang, bukan tragedi besar yang dramatis.
+- **Kejadian spesifik (C27):** biasa dan bisa dikenali. Bukan tragedi besar.
 
 ## Opening (penanganan sensitif)
 
-- Prolog di dunia nyata, bercerita lewat lingkungan: kamar, tumpukan barang, pesan yang tak dibalas.
-- Malam krisis digambarkan berat dan jujur, tanpa detail cara menyakiti diri.
-- Pintu ke dunia fantasi (C12): ia tertidur kelelahan, listrik padam, lagu lama terputar dari ponsel. Tidak ada tindakan yang menjadi tiket.
-- Dunia fantasi bukan pelarian yang menyelesaikan masalah. Krisisnya tetap menunggu di kamar saat ia pulang (C5).
-- Catatan produksi: tampilkan info layanan bantuan krisis di menu dan di layar awal. Rinciannya di PHASE 8.
+- Prolog di dunia nyata, bercerita lewat lingkungan.
+- Malam krisis digambarkan berat dan jujur, tanpa detail cara menyakiti diri, tanpa pikiran tentang cara mati. Yang ditampilkan adalah kosong dan lelah: "Besok mau ngapain?"
+- Pintu ke dunia fantasi (C12): tertidur kelelahan, listrik padam, lagu lama terputar. Tidak ada tindakan yang menjadi tiket.
+- Krisisnya tetap menunggu saat ia pulang (C5).
+- Info layanan bantuan krisis (C41).
 
 ## Dunia
 
 Nama: Antahberantah (C16). Asal usul tidak dijelaskan (C7).
 
-**Absurd tapi konsisten (C8).** Isi dunia boleh aneh tanpa alasan: rumah di punggung ikan, hujan yang turun ke atas pada hari Selasa. Yang wajib konsisten hanya The Unfinished.
+**Absurd tapi konsisten (C8).** Isi dunia boleh aneh tanpa alasan. Yang wajib konsisten hanya The Unfinished.
 
 **Empat pola The Unfinished (C9):**
 1. Hidup yang hampir terjadi muncul secara fisik di dekat orang yang menyesalinya.
 2. Kalau dibiarkan, ia perlahan menimpa ingatan orang itu.
 3. Kalau dihadapi sampai tuntas, ia mengendap jadi benda kecil, dan orang itu utuh kembali.
-4. Setiap senja, semua penghuni menatap ke satu arah: The Last Unwritten Place.
+4. Setiap senja, semua penghuni menatap ke satu arah: Tempat yang Belum Ditulis.
+
+**Penjelasan "menghadapi" (C39):** menghadapi bisa lewat combat atau lewat ditemani pelan pelan setiap hari. Combat terjadi ketika pola 2 sudah berbahaya dan tidak ada waktu.
+
+**Yang ditahan (C31, C32):** Kelana bisa membawa yang hampir ada ke Tempat yang Belum Ditulis sebelum ia mengendap. Yang ditahan tidak menimpa ingatan pemiliknya, tapi pemiliknya juga tidak pernah utuh. Kalau terlalu banyak, yang ditahan bocor dan mencoba pulang ke pemiliknya. Di Rumah Tumpuk pintunya tertukar, jadi ia salah masuk.
 
 Pemain hanya pernah tahu "apa". "Kenapa" tidak pernah dijawab.
 
-## Central conflict: The Wanderer, "Yang tidak pulang" (C11)
+## Central conflict: Kelana, "Yang tidak pulang" (C11, C31)
 
-- Seseorang dari dunia nyata yang datang bertahun tahun lalu, di malam yang sama beratnya, dan tidak pernah kembali.
-- Ia menahan yang hampir ada supaya tidak mengendap, karena baginya melepas berarti kehilangan untuk kedua kali.
-- Ia ingin protagonis tinggal. Motifnya bukan jahat: ia kesepian, dan ia sungguh percaya tinggal itu lebih baik.
-- Klimaks: tinggal atau pulang.
-- Batas sensitif:
-  - tidak pernah dikatakan ia sudah mati;
-  - hidup nyatanya "berhenti", dan itu tidak digambarkan indah;
-  - pilihan tinggal tidak pernah digambarkan sebagai ending yang damai.
+- Datang dari dunia nyata kira kira 20 tahun lalu, di malam yang sama beratnya, dan tidak pernah kembali.
+- Dulu mengantar orang yang nyasar pulang. Bertahun tahun sendirian membuatnya berhenti melepas; ia mulai menahan yang hampir ada supaya tidak mengendap, karena baginya melepas berarti kehilangan untuk kedua kali.
+- Ingin protagonis tinggal. Motifnya bukan jahat: ia kesepian, dan ia sungguh percaya tinggal itu lebih baik.
+- Batas sensitif: tidak pernah dikatakan ia sudah mati; hidup nyatanya "berhenti" dan tidak digambarkan indah; pilihan tinggal bukan ending (C35).
 - Ia bukan versi lain protagonis (R3).
 
 ## Central mystery
 
-Hanya kebenaran yang sudah diputuskan yang diisi. Sisanya TERBUKA sampai PHASE 4.
+Kebenaran lengkap dan kronologinya di `TIMELINE.md`.
 
 | Misteri | Objective truth | Player knowledge | Character knowledge | Revelation point |
 |---|---|---|---|---|
-| The Unfinished | Empat pola C9. Kenapa ada: tidak pernah dijelaskan. | Act I: hal janggal kecil. Act II: pola 1 dan 3 terlihat. Act III: pola 2 terlihat pada penghuni. | Penghuni menganggapnya cuaca biasa. Wanderer tahu keempat pola. | Pola terlihat bertahap, tidak ada adegan penjelasan. |
-| NPC yang "pernah bertemu" protagonis | TERBUKA | Act I: Bang Simpul menyapa "kok baru balik?". | Bang Simpul merasa kenal tapi tidak bisa bilang dari mana. | TERBUKA |
-| Kursi untuk satu orang (C13) | Untuk Nek Sumi sendiri: versi dirinya yang dulu jadi berangkat ke kota belajar masak. Ia batal karena harus merawat keluarga. | Act I: kursi selalu disiapkan. Petunjuk: kursinya ukuran remaja, nasi uduknya makanan kesukaan Nek Sumi waktu remaja, Nek Sumi kadang menyebut nama jalan di kota. | Nek Sumi tidak tahu untuk siapa. Anak anak kampung menjadikannya lelucon. | Akhir wilayah Kampung Jam Tujuh, setelah Juru Masak Kota mengendap. |
-| Anak yang menggambar tempat sebelum ditemukan (Upik) | TERBUKA | Act I: Upik menggambar Alun-alun Pesta yang Batal sebelum protagonis ke sana. | TERBUKA | TERBUKA |
-| Kamar replika berisi barang yang tak pernah dimiliki | Hidup yang hampir terjadi milik protagonis sendiri (pola 1 berlaku juga padanya). Isinya: TERBUKA. | Act III. | Protagonis tidak mengenali barangnya, lalu mengenali. | Act III. |
-| Identitas Wanderer | "Yang tidak pulang". Siapa ia di dunia nyata: TERBUKA. Hubungannya dengan protagonis: TERBUKA. | Act II: ia muncul dan bertanya. Act IV: ia ternyata dari dunia nyata. | Ia sendiri mulai lupa hidup nyatanya (pola 2 pada dirinya). | Act IV. |
+| The Unfinished | Empat pola C9. Kenapa ada: tidak pernah dijelaskan. | Act I samar; Act II pola 1 dan 3 jelas; Act III pola 2 meresahkan; Act IV pola 4. | Penghuni menganggapnya biasa. Kelana tahu keempat pola. | Bertahap, tidak ada adegan penjelasan. |
+| Bang Simpul "pernah bertemu" | Protagonis pernah datang umur 9; Bang Simpul mengajarinya simpul tambat (C29). | Prolog: simpul aneh di kardus. Bab 1: tangan protagonis hafal simpul. Bab 9: Bang Simpul ingat. | Bang Simpul merasa kenal, lupa dari mana. Protagonis lupa sama sekali. | Bab 9, setelah Pelaut Simpul mengendap. |
+| Kursi untuk satu orang | Untuk Nek Sumi sendiri, versi yang dulu jadi ke kota belajar masak. | Petunjuk: kursi ukuran remaja, nasi uduk kesukaan masa remaja, nama jalan kota. | Nek Sumi tidak tahu. Warga menjadikannya lelucon. | Bab 2, setelah Juru Masak Kota mengendap. |
+| Upik menggambar tempat | Upik belum punya "hampir"; ia menggambar tempat yang akan didatangi seseorang. Kenapa ia bisa: tidak dijelaskan (C30). | Bab 2 gambar alun-alun; bab 6 gambar kamar di puncak tumpukan; klimaks gambar kamar nyata dengan jendela terbuka. | Upik menganggapnya biasa: "Upik cuma gambar yang kelihatan." | Bertahap; puncaknya di klimaks. |
+| Kamar replika | Hidup yang hampir terjadi milik protagonis: versi yang jadi komikus. Ia mengikuti protagonis dan makin dekat. | Bab 4: lapak kosong "Gambar Tempat Khayalan". Bab 8: kamar replika. | Protagonis menolak mengenalinya, lalu mengenali. | Bab 8, tuntas di klimaks. |
+| Identitas Wanderer | Damar, dari dunia nyata, dulu pengantar pulang. The Unfinished miliknya: Damar yang pulang. | Bab 3 muncul; bab 5 "Sayang, ya"; bab 8 mengajak tinggal; bab 9 pesan suara dan nama asli. | Ia lupa hampir seluruh hidup nyatanya (pola 2 pada dirinya), kecuali pesan suara adiknya. | Bab 9. |
+| Kenapa Bang Simpul "nggak ada yang nyangkut" | Hidupnya yang hampir jadi pelaut sudah lama ditahan Kelana, jadi tidak pernah muncul di dekatnya. | Bab 1 ia bilang begitu dan bersenandung lagu laut; bab 9 Pelaut Simpul. | Bang Simpul tidak tahu. | Bab 9. |
 
 ## Player experience
 
-**Tiga lapisan:**
-1. Petualangan: eksplorasi, boss, benda.
-2. Misteri: kejanggalan yang polanya bisa ditebak pemain yang teliti.
-3. Kisah manusia: penghuni dengan hidup, humor dan penyesalan sendiri.
+**Tiga lapisan:** petualangan (eksplorasi, boss, benda), misteri (pola yang bisa ditebak), kisah manusia (penghuni dengan hidup, humor dan penyesalan sendiri).
 
-**Progresi nada dan color grading (P5):**
+**Progresi nada dan color grading:**
 
 | Bagian | Nada | Preset |
 |---|---|---|
-| Prolog (dunia nyata) | berat, sunyi | Vintage untuk kilasan, Neutral untuk kamar |
-| Act I | hangat, lucu | Natural, Golden |
-| Kejanggalan pertama | janggal | Sunset |
+| Prolog | berat, sunyi | Neutral; Vintage untuk kilasan masa kecil |
+| Act I | hangat, lucu | Natural, Golden; Sunset saat kejanggalan |
 | Act II | aneh, melankolis | Night, Rainy |
-| Act III dan IV | surreal, meresahkan, personal | Dark fantasy, Dreamlike |
-| Ending (dunia nyata) | jujur, kecil | Neutral |
+| Act III | surreal, meresahkan | Dark fantasy |
+| Act IV dan klimaks | personal | Dreamlike |
+| Ending | jujur, kecil | Neutral |
 
-Siklus hari di dunia fantasi memakai semua preset (C10). Senja selalu jadi momen pola 4.
+Siklus hari di Antahberantah memakai semua preset (C10). Senja selalu jadi momen pola 4.
 
 ## Gameplay yang terhubung cerita
 
 - **Combat (C15):** menghadapi yang hampir ada sampai tuntas. Yang kalah mengendap jadi benda kecil, tidak mati, tidak berdarah.
-- **Boss:** hidup yang hampir terjadi milik NPC penting. Mekaniknya diambil dari hidup itu (misal ksatria yang ingat pernah jadi musisi: serangan berirama, tangkis tepat ketukan). Daftar boss: PHASE 3 dan 5.
-- **Benda endapan:** collectible yang membuka ingatan NPC dan dialog baru.
-- **Pilihan "hanya menemani":** beberapa penghuni tidak butuh dilawankan apa pun, hanya butuh ditemani. Memaksa combat pada mereka adalah kelemahan protagonis yang bisa dimainkan.
-- Prototipe `combat/` tetap dipakai; boss di dalamnya placeholder.
-
-## Ending (draft user, PROVISIONAL selain C14)
-
-- Pulang ke kamar yang tidak berubah. Masalahnya masih ada.
-- Tindakan kecil: membuka jendela, menghubungi seseorang, mencoba lagi hobi lama.
-- Benda di meja: benda nyata yang dulu diabaikan, kini dilihat dengan mata baru (C14).
-- Tidak terlalu mudah, tidak terlalu sentimental.
-- Kalimat penutup P4.
-
-## Kritik yang sudah diterapkan
-
-- Foto dengan satu wajah terhapus diganti kursi untuk satu orang (R2, C13).
-- Wanderer bukan alter ego protagonis (R3).
-- Benda ending dibuat nyata, bukan benda mustahil (C14).
-- Pintu ke dunia fantasi tidak memakai tindakan menyakiti diri (C12).
+- **Boss (C40):** hidup yang hampir terjadi milik penghuni. Mekaniknya diambil dari hidup itu. Sprite boss = sprite pemiliknya dengan kostum hidup yang lain.
+- **Benda endapan:** collectible yang membuka ingatan dan dialog baru.
+- **Duduk (C38):** beberapa orang tidak butuh dilawankan apa pun, hanya butuh ditemani. Memaksa combat atau nasihat pada mereka adalah kelemahan protagonis yang bisa dimainkan.
+- **Arah:** sepanjang game protagonis berjalan ke kanan, ke arah tatapan senja. Pulang adalah berjalan ke kiri.
 
 ---
 
-# PHASE 2: Worldbuilding (berjalan)
+# PHASE 2: Worldbuilding
 
 ## Antahberantah
 
-- Nama dari ungkapan "negeri antah-berantah": tempat yang tidak diketahui letaknya. Cocok dengan C7, asal usulnya tidak pernah dijelaskan.
-- Penghuni menyebutnya biasa saja, seperti orang menyebut kampungnya sendiri. Tidak ada yang merasa tinggal di tempat ajaib.
+- Nama dari ungkapan "negeri antah-berantah": tempat yang tidak diketahui letaknya.
+- Penghuni menyebutnya biasa saja, seperti orang menyebut kampungnya sendiri. Tidak ada yang bercanda soal nama itu.
+- Penghuni punya sejarah sendiri di dunia ini, termasuk "kota" yang sering disebut tapi tidak pernah dikunjungi. Tidak dijelaskan di mana.
+- Penghuni tidak menua dengan jelas. Tidak ada yang mempersoalkannya.
 
 ## Kehidupan sehari-hari (C18)
 
-Bumbu, bukan sistem. Boleh ditambah kapan saja selama tidak menabrak empat pola The Unfinished.
-- Cuaca menurut hari: misalnya hujan turun ke atas setiap Selasa.
-- Uang berupa kancing baju.
-- Surat diantar angin, dan kadang nyasar ke orang yang salah.
-
-## Lima wilayah (C17)
-
-| Wilayah | Act | Ciri absurd | Pola yang ditonjolkan | Preset |
-|---|---|---|---|---|
-| Padang Gantung | akhir prolog, Act I | Pulau melayang yang ditambatkan ke tiang jemuran | belum ada, hanya senja (pola 4) | Natural |
-| Kampung Jam Tujuh | Act I | Semua jam menunjuk pukul tujuh, warga selalu "baru mau sarapan". Di sini ada kursi untuk satu orang (C13) | pola 1, samar | Golden, Sunset |
-| Alun-alun Pesta yang Batal | Act II | Dekorasi festival yang tak pernah terjadi, terpasang abadi. Ksatria yang ingat pernah jadi musisi | pola 1 dan 3, jelas | Night, Rainy |
-| Rumah Tumpuk | Act III | Rumah saling menumpuk, pintunya tertukar antar penghuni. Kamar replika protagonis ada di sini | pola 2, meresahkan tapi pelan | Dark fantasy |
-| Tempat yang Belum Ditulis | Act IV | Lanskap yang belum selesai, seperti sketsa | pola 4 terjawab "apa"-nya | Dreamlike |
-
-- Satu boss per wilayah, kecuali Padang Gantung (C20). Boss Tempat yang Belum Ditulis berkaitan dengan Wanderer; bentuknya TERBUKA.
-- Di Kampung Jam Tujuh waktu tetap berjalan. Jam tujuh hanya kebiasaan kampung yang absurd, tanpa makna simbolis yang dijelaskan.
+Bumbu, bukan sistem. Boleh ditambah kapan saja selama tidak menabrak empat pola.
+- Cuaca menurut hari: hujan turun ke atas setiap Selasa; Kamis berangin sampai topi orang tertukar.
+- Uang berupa kancing baju. Kancing jas lebih mahal dari kancing kemeja.
+- Surat diantar angin, dan kadang nyasar ke orang yang salah. Membaca surat nyasar dianggap sopan asal dibalas.
+- Semua orang tahu senja itu "jamnya", seperti orang tahu waktu sholat atau jam pulang kerja.
 
 ## Geografi (C19)
 
-- Lima wilayah tersambung dalam satu garis dari kiri ke kanan, sesuai side-scroller.
-- Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit, dari wilayah mana pun. Ke arah itulah penghuni menatap setiap senja (pola 4).
-- Efeknya: pemain selalu melihat tujuan akhir, tanpa tahu artinya.
+- Lima wilayah tersambung satu garis dari kiri ke kanan.
+- Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit dari wilayah mana pun.
+- Pemain selalu melihat tujuan akhir, tanpa tahu artinya.
+
+## Lima wilayah
+
+| Wilayah | Act | Ciri absurd | Pola | Boss | Mini boss | Preset |
+|---|---|---|---|---|---|---|
+| Padang Gantung | prolog akhir, Act I | Pulau melayang ditambat ke tiang jemuran | senja (4) | tidak ada | tidak ada | Natural, Sunset |
+| Kampung Jam Tujuh | Act I | Semua jam pukul tujuh, warga selalu "baru mau sarapan" | 1 samar, 2, 3 | Juru Masak Kota | Pelari | Golden, Sunset |
+| Alun-alun Pesta yang Batal | Act II | Festival abadi yang tak pernah terjadi, hujan hanya di alun-alun | 1 dan 3 jelas, C39 | Pemusik Panggung | Awan Panitia | Night, Rainy |
+| Rumah Tumpuk | Act III | Rumah saling menumpuk, pintu tertukar | 2 meresahkan, bocoran | Penari Tumpuk | Tukang Pindahan | Dark fantasy |
+| Tempat yang Belum Ditulis | Act IV | Lanskap sketsa yang belum selesai | 4 terjawab "apa"-nya | Yang Ditahan | Pelaut Simpul | Dreamlike |
 
 ## Padang Gantung (C20)
 
-- **Rupa:** padang rumput luas. Pulau pulau kecil melayang di atasnya, ditambat tali ke tiang jemuran supaya tidak hanyut. Di beberapa pulau ada jemuran baju yang tidak jelas milik siapa.
-- **Bang Simpul:** NPC pertama, penjaga tali. Tiap pagi mengencangkan tambatan sambil mengomel soal angin.
-  - Cerewet, lucu, suka memberi nasihat yang tidak diminta.
-  - Menyapa protagonis "kok baru balik?". Ia merasa kenal tapi tidak bisa bilang dari mana. Nadanya ringan, bukan seram.
-- **Senja pertama:** semua penghuni berhenti dan menatap ke kanan. Tidak ada yang menjelaskan. Bang Simpul hanya bilang, "udah jamnya."
-- **Tanpa combat.** Jam pertama permainan dibiarkan hangat. Combat pertama di Kampung Jam Tujuh.
-- **Preset:** Natural, lalu Sunset saat senja pertama.
+- **Rupa:** padang rumput luas. Pulau pulau kecil melayang, ditambat tali ke tiang jemuran supaya tidak hanyut. Di beberapa pulau ada jemuran baju yang tidak jelas milik siapa.
+- **Bang Simpul:** penjaga tali. Tiap pagi mengencangkan tambatan sambil mengomel soal angin. Menyapa protagonis "kok baru balik?".
+- **Senja pertama:** semua penghuni berhenti dan menatap ke kanan. Bang Simpul: "Udah jamnya."
+- **Tanpa combat.** Jam pertama dibiarkan hangat.
+- **Di akhir game:** Bang Simpul melepas tambatan terakhir untuk protagonis berjalan pulang ke kiri.
 
 ## Kampung Jam Tujuh (C21)
 
-- **Rupa:** kampung kecil penuh warung, kabel jemuran dan kucing. Semua jam menunjuk pukul tujuh. Waktu tetap berjalan, siang tetap datang; warga cuma menganggap jam tujuh itu "jam yang benar", jadi semua orang selalu merasa "baru mau sarapan".
-- **Nek Sumi:** penjual sarapan untuk seluruh kampung. Setiap pagi menaruh satu kursi kosong dan sepiring nasi uduk "buat yang belum datang". Ia sendiri tidak tahu untuk siapa.
-- **The Unfinished milik Nek Sumi (pola 1):** perempuan muda berbaju bepergian yang berdiri di ujung kampung saat senja, tidak pernah mendekat. Itu Nek Sumi yang dulu jadi berangkat ke kota belajar masak.
-- **Pola 2:** Nek Sumi mulai lupa nama anak anak yang ia beri makan tiap pagi, dan mulai ingat dapur kota yang tidak pernah ia lihat.
-- **Boss: Juru Masak Kota.** Combat terjadi untuk menjaga ingatan Nek Sumi, bukan untuk memperbaiki penyesalannya.
-  - piring terbang: tembakan, bisa ditangkis;
-  - sabetan pisau: slash;
-  - panci raksasa dihantamkan: slam, harus dihindari.
-- **Endapan (pola 3):** kunci kamar kos untuk kamar yang tidak pernah Nek Sumi sewa.
-- **Kelemahan protagonis:** awalnya ngotot, "Belum terlambat, Nek, berangkat saja ke kota!" Nek Sumi diam. Jalan yang benar: duduk sarapan bersamanya dan mendengarkan dulu, baru menghadapi Juru Masak Kota.
-- **Makna (tidak diucapkan):** hidup memberi makan satu kampung tiap pagi itu nyata dan berharga. Yang hampir terjadi tidak salah; ia diakui, lalu dilepas.
-- **Upik:** cucu tetangga Nek Sumi. Menggambar Alun-alun Pesta yang Batal sebelum protagonis ke sana. Kebenarannya TERBUKA (PHASE 4).
-- **Preset:** Golden di pagi hari, Sunset saat perempuan muda itu muncul.
+- **Rupa:** warung, kabel jemuran, kucing. Semua jam pukul tujuh; waktu tetap berjalan. Jam tujuh hanya kebiasaan, tanpa makna simbolis.
+- **Nek Sumi** dan kursi untuk satu orang. The Unfinished miliknya: perempuan muda berbaju bepergian di ujung kampung saat senja.
+- **Pola 2:** Nek Sumi lupa nama anak anak, ingat dapur kota yang tidak pernah ia lihat.
+- **Boss Juru Masak Kota:** piring terbang (shot), sabetan pisau (slash), panci raksasa (slam). Endapan: kunci kamar kos.
+- **Mini boss Pelari:** milik Pak Pos. Endapan: nomor dada lomba lari.
+- **Upik** tinggal di sini.
+- **Setelah tuntas:** kursi itu sekarang diduduki Upik setiap pagi.
 
-## TERBUKA untuk phase berikutnya
+## Alun-alun Pesta yang Batal (C25)
 
-- Judul final.
-- Aturan detail per wilayah dan geografi antar wilayah (PHASE 2).
-- Kejadian spesifik protagonis (PHASE 3).
-- NPC utama dan hidup yang hampir terjadi milik masing masing (PHASE 3).
-- Siapa Wanderer di dunia nyata (PHASE 3 dan 4).
-- Apakah protagonis dan Wanderer terhubung di dunia nyata (PHASE 4).
-- Kebenaran objektif misteri yang masih TERBUKA (PHASE 4).
+- **Rupa:** lampion, panggung, bendera kecil, lapak dengan papan "besok buka". Hujan hanya turun di alun-alun; lima langkah di luarnya kering. Warga latihan tiap malam untuk festival yang selalu "besok".
+- **Pak Gagah:** menjaga panggung kosong dari tidak ada apa apa. The Unfinished miliknya: Pemusik Panggung.
+- **Pola 2:** Pak Gagah lupa cara memegang pedang, jarinya hafal kunci gitar.
+- **Boss Pemusik Panggung:** semua serangan mengikuti ketukan gendang yang terdengar. Nada terbang (shot), sabetan gitar (slash), pukulan gendang besar (slam). Endapan: pick gitar.
+- **Mini boss Awan Panitia:** milik Pak Lurah, yang menunggu "waktu yang pas" untuk festival sampai waktunya lewat. Endapan: peluit panitia. Setelah ini, hujannya berhenti.
+- **Bu Ratmi (C39):** penjual lapak. Hidupnya yang hampir jadi penyanyi duduk di sebelahnya sebesar kucing, mengecil tiap tahun karena ia temani setiap hari. Ia tidak mau ditolong.
+- **Lapak kosong:** papan "Gambar Tempat Khayalan, 1 kancing". Milik protagonis (foreshadowing).
+- **Festival kecil** akhirnya terjadi. Pak Gagah memainkan satu lagu, tidak terlalu bagus, dan semua bertepuk tangan, kecuali Kelana.
+
+## Rumah Tumpuk (C32)
+
+- **Rupa:** rumah rumah saling menumpuk ke atas seperti kardus pindahan. Pintu tertukar: buka pintu dapur sendiri, keluar di kamar tetangga. Semakin ke atas, semakin sunyi.
+- **Kejanggalan:** yang ditahan Kelana bocor ke sini dan salah masuk pintu. Warga mulai ingat hidup orang lain: seorang bapak yakin ia punya tiga anak yang bukan anaknya.
+- **Yang sudah mengendap aman:** Nek Sumi dan Pak Gagah yang datang berkunjung tidak ikut tertukar.
+- **Mbak Tari:** hampir jadi penari, takut ditonton. The Unfinished miliknya menari menembus kamar kamar dan menukar pintu.
+- **Boss Penari Tumpuk:** muncul dari pintu kiri atau kanan (teleport), putaran sabetan (slash beruntun), perabot jatuh (slam). Endapan: selendang.
+- **Mini boss Tukang Pindahan:** milik Pak Rusdi, yang hampir pindah ke "kota" tapi telat daftar. Kardus dilempar (shot), dorongan (slash), lemari jatuh (slam). Endapan: tiket yang tanggalnya sudah lewat.
+- **Kamar replika** di puncak tumpukan (lihat `MAIN_STORY.md` bab 8).
+
+## Tempat yang Belum Ditulis (C33)
+
+- **Rupa:** lanskap seperti sketsa pensil; garis bantu masih terlihat, warna belum diisi. Semakin jauh, semakin putih.
+- **Isinya:** semua yang ditahan Kelana selama bertahun tahun, berdiri diam seperti patung yang menunggu: pelaut, pengantin, guru, pembalap, pemain bola, dan seterusnya.
+- **Damar yang pulang:** satu sosok di tepi kiri yang menghadap ke kiri, satu satunya yang tidak menatap ke kanan saat senja. Kelana tidak pernah mau melihatnya.
+- **Mini boss Pelaut Simpul:** milik Bang Simpul, ditahan paling lama. Tali (slash), jangkar (slam), simpul terlempar (shot). Endapan: jangkar kecil.
+- **Boss Yang Ditahan:** gumpalan yang hampir ada, memakai jurus semua boss sebelumnya bergiliran. Bukan Kelana; Kelana tidak pernah bertarung.
+- **Pola 4 terjawab "apa"-nya:** pemain akhirnya melihat apa yang ditatap penghuni setiap senja: tempat yang penuh hidup yang belum selesai. Kenapa mereka menatap: tidak dijelaskan, dan mereka tetap menatap setelah semuanya mengendap.
+
+## Bisa diubah user kapan saja
+
+- Semua nomor di registri. Yang paling layak dipertimbangkan ulang: bahasa final teks game (P4), nama nama NPC, detail mini boss (P6).
