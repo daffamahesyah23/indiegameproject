@@ -51,6 +51,8 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C16 | Nama dunia: **Antahberantah**. | CANON | pilihan user |
 | C17 | Lima wilayah: Padang Gantung, Kampung Jam Tujuh, Alun-alun Pesta yang Batal, Rumah Tumpuk, Tempat yang Belum Ditulis (lihat PHASE 2). | CANON | rekomendasi, disetujui umum |
 | C18 | Bumbu absurd kehidupan sehari-hari: cuaca menurut hari, uang berupa kancing baju, surat diantar angin dan kadang nyasar. | CANON | rekomendasi, disetujui umum |
+| C19 | Geografi: lima wilayah tersambung satu garis kiri ke kanan. Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit. | CANON | rekomendasi, disetujui umum |
+| C20 | Padang Gantung: pulau melayang ditambat ke tiang jemuran; NPC pertama Bang Simpul; senja pertama; belum ada combat. | CANON | rekomendasi, disetujui umum |
 | P1 | Judul kerja "The Lives We Never Lived". | PROVISIONAL | draft user |
 | P3 | Struktur prolog, Act I sampai IV, klimaks, ending sesuai draft user. | PROVISIONAL | draft user |
 | P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." | PROVISIONAL | draft user |
@@ -133,7 +135,7 @@ Hanya kebenaran yang sudah diputuskan yang diisi. Sisanya TERBUKA sampai PHASE 4
 | Misteri | Objective truth | Player knowledge | Character knowledge | Revelation point |
 |---|---|---|---|---|
 | The Unfinished | Empat pola C9. Kenapa ada: tidak pernah dijelaskan. | Act I: hal janggal kecil. Act II: pola 1 dan 3 terlihat. Act III: pola 2 terlihat pada penghuni. | Penghuni menganggapnya cuaca biasa. Wanderer tahu keempat pola. | Pola terlihat bertahap, tidak ada adegan penjelasan. |
-| NPC yang "pernah bertemu" protagonis | TERBUKA | Act I: NPC menyapa seperti kenalan lama. | TERBUKA | TERBUKA |
+| NPC yang "pernah bertemu" protagonis | TERBUKA | Act I: Bang Simpul menyapa "kok baru balik?". | Bang Simpul merasa kenal tapi tidak bisa bilang dari mana. | TERBUKA |
 | Kursi untuk satu orang (C13) | TERBUKA | Act I: kursi selalu disiapkan, tidak ada yang datang. | Keluarga itu tidak bisa bilang untuk siapa. | TERBUKA |
 | Anak yang menggambar tempat sebelum ditemukan | TERBUKA | Act I: gambar cocok dengan tempat yang belum dikunjungi. | TERBUKA | TERBUKA |
 | Kamar replika berisi barang yang tak pernah dimiliki | Hidup yang hampir terjadi milik protagonis sendiri (pola 1 berlaku juga padanya). Isinya: TERBUKA. | Act III. | Protagonis tidak mengenali barangnya, lalu mengenali. | Act III. |
@@ -208,8 +210,24 @@ Bumbu, bukan sistem. Boleh ditambah kapan saja selama tidak menabrak empat pola 
 | Rumah Tumpuk | Act III | Rumah saling menumpuk, pintunya tertukar antar penghuni. Kamar replika protagonis ada di sini | pola 2, meresahkan tapi pelan | Dark fantasy |
 | Tempat yang Belum Ditulis | Act IV | Lanskap yang belum selesai, seperti sketsa | pola 4 terjawab "apa"-nya | Dreamlike |
 
-- Satu boss per wilayah. Boss Tempat yang Belum Ditulis berkaitan dengan Wanderer; bentuknya TERBUKA.
+- Satu boss per wilayah, kecuali Padang Gantung (C20). Boss Tempat yang Belum Ditulis berkaitan dengan Wanderer; bentuknya TERBUKA.
 - Catatan kritik: Kampung Jam Tujuh berisiko jadi trope kota dengan waktu berhenti. Jamnya tidak boleh punya makna simbolis yang dijelaskan; itu hanya kebiasaan kampung yang absurd.
+
+## Geografi (C19)
+
+- Lima wilayah tersambung dalam satu garis dari kiri ke kanan, sesuai side-scroller.
+- Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit, dari wilayah mana pun. Ke arah itulah penghuni menatap setiap senja (pola 4).
+- Efeknya: pemain selalu melihat tujuan akhir, tanpa tahu artinya.
+
+## Padang Gantung (C20)
+
+- **Rupa:** padang rumput luas. Pulau pulau kecil melayang di atasnya, ditambat tali ke tiang jemuran supaya tidak hanyut. Di beberapa pulau ada jemuran baju yang tidak jelas milik siapa.
+- **Bang Simpul:** NPC pertama, penjaga tali. Tiap pagi mengencangkan tambatan sambil mengomel soal angin.
+  - Cerewet, lucu, suka memberi nasihat yang tidak diminta.
+  - Menyapa protagonis "kok baru balik?". Ia merasa kenal tapi tidak bisa bilang dari mana. Nadanya ringan, bukan seram.
+- **Senja pertama:** semua penghuni berhenti dan menatap ke kanan. Tidak ada yang menjelaskan. Bang Simpul hanya bilang, "udah jamnya."
+- **Tanpa combat.** Jam pertama permainan dibiarkan hangat. Combat pertama di Kampung Jam Tujuh.
+- **Preset:** Natural, lalu Sunset saat senja pertama.
 
 ## TERBUKA untuk phase berikutnya
 
