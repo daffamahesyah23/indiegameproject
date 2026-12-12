@@ -358,7 +358,7 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 | Setup | Payoff |
 |---|---|
 | Kaset tanpa catatan, dan kakak yang "tidak pandai bicara" | Bab 7: kakak tidak bisa merangkai kata, makanya mengirim suara |
-| Bungkus kertas warung nenek (pengalih ke nenek) | Bab 3: nenek menyangkal. Bab 5 dan 7: kakak membungkusnya saat membantu nenek mengosongkan gudang |
+| Bungkus kertas warung nenek (pengalih ke nenek); kunci gudang dipegang Arunika (Bab 3) | Bab 3: nenek menyangkal. Bab 5 dan 7: kakak membungkusnya saat membantu nenek mengosongkan gudang |
 | Label "RAHASIA" di sisi B | Bab 5: adik memutarnya. Protagonis yang patuh tak pernah berani |
 | "Kalau nanti aku lupa mau jadi apa, putar ini ya" | Si Pendongeng di Bab 5, dan penyatuan di semua ending |
 | Ayah tinggal demi nenek (Bab 3) | Kakak juga tinggal demi nenek (Bab 7). Nenek tak pernah meminta keduanya |
@@ -499,6 +499,42 @@ Di setiap quest, protagonis memilih: **menuliskan apa yang ingin didengar orang*
 **2.6 Penutup**
 - Dua kertas kantong yang sama: bungkus paket dan bungkus kue.
 - Protagonis memutuskan bertanya ke Mbah Lestari besok.
+
+### 6A.4 Bab 3: "Stasiun" (disetujui user, ±70-80 menit)
+**Tujuan bab:** pemain melihat bahwa ayah juga pernah berdiri di persimpangan, dan belajar aturan "tahu kebenaran = lawan melemah".
+
+**3.1 Pagi: warung Mbah Lestari**
+- **Minigame berkemas:** barang warung dipilah ke kardus "bawa" atau "tinggal": stoples kerupuk, foto stasiun waktu masih ramai, papan nama warung, setumpuk kertas kantong.
+- Protagonis menunjukkan bungkus paket. Nenek menyangkal dengan tenang: "Kalau aku mau ngomong, aku ngomong. Nggak pakai kaset." Itu benar: bukan dia pengirimnya.
+- Sambil lalu: "Kakakmu memilih menemaniku. Padahal aku nggak minta." Pemain bisa membacanya sebagai basa-basi.
+- Gudang belakang terkunci. "Arunika yang pegang kuncinya." (benih Bab 5 dan 7)
+
+**3.2 Siang: Pak Rangga di rumah sinyal**
+- Protagonis mengantar makan siang dari Bu Rahayu.
+- **Mekanik "diam bersama":** diam di sini berarti mendengarkan, bukan menghindar. Kalau pemain tidak memilih apa pun beberapa detik, ayah bicara sendiri. Kalau pemain terus mendesak, ayah menutup diri.
+- Ayah bercerita pernah ditawari pindah ke kota besar dan menolak karena ibunya sendirian di warung. "Bapak nggak nyesel. Cuma kadang mikir."
+- Protagonis boleh menarik tuas rel tua yang sudah tidak tersambung ke mana pun. Bunyinya keras, dan ayah tertawa untuk pertama kali di game.
+
+**3.3 Panggung: halaman rel**
+- Figuran ayah keras dan besar: "Kamu mengecewakan Bapak."
+- Masuk panggung **sebelum** 3.2: figuran terlalu kuat, pertarungan dipotong peluit kereta, pemain terlempar keluar tanpa hukuman.
+- **Sesudah** 3.2: kalimatnya menjadi "Bapak juga pernah ragu", serangannya melemah dan bisa dibalas.
+- Ini tutorial aturan: kebenaran dari dunia nyata menghapus kalimat palsu di panggung.
+
+**3.4 Sore: jalur ketiga bersama Raka**
+- Pertama kali ke ujung rel mati. Di bantalan kayu ada ukiran masa kecil: inisial tiga bersaudara dan "RADIO KAMAR".
+- Raka mengaku tidak ingin kuliah di kota. Ia ingin tinggal di Kalisunyi dan takut itu dianggap kalah.
+- **Cabang Bab 2:** kalau Bab 2 kalah, Raka meminta esai kuliahnya di sini, dengan nada transaksi.
+- "Kenapa dulu kamu pergi?" Jawaban jujur tampil abu-abu, hanya jawaban aman yang bisa dipilih.
+
+**3.5 Opsional**
+- **Kantor pos:** petugas pos ingat menuliskan label untuk "anak muda yang mau pergi jauh", tanpa ingat namanya. Pemain akan mengira itu protagonis dulu, atau Raka.
+- **Side quest:** surat janda untuk anaknya di rantau. Pilihannya sama: tulis surat yang rapi, atau bantu ia bicara dengan kata-katanya sendiri.
+
+**3.6 Malam: kardus Arunika**
+- Protagonis membantu Arunika mengangkat kardus ke teras. Arunika banyak bercanda dan tidak menyinggung kaset.
+- Bu Rahayu dari dapur: "Nanti kamu yang di kamar Arunika ya." Kalimat biasa yang terasa seperti penggantian.
+- Penutup: protagonis memutar Sisi A sampai "Kalau nanti aku lupa mau jadi apa, putar ini ya", lalu menatap Sisi B yang belum berani diputar.
 
 ---
 
