@@ -14,6 +14,7 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
   - *rekomendasi, disetujui umum*: rekomendasi Claude yang masuk canon karena user berkata "pakai rekomendasimu saja semua tak perlu konfirmasi lagi" (2026-12-12). Bisa dibalik kapan saja; cukup bilang.
 - Tidak menulis cerita penuh terlalu cepat. Tidak memaksa penjelasan. Kontinuitas dijaga lewat registri.
 - Referensi (Until Then, A Space for the Unbound, OMORI, Your Name) hanya inspirasi rasa. Plot, karakter, sistem, adegan ikonik, dialog dan struktur twist mereka tidak dipakai.
+- Trope umum boleh. Yang penting absurditasnya terasa dan maknanya jelas. Jangan memaksa ide serba baru (C22). Kritik ide diarahkan ke kejelasan makna, bukan kebaruan. Yang tetap dilarang hanya menyalin karya tertentu.
 - Tanpa tanda pisah panjang di teks game maupun dokumen.
 
 ## Roadmap
@@ -53,6 +54,8 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C18 | Bumbu absurd kehidupan sehari-hari: cuaca menurut hari, uang berupa kancing baju, surat diantar angin dan kadang nyasar. | CANON | rekomendasi, disetujui umum |
 | C19 | Geografi: lima wilayah tersambung satu garis kiri ke kanan. Tempat yang Belum Ditulis selalu terlihat samar di ujung kanan langit. | CANON | rekomendasi, disetujui umum |
 | C20 | Padang Gantung: pulau melayang ditambat ke tiang jemuran; NPC pertama Bang Simpul; senja pertama; belum ada combat. | CANON | rekomendasi, disetujui umum |
+| C21 | Kampung Jam Tujuh: Nek Sumi, kursi untuk dirinya yang dulu jadi ke kota, boss Juru Masak Kota, endapan kunci kamar kos, Upik si penggambar. | CANON | rekomendasi, disetujui umum |
+| C22 | Trope umum boleh dipakai; yang dinilai absurditas dan kejelasan makna, bukan kebaruan. | CANON | pernyataan user ("gapapasih udh umum jg yg penting absurditas dan maknanya jelas gaperlu ngide sendiri malah aneh") |
 | P1 | Judul kerja "The Lives We Never Lived". | PROVISIONAL | draft user |
 | P3 | Struktur prolog, Act I sampai IV, klimaks, ending sesuai draft user. | PROVISIONAL | draft user |
 | P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." | PROVISIONAL | draft user |
@@ -136,8 +139,8 @@ Hanya kebenaran yang sudah diputuskan yang diisi. Sisanya TERBUKA sampai PHASE 4
 |---|---|---|---|---|
 | The Unfinished | Empat pola C9. Kenapa ada: tidak pernah dijelaskan. | Act I: hal janggal kecil. Act II: pola 1 dan 3 terlihat. Act III: pola 2 terlihat pada penghuni. | Penghuni menganggapnya cuaca biasa. Wanderer tahu keempat pola. | Pola terlihat bertahap, tidak ada adegan penjelasan. |
 | NPC yang "pernah bertemu" protagonis | TERBUKA | Act I: Bang Simpul menyapa "kok baru balik?". | Bang Simpul merasa kenal tapi tidak bisa bilang dari mana. | TERBUKA |
-| Kursi untuk satu orang (C13) | TERBUKA | Act I: kursi selalu disiapkan, tidak ada yang datang. | Keluarga itu tidak bisa bilang untuk siapa. | TERBUKA |
-| Anak yang menggambar tempat sebelum ditemukan | TERBUKA | Act I: gambar cocok dengan tempat yang belum dikunjungi. | TERBUKA | TERBUKA |
+| Kursi untuk satu orang (C13) | Untuk Nek Sumi sendiri: versi dirinya yang dulu jadi berangkat ke kota belajar masak. Ia batal karena harus merawat keluarga. | Act I: kursi selalu disiapkan. Petunjuk: kursinya ukuran remaja, nasi uduknya makanan kesukaan Nek Sumi waktu remaja, Nek Sumi kadang menyebut nama jalan di kota. | Nek Sumi tidak tahu untuk siapa. Anak anak kampung menjadikannya lelucon. | Akhir wilayah Kampung Jam Tujuh, setelah Juru Masak Kota mengendap. |
+| Anak yang menggambar tempat sebelum ditemukan (Upik) | TERBUKA | Act I: Upik menggambar Alun-alun Pesta yang Batal sebelum protagonis ke sana. | TERBUKA | TERBUKA |
 | Kamar replika berisi barang yang tak pernah dimiliki | Hidup yang hampir terjadi milik protagonis sendiri (pola 1 berlaku juga padanya). Isinya: TERBUKA. | Act III. | Protagonis tidak mengenali barangnya, lalu mengenali. | Act III. |
 | Identitas Wanderer | "Yang tidak pulang". Siapa ia di dunia nyata: TERBUKA. Hubungannya dengan protagonis: TERBUKA. | Act II: ia muncul dan bertanya. Act IV: ia ternyata dari dunia nyata. | Ia sendiri mulai lupa hidup nyatanya (pola 2 pada dirinya). | Act IV. |
 
@@ -211,7 +214,7 @@ Bumbu, bukan sistem. Boleh ditambah kapan saja selama tidak menabrak empat pola 
 | Tempat yang Belum Ditulis | Act IV | Lanskap yang belum selesai, seperti sketsa | pola 4 terjawab "apa"-nya | Dreamlike |
 
 - Satu boss per wilayah, kecuali Padang Gantung (C20). Boss Tempat yang Belum Ditulis berkaitan dengan Wanderer; bentuknya TERBUKA.
-- Catatan kritik: Kampung Jam Tujuh berisiko jadi trope kota dengan waktu berhenti. Jamnya tidak boleh punya makna simbolis yang dijelaskan; itu hanya kebiasaan kampung yang absurd.
+- Di Kampung Jam Tujuh waktu tetap berjalan. Jam tujuh hanya kebiasaan kampung yang absurd, tanpa makna simbolis yang dijelaskan.
 
 ## Geografi (C19)
 
@@ -228,6 +231,22 @@ Bumbu, bukan sistem. Boleh ditambah kapan saja selama tidak menabrak empat pola 
 - **Senja pertama:** semua penghuni berhenti dan menatap ke kanan. Tidak ada yang menjelaskan. Bang Simpul hanya bilang, "udah jamnya."
 - **Tanpa combat.** Jam pertama permainan dibiarkan hangat. Combat pertama di Kampung Jam Tujuh.
 - **Preset:** Natural, lalu Sunset saat senja pertama.
+
+## Kampung Jam Tujuh (C21)
+
+- **Rupa:** kampung kecil penuh warung, kabel jemuran dan kucing. Semua jam menunjuk pukul tujuh. Waktu tetap berjalan, siang tetap datang; warga cuma menganggap jam tujuh itu "jam yang benar", jadi semua orang selalu merasa "baru mau sarapan".
+- **Nek Sumi:** penjual sarapan untuk seluruh kampung. Setiap pagi menaruh satu kursi kosong dan sepiring nasi uduk "buat yang belum datang". Ia sendiri tidak tahu untuk siapa.
+- **The Unfinished milik Nek Sumi (pola 1):** perempuan muda berbaju bepergian yang berdiri di ujung kampung saat senja, tidak pernah mendekat. Itu Nek Sumi yang dulu jadi berangkat ke kota belajar masak.
+- **Pola 2:** Nek Sumi mulai lupa nama anak anak yang ia beri makan tiap pagi, dan mulai ingat dapur kota yang tidak pernah ia lihat.
+- **Boss: Juru Masak Kota.** Combat terjadi untuk menjaga ingatan Nek Sumi, bukan untuk memperbaiki penyesalannya.
+  - piring terbang: tembakan, bisa ditangkis;
+  - sabetan pisau: slash;
+  - panci raksasa dihantamkan: slam, harus dihindari.
+- **Endapan (pola 3):** kunci kamar kos untuk kamar yang tidak pernah Nek Sumi sewa.
+- **Kelemahan protagonis:** awalnya ngotot, "Belum terlambat, Nek, berangkat saja ke kota!" Nek Sumi diam. Jalan yang benar: duduk sarapan bersamanya dan mendengarkan dulu, baru menghadapi Juru Masak Kota.
+- **Makna (tidak diucapkan):** hidup memberi makan satu kampung tiap pagi itu nyata dan berharga. Yang hampir terjadi tidak salah; ia diakui, lalu dilepas.
+- **Upik:** cucu tetangga Nek Sumi. Menggambar Alun-alun Pesta yang Batal sebelum protagonis ke sana. Kebenarannya TERBUKA (PHASE 4).
+- **Preset:** Golden di pagi hari, Sunset saat perempuan muda itu muncul.
 
 ## TERBUKA untuk phase berikutnya
 
