@@ -10,5 +10,5 @@ Butuh server lokal di root repo (python3 -m http.server 8765) dan Playwright.
 2. Bang Feri (kumis):
    python3 -I tools/npc/feri.py feri-base.png assets/characters/npc/feri.png feri-preview.png
 3. Ibu (tertidur; angka: tinggi dingklik, geser kepala x, y, depan badan, pangkal lengan):
-   python3 -I tools/npc/ibu.py ibu-base.png assets/characters/npc/ibu.png ibu-preview.png 15 6 8 45 38
+   python3 -I tools/npc/ibu.py ibu-base.png assets/characters/npc/ibu.png ibu-preview.png 15 6 8 45 38  (tambah "legs" di akhir kalau mau betisnya digambar)
 4. Potret Ibu terjaga untuk kotak dialog: salin ibu-base.png ke assets/characters/npc/ibu-awake.png

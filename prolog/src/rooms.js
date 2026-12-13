@@ -402,18 +402,18 @@ function home() {
   }
   unifyPix(px);
   // the sewing table, in front of Ibu (her stool a seated person's height, the table's top at her folded arms): the
-  // treadle machine, the cloth under the needle, the table's wooden front that hides her lap and shins
+  // machine, the cloth under the needle, and a closed wooden front down to the floor, so nothing shows under it
   const TT = 162;
   M.block(44, TT, 68, 4, RAMP.wood, { body: 4, vary: 0 });
-  M.block(46, TT + 4, 64, 10, RAMP.wood, { body: 3, vary: 0 });
+  M.block(46, TT + 4, 64, FLOOR_Y - TT - 4, RAMP.wood, { body: 3, vary: 0 });        // closed down to the floor: a cabinet
   for (const dx of [50, 80]) M.block(dx, TT + 6, 26, 6, RAMP.wood, { body: 3, vary: 0, profile: 'groove' });
+  M.block(50, TT + 14, 56, FLOOR_Y - TT - 17, RAMP.wood, { body: 2, vary: 0, profile: 'groove' });
   M.poly([[74, TT - 14], [100, TT - 14], [100, TT], [95, TT], [95, TT - 9], [79, TT - 9], [79, TT], [74, TT]], RAMP.iron, { body: 2, vary: 0 });
   M.block(84, TT - 3, 20, 3, RAMP.steel, { body: 3, vary: 0 });
   M.bake(mid);
   for (let x = 80; x < 92; x++) mid.set(x, TT - 12, 0xb89a50);                                  // the gold decal
   for (let y = TT - 8; y < TT; y++) mid.set(95, y, 0x6c6f78);
   for (let y = TT; y < TT + 10; y++) for (let x = 99; x < 104; x++) mid.set(x, y, y === TT ? 0xbcc0c4 : 0xa4a8ae);   // the cloth hanging
-  for (let y = TT + 14; y < FLOOR_Y; y++) for (const lx of [47, 48, 107, 108]) mid.set(lx, y, lx % 2 ? 0x22242a : 0x41444c);
   unifyPix(mid);
   return {
     id: 'home', w, ceil: CEIL, enter: 30, exitR: w - 23,

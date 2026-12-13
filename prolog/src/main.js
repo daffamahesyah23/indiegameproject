@@ -57,6 +57,8 @@ async function main() {
     if (drawn.includes(id)) try {
       const im = await loadImage(new URL(`${id}.png`, NPC).href), c = new Character(meta);
       c.add(id, im, texImg(im)); c.key = id; c.phase = 97;
+      // the foot line is the atlas layout's, not the lowest px: Ibu's cells end at her seat, hidden by the table
+      c.sprite.footRow = Math.max(c.sprite.footRow, hero.sprites.get(hero.key).footRow);
       return { char: c };
     } catch (e) { console.warn(`npc/${id}.png could not be read, using the placeholder:`, e.message); }
     return { tex: tex2(placeholderCell(id)) };

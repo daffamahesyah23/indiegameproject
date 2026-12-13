@@ -4,6 +4,7 @@ import sys, colorsys
 from PIL import Image
 src, out, prev = sys.argv[1], sys.argv[2], sys.argv[3]
 L, HDX, HDY, FRONT, ARM0 = (int(v) for v in sys.argv[4:9])
+LEGS = len(sys.argv) > 9 and sys.argv[9] == 'legs'   # the shins and sandals under the stool: left out unless asked (the table hides her lap)
 A = Image.open(src).convert('RGBA'); CW, CH = 80, 56
 def cell(r, c): return A.crop((c*CW, r*CH, c*CW+CW, r*CH+CH))
 hexs = lambda s: tuple(int(s[i:i+2], 16) for i in (0, 2, 4))
@@ -38,7 +39,7 @@ def frame(breath):
   W = [hexs('2a1c14'), hexs('3a281c'), hexs('5c412c'), hexs('6e4f35')]
   sx0, sx1, sy = 30, 46, 51 - L + 1
   for x in range(sx0, sx1): Q[x, sy] = W[3] + (255,); Q[x, sy+1] = W[1] + (255,)
-  for y in range(sy+2, 52):
+  for y in (range(sy+2, 52) if LEGS else ()):              # the stool's legs, hidden behind the table's front anyway
     for x in (sx0+1, sx1-2): Q[x, y] = W[2] + (255,); Q[x+1, y] = W[0] + (255,)
   # the body below the chin, lifted onto the stool; the top of the back rises a px when she breathes in. Her hands
   # leave the lap (they are on the table now: the skin there becomes the cloth), the feet leave the air (drawn below)
@@ -53,10 +54,11 @@ def frame(breath):
       if 0 <= yy < CH: Q[x, yy] = c + (255,)
   # the shins down to the treadle and her sandals, under the front of the stool
   SH = [hexs('8a5038'), hexs('a8643f'), hexs('d39668')]
-  for y in range(sy - 1, 50):
+  for y in (range(sy - 1, 50) if LEGS else ()):
     hem = y < sy + 1
     Q[FRONT - 1, y] = OUT + (255,); Q[FRONT, y] = (MAP[hexs('d5c49f')] if hem else SH[2]) + (255,); Q[FRONT + 1, y] = (MAP[hexs('a38c69')] if hem else SH[1]) + (255,); Q[FRONT + 2, y] = OUT + (255,)
-  for x in range(FRONT - 1, FRONT + 4): Q[x, 50] = hexs('513d32') + (255,); Q[x, 51] = OUT + (255,)
+  if LEGS:
+    for x in range(FRONT - 1, FRONT + 4): Q[x, 50] = hexs('513d32') + (255,); Q[x, 51] = OUT + (255,)
   # the head, lowered forward toward the table
   for x, y, p in pts:
     if y <= chin:
