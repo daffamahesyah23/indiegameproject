@@ -169,6 +169,10 @@ function minimarket() {
   const CT = 167;
   M.surf(shapeRect(20, CT + 3, 100, FLOOR_Y - CT - 3), formFlat({ origin: [20, CT] }), { ramp: RAMP.lam, body: 3, vary: 0.05, pattern: patternOf('panels', { cell: [33, 20] }) });
   M.block(18, CT, 104, 3, RAMP.lam, { body: 4, vary: 0 });
+  // the counter's legs, at its corners down to the floor in front, and a rail between them near the floor
+  const CF = 184;                                                                  // a little in front of Bang Feri's feet (182)
+  for (const lx of [20, 117]) M.block(lx, CT + 3, 3, CF - CT - 3, RAMP.steel, { body: 3, vary: 0 });
+  M.block(23, CF - 5, 94, 2, RAMP.steel, { body: 2, vary: 0 });
   M.block(26, CT - 12, 24, 12, RAMP.iron, { body: 3, vary: 0 });
   M.round(104, CT - 10, 12, 10, RAMP.paper, { body: 2 });
   M.bake(mid);
@@ -398,7 +402,8 @@ function home() {
   for (const bx of bulbs) {
     for (let y = CEIL; y < 112; y++) px.set(bx, y, 0x1a1a1e);
     for (let i = -2; i <= 2; i++) px.set(bx + i, 112, 0x41444c);
-    px.ellipse(bx, 116, 2.5, 3, 0xf0d8a0); em.ellipse(bx, 116, 2.5, 3, 0xffc070);
+    const dim = bx === 287;                                                          // the one over the table: a weak old bulb
+    px.ellipse(bx, 116, 2.5, 3, dim ? 0xc8b088 : 0xf0d8a0); em.ellipse(bx, 116, 2.5, 3, dim ? 0x7a5a30 : 0xffc070);
   }
   unifyPix(px);
   // the sewing table, in front of Ibu (her stool a seated person's height, the table's top at her folded arms): the
@@ -426,7 +431,7 @@ function home() {
     ],
     lights(t, S) {
       const Ls = [{ x: 124, y: 117, z: 30, color: [1.05, 0.78, 0.46], radius: 150, channel: 1 }];
-      if (!S.houseNight) Ls.push({ x: 287, y: 117, z: 30, color: [1.0, 0.8, 0.5], radius: 170, channel: 1 });
+      if (!S.houseNight) Ls.push({ x: 287, y: 117, z: 30, color: [0.5, 0.39, 0.24], radius: 120, channel: 1 });   // dim, at the user's word
       Ls.push({ x: 22, y: 150, z: 4, color: [0.08, 0.1, 0.18], radius: 40, channel: 2 });
       if (!S.houseNight) Ls.push({ x: 394, y: 150, z: 16, color: [0.42, 0.34, 0.24], radius: 64, channel: 2 });   // the corner by the box, from the bedroom's door
       return Ls;
@@ -502,7 +507,7 @@ function kardusSheet() {
 // ======================================================================================================================
 // 3. The bedroom
 // ======================================================================================================================
-export const KAMAR = { door: 23, window: 123, bed: [176, 292], desk: [306, 346], fan: 360, sitX: 232, phoneFloor: 214, glass: 252, pack: 246 };
+export const KAMAR = { door: 23, window: 123, bed: [188, 268], desk: [306, 346], fan: 360, sitX: 232, phoneFloor: 214, glass: 252, pack: 246 };
 function kamar() {
   const w = VIEW_W, CEIL = 96, px = new Pix(w, VIEW_H), em = new Pix(w, VIEW_H), L = new Layer(w, VIEW_H);
   roofSection(L, 0, w, 74, 86, CEIL);
@@ -513,9 +518,9 @@ function kamar() {
   L.block(160, 104, 22, 20, RAMP.paper, { body: 2, vary: 0 });                       // a drawing pinned up long ago
   // the bed against the wall: a low wooden dipan, a thin mattress, a pillow, a blanket; the dark under it
   const [b0, b1] = KAMAR.bed;
-  L.block(b0, 156, b1 - b0, 10, ramp(0x56627e), { body: 3, vary: 0 });
-  L.round(b1 - 21, 149, 18, 9, RAMP.paper, { body: 3 });
-  L.ribs(b0 + 8, 153, 36, 6, RAMP.cloth, { along: 'v', period: 4, profile: 'round', body: 3, vary: 0 });
+  L.block(b0, 158, b1 - b0, 8, ramp(0x56627e), { body: 3, vary: 0 });
+  L.round(b1 - 18, 152, 15, 8, RAMP.paper, { body: 3 });
+  L.ribs(b0 + 6, 155, 28, 5, RAMP.cloth, { along: 'v', period: 4, profile: 'round', body: 3, vary: 0 });
   L.block(b0, 166, b1 - b0, 4, RAMP.wood, { body: 4, vary: 0 });
   for (const lx of [b0, b1 - 2]) L.block(lx, 170, 2, FLOOR_Y - 170, RAMP.wood, { body: 3, vary: 0 });
   // the small desk

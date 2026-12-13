@@ -14,6 +14,9 @@ export const T = {
   go: 'Lanjut',
   nameQ: 'Siapa namamu?',
   nameNote: 'Nama ini dipakai di cerita. Ketik, lalu Enter.',
+  // the look, chosen in the prologue itself (the wardrobe's colours, nothing else: the hair's colour and the skin)
+  lookQ: 'Seperti apa dirimu?', lookBody: 'Tubuh', lookHair: 'Warna rambut', lookSkin: 'Kulit',
+  lookFemale: 'Perempuan', lookMale: 'Laki-laki', lookNote: 'Panah untuk memilih, Enter untuk lanjut.', lookWait: 'Sebentar...',
   chapter: 'Prolog',
   title: 'A Life Without Tomorrow',
 
@@ -120,8 +123,7 @@ export const T = {
       { inner: 'Tanganku meraba ke dalam laci sampai menemukan bungkusan kecil itu, lalu menggenggamnya.' },
       { inner: 'Aku menutup laci lagi, pelan-pelan.' },
     ],
-    sorry: { who: 'Aku', text: 'Maaf, Bu.' },
-    sorryNote: { inner: 'Tanpa suara.' },
+    sorry: { who: 'Aku', text: 'Maaf, Bu. *Tanpa Suara*' },
     back: [
       { inner: 'Aku kembali dan duduk di lantai, bersandar ke kasur.' },
       { inner: 'Tanganku gemetar sampai permukaan airnya beriak.' },

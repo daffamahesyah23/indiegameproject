@@ -171,6 +171,43 @@ export function createHud(W, H) {
       tap('name', fx, 90, fw, 18);
       if (name.trim()) { const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = Math.round(W / 2 - gw / 2); button(gx, 136, T.go, cap); tap('go', gx, 136, gw, 15); }
     },
+    /** the look: the figure as it stands (no animation), the body, the hair's colour, the skin; Enter goes on */
+    lookScreen(L, focus, cell, hair, skins, wait, touch) {
+      rect(0, 0, W, H, '#0e0c12');
+      text(T.lookQ, W / 2, 14, C.paper, FONT_BOLD, 'center');
+      // the figure at 2x on a lit ground
+      frame(22, 36, 132, 136, C.ink2, C.line);
+      rect(23, 150, 130, 21, '#1a1620');
+      if (cell) { g.imageSmoothingEnabled = false; g.drawImage(cell, 0, 0, 80, 56, 8, 170 - 112 + 2 * 4, 160, 112); }
+      const X = 176, rowY = [44, 84, 120];
+      const label = (s, i, y) => text(s, X, y, focus === i ? C.warm : C.dim);
+      // the body
+      label(T.lookBody, 0, rowY[0]);
+      [['female', T.lookFemale], ['male', T.lookMale]].forEach(([k, s], j) => {
+        const w = 86, x = X + j * (w + 4), y = rowY[0] + 12, on = L.sex === k;
+        frame(x, y, w, 15, on ? '#3a2e1c' : C.ink2, on ? C.warm : C.line);
+        text(s, x + w / 2, y + 4, on ? C.warm : C.paper, false, 'center'); tap(`look:sex:${k}`, x, y, w, 15);
+      });
+      // the hair: its ramp, as in the wardrobe
+      label(T.lookHair, 1, rowY[1]);
+      hair.forEach((R, i) => {
+        const x = X + i * 29, y = rowY[1] + 12, on = L.color === i;
+        frame(x, y, 26, 14, on ? C.warm : C.line, on ? C.warm : C.line); rect(x + 1, y + 1, 24, 12, C.ink);
+        for (let k = 0; k < 4; k++) rect(x + 2 + k * 6, y + 3, 5, 8, '#' + R[k + 1].toString(16).padStart(6, '0'));
+        tap(`look:color:${i}`, x, y, 26, 14);
+      });
+      // the skin: the light step over the shade step
+      label(T.lookSkin, 2, rowY[2]);
+      skins.forEach((s, i) => {
+        const x = X + i * 29, y = rowY[2] + 12, on = L.skin === i;
+        frame(x, y, 26, 14, on ? C.warm : C.line, on ? C.warm : C.line); rect(x + 1, y + 1, 24, 12, C.ink);
+        rect(x + 3, y + 3, 20, 5, '#' + s.light.toString(16).padStart(6, '0')); rect(x + 3, y + 8, 20, 3, '#' + s.shade.toString(16).padStart(6, '0'));
+        tap(`look:skin:${i}`, x, y, 26, 14);
+      });
+      if (!touch) text(T.lookNote, X, 158, C.dim);
+      if (wait) text(T.lookWait, W - 16, H - 18, C.warm, false, 'right');
+      else { const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = W - gw - 16, gy = H - 24; button(gx, gy, T.go, cap, focus === 3); tap('go', gx, gy, gw, 15); }
+    },
     card(a, top, main, sub) {
       g.globalAlpha = Math.max(0, Math.min(1, a));
       if (top) text(top, W / 2, H / 2 - 20, C.dim, FONT_UI, 'center');

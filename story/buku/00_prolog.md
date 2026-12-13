@@ -94,7 +94,7 @@ Kalau aku membangunkannya sekarang, ia akan bertanya kenapa aku belum tidur. Dan
 
 Aku menarik laci lemari di dekat meja makan. Bunyinya lebih keras dari yang kukira. Ibu tidak bergerak. Aku membungkuk, tanganku meraba ke dalam laci sampai menemukan bungkusan kecil itu, lalu menggenggamnya. Aku menutup laci lagi, pelan-pelan.
 
-"Maaf, Bu," kataku. Tanpa suara.
+"Maaf, Bu," kataku. *Tanpa suara.*
 
 Aku kembali dan duduk di lantai, bersandar ke kasur. Segelas air di sebelahku. Tanganku gemetar sampai permukaan airnya beriak.
 

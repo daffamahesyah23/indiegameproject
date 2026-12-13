@@ -43,7 +43,7 @@ async function main() {
   hero.add(key, img, texImg(img)); hero.key = key;
   // the minimarket uniform, worn until it is folded into the box at home: the wardrobe bakes it beside the look; the
   // user's raw atlases have theirs in assets/characters/uniform (baked by the wardrobe from the same sprites)
-  const CASUAL = key, look = wardrobeLook();
+  let CASUAL = key; const look = wardrobeLook();
   let uni = null;
   if (key === 'wardrobe') { if (look?.uniform) uni = await loadImage(look.uniform); else console.warn('the wardrobe look has no uniform yet: open the wardrobe once to bake it again'); }
   else uni = await loadImage(new URL(`../../assets/characters/uniform/${key}-uniform.png`, import.meta.url).href).catch(() => null);
@@ -191,6 +191,7 @@ async function main() {
   addEventListener('keydown', (e) => {
     snd.unlock();
     if (S.mode === 'name') { nameKey(e); return; }
+    if (S.mode === 'look') { lookKey(e); return; }
     held.add(e.code);
     if (e.code === 'Escape' && (S.mode === 'play' || S.mode === 'end')) { S.menu = !S.menu; S.sel = 0; S.showHelp = false; snd.pause(false); }
     else if (S.menu) menuKey(e);
@@ -240,13 +241,15 @@ async function main() {
     const hit = [...hud.taps].reverse().find((b) => b.id !== 'advance' && x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
     if (hit) return tapped(hit.id);
     if (S.mode === 'name') { field.focus(); return; }
+    if (S.mode === 'look') return;
     act = true;
   });
   const lift = () => { pad.left = pad.right = false; };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
   function tapped(id) {
     if (id === 'skip') { S.skip = !S.skip; S.focus = 0; }
-    else if (id === 'go') { if (S.mode === 'warning') toName(); else if (S.mode === 'name' && S.name.trim()) fromName(); }
+    else if (id === 'go') { if (S.mode === 'warning') toName(); else if (S.mode === 'name' && S.name.trim()) fromName(); else if (S.mode === 'look') fromLook(); }
+    else if (id.startsWith('look:')) { const [, k, v] = id.split(':'); lookSet(k, k === 'sex' ? v : +v); }
     else if (id === 'name') field.focus();
     else if (id === 'again') location.reload();
     else if (id.startsWith('menu:')) menuPick(+id.slice(5));
@@ -257,7 +260,58 @@ async function main() {
   function fromName() {
     S.name = S.name.trim().slice(0, 14); try { localStorage.setItem('zabuza.name', S.name); } catch { /* private mode */ }
     if (S.back) { S.mode = S.back; S.back = null; return; }
-    S.mode = 'title'; run(opening());
+    toLook();
+  }
+
+  // ---- the look: the wardrobe merged into the prologue. Its composer (wardrobe/main.js, imported headless) recolours
+  // the user's own sprites: the hair's colour and the skin are chosen, nothing else; the figure stands still -----------
+  let W8 = null;
+  const wardrobe = () => (W8 ??= (globalThis.__wardrobeHeadless = true, import('../../wardrobe/main.js')));
+  const stills = new Map();
+  if (QS.get('scene') === null) setTimeout(() => wardrobe().then((M) => { S.lookM = M; }, () => {}), 400);   // loaded while the warning is read
+  async function toLook() {
+    S.mode = 'look'; S.lookFocus = 3; S.lookWait = true;
+    let M = null;
+    try { M = S.lookM = await wardrobe(); } catch (e) { console.warn('the wardrobe could not load, the look stays as it is:', e.message); S.lookWait = false; S.mode = 'title'; run(opening()); return; }
+    const w = wardrobeLook(), sv = M.savedLook();
+    const sex = w?.sex === 'male' ? 'male' : 'female';
+    S.look = { sex, color: sv[sex]?.color ?? 0, skin: sv[sex]?.skin ?? 0 };
+    S.lookWait = false;
+  }
+  function stillOf(L) {
+    if (!W8 || !S.lookM) return null;
+    const k = `${L.sex}|${L.color}|${L.skin}`; let c = stills.get(k);
+    if (!c) { c = S.lookM.stillCell(L); stills.set(k, c); }
+    return c;
+  }
+  function lookSet(k, v) {
+    if (!S.look || S.lookWait) return;
+    if (k === 'sex') { const sv = S.lookM.savedLook()[v] ?? {}; S.look = { sex: v, color: sv.color ?? 0, skin: sv.skin ?? 0 }; S.lookFocus = 0; }
+    else { S.look[k] = Math.max(0, Math.min(5, v)); S.lookFocus = k === 'color' ? 1 : 2; }
+    snd.play('tick', 100);
+  }
+  function lookKey(e) {
+    if (!S.look || S.lookWait) return;
+    const f = S.lookFocus;
+    if (e.code === 'ArrowUp') S.lookFocus = (f + 3) % 4;
+    else if (e.code === 'ArrowDown' || e.code === 'Tab') S.lookFocus = (f + 1) % 4;
+    else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+      const d = e.code === 'ArrowLeft' ? -1 : 1;
+      if (f === 0) lookSet('sex', S.look.sex === 'male' ? 'female' : 'male');
+      else if (f === 1) lookSet('color', (S.look.color + d + 6) % 6);
+      else if (f === 2) lookSet('skin', (S.look.skin + d + 6) % 6);
+    } else if (['Enter', 'NumpadEnter', 'KeyE', 'Space'].includes(e.code) && !e.repeat) fromLook();
+    e.preventDefault();
+  }
+  async function fromLook() {
+    if (!S.look || S.lookWait) return;
+    S.lookWait = true;
+    await new Promise((r) => setTimeout(r, 30));            // "Sebentar..." shows before the bake holds the page
+    const w = S.lookM.keepLook(S.look);
+    const im = await loadImage(w.png), um = await loadImage(w.uniform);
+    hero.add('wardrobe', im, texImg(im)); hero.add('uniform', um, texImg(um)); uni = um; CASUAL = 'wardrobe';
+    hero.key = 'uniform';
+    S.lookWait = false; S.mode = 'title'; run(opening());
   }
 
   // ---- moving between rooms -----------------------------------------------------------------------------------------
@@ -411,7 +465,7 @@ async function main() {
     yield say([T.night.drawer[2]]);
     yield 0.6;
     hero.facing = -1; yield 0.8;
-    yield say([T.night.sorry, T.night.sorryNote]);
+    yield say([T.night.sorry]);
     if (S.skipNow) return yield* nightSkipped();
     yield* walkTo(rooms[2].w - 26, 30)();
     snd.play('doorOpen', 'wood', 0.55);
@@ -594,6 +648,12 @@ async function main() {
     const t = S.t;
     if (S.mode === 'warning') { hud.warning(S, performance.now() / 1000); return; }
     if (S.mode === 'name') { hud.nameScreen(S.name, performance.now() / 1000, touch); return; }
+    if (S.mode === 'look') {
+      const M = S.lookM, L = S.look;
+      hud.lookScreen(L ?? { sex: 'female', color: -1, skin: -1 }, S.lookFocus, L && M ? stillOf(L) : null,
+        M && L ? [0, 1, 2, 3, 4, 5].map((i) => M.hairRampOf(L.sex, i)) : [], M ? M.LOOK_CHOICES.skins : [], S.lookWait || !L, touch);
+      return;
+    }
     if (S.ceiling >= 0) drawCeiling(t - S.ceiling);
     // above things that can be looked at: the key, and a mark on what is still to do
     if (S.mode === 'play' && !S.cutscene) {

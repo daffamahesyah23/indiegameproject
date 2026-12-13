@@ -9,7 +9,11 @@
 // URL: ?sex=male · ?color=0..5 · ?anim=idle|walk|run|light|guard|talk
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
   rampFrom, Z, createUiTheme, createUiHits, createUiMock, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
-const [plan, ANIMS] = await Promise.all(['./plan.json', './sprites/anims.json'].map(async (u) => (await fetch(u)).json()));
+// URLs from this module, not from the page: the prologue imports this file headless (globalThis.__wardrobeHeadless)
+// to bake the look it lets the player choose, from its own page
+const here = (/** @type {string} */ u) => new URL(u, import.meta.url).href;
+const HEADLESS = !!(/** @type {any} */ (globalThis).__wardrobeHeadless);
+const [plan, ANIMS] = await Promise.all(['./plan.json', './sprites/anims.json'].map(async (u) => (await fetch(here(u))).json()));
 
 const [W, H] = plan.size;
 setFrame(W, H);
@@ -200,7 +204,7 @@ const CELL_W = ANIMS.cell[0], CELL_H = ANIMS.cell[1], CN = CELL_W * CELL_H;
 /** @typedef {{ w: number, h: number, pal: number[], idx: Uint8Array }} Atlas */
 /** @param {string} url @returns {Promise<Atlas>} */
 async function loadAtlas(url) {
-  const blob = await (await fetch(url)).blob();
+  const blob = await (await fetch(here(url))).blob();
   const bmp = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
   const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d', { willReadFrequently: true }));
@@ -995,18 +999,18 @@ function drawComposed(ui, F, x0, y0, flip = false, dim = false) {
 }
 
 // ---- state ---------------------------------------------------------------------------------------------------------
-const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk', 'getup'];   // heavy attack and run left out at the user's word
+const PREVIEW = ['idle'];   // at the user's word (13 Des 2026): no animation preview, the figure stands still
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
-  style: clamp6(QS.get('style')), color: clamp6(QS.get('color')), skin: clamp6(QS.get('skin')), outfit: 0,
+  style: 0, color: clamp6(QS.get('color')), skin: clamp6(QS.get('skin')), outfit: 0,
   anim: Math.max(0, PREVIEW.indexOf(QS.get('anim') ?? 'idle')), saved: 0, picked: '',
 };
 const saved = { female: { style: 0, color: 0, skin: 0, outfit: 0 }, male: { style: 0, color: 0, skin: 0, outfit: 0 } };
 try { Object.assign(saved, JSON.parse(localStorage.getItem('zabuza.look') ?? '{}')); } catch { /* none yet */ }
 // a look saved before these hairstyles (or while the old, dropped ones existed) keeps its colour and outfit, not its style
 if (!saved.hairdo) for (const sx of ['female', 'male']) saved[sx].style = 0;
-for (const sx of ['female', 'male']) { saved[sx].style = clamp6(saved[sx].style); saved[sx].skin = clamp6(saved[sx].skin); saved[sx].outfit = 0; }   // a look saved before skin tones: the sprite's own; no outfit choice: Outfit 1
+for (const sx of ['female', 'male']) { saved[sx].style = 0; saved[sx].skin = clamp6(saved[sx].skin); saved[sx].outfit = 0; }   // a look saved before skin tones: the sprite's own; no outfit choice: Outfit 1
 
 /** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
@@ -1163,14 +1167,13 @@ const INK = 0x120c12;
 const theme = createUiTheme({ ink: INK, fill: 0x221a22, cell: 0x16101a, frame: 0x9a7448, frameLo: 0x4a3426, inner: 0x2e2430,
   text: 0xe6d6b4, textHi: 0xfff2d2, textDim: 0xa08c6e, textOff: 0x5e5048, accent: 0xf2b648, keyCap: 0x2e2430 });
 const hits = createUiHits({ theme });
-const PX0 = 166, PY0 = 6, PW = 146, PH = 119, IX = PX0 + 6;
-const ROW = { tabs: 25, hairL: 44, style: 52, color: 77, skin: 90, btn: 106 };
+// at the user's word (13 Des 2026) only the hair colour and the skin are chosen here (the hairstyle stays the sprite's own)
+const PX0 = 166, PY0 = 6, PW = 146, PH = 100, IX = PX0 + 6;
+const ROW = { tabs: 25, hairL: 44, color: 54, skin: 70, btn: 87 };
 hits.add('tab:female', IX, ROW.tabs, 66, 13); hits.add('tab:male', IX + 68, ROW.tabs, 66, 13);
-for (let i = 0; i < 6; i++) hits.add(`style:${i}`, IX + i * 22, ROW.style, 21, 23);
 for (let i = 0; i < 6; i++) hits.add(`color:${i}`, IX + i * 22, ROW.color, 21, 7);
 for (let i = 0; i < 6; i++) hits.add(`skin:${i}`, IX + 28 + i * 18, ROW.skin - 1, 16, 9);
 hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
-hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
 hits.add('play', 4, 4, 52, 13);
 /** the chosen look for the playground and the combat stage: every row of the game's atlas, composed with the look and
  * laid out like the user's own (same cells, same rows), kept in localStorage. The idle, sit and talk rows keep the
@@ -1221,10 +1224,10 @@ function onClick(/** @type {string} */ id) {
   else if (k === 'style') st.style = +v;
   else if (k === 'color') st.color = +v;
   else if (k === 'skin') st.skin = +v;
-  else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.skin = Math.floor(h01(seed, 5) * 6); }
+  else if (k === 'random') { seed++; st.color = Math.floor(h01(seed, 2) * 6); st.skin = Math.floor(h01(seed, 5) * 6); }
   else if (k === 'reset') { st.style = 0; st.color = 0; st.skin = 0; }
   else if (k === 'done') { saveLook(); st.saved = 90; }
-  else if (k === 'play') { saveLook(); if (typeof location !== 'undefined') location.href = '../playground/?char=wardrobe'; }
+  else if (k === 'play') { saveLook(); if (typeof location !== 'undefined') location.href = '../prolog/'; }
   else if (k === 'anim') st.anim = (st.anim + (v === 'next' ? 1 : PREVIEW.length - 1)) % PREVIEW.length;
   st.picked = id;
 }
@@ -1263,7 +1266,7 @@ const rt = { t: 0, /** @type {any} */ input: null };
 const scene = (app) => ({
   camera: { x: 0, y: 0 },
   update() {
-    hits.setDisabled('reset', st.style === 0 && st.color === 0 && st.skin === 0);
+    hits.setDisabled('reset', st.color === 0 && st.skin === 0);
     if (app) rt.input = app.input;
     // a finger: phones send pointerleave right after pointerup, often between two ticks, so the engine reads the tap
     // as outside the view and the button never sees it. While a finger presses, holds or lifts inside the frame, it is in.
@@ -1296,15 +1299,13 @@ const scene = (app) => ({
     if (app) rt.t = app.renderer.time ?? 0;
     if (QS.get('bare')) return;                                 // the room alone: the 2D fallback's backdrop is baked from it
     if (QS.get('grid')) return drawGrid(ui, rt.t);
-    const t = rt.t, f = frameAt(PREVIEW[st.anim], t), F = frameOf(look(), f), idle = frameAt('idle', t);
+    const t = rt.t, f = frameAt('idle', 0), F = frameOf(look(), f);   // still: no animation
     // the character, and its reflection in the mirror's glass
     ui.clip(GLASS_R.x, GLASS_R.y, GLASS_R.w, GLASS_R.h);
     drawPose(ui, F, f, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
     ui.unclip();
     drawPose(ui, F, f, HERO_X - CELL_W / 2, FEET - 52, false, false, true);
     { const b = hits.rect('play'); drawButton(ui, b.x, b.y, b.w, b.h, 'PLAY >', hits.state('play'), theme); }
-    for (const [id, glyph] of [['anim:prev', '<'], ['anim:next', '>']]) { const b = hits.rect(id); drawButton(ui, b.x, b.y, b.w, b.h, glyph, hits.state(id), theme); }
-    uiText(ui, PREVIEW[st.anim].toUpperCase(), HERO_X, 169, theme, { align: 'center', font: FONT_TINY, color: theme.textHi });
     // the panel
     panel(ui, PX0, PY0, PW, PH, theme.panels.window);
     uiText(ui, 'WARDROBE', IX, 12, theme, { font: FONT_BOLD, color: theme.textHi });
@@ -1315,17 +1316,7 @@ const scene = (app) => ({
     }
     divider(ui, IX, 41, PW - 12, theme.frameLo);
     uiText(ui, 'HAIR', IX, ROW.hairL, theme);
-    uiText(ui, `${STYLES[st.sex][st.style].name} / ${COLORS[st.color].name}`.toUpperCase(), PX0 + PW - 7, ROW.hairL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
-    const I0 = frameOf(look({ style: 0 }), idle);              // every head framed alike: about the sprite's own head
-    for (let i = 0; i < 6; i++) {                               // the styles: the head itself, in the chosen colour
-      const id = `style:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
-      cellFrame(ui, b, dy, st.style === i, s);
-      const H = frameOf(look({ style: i }), idle);
-      ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2);
-      const hx0 = Math.min(I0.a.hx0, H.a.hairX0 ?? 99), hx1 = Math.max(I0.a.hx1, H.a.hairX1 ?? -1), top = Math.min(I0.a.topY, H.a.hairY0 ?? 99);
-      drawComposed(ui, H, Math.round(b.x + b.w / 2 - (hx0 + hx1) / 2), b.y + dy + 2 - top);   // the whole head, centred: a tail or a bun shows
-      ui.unclip();
-    }
+    uiText(ui, COLORS[st.color].name.toUpperCase(), PX0 + PW - 7, ROW.hairL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
     for (let i = 0; i < 6; i++) {                               // the colours: the ramp itself
       const id = `color:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0, R = hairRamp(st.sex, i);
       cellFrame(ui, b, dy, st.color === i, s);
@@ -1379,6 +1370,31 @@ try {   // a look the playground holds, baked by an older composer: bake it agai
     localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, look: { ...w.look, outfit: 0 }, v: ATLAS_V, png: bakeAtlas(L), uniform: bakeAtlas({ ...L, outfit: UNIFORM }) }));
   }
 } catch { /* none, or no room */ }
+/** for the prologue's own look screen: the choices there, a still idle cell of a look, and its two atlases baked */
+export const LOOK_CHOICES = { colors: COLORS.map((c, i) => ({ name: c.name, ramp: hairRamp('female', i) })), skins: SKINS.map((s, i) => ({ name: s.name, light: skinOf(0xf4cf9f, i), shade: skinOf(0xe7ae88, i) })) };
+export const hairRampOf = (/** @type {string} */ sex, /** @type {number} */ color) => hairRamp(sex, color);
+/** @param {{ sex: string, color: number, skin: number }} L */
+export function stillCell(L) {
+  const F = frameOf({ sex: L.sex, style: 0, color: L.color, skin: L.skin, outfit: 0 }, frameAt('idle', 0, BODY[L.sex === 'male' ? 'male' : 'female'].sprite));
+  const cv = document.createElement('canvas'); cv.width = CELL_W; cv.height = CELL_H;
+  const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d')), img = g.createImageData(CELL_W, CELL_H), d = img.data, r = F.runs;
+  for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let m = 0; m < r[i + 2]; m++) {
+    const o = (r[i + 1] * CELL_W + r[i] + m) * 4, col = F.cols[k];
+    if (r[i] + m < 0 || r[i] + m >= CELL_W || r[i + 1] < 0 || r[i + 1] >= CELL_H) continue;
+    d[o] = col >> 16 & 255; d[o + 1] = col >> 8 & 255; d[o + 2] = col & 255; d[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); return cv;
+}
+/** bake and keep a look as the wardrobe's DONE does; returns what the game reads (zabuza.atlas) */
+export function keepLook(/** @type {{ sex: string, color: number, skin: number }} */ L) {
+  const sex = L.sex === 'male' ? 'male' : 'female', l = { style: 0, color: clamp6(L.color), skin: clamp6(L.skin), outfit: 0 };
+  saved[sex] = l; const full = { sex, ...l };
+  const w = { v: ATLAS_V, sex, look: l, png: bakeAtlas(full), uniform: bakeAtlas({ ...full, outfit: UNIFORM }) };
+  try { localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 })); localStorage.setItem('zabuza.atlas', JSON.stringify(w)); } catch { /* private mode, or no room */ }
+  return w;
+}
+export const savedLook = () => saved;
+
 // for the tools that bake atlases from the user's own sprites (the uniform for the raw atlases, the prologue's people)
 window.__bakeAtlas = (L) => bakeAtlas({ sex: 'female', style: 0, color: 0, skin: 0, outfit: 0, ...L, outfit: L.outfit === 'uniform' ? UNIFORM : L.outfit ?? 0 });
 
@@ -1435,8 +1451,8 @@ async function startFallback(canvas) {
 // WebGL2 first; if the browser has none, or refuses the context it asks for (a blocked GPU can pass a bare test and
 // still fail), the 2D fallback on a fresh canvas
 let view = /** @type {HTMLCanvasElement} */ (document.getElementById('view'));
-let started = false;
-if (!QS.get('nogl') && document.createElement('canvas').getContext('webgl2')) {
+let started = HEADLESS;                                         // the prologue draws its own screen
+if (!HEADLESS && !QS.get('nogl') && document.createElement('canvas').getContext('webgl2')) {
   try {
     const app = await createApp({ canvas: view, width: W, height: H,
       seed: 1, scenes: { main: scene }, initial: 'main', input: { preset: 'menu' } });
