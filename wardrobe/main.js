@@ -4,9 +4,9 @@
 // the game's atlases), drawn on the UI layer 1 art px = 1 px and recoloured by palette swap: each customisable group
 // keeps the sprite's own value steps and takes a new hue, so the user's shading survives every option.
 //   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
-//   outfit  6 options: the sprite's own, 4 recolours, and the Royal Guard disguise (its own atlas)
+//   outfit  none to choose: everyone wears Outfit 1 (the sprite's own), at the user's word; the other outfits' data stays
 // PLAY saves the look and opens it in the playground (../playground/), lit by any of its scenes.
-// URL: ?sex=male · ?color=0..5 · ?outfit=0..5 · ?anim=idle|walk|run|light|guard|talk
+// URL: ?sex=male · ?color=0..5 · ?anim=idle|walk|run|light|guard|talk
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
   rampFrom, Z, createUiTheme, createUiHits, createUiMock, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
 const [plan, ANIMS] = await Promise.all(['./plan.json', './sprites/anims.json'].map(async (u) => (await fetch(u)).json()));
@@ -496,6 +496,8 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
   // chin, the shirt's back), in the sprite's own colours, recoloured as the outfit recolours them. On the face only where
   // this frame draws what the idle draws there: what the frame animates (a mouth, an eye drawn shut) stays the frame's
   const U = UNDER[sex][style], A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
+  const IRIS = hex(B.hair[1]), HS = new Set(B.hair.map(hex)), hairBy = (x, y) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    if (!dx && !dy) continue; const u = x + dx, v = y + dy; if (u >= 0 && v >= 0 && u < CELL_W && v < CELL_H && HS.has(U[v * CELL_W + u])) return true; } return false; };
   const still = (t, x, y) => { if (SRC[t] === 255) return true; const ix = x - ox, iy = y - oy;
     return ix >= 0 && iy >= 0 && ix < CELL_W && iy < CELL_H && I.cell[iy * CELL_W + ix] === SRC[t]; };
   if (U) for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
@@ -504,6 +506,7 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
     const kt = K[t];
     if (!REM[t] && !(ty < neckY && still(t, tx, ty) && (kt === EMPTY || (kt === SKINK && FACE[t]) || (kt === LINE && !bodyLine(t))))) continue;
     C[t] = map[k]; K[t] = cls[k]; SRC[t] = k; REM[t] = 0; if (cls[k] === SKINK && ty < neckY) FACE[t] = 1;
+    if (cls[k] === HAIR && c === IRIS && !hairBy(x, y)) { C[t] = c; K[t] = LINE; }   // the design's eye, as the sprite's (compose)
   }
   for (let i = 0; i < CN; i++) if (REM[i]) CH[i] = 1;                   // the outline pass closes what the hair covered
   // the design's hair: over the head, anything but a blade; below the neck, only where nothing of the body is
@@ -574,6 +577,17 @@ function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) {
     const k = TW ? TW[y * CELL_W + x] : A.idx[(row * CELL_H + y) * A.w + col * CELL_W + x];
     if (k !== 255) { C[y * CELL_W + x] = map[k]; K[y * CELL_W + x] = cls[k]; SRC[y * CELL_W + x] = k; }
+  }
+  // the eye: both sprites draw one px of it in the hair's second step, alone by the skin under the glint ("ada 1 titik
+  // yg ikut berubah warna kalo ganti warna rambut"). A lone px of that step touching skin is the eye, not hair: it keeps
+  // the sprite's own colour and is a line, so no hair colour or hairstyle touches it
+  const IRIS = hex(B.hair[1]);
+  for (let y = 1; y < CELL_H - 1; y++) for (let x = 1; x < CELL_W - 1; x++) {
+    const i = y * CELL_W + x; if (K[i] !== HAIR || A.pal[SRC[i]] !== IRIS) continue;
+    let hair = false, skin = false;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue;
+      const n = K[i + dy * CELL_W + dx]; if (n === HAIR) hair = true; else if (n === SKINK) skin = true; }
+    if (!hair && skin) { C[i] = IRIS; K[i] = LINE; }
   }
   // anchors
   let topY = 99, neckY = 99, footY = 0, waistY = 99;
@@ -952,14 +966,14 @@ const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk'];   // heavy attack an
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
-  style: clamp6(QS.get('style')), color: clamp6(QS.get('color')), skin: clamp6(QS.get('skin')), outfit: clamp6(QS.get('outfit')),
+  style: clamp6(QS.get('style')), color: clamp6(QS.get('color')), skin: clamp6(QS.get('skin')), outfit: 0,
   anim: Math.max(0, PREVIEW.indexOf(QS.get('anim') ?? 'idle')), saved: 0, picked: '',
 };
 const saved = { female: { style: 0, color: 0, skin: 0, outfit: 0 }, male: { style: 0, color: 0, skin: 0, outfit: 0 } };
 try { Object.assign(saved, JSON.parse(localStorage.getItem('zabuza.look') ?? '{}')); } catch { /* none yet */ }
 // a look saved before these hairstyles (or while the old, dropped ones existed) keeps its colour and outfit, not its style
 if (!saved.hairdo) for (const sx of ['female', 'male']) saved[sx].style = 0;
-for (const sx of ['female', 'male']) { saved[sx].style = clamp6(saved[sx].style); saved[sx].skin = clamp6(saved[sx].skin); }   // a look saved before skin tones: the sprite's own
+for (const sx of ['female', 'male']) { saved[sx].style = clamp6(saved[sx].style); saved[sx].skin = clamp6(saved[sx].skin); saved[sx].outfit = 0; }   // a look saved before skin tones: the sprite's own; no outfit choice: Outfit 1
 
 /** the light attack, posed after the user's reference (stance, anticipation held, smear, hit held, follow-through,
  * recover, overshoot): the user's own atlas frames, a lean in whole px and a computed smear that ends at the blade */
@@ -1089,8 +1103,6 @@ function drawPose(ui, F, f, x0, y0, flip = false, dim = false, lit = false) {
     ui.rect(X(x), Y + y, 1, 1, c); ui.rect(X(x + 1), Y + y, 1, 1, c);
   }
 }
-/** the idle's own first frame, unmoving (the menu's outfit cells) */
-const STILL = { row: ANIMS.anims.idle.row, col: 0, anim: 'idle', idle: 0, sw: 0, blink: 0 };
 const look = (o = {}) => ({ sex: st.sex, style: st.style, color: st.color, skin: st.skin, outfit: st.outfit, ...o });
 const frameOf = (L, f) => compose(L.sex, L.style, L.color, L.outfit, f.row, f.col, f.anim, { front: f.front, sw: f.sw, blink: f.blink, flash: f.flash, tw: f.tw, idle: f.idle, sink: f.sink, skin: L.skin });
 
@@ -1099,14 +1111,12 @@ const INK = 0x120c12;
 const theme = createUiTheme({ ink: INK, fill: 0x221a22, cell: 0x16101a, frame: 0x9a7448, frameLo: 0x4a3426, inner: 0x2e2430,
   text: 0xe6d6b4, textHi: 0xfff2d2, textDim: 0xa08c6e, textOff: 0x5e5048, accent: 0xf2b648, keyCap: 0x2e2430 });
 const hits = createUiHits({ theme });
-const PX0 = 166, PY0 = 6, PW = 146, PH = 168, IX = PX0 + 6;
-const ROW = { tabs: 25, hairL: 44, style: 52, color: 77, skin: 90, outL: 104, outfit: 113, btn: 157 };
-const OUT_H = 41;   // an outfit cell: the figure from the hair down to the knees
+const PX0 = 166, PY0 = 6, PW = 146, PH = 119, IX = PX0 + 6;
+const ROW = { tabs: 25, hairL: 44, style: 52, color: 77, skin: 90, btn: 106 };
 hits.add('tab:female', IX, ROW.tabs, 66, 13); hits.add('tab:male', IX + 68, ROW.tabs, 66, 13);
 for (let i = 0; i < 6; i++) hits.add(`style:${i}`, IX + i * 22, ROW.style, 21, 23);
 for (let i = 0; i < 6; i++) hits.add(`color:${i}`, IX + i * 22, ROW.color, 21, 7);
 for (let i = 0; i < 6; i++) hits.add(`skin:${i}`, IX + 28 + i * 18, ROW.skin - 1, 16, 9);
-for (let i = 0; i < 6; i++) hits.add(`outfit:${i}`, IX + i * 22, ROW.outfit, 21, OUT_H);
 hits.add('random', IX, ROW.btn, 42, 13); hits.add('reset', IX + 45, ROW.btn, 42, 13); hits.add('done', IX + 90, ROW.btn, 44, 13);
 hits.add('anim:prev', HERO_X - 34, 166, 11, 11); hits.add('anim:next', HERO_X + 23, 166, 11, 11);
 hits.add('play', 4, 4, 52, 13);
@@ -1142,7 +1152,7 @@ function bakeAtlas(L) {
 }
 // the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
 // shows every fix (bump it when compose() changes what a frame looks like)
-const ATLAS_V = 7;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye
+const ATLAS_V = 8;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye; 8: Outfit 1 for all, his eye px keeps its colour
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {
@@ -1153,13 +1163,12 @@ function saveLook() {
 let seed = 7;
 function onClick(/** @type {string} */ id) {
   const [k, v] = id.split(':');
-  if (k === 'tab' && v !== st.sex) { saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit }; st.sex = v; Object.assign(st, { skin: 0 }, saved[v]); }
+  if (k === 'tab' && v !== st.sex) { saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit }; st.sex = v; Object.assign(st, { skin: 0 }, saved[v], { outfit: 0 }); }
   else if (k === 'style') st.style = +v;
   else if (k === 'color') st.color = +v;
   else if (k === 'skin') st.skin = +v;
-  else if (k === 'outfit') st.outfit = +v;
-  else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.skin = Math.floor(h01(seed, 5) * 6); st.outfit = Math.floor(h01(seed, 3) * 6); }
-  else if (k === 'reset') { st.style = 0; st.color = 0; st.skin = 0; st.outfit = 0; }
+  else if (k === 'random') { seed++; st.style = Math.floor(h01(seed, 4) * 6); st.color = Math.floor(h01(seed, 2) * 6); st.skin = Math.floor(h01(seed, 5) * 6); }
+  else if (k === 'reset') { st.style = 0; st.color = 0; st.skin = 0; }
   else if (k === 'done') { saveLook(); st.saved = 90; }
   else if (k === 'play') { saveLook(); if (typeof location !== 'undefined') location.href = '../playground/?char=wardrobe'; }
   else if (k === 'anim') st.anim = (st.anim + (v === 'next' ? 1 : PREVIEW.length - 1)) % PREVIEW.length;
@@ -1171,7 +1180,7 @@ function cellFrame(ui, b, dy, chosen, s) {
   ui.rect(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2, chosen || s === 'hover' ? theme.inner : theme.cell);
 }
 
-/** a review sheet (?grid=1): the styles idle and running, the outfits walking, the guard attacking */
+/** a review sheet (?grid=1): the hair colours, styles and skin tones in a few poses */
 function drawGrid(ui, t) {
   ui.rect(0, 0, W, H, 0x3a3440);
   const strip = QS.get('strip');
@@ -1182,13 +1191,13 @@ function drawGrid(ui, t) {
     return;
   }
   const an = QS.get('anim2');
-  if (an) {   // every frame of one animation, 3 outfits a sheet: ?grid=1&anim2=walk&set=0|1
+  if (an) {   // every frame of one animation, 3 hair colours a sheet: ?grid=1&anim2=walk&set=0|1
     const A = ANIMS.anims[an], set = +(QS.get('set') ?? 0);
     const keys = an === 'light' ? SLASH.map(slashKey) : Array.from({ length: A.frames }, (_, c) => ({ row: A.row, col: c, anim: an }));
-    for (let r = 0; r < 3; r++) keys.forEach((f, c) => drawPose(ui, frameOf(look({ outfit: set * 3 + r }), f), f, 4 + c * (an === 'light' ? 44 : 31) - 26, 4 + r * 58));
+    for (let r = 0; r < 3; r++) keys.forEach((f, c) => drawPose(ui, frameOf(look({ color: set * 3 + r }), f), f, 4 + c * (an === 'light' ? 44 : 31) - 26, 4 + r * 58));
     return;
   }
-  const rows = QS.get('sk') ? [['skin', 'idle', 0], ['skin', 'walk', 2], ['skin', 'light', 0]] : QS.get('hs') ? [['style', 'idle', 0], ['style', 'walk', 2], ['style', 'walk', 6]] : [['color', 'idle', 0], ['outfit', 'idle', 0], ['outfit', 'walk', 2]];
+  const rows = QS.get('sk') ? [['skin', 'idle', 0], ['skin', 'walk', 2], ['skin', 'light', 0]] : QS.get('hs') ? [['style', 'idle', 0], ['style', 'walk', 2], ['style', 'walk', 6]] : [['color', 'idle', 0], ['color', 'walk', 2], ['color', 'light', 0]];
   rows.forEach(([what, anim, col], r) => { for (let i = 0; i < 6; i++) {
     const L = look({ [what]: i });
     drawComposed(ui, frameOf(L, { row: ANIMS.anims[anim].row, col, anim }), 12 + i * 50 - 20, 4 + r * 58);
@@ -1200,7 +1209,7 @@ const rt = { t: 0, /** @type {any} */ input: null };
 const scene = (app) => ({
   camera: { x: 0, y: 0 },
   update() {
-    hits.setDisabled('reset', st.style === 0 && st.color === 0 && st.skin === 0 && st.outfit === 0);
+    hits.setDisabled('reset', st.style === 0 && st.color === 0 && st.skin === 0);
     if (app) rt.input = app.input;
     // a finger: phones send pointerleave right after pointerup, often between two ticks, so the engine reads the tap
     // as outside the view and the button never sees it. While a finger presses, holds or lifts inside the frame, it is in.
@@ -1275,18 +1284,7 @@ const scene = (app) => ({
       cellFrame(ui, b, dy, st.skin === i, s);
       ui.rect(b.x + 2, b.y + 2 + dy, b.w - 4, 3, skinOf(0xf4cf9f, i)); ui.rect(b.x + 2, b.y + 5 + dy, b.w - 4, 2, skinOf(0xe7ae88, i));
     }
-    divider(ui, IX, ROW.outL - 3, PW - 12, theme.frameLo);
-    uiText(ui, 'OUTFIT', IX, ROW.outL, theme);
-    uiText(ui, outfitOf(st.sex, st.outfit).name.toUpperCase(), PX0 + PW - 7, ROW.outL + 1, theme, { font: FONT_TINY, align: 'right', color: theme.accent });
-    for (let i = 0; i < 6; i++) {                               // the outfits: the whole figure, as it looks in the game
-      const id = `outfit:${i}`, b = hits.rect(id), s = hits.state(id), dy = s === 'press' ? 1 : 0;
-      cellFrame(ui, b, dy, st.outfit === i, s);
-      ui.clip(b.x + 1, b.y + 1 + dy, b.w - 2, b.h - 2);
-      const Fo = frameOf(look({ outfit: i }), STILL);                 // held still: the preview figure is the one that moves
-      drawComposed(ui, Fo, Math.round(b.x + b.w / 2 - CELL_W / 2), b.y + dy + 2 - Math.min(Fo.a.topY, Fo.a.hairY0 ?? 99));   // from the hair down
-      ui.unclip();
-      uiText(ui, String(i + 1), b.x + 2, b.y + 2 + dy, theme, { font: FONT_TINY, color: st.outfit === i ? theme.accent : theme.textOff });
-    }
+    divider(ui, IX, ROW.btn - 5, PW - 12, theme.frameLo);
     for (const [id, label] of [['random', 'RANDOM'], ['reset', 'RESET'], ['done', 'DONE']]) {
       const b = hits.rect(id); drawButton(ui, b.x, b.y, b.w, b.h, label, hits.state(id), theme);
     }
@@ -1302,7 +1300,7 @@ const scene = (app) => ({
     outfit: outfitOf(st.sex, st.outfit).name, anim: PREVIEW[st.anim], picked: st.picked, hover: hits.hover, focus: hits.focus }),
   boxes: () => [
     { name: 'hero', x: HERO_X - 14, y: FEET - 44, w: 28, h: 45 },
-    ...['tab:female', 'tab:male', 'color:1', 'outfit:3', 'reset', 'done'].map((id) => { const b = hits.rect(id); return { name: id.replace(':', '-'), state: hits.state(id), x: b.x, y: b.y, w: b.w, h: b.h }; }),
+    ...['tab:female', 'tab:male', 'color:1', 'reset', 'done'].map((id) => { const b = hits.rect(id); return { name: id.replace(':', '-'), state: hits.state(id), x: b.x, y: b.y, w: b.w, h: b.h }; }),
   ],
 });
 
@@ -1323,8 +1321,8 @@ await Promise.all([['najwa', 'sprites/najwa-atlas.png'], ['daffa', 'sprites/daff
 try {   // a look the playground holds, baked by an older composer: bake it again
   const w = JSON.parse(localStorage.getItem('zabuza.atlas') ?? 'null');
   if (w && w.look && w.v !== ATLAS_V && typeof document !== 'undefined') {
-    const L = { sex: w.sex === 'male' ? 'male' : 'female', style: clamp6(w.look.style), color: clamp6(w.look.color), skin: clamp6(w.look.skin), outfit: clamp6(w.look.outfit) };
-    localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, v: ATLAS_V, png: bakeAtlas(L) }));
+    const L = { sex: w.sex === 'male' ? 'male' : 'female', style: clamp6(w.look.style), color: clamp6(w.look.color), skin: clamp6(w.look.skin), outfit: 0 };
+    localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, look: { ...w.look, outfit: 0 }, v: ATLAS_V, png: bakeAtlas(L) }));
   }
 } catch { /* none, or no room */ }
 

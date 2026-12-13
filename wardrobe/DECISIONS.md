@@ -1,7 +1,7 @@
 # Decisions: wardrobe (character customization menu)
 
 - **Deliverable:** ui. One menu screen (index.html + main.js), 320×180, shown at whole-number scales. Choices are
-  remembered in localStorage (`zabuza.look`) and can be set from the URL: `?sex=female|male&color=0-5&outfit=0-5&anim=idle|walk|run|light|guard|talk`.
+  remembered in localStorage (`zabuza.look`) and can be set from the URL: `?sex=female|male&color=0-5&anim=idle|walk|run|light|guard|talk`. No outfit choice: everyone wears Outfit 1.
 - **Budget:** 60 min (ui).
 - **Frame:** 320×180. The smallest thing that has to read is the character's face and hair in a 21 px style
   thumbnail. The sprite cell is 80×56 and the figure is about 44 px tall, about 24 % of the short side. The camera is locked.
@@ -296,3 +296,14 @@ The user wants this look (night light on the figure + film grade) for the whole 
 - The bake (ATLAS_V 7) holds every row of the atlas in the user's layout, and col 8 of idle, talk and sit: pose A
   half-shut. A raw atlas has no col 8: there the eye goes straight to shut for the 6 ticks.
 
+
+## Outfit 1 for all, and the eye px (bake v8)
+
+- "outfitnya gabisa dicustom hapus aja semua pakai outfit 1": the OUTFIT row is gone from the panel, which now ends
+  under SKIN with RANDOM, RESET and DONE. Every look wears Outfit 1 (the sprite's own): a URL `?outfit=`, a saved look
+  and an older baked look all read as 0. The other outfits' data stays in main.js, unused.
+- "di head laki laki ada 1 titik yg ikut berubah warna kalo ganti warna rambut": both sprites draw one px of the eye
+  (under the glint) in the hair's second step (his 573333, her 693a34), so it took every hair colour. A lone px of
+  that step touching skin is now the eye: it keeps the sprite's colour and is a line, on the sprite and in a
+  hairstyle's under-layer. The sprites are unchanged. Checked in every hair colour and every hairstyle.
+- ATLAS_V 8: looks baked before are baked again when the wardrobe opens.
