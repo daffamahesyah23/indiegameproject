@@ -38,6 +38,20 @@ export const TIMELINES = {
   // the fall quickens as it goes; the last frame holds
   defeat: [[0, 8], [1, 7], [2, 7], [3, 6], [4, 5], [5, 4], [6, 4], [7, 6]],
 };
+/**
+ * Getting up from lying down, across rows: [anim, col, ticks, dy]. Only whole frames that read clean (no frame turned
+ * part way: a face half turned reads uncanny). Lying with the eyes shut, they open (col 8 open, 9 half: cells a look
+ * baked by the wardrobe has; the user's raw atlas keeps them shut), a slow blink, the body sits up (the sit row, 1 px
+ * low its first ticks), a blink sitting, then the land's crouch rises to standing. One-shot: it ends on land col 3.
+ */
+export const SEQUENCES = {
+  getup: [
+    ['defeat', 7, 60, 0], ['defeat', 9, 5, 0], ['defeat', 7, 8, 0], ['defeat', 9, 5, 0], ['defeat', 8, 40, 0],
+    ['defeat', 9, 3, 0], ['defeat', 7, 6, 0], ['defeat', 9, 3, 0], ['defeat', 8, 30, 0],
+    ['sit', 0, 5, 1], ['sit', 0, 40, 0], ['sit', HALF, 3, 0], ['sit', SHUT, 6, 0], ['sit', HALF, 3, 0], ['sit', 0, 30, 0],
+    ['land', 1, 9, 0], ['land', 2, 7, 0], ['land', 3, 7, 0],
+  ],
+};
 /** named spans of a one-shot, in ticks [from, to): where its blow lands */
 export const MARKS = { light: { hit: [10, 18] }, heavy: { hit: [23, 32] } };
 
@@ -55,7 +69,17 @@ const SUMS = new Map();
 function totalOf(T) { let n = SUMS.get(T); if (n === undefined) { n = T.reduce((s, k) => s + k[1], 0); SUMS.set(T, n); } return n; }
 
 /** seconds a one-shot plays before it holds its last frame (or a loop's period) */
-export function lengthOf(meta, name) { return totalOf(timelineOf(meta, name)) / 60; }
+export function lengthOf(meta, name) { const Q = SEQUENCES[name]; return Q ? Q.reduce((n, k) => n + k[2], 0) / 60 : totalOf(timelineOf(meta, name)) / 60; }
+
+/** a cell of a sequence; a missing cell falls back: an open or half eye lying to the shut one, a blink to the open eye */
+function sequenceAt(meta, Q, t, has) {
+  let k = tickOf(t), i = 0;
+  while (i < Q.length - 1 && k >= Q[i][2]) { k -= Q[i][2]; i++; }
+  const [name, c, , dy] = Q[i], row = meta.anims[name].row;
+  let col = c;
+  if (!has(row, col)) col = name === 'defeat' ? 7 : 0;
+  return { row, col, step: i, tick: k, dy };
+}
 /** a mark of a one-shot in seconds [from, to), or null */
 export function markOf(name, mark) { const m = MARKS[name]?.[mark]; return m ? [m[0] / 60, m[1] / 60] : null; }
 
@@ -64,9 +88,10 @@ export function markOf(name, mark) { const m = MARKS[name]?.[mark]; return m ? [
  * @param {{ anims: any }} meta anims.json
  * @param {(row: number, col: number) => boolean} [has] whether the atlas has a cell (a half-shut eye falls back to open)
  * @param {number} [phase] ticks a loop is offset by, so two characters do not breathe and blink as one
- * @returns {{ row: number, col: number, step: number, tick: number }} step: the index in the timeline; tick: since that step began
+ * @returns {{ row: number, col: number, step: number, tick: number, dy?: number }} dy: px the cell is drawn lower; step: the index in the timeline; tick: since that step began
  */
 export function cellAt(meta, name, t, has = () => true, phase = 0) {
+  if (SEQUENCES[name]) return sequenceAt(meta, SEQUENCES[name], t, has);
   const a = meta.anims[name], T = timelineOf(meta, name), N = totalOf(T);
   let k = tickOf(t);
   if (a.loop === false) { if (k >= N) return { row: a.row, col: T[T.length - 1][0], step: T.length - 1, tick: k - N + T[T.length - 1][1] }; }

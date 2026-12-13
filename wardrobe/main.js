@@ -566,9 +566,37 @@ function wearHairdo(sex, style, color, ak, row, col, anim, opt, F) {
 
 /** @param {{ front?: boolean, sw?: number, blink?: number, flash?: boolean, tw?: number, idle?: number, sink?: number }} [opt] idle: the level (0..2 px down) of a redrawn idle pose; sink: px a walk frame settles at the waist; tw: 1 or 2, an in-between toward the next frame; front: the blade over the hair; sw: the
  * hanging cloth's sway in px, between atlas frames (else per frame); blink: 1 half-shut, 2 shut; flash: the blade lit white */
+// lying down ("bikin aja kayak pose berdiri cuman dia berbaring dan matanya merem"): the defeat's last frames are the
+// standing pose with the eyes shut, turned a quarter in whole px (counter-clockwise: the head to the left, the face
+// up), its back on the ground where the sprite's own lying frame lies; the frame before lands from 3 px up. Turning
+// keeps every px of the user's drawing (and of the chosen look) as it is: the face and hair read right, as standing.
+const LIE_FROM = 5;
+function lyingDown(sex, style, color, outfit, row, col, opt) {
+  // cols 5 to 7: shut; the get up's own cells past the fall: col 8 the eyes open, col 9 half-shut
+  const eye = col === 8 ? 0 : col === 9 ? 1 : 2;
+  const I = ANIMS.anims.idle, S = compose(sex, style, color, outfit, I.row, 0, 'idle', { idle: 0, sw: 0, blink: eye, skin: opt.skin });
+  const P = [], r = S.runs;
+  let x0 = 99, x1 = -1, y1 = -1;
+  for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let m = 0; m < r[i + 2]; m++) {
+    const nx = r[i + 1], ny = CELL_W - 1 - (r[i] + m);
+    P.push(nx, ny, S.cols[k]); x0 = Math.min(x0, nx); x1 = Math.max(x1, nx); y1 = Math.max(y1, ny);
+  }
+  // where the sprite's own lying frame lies in its cell: the middle of its px across, its lowest row
+  const A = ATLAS[outfitOf(sex, outfit).guard ? `${BODY[sex].sprite}-guard` : BODY[sex].sprite];
+  let ax0 = 99, ax1 = -1, ay1 = -1;
+  for (let y = 0; y < CELL_H; y++) for (let x = 0; x < CELL_W; x++) if (A.idx[(row * CELL_H + y) * A.w + Math.min(col, 7) * CELL_W + x] !== 255) { ax0 = Math.min(ax0, x); ax1 = Math.max(ax1, x); ay1 = Math.max(ay1, y); }
+  if (ax1 < 0) { ax0 = 20; ax1 = 60; ay1 = 51; }
+  const dx = Math.round((ax0 + ax1) / 2 - (x0 + x1) / 2), dy = ay1 - y1 - (col === LIE_FROM ? 3 : 0);
+  const C = new Int32Array(CN).fill(-1);
+  for (let i = 0; i < P.length; i += 3) { const x = P[i] + dx, y = P[i + 1] + dy; if (x >= 0 && y >= 0 && x < CELL_W && y < CELL_H) C[y * CELL_W + x] = P[i + 2]; }
+  const runs = [], cols = [];
+  for (let y = 0; y < CELL_H; y++) { let x = 0; while (x < CELL_W) { const c = C[y * CELL_W + x]; if (c < 0) { x++; continue; } let n = 1; while (x + n < CELL_W && C[y * CELL_W + x + n] === c) n++; runs.push(x, y, n); cols.push(c); x += n; } }
+  return { runs: Int16Array.from(runs), cols: Uint32Array.from(cols), a: { ...S.a } };
+}
 function compose(sex, style, color, outfit, row, col, anim, opt = {}) {
   const bladeFront = !!opt.front;
   const key = `${sex}|${style}|${color}|${outfit}|${row}|${col}|${anim}|${bladeFront}|${opt.sw ?? ''}|${opt.blink ?? 0}|${opt.flash ? 1 : 0}|${opt.tw ?? 0}|${opt.idle ?? ''}|${opt.sink ?? 0}|${opt.skin ?? 0}`; let F = COMPOSED.get(key); if (F) return F;
+  if (anim === 'defeat' && col >= LIE_FROM) { F = lyingDown(sex, style, color, outfit, row, col, opt); COMPOSED.set(key, F); return F; }
   const B = BODY[sex], O = outfitOf(sex, outfit), S = STYLES[sex][style];
   const ak = O.guard ? `${B.sprite}-guard` : B.sprite, A = ATLAS[ak], cls = classes(sex, ak), map = colorMap(sex, color, outfit, ak);
   const TWL = opt.tw && ANIMS.anims[anim] ? tweensOf(ak, row, col, ANIMS.anims[anim].frames) : [];
@@ -962,7 +990,7 @@ function drawComposed(ui, F, x0, y0, flip = false, dim = false) {
 }
 
 // ---- state ---------------------------------------------------------------------------------------------------------
-const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk'];   // heavy attack and run left out at the user's word
+const PREVIEW = ['idle', 'walk', 'light', 'guard', 'talk', 'getup'];   // heavy attack and run left out at the user's word
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
@@ -997,7 +1025,26 @@ const SLASH = [
 const SLASH_TICKS = SLASH.reduce((n, k) => n + k.n, 0), REST_TICKS = 36;
 const slashKey = (k) => ({ row: ANIMS.anims[k.anim].row, col: k.col, anim: k.anim, dx: k.dx, dy: k.dy, sink: k.sink, smear: k.smear, front: k.front, dust: k.dust, flash: k.flash });
 /** the atlas frame of an animation at time t: loops cycle; one-shots play, then rest on idle for 0.7 s */
+// getting up ("bikin animasi dari tiduran ke duduk atau berdirinya bagus"): only whole frames that read clean, no turned
+// in-betweens (a face turned part way reads uncanny). Lying with the eyes shut, they open, blink slow, the body sits up
+// (the sit row, settling 1 px), a breath and a blink sitting, then the land's crouch rises to standing. [anim, col, ticks, blink, dy]
+const GETUP = [
+  ['defeat', 7, 60, 0, 0], ['defeat', 9, 5, 0, 0], ['defeat', 7, 8, 0, 0], ['defeat', 9, 5, 0, 0], ['defeat', 8, 40, 0, 0],
+  ['defeat', 9, 3, 0, 0], ['defeat', 7, 6, 0, 0], ['defeat', 9, 3, 0, 0], ['defeat', 8, 30, 0, 0],
+  ['sit', 0, 5, 0, 1], ['sit', 0, 40, 0, 0], ['sit', 0, 3, 1, 0], ['sit', 0, 6, 2, 0], ['sit', 0, 3, 1, 0], ['sit', 0, 30, 0, 0],
+  ['land', 1, 9, 0, 0], ['land', 2, 7, 0, 0], ['land', 3, 7, 0, 0],
+];
+const GETUP_T = GETUP.reduce((s, k) => s + k[2], 0), GETUP_REST = 70;
+function getupAt(t, ak) {
+  let k = Math.floor(t * 60 + 1e-6) % (GETUP_T + GETUP_REST);
+  for (const [anim, col, n, blink, dy] of GETUP) {
+    if (k < n) return { row: ANIMS.anims[anim].row, col, anim, blink, dy };
+    k -= n;
+  }
+  return withLife('idle', k / 60, loopAt('idle', k / 60, ak));
+}
 function frameAt(name, t, ak = BODY[st.sex].sprite) {
+  if (name === 'getup') return getupAt(t, ak);
   if (name === 'light') {
     let tt = Math.floor(t * 60 + 1e-6) % (SLASH_TICKS + REST_TICKS);
     for (const k of SLASH) { if (tt < k.n) return slashKey(k); tt -= k.n; }
@@ -1146,13 +1193,15 @@ function bakeAtlas(L) {
     // pose A half-shut: the in-between of the blink
     if (n === 'idle') put(frameOf(L, { row: A.row, col: 0, anim: n, idle: 0, sw: 0, blink: 1 }), A.row, 8);
     else if (n === 'talk' || n === 'sit') put(frameOf(L, { row: A.row, col: 0, anim: n, blink: 1 }), A.row, 8);
+    // lying with the eyes open and half-open, for getting up (animator.js SEQUENCES.getup)
+    else if (n === 'defeat') for (const c of [8, 9]) put(frameOf(L, { row: A.row, col: c, anim: n }), A.row, c);
   }
   g.putImageData(img, 0, 0);
   return cv.toDataURL('image/png');
 }
 // the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
 // shows every fix (bump it when compose() changes what a frame looks like)
-const ATLAS_V = 8;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye; 8: Outfit 1 for all, his eye px keeps its colour
+const ATLAS_V = 10;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye; 8: Outfit 1 for all, his eye px keeps its colour; 9: lying down is the standing pose turned, eyes shut; 10: lying with the eyes open and half-open, for getting up
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {
@@ -1185,8 +1234,8 @@ function drawGrid(ui, t) {
   ui.rect(0, 0, W, H, 0x3a3440);
   const strip = QS.get('strip');
   if (strip) {   // the preview's own frames, one cell per tick step: ?grid=1&strip=light&dt=0.0333&n=40[&t0=0][&sex=male]
-    const dt = +(QS.get('dt') ?? 1 / 30), n = +(QS.get('n') ?? 40), t0 = +(QS.get('t0') ?? 0);
-    for (let k = 0; k < n; k++) { const f = frameAt(strip, t0 + k * dt);
+    const dt = +(QS.get('dt') ?? 1 / 30), n = +(QS.get('n') ?? 40), t0 = +(QS.get('t0') ?? 0), ts = QS.get('ts')?.split(',').map(Number);
+    for (let k = 0; k < (ts ? ts.length : n); k++) { const f = frameAt(strip, ts ? ts[k] : t0 + k * dt);
       drawPose(ui, frameOf(look(), f), f, (k % 4) * 80, Math.floor(k / 4) * 60); }
     return;
   }

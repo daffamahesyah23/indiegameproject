@@ -82,12 +82,12 @@ export class Character {
   frame() {
     const cells = this.sprite?.cells, has = cells ? (r, c) => cells.has(r * 64 + c) : undefined;
     const f = cellAt(this.meta, this.anim, this.t, has, this.phase);
-    return { sx: f.col * this.cw, sy: f.row * this.ch, sw: this.cw, sh: this.ch, step: f.step, tick: f.tick };
+    return { sx: f.col * this.cw, sy: f.row * this.ch, sw: this.cw, sh: this.ch, step: f.step, tick: f.tick, dy: f.dy ?? 0 };
   }
 
   /** the drawn rectangle on screen (whole px), feet on `footY` */
   rect(camX, footY) {
     const s = this.sprite;
-    return { x: Math.round(this.x - camX - this.cw / 2), y: footY - s.footRow, w: this.cw, h: this.ch };
+    return { x: Math.round(this.x - camX - this.cw / 2), y: footY - s.footRow + this.frame().dy, w: this.cw, h: this.ch };
   }
 }
