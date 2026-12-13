@@ -31,7 +31,7 @@ async function main() {
   const meta = await (await fetch(new URL('anims.json', SPRITES))).json();
 
   // ---- the protagonist: the wardrobe's look when its bake holds every row played here, else the user's own atlas ----
-  const USED = ['idle', 'walk', 'sit', 'defeat'];
+  const USED = ['idle', 'walk', 'sit'];
   const hero = new Character(meta);
   let key = CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
   let img = await loadImage(CHARACTERS[key].data ?? new URL(CHARACTERS[key].file, SPRITES).href);
@@ -81,6 +81,27 @@ async function main() {
     const talk = []; for (let k = 0; k < A.talk.frames; k++) if (!cells || cells.has(A.talk.row * 64 + k)) talk.push(k);
     f = { img, s: FACE, ox, oy, ch, cw, idleRow: A.idle.row, talkRow: A.talk.row, talk };
     faces.set(img, f); return f;
+  }
+  // ---- lying on the floor: the user's own first sit cell turned a quarter clockwise, px by px (nothing resampled, no
+  // px changed): on the side, the knees drawn up, the cheek on the floor, the head toward the glass. The defeat row's
+  // last cell lies flat on the back with straight legs, a standing body laid down -------------------------------------
+  const lies = new Map();
+  function lieOf(spr) {
+    let L = lies.get(spr); if (L) return L;
+    const { cell: [cw, ch], anims: A } = meta, src = document.createElement('canvas'); src.width = cw; src.height = ch;
+    const sg = src.getContext('2d', { willReadFrequently: true }); sg.drawImage(spr.img, 0, A.sit.row * ch, cw, ch, 0, 0, cw, ch);
+    const a = sg.getImageData(0, 0, cw, ch), c = document.createElement('canvas'); c.width = ch; c.height = cw;
+    const g = c.getContext('2d'), b = g.createImageData(ch, cw);
+    let minX = ch, maxX = 0, maxY = 0;
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const i = (y * cw + x) * 4, nx = ch - 1 - y, ny = x, j = (ny * ch + nx) * 4;
+      for (let q = 0; q < 4; q++) b.data[j + q] = a.data[i + q];
+      if (a.data[i + 3] > 127) { minX = Math.min(minX, nx); maxX = Math.max(maxX, nx); maxY = Math.max(maxY, ny); }
+    }
+    g.putImageData(b, 0, 0);
+    const cx = Math.round((minX + maxX) / 2);
+    L = { tex: tex2(c), w: ch, h: cw, cx, head: maxX - cx, bottom: maxY };
+    lies.set(spr, L); return L;
   }
   function faceFor(who, moving, t) {
     let f = null;
@@ -422,11 +443,11 @@ async function main() {
     yield say([T.night.did]);
     S.pack = false; yield 0.8; snd.play('glassSet'); yield 1.2; snd.play('breath'); yield 0.8;
     yield say(T.night.after);
-    // the body lets go: the user's own defeat row from where it leaves its feet, slowed, to lying on the floor (the
-    // head toward the glass and the phone); from here on it lies there
-    yield* fadeTo(0.65, 1.2);
-    hero.facing = -1; hero.x = KAMAR.sitX - 10; hero.anim = 'defeat'; hero.t = 4 / meta.anims.defeat.fps; hero.rate = 0.3;
-    yield 4 / meta.anims.defeat.fps / 0.3 + 0.4; hero.rate = 1;
+    // the body lets go, in the dark; when the light comes back it lies on its side on the floor (lieOf), the head toward
+    // the glass and the phone, and it lies there to the end
+    yield* fadeTo(0.9, 1.4); yield 0.4;
+    S.lie = true; hero.x = KAMAR.glass - 7 - lieOf(hero.sprite).head;
+    yield* fadeTo(0.65, 1.4);
     yield say([T.night.slump]);
     yield* fadeTo(0.45, 1.6);
     yield say(T.night.regret);
@@ -450,7 +471,7 @@ async function main() {
     yield 4.5;
     yield* fadeTo(1, 1.5); S.ceiling = -1;
     // still lying on the floor, in the dark
-    pose('defeat'); hero.t = 99; hero.facing = -1; hero.x = KAMAR.sitX - 10; S.glass = 'tipped';
+    S.lie = true; S.glass = 'tipped';
     yield* fadeTo(0.82, 1.5);
     yield say([{ inner: T.night.floor }]);
     yield 1.4;
@@ -472,7 +493,7 @@ async function main() {
   }
   /** the night skipped (C46): from leaving the room straight to a dark screen, the sound of it, the call */
   function* nightSkipped() {
-    S.lock = true; yield* fadeTo(1, 1.0); snd.music(null, 1.5); S.drawer = 0; hero.rate = 1; S.phoneUI = null;
+    S.lock = true; yield* fadeTo(1, 1.0); snd.music(null, 1.5); S.drawer = 0; hero.rate = 1; S.phoneUI = null; S.lie = false;
     if (S.room !== 3) { S.houseNight = false; enter(3, KAMAR.door + 4); }
     hero.visible = false; S.glass = null; S.pack = false; S.phoneShow = false; S.water = 0;
     yield 1.0; snd.play('power'); snd.bed(null); S.power = false; yield 1.5; snd.startSong(); yield 3.0;
@@ -524,7 +545,10 @@ async function main() {
       else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
     }
     for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
-    if (hero.visible !== false && S.mode !== 'warning' && S.mode !== 'name') {
+    if (hero.visible !== false && S.lie && S.mode === 'play') {
+      const L = lieOf(hero.sprite);
+      sprites.push({ tex: L.tex, src: [0, 0, L.w, L.h], dst: [Math.round(hero.x - cam - L.cx), FOOT - L.bottom, L.w, L.h], flip: false, depth: 0.19, flag: FLAG.character });
+    } else if (hero.visible !== false && S.mode !== 'warning' && S.mode !== 'name') {
       const fr = hero.frame(), r = hero.rect(cam, FOOT), s = hero.sprite;
       sprites.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: hero.facing < 0, depth: 0.19, flag: FLAG.character });
       casters.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, s.footRow + 1], foot: [Math.round(hero.x - cam), FOOT], size: [fr.sw, s.footRow + 1], flip: hero.facing < 0, contact: 14 });
