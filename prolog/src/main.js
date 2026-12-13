@@ -1,0 +1,525 @@
+// The prologue, playable: the content warning, the name, the title, then four rooms (the minimarket's last evening,
+// the walk home, the house, the bedroom), the chat with Nala, and the night told from the dark (C42 to C46). The rooms
+// are painted in rooms.js and lit by the playground's renderer, reused as it is; the protagonist is the user's own
+// atlas (the wardrobe's look when it was baked), drawn as it is. The HUD (words, phone, menus) is drawn on top,
+// ungraded. A fixed 1/60 s tick; the story runs as generators that yield what they wait for.
+
+import { createContext, texFromCanvas, texture } from '../../playground/src/core/gl.js';
+import { cssToRgb } from '../../playground/src/core/pixel.js';
+import { Character, CHARACTERS, loadImage, wardrobeLook } from '../../playground/src/world/character.js';
+import { createRenderer } from '../../playground/src/fx/renderer.js';
+import { createRenderer2D } from '../../playground/src/fx/renderer2d.js';
+import { lookOf, valuesOf } from '../../playground/src/fx/settings.js';
+import { buildRooms, placeholderCell, ceilingView, ceilingBlocks, KAMAR, VIEW_W, VIEW_H, FOOT, FLAG } from './rooms.js';
+import { createHud } from './hud.js';
+import { createSound } from './sound.js';
+import { T, named } from './script.js';
+
+const SPRITES = new URL('../../wardrobe/sprites/', import.meta.url);
+const NPC = new URL('../../assets/characters/npc/', import.meta.url);   // the user's own atlases of Bang Feri and Ibu, when drawn
+const QS = new URLSearchParams(location.search);
+const STEP = 1 / 60;
+const BEDS = ['neon', 'street', 'house', 'fan'];
+
+async function main() {
+  const canvas = document.getElementById('view'), over = document.getElementById('hud'), field = document.getElementById('name');
+  let gl = null, floatRT = false;
+  if (QS.get('gl') !== '0') try { ({ gl, floatRT } = createContext(canvas)); } catch (e) { console.warn('WebGL2 unavailable, using the 2D fallback:', e.message); }
+  const tex2 = gl ? (c) => texFromCanvas(gl, c) : (c) => c;
+  const texImg = (img) => (gl ? texture(gl, img.width, img.height, { data: img }) : img);
+  const meta = await (await fetch(new URL('anims.json', SPRITES))).json();
+
+  // ---- the protagonist: the wardrobe's look when its bake holds every row played here, else the user's own atlas ----
+  const USED = ['idle', 'walk', 'sit', 'defeat'];
+  const hero = new Character(meta);
+  let key = CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
+  let img = await loadImage(CHARACTERS[key].data ?? new URL(CHARACTERS[key].file, SPRITES).href);
+  hero.add(key, img, null); hero.key = key;
+  if (!hero.hasAnims(USED)) {
+    key = key === 'wardrobe' && wardrobeLook()?.sex === 'male' ? 'daffa' : 'najwa';
+    img = await loadImage(new URL(CHARACTERS[key].file, SPRITES).href);
+  }
+  hero.add(key, img, texImg(img)); hero.key = key;
+
+  // ---- the others: the user's atlas if it is there, else a flat placeholder marked "?" ------------------------------
+  let drawn = []; try { drawn = await (await fetch(new URL('list.json', NPC))).json(); } catch { /* none yet */ }
+  async function npcArt(id) {
+    if (drawn.includes(id)) try {
+      const im = await loadImage(new URL(`${id}.png`, NPC).href), c = new Character(meta);
+      c.add(id, im, texImg(im)); c.key = id; c.phase = 97;
+      return { char: c };
+    } catch (e) { console.warn(`npc/${id}.png could not be read, using the placeholder:`, e.message); }
+    return { tex: tex2(placeholderCell(id)) };
+  }
+  const npcs = { feri: await npcArt('feri'), ibu: await npcArt('ibu') };
+
+  // ---- the rooms, as textures -----------------------------------------------------------------------------------------
+  const rooms = buildRooms().map((R) => ({
+    ...R,
+    L: R.layers.map((Ly) => ({ ...Ly, tex: tex2(Ly.albedo), emisTex: Ly.emissive ? tex2(Ly.emissive) : null, w: Ly.albedo.width, h: Ly.albedo.height })),
+    S: Object.fromEntries(Object.entries(R.sheets).map(([k, s]) => [k, { ...s, tex: tex2(s.albedo), emisTex: tex2(s.emissive) }])),
+  }));
+  const ceilCanvas = ceilingView().flush(), blocks = ceilingBlocks();
+
+  const renderer = gl ? createRenderer(gl, floatRT, VIEW_W, VIEW_H) : createRenderer2D(canvas, VIEW_W, VIEW_H);
+  const hud = createHud(VIEW_W, VIEW_H), og = over.getContext('2d'), snd = createSound();
+  const LOOK = lookOf('night'), V = valuesOf('night');
+  Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
+  const rgb = (c) => cssToRgb(c);
+  const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
+
+  // ---- the state ------------------------------------------------------------------------------------------------------
+  let savedName = ''; try { savedName = localStorage.getItem('zabuza.name') ?? ''; } catch { /* private mode */ }
+  const S = {
+    t: 0, mode: 'warning', focus: 1, skip: QS.get('skip') === '1', name: QS.get('name') ?? savedName,
+    room: 0, cam: 0, flags: {}, fade: 0, dim: 0, card: null, dlg: null, phoneUI: null, thoughts: [], said: new Set(),
+    lock: false, menu: false, sel: 0, showHelp: false, cutscene: false, skipNow: false, ceiling: -1, endA: 0, outro: null,
+    // the bedroom's props (rooms.js reads these)
+    power: true, doorLight: true, phone: null, phoneShow: false, phoneX: KAMAR.phoneFloor, phoneY: 188, glass: null, ripple: false, pack: false, water: 0, torch: 0, fanStop: 0,
+    tudungOpen: false, kardusFolded: false, motor: null,
+  };
+  const room = () => rooms[S.room];
+
+  // ---- the director: a generator yields seconds to wait, or a function that says when to go on ---------------------
+  let co = null, wait = null;
+  function run(gen) { co = gen; wait = null; }
+  function stepDirector() {
+    while (co) {
+      if (wait && !wait()) return;
+      const g = co, r = g.next();
+      if (co !== g) { wait = null; continue; }        // the step started another scene (run): that one goes on now
+      if (r.done) { co = null; wait = null; return; }
+      const v = r.value;
+      // a number: seconds (0: the next tick); a function: go on when it says so
+      if (typeof v === 'number') { const end = S.t + Math.max(v, STEP / 2); wait = () => S.t >= end; } else wait = v ?? null;
+    }
+  }
+  /** lines in the box: the player reads them on (E), or, in the night, they go on by themselves */
+  function say(lines, auto = S.cutscene) {
+    S.dlg = { lines, i: 0, t0: S.t, auto };
+    return () => !S.dlg;
+  }
+  const lineOf = () => S.dlg.lines[S.dlg.i];
+  const textOf = (l) => (l.who ? named(l.text, S.name) : named(l.inner, S.name));
+  function dlgTick() {
+    const d = S.dlg; if (!d) return;
+    const l = lineOf(), n = textOf(l).length, shown = Math.floor((S.t - d.t0) * (l.slow ? 18 : 42));
+    const done = shown >= n;
+    if (d.auto) { if (S.t - d.t0 > n / (l.slow ? 18 : 42) + (l.slow ? 2.6 : 1.4 + n * 0.035)) next(); return; }
+    if (takeAct()) { if (!done) d.t0 = S.t - 99; else next(); }
+    function next() { d.i++; d.t0 = S.t; if (d.i >= d.lines.length) S.dlg = null; }
+  }
+  function* tween(set, a, b, dur) { const t0 = S.t; while (S.t - t0 < dur) { set(a + (b - a) * (S.t - t0) / dur); yield 0; } set(b); }
+  const fadeTo = (b, dur) => tween((v) => { S.fade = v; }, S.fade, b, dur);
+  const waitAct = () => () => takeAct();
+
+  // ---- input --------------------------------------------------------------------------------------------------------
+  const held = new Set(); let act = false;
+  const takeAct = () => { const a = act; act = false; return a; };
+  const touch = matchMedia('(pointer: coarse)').matches || QS.get('touch') === '1';
+  const pad = { left: false, right: false };
+  addEventListener('keydown', (e) => {
+    snd.unlock();
+    if (S.mode === 'name') { nameKey(e); return; }
+    held.add(e.code);
+    if (e.code === 'Escape' && (S.mode === 'play' || S.mode === 'end')) { S.menu = !S.menu; S.sel = 0; S.showHelp = false; snd.pause(false); }
+    else if (S.menu) menuKey(e);
+    else if (S.mode === 'warning') warnKey(e);
+    else if (!e.repeat && ['KeyE', 'Enter', 'Space', 'NumpadEnter'].includes(e.code)) act = true;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
+  });
+  addEventListener('keyup', (e) => held.delete(e.code));
+  addEventListener('blur', () => { held.clear(); pad.left = pad.right = false; });
+  function warnKey(e) {
+    if (e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'Tab') { S.focus = 1 - S.focus; e.preventDefault(); }
+    if (['KeyE', 'Enter', 'Space'].includes(e.code)) { if (S.focus === 0) S.skip = !S.skip; else toName(); }
+  }
+  function nameKey(e) {
+    if (e.target === field) return;   // the field types for itself (a phone's keyboard)
+    if (e.key === 'Enter') { if (S.name.trim()) fromName(); }
+    else if (e.key === 'Backspace') S.name = S.name.slice(0, -1);
+    else if (e.key.length === 1 && S.name.length < 14 && /[\p{L}\p{N} '.]/u.test(e.key)) S.name += e.key;
+    e.preventDefault();
+  }
+  field.addEventListener('input', () => { S.name = field.value.slice(0, 14); });
+  field.addEventListener('keydown', (e) => { if (e.key === 'Enter' && S.name.trim()) { field.blur(); fromName(); } });
+  let menuItems = [];
+  function menuKey(e) {
+    if (e.code === 'ArrowUp') S.sel = (S.sel + menuItems.length - 1) % menuItems.length;
+    if (e.code === 'ArrowDown') S.sel = (S.sel + 1) % menuItems.length;
+    if (['KeyE', 'Enter', 'Space'].includes(e.code)) menuPick(S.sel);
+  }
+  function menuPick(i) {
+    const it = menuItems[i];
+    if (it === T.menu[0]) S.menu = false;
+    else if (it === T.menu[1]) S.skip = !S.skip;
+    else if (it === T.menuSkipScene) { S.skipNow = true; S.menu = false; }
+    else if (it === T.menu[2]) { S.menu = false; S.back = S.mode; S.mode = 'name'; field.value = S.name; }
+    else if (it === T.menu[3]) S.showHelp = !S.showHelp;
+    else if (it === T.menu[4]) location.reload();
+  }
+  // a pointer: the touch pad holds, a tap on a drawn target does what it says, anywhere else is the action key
+  const toArt = (e) => [(e.clientX * devicePixelRatio - layout.off[0]) / layout.scale, (e.clientY * devicePixelRatio - layout.off[1]) / layout.scale];
+  canvas.addEventListener('pointerdown', (e) => {
+    snd.unlock();
+    const [x, y] = toArt(e);
+    if (touch && S.mode === 'play' && !S.menu && y > VIEW_H - 32) {
+      if (x < 34) { pad.left = true; return; } if (x > 34 && x < 64) { pad.right = true; return; }
+    }
+    if (touch && S.mode === 'play' && !S.menu && x > VIEW_W - 30 && y < 18) { S.menu = true; S.sel = 0; return; }
+    const hit = [...hud.taps].reverse().find((b) => b.id !== 'advance' && x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+    if (hit) return tapped(hit.id);
+    if (S.mode === 'name') { field.focus(); return; }
+    act = true;
+  });
+  const lift = () => { pad.left = pad.right = false; };
+  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+  function tapped(id) {
+    if (id === 'skip') { S.skip = !S.skip; S.focus = 0; }
+    else if (id === 'go') { if (S.mode === 'warning') toName(); else if (S.mode === 'name' && S.name.trim()) fromName(); }
+    else if (id === 'name') field.focus();
+    else if (id === 'again') location.reload();
+    else if (id.startsWith('menu:')) menuPick(+id.slice(5));
+  }
+
+  // ---- the screens before ----------------------------------------------------------------------------------------------
+  function toName() { S.mode = 'name'; field.value = S.name; }
+  function fromName() {
+    S.name = S.name.trim().slice(0, 14); try { localStorage.setItem('zabuza.name', S.name); } catch { /* private mode */ }
+    if (S.back) { S.mode = S.back; S.back = null; return; }
+    S.mode = 'title'; run(opening());
+  }
+
+  // ---- moving between rooms -----------------------------------------------------------------------------------------
+  function enter(i, x) {
+    S.room = i; hero.x = x ?? rooms[i].enter; hero.vx = 0; hero.facing = 1;
+    hero.anim = 'idle'; hero.t = 0; S.thoughts = []; snd.bed(BEDS[i]);
+    camFollow(true);
+  }
+  function camFollow(snap) {
+    const R = room(), target = Math.max(0, Math.min(R.w - VIEW_W, Math.round(hero.x - VIEW_W / 2)));
+    S.cam = snap ? target : Math.round(S.cam + (target - S.cam) * 0.12);
+  }
+  function* go(i) {
+    S.lock = true; yield* fadeTo(1, 0.6); enter(i); yield 0.3; yield* fadeTo(0, 0.6); S.lock = false;
+    if (i === 3) yield say(T.kamarIn);
+  }
+
+  function* opening() {
+    S.fade = 1; S.card = { top: T.chapter, main: T.title, t0: S.t }; yield 4.2; S.card = null;
+    S.mode = 'play'; enter(0); S.lock = true;
+    yield* fadeTo(0, 1.2); yield 0.6;
+    yield say(T.feriOpen);
+    S.lock = false;
+  }
+
+  // ---- what each thing does when looked at ---------------------------------------------------------------------------
+  const done = (id) => !!S.flags[id];
+  const ACT = {
+    *feri() { yield say(T.feri); },
+    *rak() {
+      if (done('rak')) return yield say(T.rakAgain);
+      yield say(T.rak); snd.play('shelf'); S.flags.rak = true; yield 0.5; snd.play('shelf'); yield 0.4; yield say(T.rakDone);
+    },
+    *kertas() { yield say(T.kertas); },
+    *ibu() { yield say(T.ibu); },
+    *tudung() {
+      if (done('tudung')) return yield say(T.tudungAgain);
+      S.tudungOpen = true; snd.play('lid'); yield 0.3; yield say(T.tudung);
+      S.tudungOpen = false; snd.play('lid'); yield 0.2; yield say(T.tudungClose); S.flags.tudung = true;
+    },
+    *bapak() { snd.play('cough'); yield 1.0; yield say(T.bapak); },
+    *kardus() {
+      if (done('kardus')) return yield say(T.kardusAgain);
+      S.kardusFolded = true; yield say([T.kardus[0]]); snd.play('rafia'); yield 0.7; yield say([T.kardus[1]]);
+      S.flags.kardus = true; yield say(T.kardusKnot);
+    },
+    *buku() { if (done('buku')) return yield say(T.bukuAgain); snd.play('drawer'); yield 0.4; yield say(T.buku); S.flags.buku = true; },
+    *pena() { if (done('pena')) return yield say(T.penaAgain); yield say(T.pena); S.flags.pena = true; },
+    *gambar() { yield say(T.gambar); },
+    *jendela() { yield say(T.jendela); },
+  };
+  const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }];
+  function* blocked(dir) { S.lock = true; hero.x -= dir * 6; yield say(BLOCK[S.room].line); S.lock = false; }
+  function* interact(p) { S.lock = true; hero.facing = p.x >= hero.x ? 1 : -1; yield* ACT[p.id](); S.lock = false; afterLook(); }
+  function afterLook() {
+    if (S.room === 3 && done('buku') && done('pena') && !S.flags.phone) { S.flags.phone = true; run(phoneScene()); }
+  }
+  const near = () => {
+    if (S.lock || co || S.dlg) return null;
+    let best = null, bd = 17;
+    for (const p of room().props) { const d = Math.abs(p.x - hero.x); if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+
+  // ---- the street: thoughts that pass, a motorbike ----------------------------------------------------------------------
+  const THINK_AT = [230, 410, 590, 770, 950];
+  function streetTick() {
+    THINK_AT.forEach((x, i) => { if (hero.x > x && !S.said.has('c' + i)) { S.said.add('c' + i); S.thoughts.push({ s: T.counting[i], t0: S.t }); } });
+    if (hero.x > 620 && !S.said.has('motor')) { S.said.add('motor'); S.motor = { x: S.cam + VIEW_W + 40, vx: -175 }; snd.play('motor'); }
+    if (S.motor) { S.motor.x += S.motor.vx * STEP; if (S.motor.x < S.cam - 80) S.motor = null; }
+  }
+
+  // ---- the phone ------------------------------------------------------------------------------------------------------
+  function* phoneScene() {
+    S.lock = true; hero.anim = 'idle';
+    yield 1.4; snd.play('buzz'); yield 0.6; yield say(T.buzz);
+    const P = S.phoneUI = { msgs: [], draft: '', cursor: false, ticks: 0, hint: '', canSend: false, slide: 0 };
+    yield* tween((v) => { P.slide = v; }, 0, 1, 0.35);
+    for (const m of T.chatIn) { P.msgs.push({ from: 'nala', text: m }); snd.play('type'); yield 0.9; }
+    P.msgs.push({ from: 'nala', img: true }); snd.play('type'); yield 1.4;
+    yield say(T.chatAfterRead);
+    const typeOut = function* (s, n = s.length) { for (let i = 0; i < n; i++) { P.draft = s.slice(0, i + 1); snd.play('type'); yield 0.09 + (s[i] === ' ' ? 0.08 : 0); } };
+    for (const d of T.drafts) {
+      P.cursor = true; P.hint = T.typeHint; yield waitAct(); P.hint = '';
+      yield* typeOut(d.text, d.cut ?? d.text.length); yield d.cut ? 0.7 : 1.0;
+      while (P.draft) { P.draft = P.draft.slice(0, -1); snd.play('del'); yield 0.05; }
+      yield 0.3; yield say([d.after]);
+    }
+    P.hint = T.typeHint; yield waitAct(); P.hint = '';
+    yield* typeOut(T.sent); P.canSend = true; P.hint = T.sendHint; yield waitAct();
+    snd.play('send'); P.msgs.push({ from: 'me', text: T.sent }); P.draft = ''; P.canSend = false; P.hint = ''; P.cursor = false; P.ticks = 1;
+    yield 1.5; P.ticks = 2; yield 1.8;
+    yield* tween((v) => { P.slide = v; }, 1, 0, 0.35); S.phoneUI = null;
+    yield* night();
+  }
+
+  // ---- the night (C42, C43): no close up, no input, the moment itself never shown --------------------------------------
+  function walkTo(x, speed = 30) {
+    return function* () {
+      S.walking = true; hero.anim = 'walk'; hero.t = 0; hero.facing = x > hero.x ? 1 : -1;
+      while (Math.abs(hero.x - x) > 1) { hero.x += Math.sign(x - hero.x) * Math.min(speed * STEP, Math.abs(x - hero.x)); yield 0; }
+      hero.x = x; hero.anim = 'idle'; hero.t = 0; S.walking = false;
+    };
+  }
+  const pose = (a) => { hero.anim = a; hero.t = 0; };
+  function* night() {
+    // sitting on the floor, the light not switched on: the player reads these, as everywhere
+    yield* walkTo(KAMAR.sitX)(); hero.facing = -1; pose('sit');
+    yield* tween((v) => { S.dim = v; }, 0, 0.35, 1.5);
+    yield say(T.dark);
+    yield 1.2;
+    S.cutscene = true; S.lock = true; S.skipNow = false;
+    pose('idle'); yield 0.6; yield say([{ inner: T.night.up }]);
+    yield* walkTo(KAMAR.door + 6, 26)();
+    if (S.skip) return yield* nightSkipped();
+    hero.visible = false; S.doorLight = false;
+    yield 1.4; snd.play('step', 0.6); yield 0.5; snd.play('step', 0.5); yield 1.2; snd.play('drawer'); yield 2.6;
+    if (S.skipNow) return yield* nightSkipped();
+    snd.play('step', 0.5); yield 0.7; hero.visible = true; S.doorLight = true;
+    yield* walkTo(KAMAR.sitX, 24)(); hero.facing = 1; pose('sit');
+    S.glass = 'stand'; S.pack = true;
+    yield say([{ inner: T.night.back }]);
+    S.ripple = true; yield 1.6;
+    if (S.skipNow) return yield* nightSkipped();
+    // the phone lights once more, face up on the floor
+    S.phoneShow = true; S.phone = 'lit'; snd.play('buzz'); yield 0.8;
+    yield say([{ who: 'Nala', text: T.thanks }]);
+    yield 0.8; S.phone = 'down'; yield say([{ inner: T.night.flip }]);
+    yield say([{ inner: T.night.untold }]);
+    // what is not told: the screen goes down, and comes back only on what the book remembers
+    yield* fadeTo(1, 2.4); S.pack = false; yield 2.0;
+    if (S.skipNow) return yield* nightSkipped();
+    S.glass = 'tipped'; snd.play('glass'); yield* fadeTo(0.55, 1.6);
+    for (let k = 1; k <= 8; k++) { S.water = k; yield 0.45; }
+    yield 1.0;
+    // the power goes; the fan sighs to a stop
+    S.power = false; S.doorLight = false; S.phone = 'down'; snd.play('power'); snd.bed(null); S.fade = 0.9;
+    for (let k = 0; k < 3; k++) { S.fanStop = k; yield 0.25 + k * 0.2; }
+    yield say([{ inner: T.night.power }]);
+    yield 1.0; snd.startSong(); yield 1.5;
+    yield say([{ inner: T.night.song }]);
+    if (S.skipNow) return yield* nightSkipped();
+    // the ceiling comes apart in squares, from the floor
+    S.ceiling = S.t; yield* fadeTo(0, 1.0);
+    yield say([{ inner: T.night.ceiling }]);
+    yield 4.5;
+    yield* fadeTo(1, 1.5); S.ceiling = -1;
+    // lying on the floor in the dark: the body is never shown going down
+    pose('defeat'); hero.t = 99; hero.facing = -1; hero.x = KAMAR.sitX - 6; S.glass = 'tipped';
+    yield* fadeTo(0.82, 1.5);
+    yield say([{ inner: T.night.floor }]);
+    yield 1.4;
+    yield* doorAndCall();
+  }
+  /** the door, the line of light, Ibu calling the name; then the dark, the song, the wind */
+  function* doorAndCall(shown = true) {
+    snd.play('door'); yield 0.6;
+    if (shown) for (let k = 1; k <= 20; k++) { S.torch = k / 20; yield 0.08; }
+    yield 0.4;
+    yield say([{ who: 'Ibu', text: T.call }]);
+    yield 0.6; yield say([{ inner: T.night.answer }]);
+    yield* fadeTo(1, 2.0); S.torch = 0;
+    snd.bed('wind'); snd.stopSong(9);
+    S.outro = { i: 0, t0: S.t };
+    for (let i = 0; i < T.outro.length; i++) { S.outro = { i, t0: S.t }; yield 3.4; }
+    S.outro = null; yield 1.2;
+    S.mode = 'end'; S.cutscene = false; yield* tween((v) => { S.endA = v; }, 0, 1, 1.5);
+  }
+  /** the night skipped (C46): from leaving the room straight to a dark screen, the sound of it, the call */
+  function* nightSkipped() {
+    S.lock = true; yield* fadeTo(1, 1.0); hero.visible = false; S.glass = null; S.pack = false; S.phoneShow = false;
+    yield 1.0; snd.play('power'); snd.bed(null); S.power = false; yield 1.5; snd.startSong(); yield 3.0;
+    yield* doorAndCall(false);
+  }
+
+  // ---- the tick -----------------------------------------------------------------------------------------------------
+  function tick() {
+    if (S.menu) { act = false; return; }
+    S.t += STEP;
+    if (S.mode === 'play') {
+      const free = !S.lock && !co && !S.dlg && !S.phoneUI;
+      const L = free && (held.has('KeyA') || held.has('ArrowLeft') || pad.left), R = free && (held.has('KeyD') || held.has('ArrowRight') || pad.right);
+      const Rm = room(), minX = Rm.exitL !== undefined ? Rm.exitL - 4 : 12, maxX = Rm.exitR !== undefined ? Rm.exitR + 4 : Rm.w - 12;
+      if (free) hero.update({ left: L, right: R }, STEP, minX, maxX);
+      else { if (hero.anim === 'walk' && !S.walking) { hero.anim = 'idle'; hero.t = 0; } hero.t += STEP; }
+      if (free) {
+        if (Rm.exitR !== undefined && hero.x >= Rm.exitR) { const B = BLOCK[S.room]; if (B && (!B.need || B.need.some((k) => !done(k)))) run(blocked(1)); else run(go(S.room + 1)); }
+        else if (Rm.exitL !== undefined && hero.x <= Rm.exitL) run(blocked(-1));
+        else { const p = near(); if (p && takeAct()) run(interact(p)); }
+      }
+      if (S.room === 1) streetTick();
+      camFollow(false);
+    }
+    dlgTick();
+    stepDirector();
+    S.thoughts = S.thoughts.filter((h) => S.t - h.t0 < 3.6);
+    act = false;
+  }
+
+  // ---- the frame description ------------------------------------------------------------------------------------------
+  function describe(frameNo) {
+    const R = room(), t = S.t, cam = S.cam, sprites = [], casters = [];
+    const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag });
+    for (const Ly of R.L) if (Ly.slot !== 'mid') sprites.push(lay(Ly));
+    const dyn = R.dyn(S, t), sheet = (d) => { const s = R.S[d.sheet]; return { tex: s.tex, emis: s.emisTex, src: [d.frame * s.fw, 0, s.fw, s.fh], dst: [Math.round(d.x - cam), d.y, s.fw, s.fh], depth: 0.205, flag: FLAG.world }; };
+    for (const d of dyn) if (!d.front) sprites.push(sheet(d));
+    for (const n of R.npcs) {
+      const A = npcs[n.id], x = Math.round(n.x - cam);
+      if (A.char) { const c = A.char; c.x = n.x; c.facing = n.facing; c.anim = 'idle'; c.t = t; const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character }); }
+      else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
+    }
+    for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
+    if (hero.visible !== false && S.mode !== 'warning' && S.mode !== 'name') {
+      const fr = hero.frame(), r = hero.rect(cam, FOOT), s = hero.sprite;
+      sprites.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: hero.facing < 0, depth: 0.19, flag: FLAG.character });
+      casters.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, s.footRow + 1], foot: [Math.round(hero.x - cam), FOOT], size: [fr.sw, s.footRow + 1], flip: hero.facing < 0, contact: 14 });
+    }
+    for (const d of dyn) if (d.front) sprites.push(sheet(d));
+
+    const lights = R.lights(t, S).map((l) => ({ ...l, x: l.x - cam }));
+    const lamp = lights.find((l) => l.channel === 1) ?? lights[0];
+    const amb = R.look.ambient.map((c) => c * (1 - S.dim) * (S.power ? 1 : 0.45));
+    const hx = hero.x - cam, keyAmt = R.look.keyAmt * (S.power ? 1 : 0.4) * (1 - S.dim * 0.5);
+    const emisK = (R.tubeEmis ? R.tubeEmis(t) : R.lampEmis ? R.lampEmis(t) : 1) * (S.power ? 1 : 0.3);
+    return {
+      res: [VIEW_W, VIEW_H], time: t, frame: frameNo, camX: cam, values: V, lightingOn: true,
+      sky: { top: rgb(R.look.sky[0]), mid: rgb(R.look.sky[1]), hor: rgb(R.look.sky[2]), bodyCol: rgb('#d6e4ff'), body: [VIEW_W * 0.78, 30, 5, 2], stars: R.look.stars },
+      sprites, solidPoints: new Float32Array(0), points: dust(R, cam, t),
+      casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow: null,
+      lights, ambient: amb, sun: [0, 0, 0], sunDir: [0, -1],
+      shadowAmt: V.shadow, rim: V.rim, rimOn: V.rimLight,
+      charKey: { pos: [hx + hero.facing * 13, FOOT - 24, 30, keyAmt], color: R.look.key },
+      godSun: null, godCol: [0, 0, 0], emisGain: LOOK.emissive * emisK,
+      vol: { lamp: [-999, 0, 0, 0], lampCol: [0, 0, 0], win: [0, 0, 0, 0], winCol: [0, 0, 0, 0] },
+      groundY: 178, fogCol: rgb(LOOK.fog), mist: 0.15, grade,
+    };
+  }
+  /** a few motes of dust, drifting in whole px; they show only where the light is (the renderer's mode 0) */
+  const DUST = new Float32Array(36 * 6);
+  function dust(R, cam, t) {
+    if (!S.power || R.id === 'street') return new Float32Array(0);
+    for (let i = 0; i < 36; i++) {
+      const sx = (i * 97.3) % R.w, sy = 60 + (i * 53.7) % 110, k = Math.floor(t * 6);
+      const x = Math.floor(((sx + k * (0.3 + (i % 3) * 0.2) * 0.5 - cam) % VIEW_W + VIEW_W) % VIEW_W) + 0.5;
+      const y = Math.floor(sy + Math.sin((k + i * 11) * 0.05) * 3) + 0.5;
+      DUST.set([x, y, 0.5, 0.48, 0.42, 0], i * 6);
+    }
+    return DUST;
+  }
+
+  // ---- the HUD ----------------------------------------------------------------------------------------------------------
+  function drawHud() {
+    hud.begin();
+    const t = S.t;
+    if (S.mode === 'warning') { hud.warning(S, performance.now() / 1000); return; }
+    if (S.mode === 'name') { hud.nameScreen(S.name, performance.now() / 1000, touch); return; }
+    if (S.ceiling >= 0) drawCeiling(t - S.ceiling);
+    // above things that can be looked at: the key, and a mark on what is still to do
+    if (S.mode === 'play' && !S.cutscene) {
+      for (const p of room().props) if (p.req && !done(p.id)) hud.mark(Math.round(p.x - S.cam), 104, t);
+      const p = near(); if (p) hud.prompt(Math.round(p.x - S.cam), 88, p.label, touch);
+    }
+    for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 70, a); }
+    hud.fade(S.fade);
+    if (S.card) { const a = Math.min(1, (t - S.card.t0) / 1.2, (4.2 - (t - S.card.t0)) / 1.0); hud.card(a, S.card.top, S.card.main); }
+    if (S.outro) hud.line(T.outro[S.outro.i], Math.min(1, (t - S.outro.t0) / 0.8, (3.4 - (t - S.outro.t0)) / 0.8));
+    if (S.phoneUI) hud.phone(S.phoneUI, t);
+    if (S.dlg) {
+      const l = lineOf(), s = textOf(l), n = Math.floor((t - S.dlg.t0) * (l.slow ? 18 : 42));
+      hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t);
+    }
+    if (S.mode === 'end') hud.end(S.endA);
+    if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('MENU', VIEW_W - 26, 5, '#8a8090'); }
+    if (S.menu) menuItems = hud.menu(S, S.cutscene);
+  }
+  /** the ceiling seen from the floor: it lets go in squares that fall, in whole px, until only the dark is left */
+  function drawCeiling(dt) {
+    const g = hud.canvas.getContext('2d'), k = Math.floor(dt * 60);
+    g.fillStyle = '#000'; g.fillRect(0, 0, VIEW_W, VIEW_H);
+    for (const b of blocks) {
+      const f = k - b.at;
+      if (f < 0) { g.drawImage(ceilCanvas, b.x, b.y, 4, 4, b.x, b.y, 4, 4); continue; }
+      const y = b.y + Math.floor(0.5 * 0.09 * f * f);
+      if (y < VIEW_H && f < 90) { g.globalAlpha = Math.max(0, 1 - f / 90); g.drawImage(ceilCanvas, b.x, b.y, 4, 4, b.x, y, 4, 4); g.globalAlpha = 1; }
+    }
+  }
+
+  // ---- debug: start in a room (?scene=0..4), with a name; the state for checks ---------------------------------------
+  const scene = QS.get('scene');
+  if (scene !== null) {
+    S.name = S.name || 'Kamu'; S.mode = 'play';
+    const n = Math.max(0, Math.min(4, +scene));
+    if (n === 4) { Object.assign(S.flags, { rak: true, tudung: true, kardus: true, buku: true }); enter(3, 300); }
+    else enter(n);
+    if (n === 4) run(interact(room().props.find((p) => p.id === 'pena')));
+  }
+
+  // ---- the loop -------------------------------------------------------------------------------------------------------
+  let acc = 0, last = performance.now(), frameNo = 0, layout = { scale: 1, off: [0, 0] };
+  function resize() {
+    const w = Math.floor(canvas.clientWidth * devicePixelRatio), h = Math.floor(canvas.clientHeight * devicePixelRatio);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    if (over.width !== w || over.height !== h) { over.width = w; over.height = h; }
+  }
+  function draw() {
+    renderer.render(describe(frameNo++));
+    layout = renderer.present(canvas.width, canvas.height, false, 0.5);
+    drawHud();
+    og.imageSmoothingEnabled = false;
+    og.clearRect(0, 0, over.width, over.height);
+    og.drawImage(hud.canvas, layout.off[0], layout.off[1], VIEW_W * layout.scale, VIEW_H * layout.scale);
+  }
+  function frame(now) {
+    resize();
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    acc += dt; while (acc >= STEP) { tick(); acc -= STEP; }
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.__prolog = {
+    S, hero, get co() { return co; },
+    press() { act = true; tick(); },
+    hold(dir, on) { const k = dir === 'left' ? 'ArrowLeft' : 'ArrowRight'; if (on) held.add(k); else held.delete(k); },
+    advance(sec, show = false) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(); if (show) draw(); },
+    go(id) { tapped(id); },
+  };
+}
+
+main().catch((e) => {
+  console.error(e);
+  const box = document.getElementById('error');
+  box.textContent = 'Prolog tidak bisa dimulai: ' + e.message;
+  box.classList.remove('hidden');
+});

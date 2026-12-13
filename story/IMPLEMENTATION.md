@@ -103,10 +103,14 @@ User menggambar sendiri; dokumen ini hanya daftar kebutuhan. Baris animasi mengi
 | Kelana | idle, walk, talk, sit | tidak bertarung | jaket lusuh, ponsel tua |
 | Damar yang pulang | idle | | Kelana yang menghadap ke kiri, tint pucat |
 | Ibu, Ayah, Nala | idle, talk, sit | | Nala perlu sprite untuk 11a (duduk di samping ranjang) |
+| Bang Feri (prolog) | idle | | pemilik minimarket, berdiri di balik meja kasir, bahu agak membulat |
+| Ibu (prolog) | idle | | tertidur di depan mesin jahit, kepala di atas lengan |
+
+Prolog sudah memakai slot untuk Bang Feri dan Ibu: atlas di `assets/characters/npc/feri.png` dan `ibu.png`, lalu id-nya ditulis di `assets/characters/npc/list.json`. Selama belum ada, game menampilkan siluet datar bertanda "?".
 
 Cutscene "Malam Itu" (bab 0) memakai baris `sit` (duduk bersandar) dan untuk merosot ke lantai bisa memakai baris `defeat` yang diperlambat; kalau nadanya terasa seperti combat, user menggambar baris baru. Bungkusan obat: siluet polos tanpa label, digambar sebagai benda lingkungan, bukan bagian sprite user. Efek pandangan kabur: pixel yang luruh dalam langkah tick utuh, bukan blur.
 
-Adegan rumah sakit (11a) butuh protagonis berbaring. Baris berbaring belum ada di atlas; karena sprite user tidak boleh digambar ulang, pilihannya: user menggambar baris baru, atau adegan dibingkai dari sudut pandang protagonis (langit langit, lalu duduk di ranjang memakai baris `sit`).
+Adegan rumah sakit (11a) butuh protagonis berbaring. Sekarang sudah ada: kolom berbaring di baris `defeat` adalah pose berdiri yang diputar seperempat (mata merem, melek, setengah melek), dan animasi bangun `getup` (berbaring, melek, duduk, berdiri) ada di `playground/src/world/animator.js`. Semuanya dari px sprite user, tanpa digambar ulang.
 
 Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 
@@ -150,3 +154,12 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 6. Rumah Tumpuk dengan pintu dan teleport.
 7. Tempat yang Belum Ditulis, klimaks, pilihan.
 8. Playtest dengan pembaca sensitivitas (lihat `AUDIT.md` bagian 4).
+
+## 10. Prolog yang sudah dibangun (`/prolog/`)
+
+- Alur: peringatan konten (C44) dengan pilihan lewati (C46) dan info bantuan (C41), isi nama (disimpan di `localStorage` `zabuza.name`), kartu judul, minimarket, jalan pulang, rumah petak, kamar, chat dengan Nala, lalu malam itu. Di akhir: kartu "Prolog selesai" dan info bantuan lagi.
+- Malam itu tidak interaktif dan diceritakan dari gelap (C42, C43): tidak ada nama, jumlah, atau asal obat; tidak ada close up; momennya sendiri tidak ditampilkan. Badan tidak pernah terlihat merosot: layar gelap, lalu ia sudah berbaring dalam gelap.
+- Kalau "Lewati adegan sensitif" aktif: dari keluar kamar langsung layar gelap, bunyi listrik padam, lagu, dan panggilan Ibu saja. Di menu (Esc) saat adegan malam ada "Lewati adegan ini".
+- Semua suara disintesis, tanpa file. Lagu lama adalah melodi original.
+- URL uji: `?scene=0..4` (4: langsung ke ponsel), `?skip=1`, `?name=...`.
+- Sebelum rilis: nomor bantuan di bagian 8 wajib diverifikasi.
