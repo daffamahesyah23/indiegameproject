@@ -34,6 +34,15 @@ export function createHud(W, H) {
   function frame(x, y, w, h, fill = C.ink, edge = C.line) { rect(x, y, w, h, edge); rect(x + 1, y + 1, w - 2, h - 2, fill); rect(x + 1, y + 1, w - 2, 1, '#2a2430'); }
   function key(x, y, label) { const w = measure(label) + 6; rect(x, y, w, 11, C.paperD); rect(x, y + 10, w, 1, '#7a6e60'); text(label, x + 3, y + 2, C.ink); return w; }
 
+  /** a button with its key cap in front: the width comes from both words, so a longer cap ("Enter") never runs into the label */
+  const btnW = (label, cap) => measure(cap) + 6 + measure(label) + 12;
+  function button(x, y, label, cap, on = false) {
+    const w = btnW(label, cap);
+    frame(x, y, w, 15, on ? '#3a2e1c' : C.ink2, on ? C.warm : C.line);
+    const kw = key(x + 2, y + 2, cap);
+    text(label, x + 2 + kw + 5, y + 4, C.paper);
+    return w;
+  }
   let taps = [];
   const tap = (id, x, y, w, h) => taps.push({ id, x, y, w, h });
 
@@ -114,7 +123,7 @@ export function createHud(W, H) {
       if (P.cursor && Math.floor(t * 2) % 2 === 0) rect(tx + 1, fy + 3, 1, 9, C.paper);
       rect(sx + sw - 16, fy + 1, 13, 13, P.canSend ? '#2a7aa8' : '#2c323c');
       rect(sx + sw - 12, fy + 7, 6, 1, C.paper); rect(sx + sw - 8, fy + 5, 1, 5, C.paper); rect(sx + sw - 7, fy + 6, 1, 3, C.paper);
-      if (P.hint) { const lw = measure(P.hint) + 22; frame(x + w / 2 - lw / 2, y + h - 14, lw, 15, C.ink2); key(x + w / 2 - lw / 2 + 2, y + h - 12, T.act); text(P.hint, x + w / 2 - lw / 2 + 16, y + h - 10, C.paper); }
+      if (P.hint) { const lw = btnW(P.hint, T.act); button(Math.round(x + w / 2 - lw / 2), y + h - 14, P.hint, T.act); }
       tap('advance', 0, 0, W, H);
     },
 
@@ -134,9 +143,8 @@ export function createHud(W, H) {
       y = para(T.help, 16, y, W - 32, C.paper) + 2;
       for (const l of T.helpLines) { text(l, 24, y, C.warm, FONT_UI); y += 11; }
       text(T.helpDraft, 24, y + 1, C.dim, FONT_TINY);
-      const gw = measure(T.go, FONT_UI) + 22, gx = W - gw - 14, gy = H - 22;
-      frame(gx, gy, gw, 15, S.focus === 1 ? '#3a2e1c' : C.ink2, S.focus === 1 ? C.warm : C.line);
-      key(gx + 3, gy + 3, T.act); text(T.go, gx + 16, gy + 4, C.paper);
+      const gw = btnW(T.go, T.act), gx = W - gw - 14, gy = H - 22;
+      button(gx, gy, T.go, T.act, S.focus === 1);
       tap('go', gx, gy, gw, 15);
     },
     /** the name: typed on the keyboard (a hidden field brings up a phone's keyboard) */
@@ -149,7 +157,7 @@ export function createHud(W, H) {
       if (Math.floor(t * 2) % 2 === 0) rect(name ? tx + 1 : W / 2, 95, 1, 9, C.warm);
       text(T.nameNote, W / 2, 116, C.dim, FONT_TINY, 'center');
       tap('name', fx, 90, fw, 18);
-      if (name.trim()) { const gw = measure(T.go, FONT_UI) + 22, gx = W / 2 - gw / 2; frame(gx, 136, gw, 15, C.ink2, C.line); key(gx + 3, 138, touch ? 'OK' : 'Enter'); text(T.go, gx + 16, 140, C.paper); tap('go', gx, 136, gw, 15); }
+      if (name.trim()) { const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = Math.round(W / 2 - gw / 2); button(gx, 136, T.go, cap); tap('go', gx, 136, gw, 15); }
     },
     card(a, top, main, sub) {
       g.globalAlpha = Math.max(0, Math.min(1, a));
@@ -167,8 +175,8 @@ export function createHud(W, H) {
       let y = para(T.help, 40, 100, W - 80, C.paper);
       for (const l of T.helpLines) { text(l, 48, y + 2, C.warm); y += 11; }
       text(T.helpDraft, 48, y + 3, C.dim, FONT_TINY);
-      const gw = measure(T.endAgain, FONT_UI) + 22, gx = W / 2 - gw / 2;
-      frame(gx, H - 30, gw, 15, C.ink2); key(gx + 3, H - 27, T.act); text(T.endAgain, gx + 16, H - 26, C.paper);
+      const gw = btnW(T.endAgain, T.act), gx = Math.round(W / 2 - gw / 2);
+      button(gx, H - 30, T.endAgain, T.act);
       tap('again', gx, H - 30, gw, 15);
       g.globalAlpha = 1;
     },

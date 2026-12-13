@@ -47,11 +47,12 @@ function build() {
   for (const [ch, art] of Object.entries(ART)) {
     const rows = art.split('|'), w = Math.max(...rows.map((r) => r.length)), cells = [];
     rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') cells.push(x, y); });
-    glyphs.set(ch, { w, cells });
+    const set = new Set(); for (let k = 0; k < cells.length; k += 2) set.add(cells[k + 1] * 16 + cells[k]);
+    glyphs.set(ch, { w, cells, set });
   }
   return glyphs;
 }
-const G = build(), MISSING = { w: 3, cells: [0, 0, 1, 0, 2, 0, 0, 6, 1, 6, 2, 6] };
+const G = build(), MISSING = { w: 3, cells: [0, 0, 1, 0, 2, 0, 0, 6, 1, 6, 2, 6], set: new Set() };
 
 export const FONT = { height: 7, lineHeight: 11, space: 3, gap: 1 };
 
@@ -89,8 +90,10 @@ export function draw(g, s, x, y, color, bold = false) {
     if (ch === ' ') { cx += FONT.space + FONT.gap; continue; }
     const gl = G.get(ch) ?? MISSING;
     for (let k = 0; k < gl.cells.length; k += 2) {
-      g.fillRect(cx + gl.cells[k], y + gl.cells[k + 1], 1, 1);
-      if (bold) g.fillRect(cx + gl.cells[k] + 1, y + gl.cells[k + 1], 1, 1);
+      const gx = gl.cells[k], gy = gl.cells[k + 1];
+      g.fillRect(cx + gx, y + gy, 1, 1);
+      // bold thickens a stroke to the right, but never into a 1 px gap between two strokes (m, w, M, W stay open)
+      if (bold && !gl.set.has(gy * 16 + gx + 2)) g.fillRect(cx + gx + 1, y + gy, 1, 1);
     }
     cx += gl.w + (bold ? 1 : 0) + FONT.gap;
   }
