@@ -3,10 +3,12 @@
 // a standing mirror, a moonlit window, a brass wall lantern). The characters are the user's own sprites (sprites/*.png,
 // the game's atlases), drawn on the UI layer 1 art px = 1 px and recoloured by palette swap: each customisable group
 // keeps the sprite's own value steps and takes a new hue, so the user's shading survives every option.
-//   hair    6 options (the sprite's own + 5), on both characters and on the guard uniform
+//   hair    6 colours (the sprite's own + 5); the hairstyle is the sprite's own (no style to choose, at the user's word)
+//   skin    6 tones
 //   outfit  none to choose: everyone wears Outfit 1 (the sprite's own), at the user's word; the other outfits' data stays
-// PLAY saves the look and opens it in the playground (../playground/), lit by any of its scenes.
-// URL: ?sex=male · ?color=0..5 · ?anim=idle|walk|run|light|guard|talk
+// The figure stands in its idle (a breath, a blink): no animation preview to browse. PLAY saves the look and opens the
+// prologue (../prolog/), which also offers these same choices after the name, through this module imported headless.
+// URL: ?sex=male · ?color=0..5 · ?skin=0..5
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear, mixRamps,
   rampFrom, Z, createUiTheme, createUiHits, createUiMock, panel, divider, uiText, drawButton, drawPointer, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
 // URLs from this module, not from the page: the prologue imports this file headless (globalThis.__wardrobeHeadless)
