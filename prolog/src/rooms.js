@@ -438,9 +438,10 @@ function home() {
       { id: 'kardus', x: 393, label: 'Kardus', req: true, stand: 368, face: 1 },
     ],
     npcs: [{ id: 'ibu', x: 58, foot: 182, facing: 1, placeholder: 'ibu', still: true }],
-    sheets: { tudung: tudungSheet(), kardus: kardusSheet() },
+    sheets: { tudung: tudungSheet(), kardus: kardusSheet(), drawer: drawerSheet() },
     dyn(S) {
       return [
+        ...(S.drawer ? [{ sheet: 'drawer', frame: S.drawer, x: 199, y: DOOR_TOP + 2 }] : []),
         { sheet: 'tudung', frame: S.tudungOpen ? 1 : 0, x: 272, y: 142 },
         { sheet: 'kardus', frame: S.flags.kardus ? 2 : S.kardusFolded ? 1 : 0, x: 380, y: 162 },
       ];
@@ -462,6 +463,23 @@ function tudungSheet() {
     px.ellipse(ox + 20, 13, 3.5, 1.6, (x, y, nx) => (Math.abs(nx) > 0.7 ? 0xa86a2a : 0xd8a840));   // the omelette, its edge gone hard
     px.set(ox + 24, 13, 0xa02020); px.set(ox + 25, 13, 0x801818);
     dome(px, ox, 7);
+  });
+  return s.flush();
+}
+/** the cupboard's top drawer coming out toward the room, in held steps: the front lower and a px wider each side as it
+ * nears, the dark inside showing above it, the box's own sides. Frames 1 to 3 with a small plain packet in it (no label,
+ * no colour, nothing to read, C43), 4 open and the packet gone. Frame 0 is the closed drawer, the room's own */
+function drawerSheet() {
+  const s = new Sheet(32, 16, 5), W = RAMP.wood, out = [0, 1, 2, 3, 3];
+  for (let f = 1; f < 5; f++) s.paint(f, (px, em, ox) => {
+    const k = out[f], e = k >= 2 ? 1 : 0, top = 2 + k, x0 = 2 - e, x1 = 30 + e;
+    for (let y = 2; y < top; y++) for (let x = 2; x < 30; x++) px.set(ox + x, y, x === 2 || x === 29 ? W[4] : y === 2 ? 0x0c0a0c : 0x16120f);
+    if (f < 4 && k >= 1) for (let x = 13; x < 17; x++) px.set(ox + x, top - 1, x === 13 ? 0x6a6a70 : 0x8c8c92);
+    for (let y = top; y < top + 8; y++) for (let x = x0; x < x1; x++) {
+      const edge = y === top ? W[5] : y === top + 7 ? W[2] : x === x0 ? W[4] : x === x1 - 1 ? W[2] : W[3];
+      px.set(ox + x, y, edge);
+    }
+    for (let x = 12; x < 20; x++) { px.set(ox + x, top + 3, W[1]); px.set(ox + x, top + 4, W[5]); }
   });
   return s.flush();
 }

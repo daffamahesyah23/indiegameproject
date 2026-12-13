@@ -10,6 +10,9 @@ import { T, named } from './script.js';
 
 export const C = { ink: '#120e14', ink2: '#1e1820', paper: '#efe6d2', paperD: '#c9bca0', dim: '#8a8090', inner: '#b8b2cc', warm: '#f2b648', grey: '#5a5460', line: '#3a3240' };
 
+// the dialogue box's own colours: paper white, ink black
+const D = { paper: '#f7f4ee', edge: '#141018', shade: '#d6d0c4', ink: '#16121a', inner: '#5e566a', faceBg: '#d9d3c7' };
+
 export function createHud(W, H) {
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
   const g = canvas.getContext('2d');
@@ -54,14 +57,23 @@ export function createHud(W, H) {
     text, para, rect,
 
     /** the dialogue box: a speaker's name over the line, or the protagonist's own thought in a dimmer voice */
-    dialog(line, n, done, t, box = { x: 6, w: W - 12 }) {
-      const h = 46, y = 17;                                  // at the top: the sky and the roof are always there, never a person
-      g.globalAlpha = 0.92; frame(box.x, y, box.w, h, C.ink); g.globalAlpha = 1;
-      let ty = y + 7;
+    /** the dialogue box: white, the words black. A spoken line has the speaker's face beside it (cut from their own
+     * atlas, at 2x, never redrawn) and their name over it; a thought has neither, in a softer grey */
+    dialog(line, n, done, t, face = null, name = line.who) {
+      const x = 6, w = W - 12, h = 50, y = 17;                // at the top: the sky and the roof are always there, never a person
+      frame(x, y, w, h, D.paper, D.edge); rect(x + 1, y + h - 2, w - 2, 1, D.shade);
       const inner = !line.who;
-      if (!inner) { const nw = measure(line.who, true) + 12; frame(box.x + 4, y - 13, nw, 14, C.ink, C.line); text(line.who, box.x + 10, y - 9, C.warm, FONT_BOLD); }
-      para(inner ? line.inner : line.text, box.x + 8, ty, box.w - 18, inner ? C.inner : C.paper, FONT_UI, n);
-      if (done && Math.floor(t * 2.5) % 2 === 0) { rect(box.x + box.w - 10, y + h - 8, 5, 1, C.warm); rect(box.x + box.w - 9, y + h - 7, 3, 1, C.warm); rect(box.x + box.w - 8, y + h - 6, 1, 1, C.warm); }
+      let tx = x + 8;
+      if (face) {
+        const s = face.s * 2;
+        rect(x + 3, y + 3, s + 2, s + 2, D.edge); rect(x + 4, y + 4, s, s, D.faceBg);
+        g.imageSmoothingEnabled = false;
+        g.drawImage(face.img, face.sx, face.sy, face.s, face.s, x + 4, y + 4, s, s);
+        tx = x + s + 12;
+      }
+      if (!inner) { const nw = measure(name, true) + 12; frame(x + 4, y - 13, nw, 14, D.paper, D.edge); text(name, x + 10, y - 9, D.ink, FONT_BOLD); }
+      para(inner ? line.inner : line.text, tx, y + 8, x + w - tx - 10, inner ? D.inner : D.ink, FONT_UI, n);
+      if (done && Math.floor(t * 2.5) % 2 === 0) { rect(x + w - 10, y + h - 9, 5, 1, D.ink); rect(x + w - 9, y + h - 8, 3, 1, D.ink); rect(x + w - 8, y + h - 7, 1, 1, D.ink); }
       tap('advance', 0, 0, W, H);
     },
     /** above a thing that can be looked at: the key and a word */
@@ -86,7 +98,7 @@ export function createHud(W, H) {
       const sx = x + 6, sy = y + 12, sw = w - 12, sh = h - 24;
       rect(sx, sy, sw, sh, '#1c2026');
       rect(x + w / 2 - 6, y + 5, 12, 2, '#2a2a32');
-      text('21.47', sx + 3, sy + 3, '#8a90a0', FONT_TINY);
+      text(P.time ?? '21.47', sx + 3, sy + 3, '#8a90a0', FONT_TINY);
       rect(sx, sy + 10, sw, 15, '#262c36');
       g.fillStyle = '#c08a6a'; rect(sx + 4, sy + 13, 9, 9, '#c08a6a'); rect(sx + 6, sy + 15, 5, 2, '#3a2a2a');
       text(T.chatFrom, sx + 17, sy + 15, C.paper, FONT_UI);

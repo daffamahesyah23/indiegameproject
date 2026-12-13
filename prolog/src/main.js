@@ -62,6 +62,35 @@ async function main() {
     return { tex: tex2(placeholderCell(id)) };
   }
   const npcs = { feri: await npcArt('feri'), ibu: await npcArt('ibu') };
+  // Ibu awake, for her face only (her atlas in the room is asleep): the same wardrobe bake, before the sleeping pose
+  const ibuAwake = await loadImage(new URL('ibu-awake.png', NPC).href).catch(() => null);
+
+  // ---- faces for the dialogue box: the head and shoulders cut out of each speaker's own atlas, never redrawn. Found
+  // once per atlas from the idle's first cell (the top of the head, the middle of the head's px); the talk row's
+  // cells, where the atlas has them, move the mouth while the words come ----------------------------------------------
+  const FACE = 22, faces = new Map();
+  function faceOf(img, cells) {
+    if (!img) return null;
+    let f = faces.get(img); if (f) return f;
+    const { cell: [cw, ch], anims: A } = meta, c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, A.idle.row * ch, cw, ch, 0, 0, cw, ch);
+    const d = g.getImageData(0, 0, cw, ch).data, op = (x, y) => d[(y * cw + x) * 4 + 3] > 127;
+    let top = 0; find: for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (op(x, y)) { top = y; break find; }
+    let sx = 0, n = 0; for (let y = top; y < Math.min(ch, top + 12); y++) for (let x = 0; x < cw; x++) if (op(x, y)) { sx += x; n++; }
+    const ox = Math.round((n ? sx / n : cw / 2) - FACE / 2), oy = Math.max(0, top - 2);
+    const talk = []; for (let k = 0; k < A.talk.frames; k++) if (!cells || cells.has(A.talk.row * 64 + k)) talk.push(k);
+    f = { img, s: FACE, ox, oy, ch, cw, idleRow: A.idle.row, talkRow: A.talk.row, talk };
+    faces.set(img, f); return f;
+  }
+  function faceFor(who, moving, t) {
+    let f = null;
+    if (who === 'Aku') f = faceOf(hero.sprite.img, hero.sprite.cells);
+    else if (who === 'Bang Feri' && npcs.feri.char) f = faceOf(npcs.feri.char.sprite.img, npcs.feri.char.sprite.cells);
+    else if (who === 'Ibu') f = faceOf(ibuAwake, null);
+    if (!f) return null;
+    const talking = moving && f.talk.length, col = talking ? f.talk[Math.floor(t * 6) % f.talk.length] : 0;
+    return { img: f.img, s: f.s, sx: col * f.cw + f.ox, sy: (talking ? f.talkRow : f.idleRow) * f.ch + f.oy };
+  }
 
   // ---- the rooms, as textures -----------------------------------------------------------------------------------------
   const rooms = buildRooms().map((R) => ({
@@ -86,7 +115,7 @@ async function main() {
     lock: false, menu: false, sel: 0, showHelp: false, cutscene: false, skipNow: false, ceiling: -1, endA: 0, outro: null,
     // the bedroom's props (rooms.js reads these)
     power: true, doorLight: true, phone: null, phoneShow: false, phoneX: KAMAR.phoneFloor, phoneY: 188, glass: null, ripple: false, pack: false, water: 0, torch: 0, fanStop: 0,
-    tudungOpen: false, kardusFolded: false, houseNight: false,
+    tudungOpen: false, kardusFolded: false, houseNight: false, drawer: 0,
   };
   const room = () => rooms[S.room];
 
@@ -218,8 +247,10 @@ async function main() {
     const R = room(), target = Math.max(0, Math.min(R.w - VIEW_W, Math.round(hero.x - VIEW_W / 2)));
     S.cam = snap ? target : Math.round(S.cam + (target - S.cam) * 0.12);
   }
+  // the door each way in leads through: the minimarket's glass door out, the house's front door, the bedroom's door
+  const DOOR_INTO = [null, 'glass', 'wood', 'wood'];
   function* go(i) {
-    S.lock = true; yield* fadeTo(1, 0.6); enter(i); yield 0.3; yield* fadeTo(0, 0.6); S.lock = false;
+    S.lock = true; if (DOOR_INTO[i]) snd.play('doorOpen', DOOR_INTO[i]); yield* fadeTo(1, 0.6); enter(i); yield 0.3; yield* fadeTo(0, 0.6); S.lock = false;
     if (i === 3) yield say(T.kamarIn);
   }
 
@@ -328,6 +359,7 @@ async function main() {
     yield* walkTo(KAMAR.door + 4, 26)();
     if (S.skip) return yield* nightSkipped();
     // the house at night: only the bulb over the sewing machine; Ibu asleep; the drawer
+    snd.play('doorOpen', 'wood', 0.55);
     yield* fadeTo(1, 0.8);
     S.houseNight = true; enter(2, rooms[2].w - 26); hero.facing = -1; S.dim = 0.3;
     yield* fadeTo(0, 0.9);
@@ -335,14 +367,31 @@ async function main() {
     yield* walkTo(122, 30)(); hero.facing = -1; yield 1.4;
     yield say(T.night.ibu);
     if (S.skipNow) return yield* nightSkipped();
-    yield* walkTo(rooms[2].cupboard, 28)(); hero.facing = 1; yield 0.7;
-    snd.play('drawer'); yield 1.2;
-    yield say(T.night.drawer);
-    snd.play('drawerShut'); yield 1.0;
+    // beside the cupboard (never in front of the drawer): it comes out in three held steps; a bend; the hand in it; the
+    // small plain packet gone from it when the body straightens (nothing shown closer than the room)
+    yield* walkTo(rooms[2].cupboard + 23, 28)(); hero.facing = -1; yield 0.7;
+    snd.play('drawer'); for (let k = 1; k <= 3; k++) { S.drawer = k; yield 0.14; }
+    yield 0.8;
+    yield say([T.night.drawer[0]]);
+    // the bend is the user's own landing row held on its cells: 1 the lowest, 2 a px higher (the hand feeling about)
+    const bend = hero.hasAnims(['land']), cellT = (k) => (k + 0.5) / meta.anims.land.fps;
+    const lean = (k) => { if (bend) { hero.anim = 'land'; hero.t = cellT(k); hero.rate = 0; } };
+    lean(2); yield 0.18; lean(1); yield 0.7;
+    for (const k of [2, 1, 2, 1]) { lean(k); yield 0.32; }
+    S.drawer = 4; yield 0.5;
+    yield say([T.night.drawer[1]]);
+    lean(2); yield 0.18;
+    if (bend) { hero.anim = 'idle'; hero.t = 0; } hero.rate = 1;
+    yield 0.6;
+    snd.play('drawerShut'); for (let k = 3; k >= 0; k--) { S.drawer = k === 3 ? 4 : k; yield 0.12; }
+    yield 0.6;
+    yield say([T.night.drawer[2]]);
+    yield 0.6;
     hero.facing = -1; yield 0.8;
     yield say([T.night.sorry, T.night.sorryNote]);
     if (S.skipNow) return yield* nightSkipped();
     yield* walkTo(rooms[2].w - 26, 30)();
+    snd.play('doorOpen', 'wood', 0.55);
     yield* fadeTo(1, 0.8); S.houseNight = false; enter(3, KAMAR.door + 4); S.dim = 0.35;
     yield* fadeTo(0, 0.8);
     yield* walkTo(KAMAR.sitX, 24)(); hero.facing = 1; pose('sit');
@@ -353,8 +402,16 @@ async function main() {
     yield say(T.night.long);
     if (S.skipNow) return yield* nightSkipped();
     // the phone lights once more, face up on the floor
-    S.phoneShow = true; S.phone = 'lit'; snd.play('buzz'); yield 0.8;
-    yield say([{ who: 'Nala', text: T.thanks }]);
+    // the phone lights once more, face up on the floor past the glass; what it says is read on its screen, the chat as
+    // it was left (the ticks blue under "selamat ya"), and one message more
+    S.phoneShow = true; S.phoneX = KAMAR.glass + 16; S.phone = 'lit'; snd.play('buzz'); yield 1.0;
+    const P = S.phoneUI = {
+      msgs: [...T.chatIn.map((m) => ({ from: 'nala', text: m })), { from: 'nala', img: true }, { from: 'me', text: T.sent }],
+      draft: '', cursor: false, ticks: 2, hint: '', canSend: false, slide: 0, time: T.nightTime,
+    };
+    yield* tween((v) => { P.slide = v; }, 0, 1, 0.35); yield 0.7;
+    P.msgs.push({ from: 'nala', text: T.thanks }); snd.play('notif'); yield 3.6;
+    yield* tween((v) => { P.slide = v; }, 1, 0, 0.35); S.phoneUI = null;
     yield 0.8; S.phone = 'down'; yield say([{ inner: T.night.flip }]);
     yield say(T.night.nala);
     if (S.skipNow) return yield* nightSkipped();
@@ -365,6 +422,12 @@ async function main() {
     yield say([T.night.did]);
     S.pack = false; yield 0.8; snd.play('glassSet'); yield 1.2; snd.play('breath'); yield 0.8;
     yield say(T.night.after);
+    // the body lets go: the user's own defeat row from where it leaves its feet, slowed, to lying on the floor (the
+    // head toward the glass and the phone); from here on it lies there
+    yield* fadeTo(0.65, 1.2);
+    hero.facing = -1; hero.x = KAMAR.sitX - 10; hero.anim = 'defeat'; hero.t = 4 / meta.anims.defeat.fps; hero.rate = 0.3;
+    yield 4 / meta.anims.defeat.fps / 0.3 + 0.4; hero.rate = 1;
+    yield say([T.night.slump]);
     yield* fadeTo(0.45, 1.6);
     yield say(T.night.regret);
     yield say(T.night.call);
@@ -386,8 +449,8 @@ async function main() {
     yield say([{ inner: T.night.ceiling }]);
     yield 4.5;
     yield* fadeTo(1, 1.5); S.ceiling = -1;
-    // lying on the floor in the dark: the body is never shown going down
-    pose('defeat'); hero.t = 99; hero.facing = -1; hero.x = KAMAR.sitX - 6; S.glass = 'tipped';
+    // still lying on the floor, in the dark
+    pose('defeat'); hero.t = 99; hero.facing = -1; hero.x = KAMAR.sitX - 10; S.glass = 'tipped';
     yield* fadeTo(0.82, 1.5);
     yield say([{ inner: T.night.floor }]);
     yield 1.4;
@@ -409,7 +472,7 @@ async function main() {
   }
   /** the night skipped (C46): from leaving the room straight to a dark screen, the sound of it, the call */
   function* nightSkipped() {
-    S.lock = true; yield* fadeTo(1, 1.0); snd.music(null, 1.5);
+    S.lock = true; yield* fadeTo(1, 1.0); snd.music(null, 1.5); S.drawer = 0; hero.rate = 1; S.phoneUI = null;
     if (S.room !== 3) { S.houseNight = false; enter(3, KAMAR.door + 4); }
     hero.visible = false; S.glass = null; S.pack = false; S.phoneShow = false; S.water = 0;
     yield 1.0; snd.play('power'); snd.bed(null); S.power = false; yield 1.5; snd.startSong(); yield 3.0;
@@ -426,7 +489,7 @@ async function main() {
       const L = free && (held.has('KeyA') || held.has('ArrowLeft') || pad.left), R = free && (held.has('KeyD') || held.has('ArrowRight') || pad.right);
       const Rm = room(), minX = Rm.exitL !== undefined ? Rm.exitL - 4 : 12, maxX = Rm.exitR !== undefined ? Rm.exitR + 4 : Rm.w - 12;
       if (free) hero.update({ left: L, right: R }, STEP, minX, maxX);
-      else { if (hero.anim === 'walk' && !S.walking) { hero.anim = 'idle'; hero.t = 0; } hero.t += STEP; }
+      else { if (hero.anim === 'walk' && !S.walking) { hero.anim = 'idle'; hero.t = 0; } hero.t += STEP * (hero.rate ?? 1); }
       if (free) {
         if (Rm.exitR !== undefined && hero.x >= Rm.exitR) { const B = BLOCK[S.room]; if (B && (!B.need || B.need.some((k) => !done(k)))) run(blocked(1)); else run(go(S.room + 1)); }
         else if (Rm.exitL !== undefined && hero.x <= Rm.exitL) run(blocked(-1));
@@ -520,7 +583,8 @@ async function main() {
     if (S.phoneUI) hud.phone(S.phoneUI, t);
     if (S.dlg) {
       const l = lineOf(), s = textOf(l), n = Math.floor((t - S.dlg.t0) * (l.slow ? 18 : 42));
-      hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t);
+      const face = l.who ? faceFor(l.who, n < s.length, t) : null;
+      hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t, face, l.who === 'Aku' ? (S.name || 'Aku') : l.who);
     }
     if (S.mode === 'end') hud.end(S.endA);
     if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('Menu', VIEW_W - 26, 5, '#8a8090'); }

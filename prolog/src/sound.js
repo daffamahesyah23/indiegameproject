@@ -61,9 +61,9 @@ export function createSound() {
     notif() { const t = now(); tone(master, t, 'sine', 1318, 1318, 0.14, 0.07, 0.004); tone(master, t + 0.11, 'sine', 1760, 1760, 0.2, 0.06, 0.004); },
     /** the typing under a line: one soft key, its pitch from the letter; an inner line types quieter and lower */
     tick(code = 0, inner = false) {
-      const t = now(), f = (inner ? 1500 : 2100) + (code % 7) * 90;
-      noise(master, t, 'bandpass', f, f * 0.8, 2.2, 0.018, inner ? 0.035 : 0.05, 0.001);
-      tone(master, t, 'triangle', inner ? 360 : 480, inner ? 300 : 400, 0.02, inner ? 0.012 : 0.018, 0.001);
+      const t = now(), f = (inner ? 2600 : 3400) + (code % 7) * 140, k = inner ? 0.7 : 1;
+      noise(master, t, 'bandpass', f, f * 0.7, 1.4, 0.03, 0.15 * k, 0.001);
+      tone(master, t, 'square', inner ? 620 : 820, inner ? 500 : 660, 0.022, 0.035 * k, 0.001);
     },
     breath() { const t = now() + 0.05; for (let k = 0; k < 3; k++) noise(master, t + k * 1.3, 'bandpass', 700, 500, 0.6, 0.9, 0.06, 0.4); },
     glassSet() { const t = now(); tone(master, t, 'sine', 1900, 1850, 0.12, 0.035, 0.002); noise(master, t, 'lowpass', 800, 300, 0.7, 0.06, 0.05, 0.002); },
@@ -77,6 +77,22 @@ export function createSound() {
     rafia() { const t = now(); for (let k = 0; k < 3; k++) noise(master, t + k * 0.18, 'highpass', 2600, 3600, 0.7, 0.1, 0.06, 0.02); },
     glass() { const t = now(); tone(master, t, 'sine', 2300, 2200, 0.25, 0.05); noise(master, t + 0.05, 'lowpass', 1200, 400, 0.7, 0.5, 0.05, 0.05); },
     power() { const t = now(); tone(master, t, 'sine', 90, 30, 0.5, 0.35, 0.002); noise(master, t, 'lowpass', 600, 80, 0.7, 0.35, 0.18, 0.002); },
+    /** a door opening: the latch, then the leaf on its hinges. wood: the house's doors, a short dry creak; glass: the
+     * minimarket's aluminium door, a clack and the rubber seal letting go. `g` lower when someone tries not to be heard */
+    doorOpen(kind = 'wood', g = 1) {
+      const t = now() + 0.01;
+      if (kind === 'glass') {
+        noise(master, t, 'highpass', 3800, 3000, 0.9, 0.03, 0.16 * g, 0.001); tone(master, t, 'square', 1200, 900, 0.03, 0.03 * g, 0.001);
+        noise(master, t + 0.08, 'bandpass', 600, 260, 0.8, 0.5, 0.1 * g, 0.08);
+        tone(master, t + 0.5, 'sine', 2093, 2093, 0.9, 0.035 * g, 0.004); tone(master, t + 0.5, 'sine', 3136, 3136, 0.6, 0.015 * g, 0.004);
+        return;
+      }
+      noise(master, t, 'highpass', 2600, 2000, 1, 0.025, 0.18 * g, 0.001); tone(master, t, 'triangle', 700, 420, 0.04, 0.05 * g, 0.001);
+      noise(master, t + 0.04, 'highpass', 3000, 2400, 1, 0.02, 0.1 * g, 0.001);
+      tone(master, t + 0.12, 'sawtooth', 240, 380, 0.55, 0.022 * g, 0.12); tone(master, t + 0.3, 'sawtooth', 380, 300, 0.4, 0.016 * g, 0.08);
+      noise(master, t + 0.12, 'bandpass', 900, 1500, 7, 0.7, 0.07 * g, 0.12);
+      noise(master, t + 0.2, 'lowpass', 400, 150, 0.7, 0.5, 0.05 * g, 0.1);
+    },
     door() { const t = now() + 0.02; tone(master, t, 'sawtooth', 210, 330, 0.7, 0.03, 0.1); noise(master, t, 'bandpass', 900, 1400, 6, 0.7, 0.05, 0.1); },
   };
 

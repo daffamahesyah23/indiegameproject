@@ -62,7 +62,7 @@ Aku mengetik.
 
 Aku menghapusnya.
 
-*kakak bangga banget*
+*kakak bangga*
 
 Itu benar. Tapi aku menghapusnya juga, karena kalimat berikutnya yang mau keluar adalah *kakak capek*, dan itu tidak boleh dikirim ke anak delapan belas tahun yang baru diterima kuliah.
 
@@ -92,7 +92,7 @@ Aku berhenti di belakangnya. Lama.
 
 Kalau aku membangunkannya sekarang, ia akan bertanya kenapa aku belum tidur. Dan aku akan bilang tidak apa-apa. Aku sudah terlalu pandai mengucapkannya.
 
-Aku membuka laci lemari di dekat meja makan. Bunyinya lebih keras dari yang kukira. Ibu tidak bergerak. Aku menutupnya lagi, pelan-pelan.
+Aku menarik laci lemari di dekat meja makan. Bunyinya lebih keras dari yang kukira. Ibu tidak bergerak. Aku membungkuk, tanganku meraba ke dalam laci sampai menemukan bungkusan kecil itu, lalu menggenggamnya. Aku menutup laci lagi, pelan-pelan.
 
 "Maaf, Bu," kataku. Tanpa suara.
 
@@ -102,7 +102,7 @@ Aku lama sekali duduk begitu.
 
 Aku tidak ingin mati. Aku tahu itu kedengarannya aneh. Aku cuma ingin semuanya berhenti. Uang sewa, tagihan, kata nanti, orang-orang yang bertanya apa aku baik-baik saja dan percaya waktu aku bilang iya. Satu malam saja tanpa besok.
 
-Ponselku menyala sekali lagi, layarnya menghadap ke atas di lantai.
+Ponselku menyala sekali lagi, layarnya menghadap ke atas di lantai. Satu pesan baru, di bawah *selamat ya* yang sudah centang biru.
 
 **Nala:** Kakak makasih ya. Buat semuanya.
 
@@ -113,6 +113,8 @@ Maaf, Nala. Kamu tidak salah apa-apa. Kamu cuma datang di hari aku sudah tidak p
 Aku melakukannya.
 
 Tidak ada yang dramatis. Tidak ada musik. Cuma bunyi gelas yang diletakkan lagi di lantai, dan napasku sendiri, yang tiba-tiba terdengar terlalu keras.
+
+Badanku merosot ke samping, pelan, sampai pipiku menyentuh lantai. Aku berbaring di situ.
 
 Lalu, hampir seketika, aku ingin menariknya kembali. Secepat itu. Seperti pintu yang terbanting, dan baru setelah itu aku sadar kuncinya tertinggal di dalam.
 
@@ -132,7 +134,7 @@ Lalu ponselku, entah kenapa, memutar lagu. Lagu lama. Lagu yang dulu kudengar se
 
 Langit-langit kamar mulai luruh. Bukan kabur; luruh. Pecah jadi kotak-kotak kecil yang jatuh satu per satu, seperti cat yang mengelupas, sampai yang tersisa cuma gelap di antara kotak-kotak itu.
 
-Badanku merosot. Lantainya dingin.
+Aku masih berbaring. Lantainya dingin di pipiku.
 
 Paling akhir, hampir tidak terdengar: pintu kamarku terbuka. Sebaris cahaya dari lorong. Suara Ibu memanggil namaku, **[nama]**, dengan nada yang belum pernah kudengar darinya.
 
