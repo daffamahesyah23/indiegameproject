@@ -237,11 +237,17 @@ function street() {
   const w = 1280, px = new Pix(w, VIEW_H), em = new Pix(w, VIEW_H), L = new Layer(w, VIEW_H), ops = [];
   const lampA = 372, lampB = 846, gangX = w - 58, gangW = 46;
   const PL = [RAMP.plasterCool, RAMP.plasterWarm, RAMP.plaster, ramp(0x6a6458)];
+  // a window: a pale frame 20 x 16 with a sill under it, two panes split by a mullion (painted after the bake)
+  const window_ = (wx, wy, lit) => {
+    L.block(wx, wy, 20, 16, RAMP.plaster, { body: 4, vary: 0 });
+    L.block(wx - 2, wy + 16, 24, 2, RAMP.plaster, { body: 5, vary: 0 });
+    ops.push(['win', wx + 2, wy + 2, 16, 12, lit]);
+  };
   // a shophouse (ruko): two floors, a parapet, windows above, a sign band, a shutter pulled down
   const ruko = (x, bw, top, R, sign, sr) => {
     L.flat(x, top, bw, FLOOR_Y - top, R, { body: 3, vary: 0.05, seed: x });
     L.block(x - 1, top - 3, bw + 2, 4, R, { body: 4, vary: 0 });
-    for (const wx of [x + 10, x + bw - 30]) { L.block(wx, top + 9, 20, 16, RAMP.woodDark, { body: 2, vary: 0 }); ops.push(['win', wx + 2, top + 11, 16, 12, hash(wx, 1, 5) < 0.3]); }
+    for (const wx of [x + 12, x + bw - 32]) window_(wx, top + 9, hash(wx, 1, 5) < 0.3);
     L.block(x + 4, 98, bw - 8, 14, sr, { body: 3, vary: 0 });
     if (sign) ops.push(['sign', sign, x + bw / 2, 102]);
     L.ribs(x + 6, 118, bw - 12, FLOOR_Y - 118, RAMP.zinc, { along: 'u', period: 3, profile: 'round', body: 2, vary: 0 });
@@ -251,7 +257,7 @@ function street() {
   const house = (x, bw, top, R) => {
     L.flat(x, top, bw, FLOOR_Y - top, R, { body: 3, vary: 0.05, seed: x });
     L.ribs(x - 2, top - 6, bw + 4, 6, RAMP.zinc, { along: 'v', period: 3, profile: 'vee', body: 3, vary: 0 });
-    L.block(x + 10, top + 12, 22, 18, RAMP.woodDark, { body: 2, vary: 0 }); ops.push(['win', x + 12, top + 14, 18, 14, hash(x, 2, 5) < 0.35]);
+    window_(x + 12, top + 12, hash(x, 2, 5) < 0.35);
     L.block(x + bw - 34, top + 10, 20, FLOOR_Y - top - 10, RAMP.wood, { body: 2, vary: 0 });
     L.block(x, 154, bw, FLOOR_Y - 154, R, { body: 2, vary: 0 });
     L.block(x - 1, 152, bw + 2, 3, R, { body: 4, vary: 0 });
@@ -275,29 +281,38 @@ function street() {
   L.block(gangX + gangW, 64, 3, FLOOR_Y - 64, RAMP.plasterWarm, { body: 2, vary: 0 });
   L.block(gangX - 1, 100, 4, FLOOR_Y - 100, RAMP.iron, { body: 3, vary: 0 }); L.block(gangX + gangW - 3, 100, 4, FLOOR_Y - 100, RAMP.iron, { body: 3, vary: 0 });
   L.block(gangX + 6, 92, gangW - 12, 8, RAMP.sage, { body: 3, vary: 0 });
-  // the warung pecel lele, packing up in front of a shutter: poles, a banner, the tarp rolled, a cart, stools
-  const wx0 = 520;
-  for (const p of [wx0, wx0 + 110]) L.block(p, 104, 3, FLOOR_Y - 104, RAMP.wood, { body: 3, vary: 0 });
-  L.round(wx0, 100, 114, 7, RAMP.blue, { of: 'cylinderX', ellipse: false, body: 3 });
-  L.block(wx0 + 3, 112, 107, 24, RAMP.paper, { body: 3, vary: 0 });
-  L.block(wx0 + 30, 146, 50, FLOOR_Y - 150, RAMP.wood, { body: 3, vary: 0 });
-  for (const cx of [wx0 + 38, wx0 + 72]) L.round(cx - 4, FLOOR_Y - 8, 8, 8, RAMP.iron, { body: 2 });
-  for (let k = 0; k < 3; k++) L.block(wx0 + 86, FLOOR_Y - 5 - k * 5, 12, 5, RAMP.red, { body: 3, vary: 0 });
   L.bake(px);
+  // the warung pecel lele, packing up in front of a shutter: poles, a banner, the tarp rolled, a cart, stools. Its own
+  // layer, painted after the row and its signs, so the shophouse behind it never shows through the banner
+  const wx0 = 520, Wr = new Layer(w, VIEW_H);
+  for (const p of [wx0, wx0 + 110]) Wr.block(p, 104, 3, FLOOR_Y - 104, RAMP.wood, { body: 3, vary: 0 });
+  Wr.round(wx0, 100, 114, 7, RAMP.blue, { of: 'cylinderX', ellipse: false, body: 3 });
+  Wr.block(wx0 + 3, 107, 107, 29, RAMP.paper, { body: 3, vary: 0 });
+  Wr.block(wx0 + 30, 146, 50, FLOOR_Y - 150, RAMP.wood, { body: 3, vary: 0 });
+  for (const cx of [wx0 + 38, wx0 + 72]) Wr.round(cx - 4, FLOOR_Y - 8, 8, 8, RAMP.iron, { body: 2 });
+  for (let k = 0; k < 3; k++) Wr.block(wx0 + 86, FLOOR_Y - 5 - k * 5, 12, 5, RAMP.red, { body: 3, vary: 0 });
   // what is painted by hand: windows, signs, gates, the gang's dark, the warung's words and bulb, poles, wires, lamps
   for (const o of ops) {
-    if (o[0] === 'win') { const [, wx, wy, ww, wh, lit] = o; for (let j = 0; j < wh; j++) for (let i = 0; i < ww; i++) { const fr = i === (ww >> 1); px.set(wx + i, wy + j, fr ? 0x3a281c : lit ? (j < 2 ? 0x8a6a40 : 0xb08a58) : 0x141824); if (lit && !fr) em.set(wx + i, wy + j, 0x7a5224); } }
+    if (o[0] === 'win') {
+      const [, wx, wy, ww, wh, lit] = o;
+      for (let j = 0; j < wh; j++) for (let i = 0; i < ww; i++) {
+        const mull = i === (ww >> 1) - 1 || i === (ww >> 1), glint = !lit && j < 5 && (i + j) % 7 === 3 && !mull && i < ww - 2;
+        px.set(wx + i, wy + j, mull ? 0x8a8478 : lit ? (j < 2 ? 0x9a7448 : 0xb89060) : glint ? 0x2c3448 : 0x161a26);
+        if (lit && !mull) em.set(wx + i, wy + j, j < 2 ? 0x4a3018 : 0x7a5224);
+      }
+    }
     else if (o[0] === 'sign') stamp(px, o[1], Math.round(o[2] - o[1].length * 2), o[3], 0xe0d6c0);
     else if (o[0] === 'gate') { const [, gx, gy, gw] = o; for (let y = gy; y < FLOOR_Y; y++) for (let i = 0; i < gw; i++) px.set(gx + i, y, i % 3 === 0 || y === gy || y === gy + 12 ? 0x41444c : 0x0e1016); }
   }
   for (let y = 102; y < FLOOR_Y; y++) for (let i = gangX + 3; i < gangX + gangW - 3; i++) px.set(i, y, y < 106 ? 0x101218 : NIGHT);
   stamp(px, 'GANG', gangX + 15, 94, 0xd8d0b0);
+  Wr.bake(px);
   stamp(px, 'PECEL LELE', wx0 + 20, 116, 0xa02a22);
   stamp(px, 'AYAM  BAKAR', wx0 + 18, 126, 0x2a4a8a);
   for (let y = 150; y < 162; y++) for (let i = wx0 + 32; i < wx0 + 78; i++) px.set(i, y, (i - wx0 - 32) % 12 < 1 ? 0x4a3424 : 0x3a4048);
-  for (let y = 108; y < 136; y++) px.set(wx0 + 56, y, 0x22242a);
-  px.ellipse(wx0 + 56, 139, 2.5, 3, 0xf0d8a0); em.ellipse(wx0 + 56, 139, 2.5, 3, 0xffd890);
-  const poles = [220, 660, 1100];
+  for (let y = 108; y < 136; y++) px.set(wx0 + 96, y, 0x22242a);
+  px.ellipse(wx0 + 96, 139, 2.5, 3, 0xf0d8a0); em.ellipse(wx0 + 96, 139, 2.5, 3, 0xffd890);
+  const poles = [168, 660, 1100];
   for (const p of poles) {
     for (let y = 60; y < FLOOR_Y; y++) { px.set(p, y, 0x6a6a6e); px.set(p + 1, y, 0x56565a); px.set(p + 2, y, 0x424246); }
     for (let i = -8; i <= 10; i++) px.set(p + i, 66, 0x3a3a3e);
@@ -333,7 +348,7 @@ function street() {
       const a = flicker(t, 9, 0.3);
       return [
         { x: lampA + 12, y: 92, z: 90, color: [1.2, 0.95, 0.62].map((c) => c * a), radius: 150, channel: 1 },
-        { x: wx0 + 56, y: 140, z: 20, color: [1.0, 0.74, 0.42], radius: 110, channel: 0 },
+        { x: wx0 + 96, y: 140, z: 20, color: [1.0, 0.74, 0.42], radius: 110, channel: 0 },
         { x: gangX + gangW / 2, y: 120, z: 30, color: [0.2, 0.24, 0.36], radius: 70, channel: 2 },
       ];
     },
@@ -386,18 +401,19 @@ function home() {
     px.ellipse(bx, 116, 2.5, 3, 0xf0d8a0); em.ellipse(bx, 116, 2.5, 3, 0xffc070);
   }
   unifyPix(px);
-  // the sewing table, in front of Ibu: the treadle machine, the cloth under the needle, the table's wooden front
-  M.block(44, 152, 68, 4, RAMP.wood, { body: 4, vary: 0 });
-  M.block(46, 156, 64, 14, RAMP.wood, { body: 3, vary: 0 });
-  for (const dx of [50, 80]) M.block(dx, 159, 26, 8, RAMP.wood, { body: 3, vary: 0, profile: 'groove' });
-  M.poly([[74, 138], [100, 138], [100, 152], [95, 152], [95, 143], [79, 143], [79, 152], [74, 152]], RAMP.iron, { body: 2, vary: 0 });
-  M.block(84, 149, 20, 3, RAMP.steel, { body: 3, vary: 0 });
+  // the sewing table, in front of Ibu (her stool a seated person's height, the table's top at her folded arms): the
+  // treadle machine, the cloth under the needle, the table's wooden front that hides her lap and shins
+  const TT = 162;
+  M.block(44, TT, 68, 4, RAMP.wood, { body: 4, vary: 0 });
+  M.block(46, TT + 4, 64, 10, RAMP.wood, { body: 3, vary: 0 });
+  for (const dx of [50, 80]) M.block(dx, TT + 6, 26, 6, RAMP.wood, { body: 3, vary: 0, profile: 'groove' });
+  M.poly([[74, TT - 14], [100, TT - 14], [100, TT], [95, TT], [95, TT - 9], [79, TT - 9], [79, TT], [74, TT]], RAMP.iron, { body: 2, vary: 0 });
+  M.block(84, TT - 3, 20, 3, RAMP.steel, { body: 3, vary: 0 });
   M.bake(mid);
-  for (let x = 80; x < 92; x++) mid.set(x, 140, 0xb89a50);                                     // the gold decal
-  for (let y = 144; y < 152; y++) mid.set(95, y, 0x6c6f78);
-  for (let y = 152; y < 162; y++) for (let x = 99; x < 104; x++) mid.set(x, y, y === 152 ? 0xbcc0c4 : 0xa4a8ae);   // the cloth hanging
-  for (let y = 170; y < FLOOR_Y; y++) for (const lx of [47, 48, 107, 108]) mid.set(lx, y, lx % 2 ? 0x22242a : 0x41444c);
-  for (let x = 66; x < 104; x += 3) mid.set(x, 172 + ((x >> 1) % 2), 0x30323a);
+  for (let x = 80; x < 92; x++) mid.set(x, TT - 12, 0xb89a50);                                  // the gold decal
+  for (let y = TT - 8; y < TT; y++) mid.set(95, y, 0x6c6f78);
+  for (let y = TT; y < TT + 10; y++) for (let x = 99; x < 104; x++) mid.set(x, y, y === TT ? 0xbcc0c4 : 0xa4a8ae);   // the cloth hanging
+  for (let y = TT + 14; y < FLOOR_Y; y++) for (const lx of [47, 48, 107, 108]) mid.set(lx, y, lx % 2 ? 0x22242a : 0x41444c);
   unifyPix(mid);
   return {
     id: 'home', w, ceil: CEIL, enter: 30, exitR: w - 23,
