@@ -123,7 +123,9 @@ export const T = {
       { inner: 'Tanganku meraba ke dalam laci sampai menemukan bungkusan kecil itu, lalu menggenggamnya.' },
       { inner: 'Aku menutup laci lagi, pelan-pelan.' },
     ],
-    sorry: { who: 'Aku', text: 'Maaf, Bu. *Tanpa Suara*' },
+    sorry: { who: 'Aku', text: 'Maaf, Bu.' },
+    // Ibu's answer is none: she sleeps on (her face with the eyes shut, no mouth moving, no typing heard)
+    sorryIbu: { who: 'Ibu', text: '*Tanpa Suara*', asleep: true },
     back: [
       { inner: 'Aku kembali dan duduk di lantai, bersandar ke kasur.' },
       { inner: 'Tanganku gemetar sampai permukaan airnya beriak.' },

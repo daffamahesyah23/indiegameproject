@@ -173,6 +173,6 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 - Font (`prolog/src/font.js`): satu ukuran untuk semua teks, dengan huruf kecil sungguhan. Kotak dialog ada di atas layar supaya tidak menutupi tokoh.
 - Panggilan "Kak" diganti "Kakak" di seluruh buku dan game.
 - Penampilan dipilih di dalam prolog, sesudah layar nama: tubuh (perempuan atau laki-laki), warna rambut, dan kulit, dengan figur diam tanpa animasi. Komposer wardrobe (`wardrobe/main.js`) diimpor tanpa tampilannya sendiri, lalu memanggang atlas look dan seragam ke `localStorage` seperti tombol DONE. Halaman `/wardrobe/` sendiri kini juga hanya punya warna rambut dan kulit (gaya rambut tetap milik sprite), tanpa pratinjau animasi, dan PLAY membuka prolog.
-- Atas permintaan user: meja kasir Bang Feri diberi kaki, kasur di kamar dikecilkan, lampu di atas meja makan diredupkan, dan dialog "Maaf, Bu." kini satu baris dengan keterangan *Tanpa Suara*.
+- Atas permintaan user: meja kasir Bang Feri diberi kaki, kasur di kamar dikecilkan, lampu di atas meja makan diredupkan, dan sesudah protagonis berkata "Maaf, Bu." muncul dialog Ibu berisi *Tanpa Suara* (wajahnya dengan mata terpejam, tanpa bunyi ketikan), karena Ibu tidur dan tidak menjawab.
 - URL uji: `?scene=0..4` (4: langsung ke ponsel), `?skip=1`, `?name=...`.
 - Sebelum rilis: nomor bantuan di bagian 8 wajib diverifikasi.

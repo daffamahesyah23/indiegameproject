@@ -105,12 +105,13 @@ async function main() {
     L = { tex: tex2(c), w: ch, h: cw, cx, head: maxX - cx, bottom: maxY };
     lies.set(spr, L); return L;
   }
-  function faceFor(who, moving, t) {
+  function faceFor(who, moving, t, asleep = false) {
     let f = null;
     if (who === 'Aku') f = faceOf(hero.sprite.img, hero.sprite.cells);
     else if (who === 'Bang Feri' && npcs.feri.char) f = faceOf(npcs.feri.char.sprite.img, npcs.feri.char.sprite.cells);
     else if (who === 'Ibu') f = faceOf(ibuAwake, null);
     if (!f) return null;
+    if (asleep) return { img: f.img, s: f.s, sx: 7 * f.cw + f.ox, sy: f.idleRow * f.ch + f.oy };   // the idle's eyes-shut cell
     const talking = moving && f.talk.length, col = talking ? f.talk[Math.floor(t * 6) % f.talk.length] : 0;
     return { img: f.img, s: f.s, sx: col * f.cw + f.ox, sy: (talking ? f.talkRow : f.idleRow) * f.ch + f.oy };
   }
@@ -168,7 +169,7 @@ async function main() {
     const l = lineOf(), s = textOf(l), n = s.length, shown = Math.floor((S.t - d.t0) * (l.slow ? 18 : 42));
     const done = shown >= n;
     // the typing under the words: a soft key every other letter as it appears (spaces are silent)
-    if (shown !== d.shown) { if (shown <= n && shown > 0 && shown % 2 === 0 && s[shown - 1] !== ' ') snd.play('tick', s.charCodeAt(shown - 1), !l.who); d.shown = shown; }
+    if (shown !== d.shown) { if (!l.asleep && shown <= n && shown > 0 && shown % 2 === 0 && s[shown - 1] !== ' ') snd.play('tick', s.charCodeAt(shown - 1), !l.who); d.shown = shown; }
     if (d.auto) { if (S.t - d.t0 > n / (l.slow ? 18 : 42) + (l.slow ? 2.6 : 1.4 + n * 0.035)) next(); return; }
     if (takeAct()) { if (!done) d.t0 = S.t - 99; else next(); }
     function next() { d.i++; d.t0 = S.t; if (d.i >= d.lines.length) S.dlg = null; }
@@ -465,7 +466,7 @@ async function main() {
     yield say([T.night.drawer[2]]);
     yield 0.6;
     hero.facing = -1; yield 0.8;
-    yield say([T.night.sorry]);
+    yield say([T.night.sorry, T.night.sorryIbu]);
     if (S.skipNow) return yield* nightSkipped();
     yield* walkTo(rooms[2].w - 26, 30)();
     snd.play('doorOpen', 'wood', 0.55);
@@ -669,7 +670,7 @@ async function main() {
     if (S.phoneUI) hud.phone(S.phoneUI, t);
     if (S.dlg) {
       const l = lineOf(), s = textOf(l), n = Math.floor((t - S.dlg.t0) * (l.slow ? 18 : 42));
-      const face = l.who ? faceFor(l.who, n < s.length, t) : null;
+      const face = l.who ? faceFor(l.who, n < s.length, t, l.asleep) : null;
       hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t, face, l.who === 'Aku' ? (S.name || 'Aku') : l.who);
     }
     if (S.mode === 'end') hud.end(S.endA);
