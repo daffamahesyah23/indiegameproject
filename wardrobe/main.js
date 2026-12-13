@@ -298,7 +298,12 @@ const OUTFITS = [
     // the female body wears a white dress in this slot
     female: { name: 'Outfit 5', tint: { top: { h: 40, s: 0.1, l: 1.18 }, bottom: { h: 40, s: 0.08, l: 2.9 }, shoes: { h: 28, s: 0.3, l: 1.25 }, strap: { h: 205, s: 0.45, l: 1.9 } }, parts: ['dress', 'ribbon'] } },
   { name: 'Outfit 6', tint: { top: { h: 225, s: 0.12, l: 0.42 }, bottom: { h: 225, s: 0.1, l: 0.5 }, inner: { h: 40, s: 0.45, l: 1.15 } }, parts: ['belt', 'collar'] },
+  // the minimarket's uniform (the prologue, until it is folded into the box): not offered in the menu, baked beside
+  // the look. His jacket a maroon vest over the shirt turned white; her blouse a maroon polo. Only colours change.
+  { name: 'Seragam', tint: { top: { h: 356, s: 0.45, l: 1.0 }, inner: { h: 40, s: 0.08, l: 1.08 } }, parts: [],
+    female: { name: 'Seragam', tint: { top: { h: 356, s: 0.42, l: 0.62 } }, parts: [] } },
 ];
+const UNIFORM = OUTFITS.length - 1;
 /** @type {Record<string, Atlas>} */ const ATLAS = {};
 
 // ---- in-betweens: overlapping action between two of the user's own frames ------------------------------------------
@@ -1201,12 +1206,12 @@ function bakeAtlas(L) {
 }
 // the composer's version: a look baked by an older one is baked again when the wardrobe opens, so the playground
 // shows every fix (bump it when compose() changes what a frame looks like)
-const ATLAS_V = 10;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye; 8: Outfit 1 for all, his eye px keeps its colour; 9: lying down is the standing pose turned, eyes shut; 10: lying with the eyes open and half-open, for getting up
+const ATLAS_V = 11;   // 7: every row of the atlas (the combat stage plays them all) and a half-shut eye; 8: Outfit 1 for all, his eye px keeps its colour; 9: lying down is the standing pose turned, eyes shut; 10: lying with the eyes open and half-open, for getting up; 11: the minimarket uniform baked beside the look
 function saveLook() {
   saved[st.sex] = { style: st.style, color: st.color, skin: st.skin, outfit: st.outfit };
   try {
     localStorage.setItem('zabuza.look', JSON.stringify({ ...saved, hairdo: 1 }));
-    localStorage.setItem('zabuza.atlas', JSON.stringify({ v: ATLAS_V, sex: st.sex, look: saved[st.sex], png: bakeAtlas(look()) }));
+    localStorage.setItem('zabuza.atlas', JSON.stringify({ v: ATLAS_V, sex: st.sex, look: saved[st.sex], png: bakeAtlas(look()), uniform: bakeAtlas(look({ outfit: UNIFORM })) }));
   } catch { /* private mode, or no room */ }
 }
 let seed = 7;
@@ -1371,9 +1376,11 @@ try {   // a look the playground holds, baked by an older composer: bake it agai
   const w = JSON.parse(localStorage.getItem('zabuza.atlas') ?? 'null');
   if (w && w.look && w.v !== ATLAS_V && typeof document !== 'undefined') {
     const L = { sex: w.sex === 'male' ? 'male' : 'female', style: clamp6(w.look.style), color: clamp6(w.look.color), skin: clamp6(w.look.skin), outfit: 0 };
-    localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, look: { ...w.look, outfit: 0 }, v: ATLAS_V, png: bakeAtlas(L) }));
+    localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, look: { ...w.look, outfit: 0 }, v: ATLAS_V, png: bakeAtlas(L), uniform: bakeAtlas({ ...L, outfit: UNIFORM }) }));
   }
 } catch { /* none, or no room */ }
+// for the tools that bake atlases from the user's own sprites (the uniform for the raw atlases, the prologue's people)
+window.__bakeAtlas = (L) => bakeAtlas({ sex: 'female', style: 0, color: 0, skin: 0, outfit: 0, ...L, outfit: L.outfit === 'uniform' ? UNIFORM : L.outfit ?? 0 });
 
 /**
  * No WebGL2 (hardware acceleration off, a blocked GPU, some in-app browsers): the same menu on a 2D canvas, over the

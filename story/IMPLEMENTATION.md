@@ -106,7 +106,9 @@ User menggambar sendiri; dokumen ini hanya daftar kebutuhan. Baris animasi mengi
 | Bang Feri (prolog) | idle | | pemilik minimarket, berdiri di balik meja kasir, bahu agak membulat |
 | Ibu (prolog) | idle | | tertidur di depan mesin jahit, kepala di atas lengan |
 
-Prolog sudah memakai slot untuk Bang Feri dan Ibu: atlas di `assets/characters/npc/feri.png` dan `ibu.png`, lalu id-nya ditulis di `assets/characters/npc/list.json`. Selama belum ada, game menampilkan siluet datar bertanda "?".
+Prolog memakai slot untuk Bang Feri dan Ibu: atlas di `assets/characters/npc/feri.png` dan `ibu.png`, id-nya di `assets/characters/npc/list.json`. Atas permintaan user, keduanya sudah dibuat dari px atlas Daffa dan Najwa lewat wardrobe (rambut, warna, kulit, seragam; kumis Bang Feri; pose tidur Ibu disusun dari pose duduk). User boleh menimpanya dengan gambarnya sendiri kapan saja.
+
+Seragam minimarket: protagonis memakainya di minimarket dan jalan pulang, lalu berganti baju saat seragam dilipat ke kardus di rumah. Bang Feri memakai seragam yang sama. Seragam adalah pakaian tersembunyi di wardrobe (tidak ada di menu), di-bake di samping look (bake v11); untuk atlas mentah ada di `assets/characters/uniform/`.
 
 Cutscene "Malam Itu" (bab 0) memakai baris `sit` (duduk bersandar) dan untuk merosot ke lantai bisa memakai baris `defeat` yang diperlambat; kalau nadanya terasa seperti combat, user menggambar baris baru. Bungkusan obat: siluet polos tanpa label, digambar sebagai benda lingkungan, bukan bagian sprite user. Efek pandangan kabur: pixel yang luruh dalam langkah tick utuh, bukan blur.
 

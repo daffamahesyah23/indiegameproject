@@ -40,6 +40,15 @@ async function main() {
     img = await loadImage(new URL(CHARACTERS[key].file, SPRITES).href);
   }
   hero.add(key, img, texImg(img)); hero.key = key;
+  // the minimarket uniform, worn until it is folded into the box at home: the wardrobe bakes it beside the look; the
+  // user's raw atlases have theirs in assets/characters/uniform (baked by the wardrobe from the same sprites)
+  const CASUAL = key, look = wardrobeLook();
+  let uni = null;
+  if (key === 'wardrobe') { if (look?.uniform) uni = await loadImage(look.uniform); else console.warn('the wardrobe look has no uniform yet: open the wardrobe once to bake it again'); }
+  else uni = await loadImage(new URL(`../../assets/characters/uniform/${key}-uniform.png`, import.meta.url).href).catch(() => null);
+  if (uni) hero.add('uniform', uni, texImg(uni));
+  const wear = (k) => { if (k === 'uniform' && !uni) return; hero.key = k; };
+  wear('uniform');
 
   // ---- the others: the user's atlas if it is there, else a flat placeholder marked "?" ------------------------------
   let drawn = []; try { drawn = await (await fetch(new URL('list.json', NPC))).json(); } catch { /* none yet */ }
@@ -108,6 +117,12 @@ async function main() {
     if (d.auto) { if (S.t - d.t0 > n / (l.slow ? 18 : 42) + (l.slow ? 2.6 : 1.4 + n * 0.035)) next(); return; }
     if (takeAct()) { if (!done) d.t0 = S.t - 99; else next(); }
     function next() { d.i++; d.t0 = S.t; if (d.i >= d.lines.length) S.dlg = null; }
+  }
+  /** whether `who` is saying a line right now (its words still coming): the mouth moves only then */
+  function talking(who) {
+    if (!S.dlg) return false;
+    const l = lineOf(); if (l.who !== who) return false;
+    return Math.floor((S.t - S.dlg.t0) * 42) < textOf(l).length;
   }
   function* tween(set, a, b, dur) { const t0 = S.t; while (S.t - t0 < dur) { set(a + (b - a) * (S.t - t0) / dur); yield 0; } set(b); }
   const fadeTo = (b, dur) => tween((v) => { S.fade = v; }, S.fade, b, dur);
@@ -231,7 +246,8 @@ async function main() {
     *bapak() { snd.play('cough'); yield 1.0; yield say(T.bapak); },
     *kardus() {
       if (done('kardus')) return yield say(T.kardusAgain);
-      S.kardusFolded = true; yield say([T.kardus[0]]); snd.play('rafia'); yield 0.7; yield say([T.kardus[1]]);
+      yield* fadeTo(0.9, 0.5); wear(CASUAL); S.kardusFolded = true; yield 0.4; yield* fadeTo(0, 0.5);
+      yield say([T.kardus[0]]); snd.play('rafia'); yield 0.7; yield say([T.kardus[1]]);
       S.flags.kardus = true; yield say(T.kardusKnot);
     },
     *buku() { if (done('buku')) return yield say(T.bukuAgain); snd.play('drawer'); yield 0.4; yield say(T.buku); S.flags.buku = true; },
@@ -383,6 +399,9 @@ async function main() {
     }
     dlgTick();
     stepDirector();
+    // the protagonist's mouth moves on its own spoken lines (never in the night: no such lines there)
+    if (hero.anim === 'idle' && talking('Aku')) { hero.anim = 'talk'; hero.t = 0; }
+    else if (hero.anim === 'talk' && !talking('Aku')) { hero.anim = 'idle'; hero.t = 0; }
     S.thoughts = S.thoughts.filter((h) => S.t - h.t0 < 3.6);
     act = false;
   }
@@ -396,7 +415,7 @@ async function main() {
     for (const d of dyn) if (!d.front) sprites.push(sheet(d));
     for (const n of R.npcs) {
       const A = npcs[n.id], x = Math.round(n.x - cam);
-      if (A.char) { const c = A.char; c.x = n.x; c.facing = n.facing; c.anim = 'idle'; c.t = t; const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character }); }
+      if (A.char) { const c = A.char; c.x = n.x; c.facing = n.facing; c.anim = n.id === 'feri' && talking('Bang Feri') ? 'talk' : 'idle'; c.t = t; const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character }); }
       else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
     }
     for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
@@ -480,6 +499,7 @@ async function main() {
   if (scene !== null) {
     S.name = S.name || 'Kamu'; S.mode = 'play';
     const n = Math.max(0, Math.min(4, +scene));
+    if (n >= 3) wear(CASUAL);
     if (n === 4) { Object.assign(S.flags, { rak: true, tudung: true, kardus: true, buku: true }); enter(3, 300); }
     else enter(n);
     if (n === 4) run(interact(room().props.find((p) => p.id === 'pena')));

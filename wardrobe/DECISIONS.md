@@ -312,3 +312,9 @@ The user wants this look (night light on the figure + film grade) for the whole 
 - The user: "pas tiduran bentuknya aneh", then "bikin aja kayak pose berdiri cuman dia berbaring dan matanya merem". The defeat's lying frames (cols 5 to 7) were the hairdo and face overlays laid upright on a tilted body. Now they are the standing pose, eyes shut, turned a quarter counter-clockwise in whole px (head left, face up), its back where the sprite's own lying frame lies. Every px is the composed standing look, only turned.
 - The user: "bikin animasi dari tiduran ke duduk atau berdirinya bagus", and "jangan sampai ada yang aneh, seperti bentuk muka yg uncanny". Getting up uses whole poses only, never a face turned part way: lying shut, the eyes open with a slow blink (defeat cols 8 open and 9 half, baked), the sit row (1 px low its first 5 ticks), a blink sitting, then the land's crouch cols 1, 2, 3 to standing. 4.5 s.
 - In the wardrobe it is the GETUP preview. In the game it is `SEQUENCES.getup` in `playground/src/world/animator.js` (one-shot, across rows, with a `dy`). An older bake or the raw atlas has no cols 8 and 9: the eyes stay shut lying.
+
+## The minimarket uniform (bake v11)
+- The user: "saat diawal juga protagonis memakai baju minimarket sebelum dilipat". A hidden outfit, Seragam, not in the menu: his jacket turns a maroon vest over the shirt turned white, her blouse a maroon polo. Only colours change (the outfit tints), so every frame is the user's own.
+- `saveLook` and the rebake store it beside the look as `uniform` in `zabuza.atlas`. The prologue wears it until the uniform is folded into the box.
+- `window.__bakeAtlas(look)` bakes an atlas for the tools in `tools/npc` (the raw atlases' uniforms, Bang Feri and Ibu).
+

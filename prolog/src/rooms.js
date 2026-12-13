@@ -195,14 +195,16 @@ function minimarket() {
   for (let j = 0; j < 3; j++) for (let x = 519; x < 541; x++) if (hash(x, j, 9) < 0.75) px.set(x, 128 + j * 2, 0x5a5650);
   px.set(543, 118, -1); px.set(542, 119, PAPER[1]);                                         // the corner that will not stay down
   // the counter (in front of the man behind it): laminate, the till, a jar of sweets
-  for (let y = 150; y < FLOOR_Y; y++) for (let x = 20; x < 120; x++) {
-    let k = y < 154 ? (y === 150 ? 4 : 3) : 2 + ((x - 20) % 33 === 0 ? -1 : 0) + (y === 154 ? -1 : 0);
+  // its top at the man's chest (the people are small: a counter of their height hid him whole)
+  const CT = 167;
+  for (let y = CT; y < FLOOR_Y; y++) for (let x = 20; x < 120; x++) {
+    let k = y < CT + 4 ? (y === CT ? 4 : 3) : 2 + ((x - 20) % 33 === 0 ? -1 : 0) + (y === CT + 4 ? -1 : 0);
     if (hash(x >> 2, y, 11) < 0.08) k -= 1;
     mid.set(x, y, step(LAM, k));
   }
-  for (let y = 138; y < 150; y++) for (let x = 66; x < 90; x++) mid.set(x, y, step(IRON, y === 138 ? 4 : x === 66 ? 3 : 2));
-  for (let x = 70; x < 86; x++) for (let y = 141; y < 145; y++) { mid.set(x, y, 0x5a9a6a); midE.set(x, y, 0x2a6a3a); }
-  mid.ellipse(32, 145, 5, 5, (xx, yy, nx, ny) => (nx + ny < -0.6 ? 0xc0d0d8 : ny > 0.2 ? [0xc04040, 0xe0c040, 0x40a060][(xx + yy) % 3] : 0x8aa0aa));
+  for (let y = CT - 12; y < CT; y++) for (let x = 26; x < 50; x++) mid.set(x, y, step(IRON, y === CT - 12 ? 4 : x === 26 ? 3 : 2));
+  for (let x = 30; x < 46; x++) for (let y = CT - 9; y < CT - 5; y++) { mid.set(x, y, 0x5a9a6a); midE.set(x, y, 0x2a6a3a); }
+  mid.ellipse(110, CT - 5, 5, 5, (xx, yy, nx, ny) => (nx + ny < -0.6 ? 0xc0d0d8 : ny > 0.2 ? [0xc04040, 0xe0c040, 0x40a060][(xx + yy) % 3] : 0x8aa0aa));
   const floor = new Pix(w, 38); tileFloor(floor, w, [0x4a4a50, 0x5e5e66, 0x72727a, 0x86868e, 0x98989e], 22, 3);
   return {
     id: 'minimarket', w, ceil: CEIL, enter: 160, exitR: w - 22,
@@ -221,11 +223,11 @@ function minimarket() {
     },
     tubeEmis(t) { return flicker(t, 4, 0.16); },
     props: [
-      { id: 'feri', x: 84, label: 'Bang Feri' },
+      { id: 'feri', x: 80, label: 'Bang Feri' },
       { id: 'rak', x: 292, label: 'Rapikan rak', req: true },
       { id: 'kertas', x: 530, label: 'Baca kertas' },
     ],
-    npcs: [{ id: 'feri', x: 84, foot: 186, facing: -1, placeholder: 'feri' }],
+    npcs: [{ id: 'feri', x: 80, foot: 182, facing: -1, placeholder: 'feri' }],
     sheets: { shelf: goodsSheet() },
     dyn(S) { return [{ sheet: 'shelf', frame: S.flags.rak ? 1 : 0, x: 250, y: 112 }]; },
   };
@@ -402,10 +404,17 @@ function home() {
   for (let y = CEIL; y < 112; y++) px.set(bulbX, y, 0x1a1a1e);
   for (let i = -2; i <= 2; i++) px.set(bulbX + i, 112, IRON[3]);
   px.ellipse(bulbX, 116, 2.5, 3, 0xf0d8a0); em.ellipse(bulbX, 116, 2.5, 3, 0xffc070);
-  // the sewing table (in front of Ibu): a treadle machine, the uniform cloth under the needle
-  for (let y = 152; y < 156; y++) for (let x = 56; x < 112; x++) mid.set(x, y, step(WOOD, y === 152 ? 5 : 3));
-  for (let y = 156; y < FLOOR_Y; y++) { for (const lx of [58, 59, 108, 109]) mid.set(lx, y, IRON[lx % 2 ? 1 : 3]); }
-  for (let x = 60; x < 108; x += 3) mid.set(x, 172 + ((x >> 1) % 2), IRON[2]);                // the treadle's iron lace
+  // the sewing table (in front of Ibu, who sits behind it): a treadle machine, the uniform cloth under the needle, and
+  // the table's wooden front, which hides her stool and her lap; below it her feet on the treadle
+  for (let y = 152; y < 156; y++) for (let x = 44; x < 112; x++) mid.set(x, y, step(WOOD, y === 152 ? 5 : 3));
+  for (let y = 156; y < 170; y++) for (let x = 46; x < 110; x++) {
+    const seam = y === 156 || y === 169 || x === 46 || x === 109 || x === 78 && y < 163, k = seam ? 1 : y === 157 ? 4 : 3;
+    mid.set(x, y, step(WOOD, k + (hash(x >> 3, y >> 2, 31) < 0.15 ? -1 : 0)));
+  }
+  for (let x = 60; x < 66; x++) mid.set(x, 162, WOOD[1]);                                       // the drawer's pull
+  for (let x = 92; x < 98; x++) mid.set(x, 162, WOOD[1]);
+  for (let y = 170; y < FLOOR_Y; y++) { for (const lx of [47, 48, 107, 108]) mid.set(lx, y, IRON[lx % 2 ? 1 : 3]); }
+  for (let x = 66; x < 104; x += 3) mid.set(x, 172 + ((x >> 1) % 2), IRON[2]);                // the treadle's iron lace
   for (let y = 138; y < 152; y++) for (let x = 74; x < 100; x++) {
     const arm = y < 143 || x < 79 || x > 94;
     if (arm) mid.set(x, y, step(IRON, y === 138 ? 3 : 1 + (x < 77 ? 1 : 0)));
@@ -441,12 +450,12 @@ function home() {
       ];
     },
     props: [
-      { id: 'ibu', x: 72, label: 'Ibu' },
+      { id: 'ibu', x: 62, label: 'Ibu' },
       { id: 'tudung', x: 287, label: 'Tudung saji', req: true },
       { id: 'bapak', x: 354, label: 'Pintu kamar Bapak' },
       { id: 'kardus', x: 392, label: 'Kardus', req: true },
     ],
-    npcs: [{ id: 'ibu', x: 50, foot: 182, facing: 1, placeholder: 'ibu' }],
+    npcs: [{ id: 'ibu', x: 58, foot: 182, facing: 1, placeholder: 'ibu' }],
     sheets: { tudung: tudungSheet(), kardus: kardusSheet() },
     dyn(S) {
       return [
