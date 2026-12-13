@@ -1,11 +1,13 @@
 // The prologue's sound, all of it synthesised (no files): room beds (a neon hum, the street, the fan), small sounds
-// (steps, a cough, a motorbike passing, the phone buzzing, a drawer, the power going), the old song from the phone,
-// and the wind. Audio starts with the first key or tap (browsers allow nothing before), and is silent until then.
+// (steps that sound like the floor they fall on, a cough, the phone buzzing, a message arriving, packs set straight on a
+// shelf, the typing under a line of dialogue, a drawer, the power going), the score (music.js), the old song from the
+// phone, and the wind. Audio starts with the first key or tap (browsers allow nothing before), and is silent until then.
 
 import { playSynth, startSynthLoop, playVoice, noteFreq, noiseBuffer } from '../../wardrobe/engine/audio/synth.js';
+import { createMusic } from './music.js';
 
 export function createSound() {
-  let ctx = null, master = null, beds = new Map(), song = null;
+  let ctx = null, master = null, beds = new Map(), song = null, music = null, wantCue = null, foot = 0;
   const now = () => ctx.currentTime;
 
   function unlock() {
@@ -14,6 +16,8 @@ export function createSound() {
     ctx = new AC();
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
     master = ctx.createGain(); master.gain.value = 0.8; master.connect(comp); comp.connect(ctx.destination);
+    music = createMusic(ctx, master);
+    if (wantCue) music.play(wantCue);
   }
   const ok = () => !!ctx && ctx.state !== 'closed';
 
@@ -34,22 +38,36 @@ export function createSound() {
   }
 
   const SFX = {
-    step(g = 1, p = 1) { playSynth(ctx, master, 'footstep_soft', { gain: 0.35 * g, pitch: p }); },
+    /** a step on `floor`: tile (the minimarket's ceramic), street (pavement grit, outside), tegel (the house's cement
+     * tiles, in sandals), soft (the bedroom, barefoot); left and right a little apart */
+    step(g = 1, floor = 'tegel') {
+      const t = now() + 0.005, side = (foot++ & 1) ? 1 : 0.92, k = g * side;
+      if (floor === 'tile') { noise(master, t, 'highpass', 3200, 2600, 0.8, 0.028, 0.12 * k, 0.001); tone(master, t, 'sine', 150 * side, 90, 0.05, 0.11 * k, 0.002); }
+      else if (floor === 'street') { noise(master, t, 'bandpass', 1300 * side, 700, 0.9, 0.07, 0.13 * k, 0.003); noise(master, t + 0.03, 'highpass', 4200, 3000, 0.6, 0.05, 0.04 * k, 0.004); tone(master, t, 'sine', 110, 70, 0.06, 0.1 * k, 0.002); }
+      else if (floor === 'soft') { noise(master, t, 'lowpass', 900 * side, 300, 0.7, 0.06, 0.09 * k, 0.006); tone(master, t, 'sine', 95, 60, 0.06, 0.06 * k, 0.004); }
+      else { noise(master, t, 'bandpass', 1900 * side, 1100, 1.1, 0.045, 0.1 * k, 0.002); noise(master, t + 0.055, 'bandpass', 2400, 1800, 1.4, 0.02, 0.035 * k, 0.001); tone(master, t, 'sine', 120, 80, 0.05, 0.08 * k, 0.002); }
+    },
     cough() {
       const t = now() + 0.02;
       for (const [d, k] of [[0, 1], [0.42, 0.8]]) { noise(master, t + d, 'bandpass', 900, 500, 1.2, 0.22, 0.32 * k, 0.01); tone(master, t + d, 'sawtooth', 140, 90, 0.16, 0.05 * k); }
     },
-    motor() {   // from the right, past, away to the left: a two-stroke buzz, louder, then lower and gone
-      const t = now(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), e = ctx.createGain(), pan = ctx.createStereoPanner?.();
-      o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.Q.value = 3;
-      o.frequency.setValueAtTime(92, t); o.frequency.linearRampToValueAtTime(96, t + 1.4); o.frequency.linearRampToValueAtTime(74, t + 1.9); o.frequency.linearRampToValueAtTime(70, t + 3.6);
-      o2.frequency.setValueAtTime(46, t); o2.frequency.linearRampToValueAtTime(37, t + 3.6);
-      f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(1400, t + 1.6); f.frequency.linearRampToValueAtTime(380, t + 3.6);
-      e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(0.16, t + 1.5); e.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
-      o.connect(f); o2.connect(f); f.connect(e);
-      if (pan) { pan.pan.setValueAtTime(0.8, t); pan.pan.linearRampToValueAtTime(-0.8, t + 3.2); e.connect(pan); pan.connect(master); } else e.connect(master);
-      o.start(t); o2.start(t); o.stop(t + 3.7); o2.stop(t + 3.7);
+    /** packs of noodles pushed to the front and turned: plastic crinkles and a soft knock, in a little run */
+    packs() {
+      const t = now();
+      const at = [0, 0.11, 0.19, 0.36, 0.44, 0.61, 0.7];
+      at.forEach((d, i) => { noise(master, t + d, 'highpass', 5200 - (i % 3) * 700, 3800, 1.5, 0.05 + (i % 2) * 0.03, 0.05, 0.004); if (i % 3 === 2) tone(master, t + d, 'sine', 210, 140, 0.05, 0.06, 0.002); });
     },
+    /** a message arriving: two soft notes, up */
+    notif() { const t = now(); tone(master, t, 'sine', 1318, 1318, 0.14, 0.07, 0.004); tone(master, t + 0.11, 'sine', 1760, 1760, 0.2, 0.06, 0.004); },
+    /** the typing under a line: one soft key, its pitch from the letter; an inner line types quieter and lower */
+    tick(code = 0, inner = false) {
+      const t = now(), f = (inner ? 1500 : 2100) + (code % 7) * 90;
+      noise(master, t, 'bandpass', f, f * 0.8, 2.2, 0.018, inner ? 0.035 : 0.05, 0.001);
+      tone(master, t, 'triangle', inner ? 360 : 480, inner ? 300 : 400, 0.02, inner ? 0.012 : 0.018, 0.001);
+    },
+    breath() { const t = now() + 0.05; for (let k = 0; k < 3; k++) noise(master, t + k * 1.3, 'bandpass', 700, 500, 0.6, 0.9, 0.06, 0.4); },
+    glassSet() { const t = now(); tone(master, t, 'sine', 1900, 1850, 0.12, 0.035, 0.002); noise(master, t, 'lowpass', 800, 300, 0.7, 0.06, 0.05, 0.002); },
+    drawerShut() { const t = now() + 0.02; noise(master, t, 'lowpass', 500, 200, 1, 0.35, 0.08, 0.05); noise(master, t + 0.38, 'lowpass', 300, 100, 1, 0.08, 0.1); },
     buzz() { const t = now(); for (let k = 0; k < 3; k++) { tone(master, t + k * 0.55, 'square', 150, 150, 0.32, 0.05, 0.01); noise(master, t + k * 0.55, 'bandpass', 180, 160, 4, 0.32, 0.08, 0.01); } },
     type() { tone(master, now(), 'square', 1800, 1500, 0.025, 0.02, 0.001); },
     del() { tone(master, now(), 'square', 1100, 900, 0.03, 0.018, 0.001); },
@@ -57,7 +75,6 @@ export function createSound() {
     drawer() { const t = now() + 0.02; noise(master, t, 'lowpass', 700, 260, 1, 0.45, 0.12, 0.06); noise(master, t + 0.5, 'lowpass', 400, 120, 1, 0.1, 0.18); },
     lid() { noise(master, now(), 'bandpass', 2400, 1600, 2, 0.12, 0.06); },
     rafia() { const t = now(); for (let k = 0; k < 3; k++) noise(master, t + k * 0.18, 'highpass', 2600, 3600, 0.7, 0.1, 0.06, 0.02); },
-    shelf() { playSynth(ctx, master, 'footstep_soft', { gain: 0.25, pitch: 1.6 }); },
     glass() { const t = now(); tone(master, t, 'sine', 2300, 2200, 0.25, 0.05); noise(master, t + 0.05, 'lowpass', 1200, 400, 0.7, 0.5, 0.05, 0.05); },
     power() { const t = now(); tone(master, t, 'sine', 90, 30, 0.5, 0.35, 0.002); noise(master, t, 'lowpass', 600, 80, 0.7, 0.35, 0.18, 0.002); },
     door() { const t = now() + 0.02; tone(master, t, 'sawtooth', 210, 330, 0.7, 0.03, 0.1); noise(master, t, 'bandpass', 900, 1400, 6, 0.7, 0.05, 0.1); },
@@ -106,7 +123,9 @@ export function createSound() {
     get on() { return ok(); },
     play(id, ...a) { if (ok() && SFX[id]) SFX[id](...a); },
     bed, startSong, stopSong,
-    stopAll(fade = 1) { for (const b of beds.values()) b.stop(fade); beds.clear(); stopSong(fade); },
+    /** the score: theme, room or night (null: silence) */
+    music(cue, fade = 2) { wantCue = cue; if (!music) return; if (cue) music.play(cue); else music.stop(fade); },
+    stopAll(fade = 1) { for (const b of beds.values()) b.stop(fade); beds.clear(); stopSong(fade); music?.stop(fade); },
     pause(p) { if (!ok()) return; if (p) ctx.suspend(); else ctx.resume(); },
   };
 }

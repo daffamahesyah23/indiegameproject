@@ -32,7 +32,7 @@ export const T = {
   rakDone: [{ inner: 'Rak yang besok tidak akan dibuka siapa-siapa.' }],
   rakAgain: [{ inner: 'Sudah rapi. Tidak ada yang akan melihatnya.' }],
   kertas: [
-    { inner: 'TUTUP PERMANEN. MOHON MAAF ATAS KETIDAKNYAMANANNYA.' },
+    { inner: '"Tutup permanen. Mohon maaf atas ketidaknyamanannya."' },
     { inner: 'Selotipnya sudah tidak lengket. Ujungnya terus melengkung ke dalam, seolah malu dibaca.' },
   ],
   minimarketBlocked: [{ inner: 'Rak dulu. Kebiasaan.' }],
@@ -73,7 +73,7 @@ export const T = {
   bukuAgain: [{ inner: 'Nanti aja.' }],
   pena: [
     { inner: 'Di bawah tumpukan tagihan ada set pena gambar, masih terbungkus plastik.' },
-    { inner: 'Hadiah ulang tahun dari Nala tahun lalu. "Iseng aja, Kak, lagi diskon," katanya. Padahal aku tahu harganya.' },
+    { inner: 'Hadiah ulang tahun dari Nala tahun lalu. "Iseng aja, Kakak, lagi diskon," katanya. Padahal aku tahu harganya.' },
     { inner: 'Plastiknya masih utuh. Aku selalu bilang belum sempat.' },
   ],
   penaAgain: [{ inner: 'Dari Nala. Belum sempat.' }],
@@ -84,13 +84,13 @@ export const T = {
 
   // ---- the phone ----------------------------------------------------------------------------------------------------
   chatFrom: 'Nala',
-  chatIn: ['KAK', 'KAK AKU KETERIMA!!!'],
-  chatShot: 'PENGUMUMAN',
+  chatIn: ['Kakak', 'KAKAK AKU KETERIMA!!!'],
+  chatShot: 'Pengumuman',
   chatAfterRead: [{ inner: 'Aku membacanya tiga kali. Dadaku seperti mau lega, tapi lupa caranya.' }],
   drafts: [
     { text: 'aku juga pengin', after: { inner: 'Aku menghapusnya.' } },
-    { text: 'kak bangga banget', after: { inner: 'Itu benar. Tapi kalimat berikutnya yang mau keluar adalah "kak capek".' } },
-    { text: 'kak capek', cut: 4, after: { inner: 'Itu tidak boleh dikirim ke anak delapan belas tahun yang baru diterima kuliah.' } },
+    { text: 'kakak bangga banget', after: { inner: 'Itu benar. Tapi kalimat berikutnya yang mau keluar adalah "kakak capek".' } },
+    { text: 'kakak capek', cut: 6, after: { inner: 'Itu tidak boleh dikirim ke anak delapan belas tahun yang baru diterima kuliah.' } },
   ],
   sent: 'selamat ya',
   typeHint: 'ketik',
@@ -105,19 +105,60 @@ export const T = {
     { inner: 'Besok mau ngapain?', slow: true },
     { inner: 'Aku menunggu jawaban, seperti menunggu bus di halte yang sudah tidak dilewati trayek apa pun.' },
   ],
-  // the night itself is told, never shown close (C43): these lines stand in for what the book says
+  // the night (C42, C43): more of it is shown now, at the user's word, and it is told in the protagonist's own voice;
+  // still no medicine named, no amount, no close up of the act, no input, and the skip stays (C46)
   night: {
     up: 'Aku berdiri. Aku tidak ingat memutuskan apa-apa.',
-    back: 'Aku kembali dan duduk di lantai, bersandar ke kasur.',
+    house: 'Rumah sudah gelap, kecuali bohlam di atas mesin jahit.',
+    ibu: [
+      { inner: 'Ibu masih tertidur di atas lengannya.' },
+      { inner: 'Kalau aku membangunkannya sekarang, ia akan bertanya kenapa aku belum tidur.' },
+      { inner: 'Dan aku akan bilang tidak apa-apa. Aku sudah terlalu pandai mengucapkannya.' },
+    ],
+    drawer: [
+      { inner: 'Bunyi lacinya lebih keras dari yang kukira. Ibu tidak bergerak.' },
+      { inner: 'Aku menutupnya lagi, pelan-pelan.' },
+    ],
+    sorry: { who: 'Aku', text: 'Maaf, Bu.' },
+    sorryNote: { inner: 'Tanpa suara.' },
+    back: [
+      { inner: 'Aku kembali dan duduk di lantai, bersandar ke kasur.' },
+      { inner: 'Tanganku gemetar sampai permukaan airnya beriak.' },
+    ],
+    long: [
+      { inner: 'Aku lama sekali duduk begitu.', slow: true },
+      { inner: 'Aku tidak ingin mati. Aku tahu itu kedengarannya aneh.' },
+      { inner: 'Aku cuma ingin semuanya berhenti. Uang sewa, tagihan, kata nanti.' },
+      { inner: 'Orang-orang yang bertanya apa aku baik-baik saja, dan percaya waktu aku bilang iya.' },
+      { inner: 'Satu malam saja tanpa besok.', slow: true },
+    ],
     flip: 'Aku membalik ponsel itu. Cahayanya masih merembes dari pinggir.',
-    untold: 'Aku tidak mau menceritakan bagian berikutnya.',
+    nala: [
+      { inner: 'Maaf, Nala. Kamu tidak salah apa-apa.' },
+      { inner: 'Kamu cuma datang di hari aku sudah tidak punya apa-apa lagi untuk diriku sendiri.' },
+    ],
+    did: { inner: 'Aku melakukannya.', slow: true },
+    after: [
+      { inner: 'Tidak ada yang dramatis. Tidak ada musik.' },
+      { inner: 'Cuma bunyi gelas yang diletakkan lagi di lantai, dan napasku sendiri, yang tiba-tiba terdengar terlalu keras.' },
+    ],
+    regret: [
+      { inner: 'Lalu, hampir seketika, aku ingin menariknya kembali.' },
+      { inner: 'Secepat itu. Seperti pintu yang terbanting, dan baru setelah itu aku sadar kuncinya tertinggal di dalam.' },
+    ],
+    call: [
+      { inner: 'Aku mau memanggil Ibu. Mulutku terbuka.' },
+      { inner: 'Suaranya tidak keluar.', slow: true },
+    ],
+    reach: 'Aku meraih ponsel. Tanganku menyenggol gelas.',
+    far: 'Ponselnya terlalu jauh. Atau tanganku yang terlalu pendek malam itu.',
     power: 'Listrik padam.',
     song: 'Lagu lama. Suaranya tipis dan pecah-pecah, seperti dari ruangan lain, dari tahun lain.',
     ceiling: 'Langit-langit kamar mulai luruh.',
-    floor: 'Lantainya dingin.',
+    floor: 'Badanku merosot. Lantainya dingin.',
     answer: 'Aku ingin menjawab.',
   },
-  thanks: 'Kak makasih ya. Buat semuanya.',
+  thanks: 'Kakak makasih ya. Buat semuanya.',
   call: '{nama}? {nama}!',
   outro: ['Lagunya masih terdengar.', 'Lalu, di bawah lagu itu, ada bunyi lain.', 'Angin.'],
   endTitle: 'Prolog selesai',

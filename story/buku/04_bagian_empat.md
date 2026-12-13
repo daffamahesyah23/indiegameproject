@@ -262,7 +262,7 @@ Senja datang ketiga kalinya. Warnanya hampir habis sekarang. Garis-garis pensil 
 
 Dan di bawah bunyi itu, suara. Lirih, hampir tidak ada.
 
-*"Kak?"*
+*"Kakak?"*
 
 Nala.
 
@@ -332,7 +332,7 @@ Aku menatap gambar itu lama.
 
 Upik berpikir. Ia menggaruk kepalanya dengan krayon.
 
-"Upik masih kecil, Kak," katanya. "Upik belum sempet hampir apa-apa."
+"Upik masih kecil, Kakak," katanya. "Upik belum sempet hampir apa-apa."
 
 ---
 

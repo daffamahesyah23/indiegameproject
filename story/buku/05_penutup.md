@@ -44,7 +44,7 @@ Nala datang sebelum siang.
 
 Ia masuk dengan langkah cepat, lalu berhenti di pintu. Ransel sekolahnya masih di punggung. Matanya bengkak.
 
-Aku menunggu. Menunggu ia marah. Menunggu ia menangis. Menunggu ia bertanya kenapa, kenapa, kenapa, Kak, kenapa, pertanyaan yang tidak bisa kujawab.
+Aku menunggu. Menunggu ia marah. Menunggu ia menangis. Menunggu ia bertanya kenapa, kenapa, kenapa, Kakak, kenapa, pertanyaan yang tidak bisa kujawab.
 
 Nala tidak bertanya apa-apa.
 
@@ -106,18 +106,18 @@ Cuma ingin tahu. Belum lebih dari itu.
 
 Ponselku bergetar.
 
-**Nala:** Kak nanti malem aku telepon ya
+**Nala:** Kakak nanti malem aku telepon ya
 **Nala:** [foto kucing tetangga, tidur dengan perut ke atas]
 
 Aku mengetik.
 
-*kak masih belum baik baik aja*
+*kakak masih belum baik baik aja*
 
 Aku menatap kalimat itu. Jariku melayang di atas tombol hapus, seperti dulu.
 
 Aku tidak menghapusnya. Aku menambahkan:
 
-*tapi nanti malem kak mau cerita*
+*tapi nanti malem kakak mau cerita*
 
 Terkirim. Dua centang. Biru.
 

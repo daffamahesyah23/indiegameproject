@@ -20,6 +20,7 @@ const NPC = new URL('../../assets/characters/npc/', import.meta.url);   // the u
 const QS = new URLSearchParams(location.search);
 const STEP = 1 / 60;
 const BEDS = ['neon', 'street', 'house', 'fan'];
+const SCORE = ['theme', 'theme', 'theme', 'room'];          // music.js: piano alone until the bedroom, where the violin joins
 
 async function main() {
   const canvas = document.getElementById('view'), over = document.getElementById('hud'), field = document.getElementById('name');
@@ -85,7 +86,7 @@ async function main() {
     lock: false, menu: false, sel: 0, showHelp: false, cutscene: false, skipNow: false, ceiling: -1, endA: 0, outro: null,
     // the bedroom's props (rooms.js reads these)
     power: true, doorLight: true, phone: null, phoneShow: false, phoneX: KAMAR.phoneFloor, phoneY: 188, glass: null, ripple: false, pack: false, water: 0, torch: 0, fanStop: 0,
-    tudungOpen: false, kardusFolded: false, motor: null,
+    tudungOpen: false, kardusFolded: false, houseNight: false,
   };
   const room = () => rooms[S.room];
 
@@ -112,8 +113,10 @@ async function main() {
   const textOf = (l) => (l.who ? named(l.text, S.name) : named(l.inner, S.name));
   function dlgTick() {
     const d = S.dlg; if (!d) return;
-    const l = lineOf(), n = textOf(l).length, shown = Math.floor((S.t - d.t0) * (l.slow ? 18 : 42));
+    const l = lineOf(), s = textOf(l), n = s.length, shown = Math.floor((S.t - d.t0) * (l.slow ? 18 : 42));
     const done = shown >= n;
+    // the typing under the words: a soft key every other letter as it appears (spaces are silent)
+    if (shown !== d.shown) { if (shown <= n && shown > 0 && shown % 2 === 0 && s[shown - 1] !== ' ') snd.play('tick', s.charCodeAt(shown - 1), !l.who); d.shown = shown; }
     if (d.auto) { if (S.t - d.t0 > n / (l.slow ? 18 : 42) + (l.slow ? 2.6 : 1.4 + n * 0.035)) next(); return; }
     if (takeAct()) { if (!done) d.t0 = S.t - 99; else next(); }
     function next() { d.i++; d.t0 = S.t; if (d.i >= d.lines.length) S.dlg = null; }
@@ -208,7 +211,7 @@ async function main() {
   // ---- moving between rooms -----------------------------------------------------------------------------------------
   function enter(i, x) {
     S.room = i; hero.x = x ?? rooms[i].enter; hero.vx = 0; hero.facing = 1;
-    hero.anim = 'idle'; hero.t = 0; S.thoughts = []; snd.bed(BEDS[i]);
+    hero.anim = 'idle'; hero.t = 0; S.thoughts = []; snd.bed(BEDS[i]); if (!S.cutscene) snd.music(SCORE[i]);
     camFollow(true);
   }
   function camFollow(snap) {
@@ -221,7 +224,7 @@ async function main() {
   }
 
   function* opening() {
-    S.fade = 1; S.card = { top: T.chapter, main: T.title, t0: S.t }; yield 4.2; S.card = null;
+    S.fade = 1; S.card = { top: T.chapter, main: T.title, t0: S.t }; snd.music('theme'); yield 4.2; S.card = null;
     S.mode = 'play'; enter(0); S.lock = true;
     yield* fadeTo(0, 1.2); yield 0.6;
     yield say(T.feriOpen);
@@ -234,7 +237,7 @@ async function main() {
     *feri() { yield say(T.feri); },
     *rak() {
       if (done('rak')) return yield say(T.rakAgain);
-      yield say(T.rak); snd.play('shelf'); S.flags.rak = true; yield 0.5; snd.play('shelf'); yield 0.4; yield say(T.rakDone);
+      yield say(T.rak); snd.play('packs'); S.flags.rak = true; yield 0.9; snd.play('packs'); yield 0.9; yield say(T.rakDone);
     },
     *kertas() { yield say(T.kertas); },
     *ibu() { yield say(T.ibu); },
@@ -257,7 +260,13 @@ async function main() {
   };
   const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }];
   function* blocked(dir) { S.lock = true; hero.x -= dir * 6; yield say(BLOCK[S.room].line); S.lock = false; }
-  function* interact(p) { S.lock = true; hero.facing = p.x >= hero.x ? 1 : -1; yield* ACT[p.id](); S.lock = false; afterLook(); }
+  function* interact(p) {
+    S.lock = true;
+    // some things are looked at from beside them, so the body does not stand in front of what opens (the tudung saji)
+    if (p.stand !== undefined && Math.abs(hero.x - p.stand) > 1) yield* walkTo(p.stand, 40)();
+    hero.facing = p.face ?? (p.x >= hero.x ? 1 : -1);
+    yield* ACT[p.id](); S.lock = false; afterLook();
+  }
   function afterLook() {
     if (S.room === 3 && done('buku') && done('pena') && !S.flags.phone) { S.flags.phone = true; run(phoneScene()); }
   }
@@ -268,12 +277,10 @@ async function main() {
     return best;
   };
 
-  // ---- the street: thoughts that pass, a motorbike ----------------------------------------------------------------------
+  // ---- the street: thoughts that pass ----------------------------------------------------------------------------------
   const THINK_AT = [230, 410, 590, 770, 950];
   function streetTick() {
     THINK_AT.forEach((x, i) => { if (hero.x > x && !S.said.has('c' + i)) { S.said.add('c' + i); S.thoughts.push({ s: T.counting[i], t0: S.t }); } });
-    if (hero.x > 620 && !S.said.has('motor')) { S.said.add('motor'); S.motor = { x: S.cam + VIEW_W + 40, vx: -175 }; snd.play('motor'); }
-    if (S.motor) { S.motor.x += S.motor.vx * STEP; if (S.motor.x < S.cam - 80) S.motor = null; }
   }
 
   // ---- the phone ------------------------------------------------------------------------------------------------------
@@ -282,8 +289,8 @@ async function main() {
     yield 1.4; snd.play('buzz'); yield 0.6; yield say(T.buzz);
     const P = S.phoneUI = { msgs: [], draft: '', cursor: false, ticks: 0, hint: '', canSend: false, slide: 0 };
     yield* tween((v) => { P.slide = v; }, 0, 1, 0.35);
-    for (const m of T.chatIn) { P.msgs.push({ from: 'nala', text: m }); snd.play('type'); yield 0.9; }
-    P.msgs.push({ from: 'nala', img: true }); snd.play('type'); yield 1.4;
+    for (const m of T.chatIn) { P.msgs.push({ from: 'nala', text: m }); snd.play('notif'); yield 0.9; }
+    P.msgs.push({ from: 'nala', img: true }); snd.play('notif'); yield 1.4;
     yield say(T.chatAfterRead);
     const typeOut = function* (s, n = s.length) { for (let i = 0; i < n; i++) { P.draft = s.slice(0, i + 1); snd.play('type'); yield 0.09 + (s[i] === ' ' ? 0.08 : 0); } };
     for (const d of T.drafts) {
@@ -312,32 +319,60 @@ async function main() {
   function* night() {
     // sitting on the floor, the light not switched on: the player reads these, as everywhere
     yield* walkTo(KAMAR.sitX)(); hero.facing = -1; pose('sit');
+    snd.music('night');
     yield* tween((v) => { S.dim = v; }, 0, 0.35, 1.5);
     yield say(T.dark);
     yield 1.2;
     S.cutscene = true; S.lock = true; S.skipNow = false;
     pose('idle'); yield 0.6; yield say([{ inner: T.night.up }]);
-    yield* walkTo(KAMAR.door + 6, 26)();
+    yield* walkTo(KAMAR.door + 4, 26)();
     if (S.skip) return yield* nightSkipped();
-    hero.visible = false; S.doorLight = false;
-    yield 1.4; snd.play('step', 0.6); yield 0.5; snd.play('step', 0.5); yield 1.2; snd.play('drawer'); yield 2.6;
+    // the house at night: only the bulb over the sewing machine; Ibu asleep; the drawer
+    yield* fadeTo(1, 0.8);
+    S.houseNight = true; enter(2, rooms[2].w - 26); hero.facing = -1; S.dim = 0.3;
+    yield* fadeTo(0, 0.9);
+    yield say([{ inner: T.night.house }]);
+    yield* walkTo(122, 30)(); hero.facing = -1; yield 1.4;
+    yield say(T.night.ibu);
     if (S.skipNow) return yield* nightSkipped();
-    snd.play('step', 0.5); yield 0.7; hero.visible = true; S.doorLight = true;
+    yield* walkTo(rooms[2].cupboard, 28)(); hero.facing = 1; yield 0.7;
+    snd.play('drawer'); yield 1.2;
+    yield say(T.night.drawer);
+    snd.play('drawerShut'); yield 1.0;
+    hero.facing = -1; yield 0.8;
+    yield say([T.night.sorry, T.night.sorryNote]);
+    if (S.skipNow) return yield* nightSkipped();
+    yield* walkTo(rooms[2].w - 26, 30)();
+    yield* fadeTo(1, 0.8); S.houseNight = false; enter(3, KAMAR.door + 4); S.dim = 0.35;
+    yield* fadeTo(0, 0.8);
     yield* walkTo(KAMAR.sitX, 24)(); hero.facing = 1; pose('sit');
     S.glass = 'stand'; S.pack = true;
-    yield say([{ inner: T.night.back }]);
-    S.ripple = true; yield 1.6;
+    yield say([T.night.back[0]]);
+    S.ripple = true; yield say([T.night.back[1]]);
+    yield 1.6;
+    yield say(T.night.long);
     if (S.skipNow) return yield* nightSkipped();
     // the phone lights once more, face up on the floor
     S.phoneShow = true; S.phone = 'lit'; snd.play('buzz'); yield 0.8;
     yield say([{ who: 'Nala', text: T.thanks }]);
     yield 0.8; S.phone = 'down'; yield say([{ inner: T.night.flip }]);
-    yield say([{ inner: T.night.untold }]);
-    // what is not told: the screen goes down, and comes back only on what the book remembers
-    yield* fadeTo(1, 2.4); S.pack = false; yield 2.0;
+    yield say(T.night.nala);
     if (S.skipNow) return yield* nightSkipped();
-    S.glass = 'tipped'; snd.play('glass'); yield* fadeTo(0.55, 1.6);
+    // the act (C43 kept: no close up, nothing named, no input): the music stops, the room goes nearly dark, the line is
+    // said; what is heard is the glass set down and a breath; the pack is gone when the light comes back
+    snd.music(null, 3.5); S.ripple = false;
+    yield* fadeTo(0.8, 2.4); yield 1.4;
+    yield say([T.night.did]);
+    S.pack = false; yield 0.8; snd.play('glassSet'); yield 1.2; snd.play('breath'); yield 0.8;
+    yield say(T.night.after);
+    yield* fadeTo(0.45, 1.6);
+    yield say(T.night.regret);
+    yield say(T.night.call);
+    yield say([{ inner: T.night.reach }]);
+    S.glass = 'tipped'; snd.play('glass');
     for (let k = 1; k <= 8; k++) { S.water = k; yield 0.45; }
+    yield say([{ inner: T.night.far }]);
+    if (S.skipNow) return yield* nightSkipped();
     yield 1.0;
     // the power goes; the fan sighs to a stop
     S.power = false; S.doorLight = false; S.phone = 'down'; snd.play('power'); snd.bed(null); S.fade = 0.9;
@@ -370,16 +405,19 @@ async function main() {
     S.outro = { i: 0, t0: S.t };
     for (let i = 0; i < T.outro.length; i++) { S.outro = { i, t0: S.t }; yield 3.4; }
     S.outro = null; yield 1.2;
-    S.mode = 'end'; S.cutscene = false; yield* tween((v) => { S.endA = v; }, 0, 1, 1.5);
+    S.mode = 'end'; S.cutscene = false; snd.music('theme'); yield* tween((v) => { S.endA = v; }, 0, 1, 1.5);
   }
   /** the night skipped (C46): from leaving the room straight to a dark screen, the sound of it, the call */
   function* nightSkipped() {
-    S.lock = true; yield* fadeTo(1, 1.0); hero.visible = false; S.glass = null; S.pack = false; S.phoneShow = false;
+    S.lock = true; yield* fadeTo(1, 1.0); snd.music(null, 1.5);
+    if (S.room !== 3) { S.houseNight = false; enter(3, KAMAR.door + 4); }
+    hero.visible = false; S.glass = null; S.pack = false; S.phoneShow = false; S.water = 0;
     yield 1.0; snd.play('power'); snd.bed(null); S.power = false; yield 1.5; snd.startSong(); yield 3.0;
     yield* doorAndCall(false);
   }
 
   // ---- the tick -----------------------------------------------------------------------------------------------------
+  let stepAcc = 9, lastX = 0;
   function tick() {
     if (S.menu) { act = false; return; }
     S.t += STEP;
@@ -403,6 +441,10 @@ async function main() {
     if (hero.anim === 'idle' && talking('Aku')) { hero.anim = 'talk'; hero.t = 0; }
     else if (hero.anim === 'talk' && !talking('Aku')) { hero.anim = 'idle'; hero.t = 0; }
     S.thoughts = S.thoughts.filter((h) => S.t - h.t0 < 3.6);
+    // a step every 13 px walked (the walk cycle's two contacts), sounding like the floor of the room
+    if (hero.anim === 'walk' && hero.visible !== false && S.mode === 'play') { stepAcc += Math.min(4, Math.abs(hero.x - lastX)); if (stepAcc >= 13) { stepAcc -= 13; snd.play('step', S.cutscene ? 0.7 : 1, room().floor); } }
+    else stepAcc = 9;
+    lastX = hero.x;
     act = false;
   }
 
@@ -415,7 +457,7 @@ async function main() {
     for (const d of dyn) if (!d.front) sprites.push(sheet(d));
     for (const n of R.npcs) {
       const A = npcs[n.id], x = Math.round(n.x - cam);
-      if (A.char) { const c = A.char; c.x = n.x; c.facing = n.facing; c.anim = n.id === 'feri' && talking('Bang Feri') ? 'talk' : 'idle'; c.t = t; const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character }); }
+      if (A.char) { const c = A.char; c.x = n.x; c.facing = n.facing; c.anim = n.id === 'feri' && talking('Bang Feri') ? 'talk' : 'idle'; c.t = n.still ? 0 : t; const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character }); }
       else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
     }
     for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
@@ -466,10 +508,12 @@ async function main() {
     if (S.ceiling >= 0) drawCeiling(t - S.ceiling);
     // above things that can be looked at: the key, and a mark on what is still to do
     if (S.mode === 'play' && !S.cutscene) {
-      for (const p of room().props) if (p.req && !done(p.id)) hud.mark(Math.round(p.x - S.cam), 104, t);
-      const p = near(); if (p) hud.prompt(Math.round(p.x - S.cam), 88, p.label, touch);
+      // just over a head (the people are 42 px tall): the prompt at the thing, a mark on what is still to do
+      const p = near();
+      for (const q of room().props) if (q.req && !done(q.id) && q !== p) hud.mark(Math.round(q.x - S.cam), FOOT - 52, t);
+      if (p) hud.prompt(Math.round(p.x - S.cam), FOOT - 58, p.label, touch);
     }
-    for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 70, a); }
+    for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 58, a); }
     hud.fade(S.fade);
     if (S.card) { const a = Math.min(1, (t - S.card.t0) / 1.2, (4.2 - (t - S.card.t0)) / 1.0); hud.card(a, S.card.top, S.card.main); }
     if (S.outro) hud.line(T.outro[S.outro.i], Math.min(1, (t - S.outro.t0) / 0.8, (3.4 - (t - S.outro.t0)) / 0.8));
@@ -479,7 +523,7 @@ async function main() {
       hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t);
     }
     if (S.mode === 'end') hud.end(S.endA);
-    if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('MENU', VIEW_W - 26, 5, '#8a8090'); }
+    if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('Menu', VIEW_W - 26, 5, '#8a8090'); }
     if (S.menu) menuItems = hud.menu(S, S.cutscene);
   }
   /** the ceiling seen from the floor: it lets go in squares that fall, in whole px, until only the dark is left */

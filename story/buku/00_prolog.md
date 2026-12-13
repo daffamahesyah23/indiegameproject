@@ -44,14 +44,14 @@ Aku menyentuh sampulnya.
 
 Nanti aja.
 
-Di meja, di bawah tumpukan tagihan, ada set pena gambar yang masih terbungkus plastik. Hadiah ulang tahun dari Nala tahun lalu. Ia memberikannya sambil pura-pura tidak peduli, "Iseng aja, Kak, lagi diskon," padahal aku tahu harganya. Plastiknya masih utuh. Aku selalu bilang belum sempat.
+Di meja, di bawah tumpukan tagihan, ada set pena gambar yang masih terbungkus plastik. Hadiah ulang tahun dari Nala tahun lalu. Ia memberikannya sambil pura-pura tidak peduli, "Iseng aja, Kakak, lagi diskon," padahal aku tahu harganya. Plastiknya masih utuh. Aku selalu bilang belum sempat.
 
 ---
 
 Ponselku bergetar.
 
-**Nala:** KAK
-**Nala:** KAK AKU KETERIMA!!!
+**Nala:** Kakak
+**Nala:** KAKAK AKU KETERIMA!!!
 **Nala:** [foto layar pengumuman, nama Nala, warna hijau]
 
 Aku membacanya tiga kali. Dadaku melakukan sesuatu yang aneh: seperti mau lega, tapi lupa caranya.
@@ -62,9 +62,9 @@ Aku mengetik.
 
 Aku menghapusnya.
 
-*kak bangga banget*
+*kakak bangga banget*
 
-Itu benar. Tapi aku menghapusnya juga, karena kalimat berikutnya yang mau keluar adalah *kak capek*, dan itu tidak boleh dikirim ke anak delapan belas tahun yang baru diterima kuliah.
+Itu benar. Tapi aku menghapusnya juga, karena kalimat berikutnya yang mau keluar adalah *kakak capek*, dan itu tidak boleh dikirim ke anak delapan belas tahun yang baru diterima kuliah.
 
 Yang terkirim:
 
@@ -84,19 +84,43 @@ Aku menunggu jawaban, seperti menunggu bus di halte yang sudah tidak dilewati tr
 
 ---
 
-Aku berdiri. Aku tidak ingat memutuskan apa-apa; kakiku saja yang berjalan keluar kamar. Di dapur aku membuka laci, lalu menutupnya lagi pelan-pelan supaya Ibu tidak bangun.
+Aku berdiri. Aku tidak ingat memutuskan apa-apa; kakiku saja yang berjalan keluar kamar.
+
+Rumah sudah gelap, kecuali bohlam di atas mesin jahit. Ibu masih tertidur di atas lengannya. Kain seragam orang masih terjepit di bawah jarum.
+
+Aku berhenti di belakangnya. Lama.
+
+Kalau aku membangunkannya sekarang, ia akan bertanya kenapa aku belum tidur. Dan aku akan bilang tidak apa-apa. Aku sudah terlalu pandai mengucapkannya.
+
+Aku membuka laci lemari di dekat meja makan. Bunyinya lebih keras dari yang kukira. Ibu tidak bergerak. Aku menutupnya lagi, pelan-pelan.
+
+"Maaf, Bu," kataku. Tanpa suara.
 
 Aku kembali dan duduk di lantai, bersandar ke kasur. Segelas air di sebelahku. Tanganku gemetar sampai permukaan airnya beriak.
 
+Aku lama sekali duduk begitu.
+
+Aku tidak ingin mati. Aku tahu itu kedengarannya aneh. Aku cuma ingin semuanya berhenti. Uang sewa, tagihan, kata nanti, orang-orang yang bertanya apa aku baik-baik saja dan percaya waktu aku bilang iya. Satu malam saja tanpa besok.
+
 Ponselku menyala sekali lagi, layarnya menghadap ke atas di lantai.
 
-**Nala:** Kak makasih ya. Buat semuanya.
+**Nala:** Kakak makasih ya. Buat semuanya.
 
 Aku membalik ponsel itu. Cahayanya masih merembes dari pinggir, tipis, seperti seseorang yang mengintip dari bawah pintu.
 
-Aku tidak mau menceritakan bagian berikutnya.
+Maaf, Nala. Kamu tidak salah apa-apa. Kamu cuma datang di hari aku sudah tidak punya apa-apa lagi untuk diriku sendiri.
 
-Yang kuingat cuma gelas yang terguling, dan airnya yang merambat pelan di lantai ke arah kardus di bawah kasur.
+Aku melakukannya.
+
+Tidak ada yang dramatis. Tidak ada musik. Cuma bunyi gelas yang diletakkan lagi di lantai, dan napasku sendiri, yang tiba-tiba terdengar terlalu keras.
+
+Lalu, hampir seketika, aku ingin menariknya kembali. Secepat itu. Seperti pintu yang terbanting, dan baru setelah itu aku sadar kuncinya tertinggal di dalam.
+
+Aku mau memanggil Ibu. Mulutku terbuka. Suaranya tidak keluar.
+
+Aku meraih ponsel. Tanganku menyenggol gelas. Gelasnya terguling, dan airnya merambat pelan di lantai ke arah kardus di bawah kasur.
+
+Ponselnya terlalu jauh. Atau tanganku yang terlalu pendek malam itu.
 
 ---
 

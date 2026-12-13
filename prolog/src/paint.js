@@ -4,6 +4,7 @@
 
 import { Pix, mix } from '../../playground/src/core/pixel.js';
 import { FONT_TINY, FONT_UI } from '../../wardrobe/engine/ui/font.js';
+import { unifyPix } from './pc.js';
 
 export { Pix, mix };
 
@@ -61,5 +62,5 @@ export class Sheet {
   }
   /** paint frame f through fn(px, em, ox) with ox the frame's left edge */
   paint(f, fn) { fn(this.px, this.em, f * this.fw); return this; }
-  flush() { this.albedo = this.px.flush(); this.emissive = this.em.flush(); return this; }
+  flush() { if (!this.raw) unifyPix(this.px); this.albedo = this.px.flush(); this.emissive = this.em.flush(); return this; }
 }

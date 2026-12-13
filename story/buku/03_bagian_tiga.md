@@ -196,7 +196,7 @@ Lalu, sebagai gantinya, muncul wajah lain. Seseorang yang tertawa di sebelahku d
 
 Aku tidak pernah kuliah seni. Aku tidak pernah punya teman itu.
 
-Aku memejamkan mata, keras, dan memaksa. Nala. Nala. Nala yang mengirim foto kucing tetangga sebagai jawaban untuk semua pertanyaan. Nala yang bilang *iseng aja, Kak, lagi diskon*.
+Aku memejamkan mata, keras, dan memaksa. Nala. Nala. Nala yang mengirim foto kucing tetangga sebagai jawaban untuk semua pertanyaan. Nala yang bilang *iseng aja, Kakak, lagi diskon*.
 
 Wajahnya kembali. Pelan-pelan, seperti foto yang dicuci di kamar gelap.
 
@@ -314,4 +314,4 @@ Ia menyodorkannya padaku. Sebuah gambar: lanskap yang belum selesai, garis-garis
 
 Upik menatapku dengan wajah orang yang sudah bosan menjelaskan hal yang sama berkali-kali.
 
-"Karena itu yang kelihatan, Kak."
+"Karena itu yang kelihatan, Kakak."

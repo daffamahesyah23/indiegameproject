@@ -146,7 +146,7 @@ Nek Sumi sendiri kecil, bungkuk, serbet tersampir di bahu, dan bergerak lebih ce
 
 Aku duduk di bangku panjang. Di ujung meja ada satu kursi yang berbeda dari yang lain. Kursi kayu bersandaran, dicat biru muda, dengan sepiring nasi uduk lengkap di depannya. Masih hangat. Tidak ada yang duduk di situ.
 
-"Itu buat hantu, Kak," bisik seorang anak di sebelahku.
+"Itu buat hantu, Kakak," bisik seorang anak di sebelahku.
 
 "Buat hantu," ulang anak satunya, mengangguk dengan serius.
 

@@ -160,8 +160,15 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 ## 10. Prolog yang sudah dibangun (`/prolog/`)
 
 - Alur: peringatan konten (C44) dengan pilihan lewati (C46) dan info bantuan (C41), isi nama (disimpan di `localStorage` `zabuza.name`), kartu judul, minimarket, jalan pulang, rumah petak, kamar, chat dengan Nala, lalu malam itu. Di akhir: kartu "Prolog selesai" dan info bantuan lagi.
-- Malam itu tidak interaktif dan diceritakan dari gelap (C42, C43): tidak ada nama, jumlah, atau asal obat; tidak ada close up; momennya sendiri tidak ditampilkan. Badan tidak pernah terlihat merosot: layar gelap, lalu ia sudah berbaring dalam gelap.
+- Malam itu tidak interaktif (C42). Atas permintaan user (13 Des 2026, "buat lebih detail tidak apa apa, tambahkan dialognya juga") adegannya kini lebih panjang dan berdialog, mengikuti buku yang sudah direvisi: protagonis keluar kamar, berhenti di belakang Ibu yang tertidur, membuka laci lemari dekat meja makan, "Maaf, Bu" tanpa suara, kembali duduk dengan gelas, monolog "aku tidak ingin mati, aku cuma ingin semuanya berhenti", pesan Nala, lalu "Aku melakukannya." dalam ruangan yang hampir gelap (musik berhenti, terdengar gelas diletakkan dan napas), penyesalan seketika, mencoba memanggil Ibu dan meraih ponsel, gelas terguling.
+- Yang tetap dijaga (C43 dan pedoman pemberitaan bunuh diri yang aman): tidak ada nama, jenis, jumlah, atau asal obat; tidak ada close up tindakan itu; tidak ada input pemain. Badan tidak pernah terlihat merosot: layar gelap, lalu ia sudah berbaring dalam gelap.
 - Kalau "Lewati adegan sensitif" aktif: dari keluar kamar langsung layar gelap, bunyi listrik padam, lagu, dan panggilan Ibu saja. Di menu (Esc) saat adegan malam ada "Lewati adegan ini".
 - Semua suara disintesis, tanpa file. Lagu lama adalah melodi original.
+- Musik (`prolog/src/music.js`): satu komposisi original dalam D minor untuk piano dan biola, 16 birama. `theme` piano saja (minimarket, jalan, rumah, layar akhir), `room` biola mengambil melodi di paruh kedua (kamar), `night` biola nada panjang di atas piano rendah (duduk dalam gelap). Musik berhenti sebelum tindakan itu.
+- SFX: langkah kaki sesuai lantai (keramik minimarket, trotoar, tegel rumah, kamar tanpa alas kaki), merapikan mi instan, notifikasi chat masuk, bunyi ketikan di bawah setiap dialog.
+- Latar dibangun dengan pixelcore (`prolog/src/pc.js`): tiap permukaan besar adalah shape, form, dan material dari satu keluarga ramp warna (gelap dingin yang sama, terang hangat yang sama), cahaya kunci di-bake ke langkah ramp. Tekstur dibuat polos. Detail kecil yang dilukis manual juga dilewatkan ke `unify` supaya tone-nya seragam.
+- Jalan pulang: ruko dan rumah menempel satu sama lain, gang di ujung kanan. Motor yang lewat dihapus.
+- Font (`prolog/src/font.js`): satu ukuran untuk semua teks, dengan huruf kecil sungguhan. Kotak dialog ada di atas layar supaya tidak menutupi tokoh.
+- Panggilan "Kak" diganti "Kakak" di seluruh buku dan game.
 - URL uji: `?scene=0..4` (4: langsung ke ponsel), `?skip=1`, `?name=...`.
 - Sebelum rilis: nomor bantuan di bagian 8 wajib diverifikasi.
