@@ -999,7 +999,7 @@ function drawComposed(ui, F, x0, y0, flip = false, dim = false) {
 }
 
 // ---- state ---------------------------------------------------------------------------------------------------------
-const PREVIEW = ['idle'];   // at the user's word (13 Des 2026): no animation preview, the figure stands still
+const PREVIEW = ['idle'];   // at the user's word (13 Des 2026): no animation preview to browse; the figure breathes and blinks
 const clamp6 = (v) => Math.max(0, Math.min(5, +(v ?? 0) || 0));
 const st = {
   sex: QS.get('sex') === 'male' ? 'male' : 'female',
@@ -1299,7 +1299,7 @@ const scene = (app) => ({
     if (app) rt.t = app.renderer.time ?? 0;
     if (QS.get('bare')) return;                                 // the room alone: the 2D fallback's backdrop is baked from it
     if (QS.get('grid')) return drawGrid(ui, rt.t);
-    const t = rt.t, f = frameAt('idle', 0), F = frameOf(look(), f);   // still: no animation
+    const t = rt.t, f = frameAt('idle', t), F = frameOf(look(), f);   // the idle only: a breath and a blink
     // the character, and its reflection in the mirror's glass
     ui.clip(GLASS_R.x, GLASS_R.y, GLASS_R.w, GLASS_R.h);
     drawPose(ui, F, f, GLASS_R.x + GLASS_R.w / 2 - CELL_W / 2 + 1, FEET - 52 - 6, true, true);
@@ -1370,12 +1370,15 @@ try {   // a look the playground holds, baked by an older composer: bake it agai
     localStorage.setItem('zabuza.atlas', JSON.stringify({ ...w, look: { ...w.look, outfit: 0 }, v: ATLAS_V, png: bakeAtlas(L), uniform: bakeAtlas({ ...L, outfit: UNIFORM }) }));
   }
 } catch { /* none, or no room */ }
-/** for the prologue's own look screen: the choices there, a still idle cell of a look, and its two atlases baked */
+/** for the prologue's own look screen: the choices there, the idle cell of a look at time t (breath, blink), its atlases */
 export const LOOK_CHOICES = { colors: COLORS.map((c, i) => ({ name: c.name, ramp: hairRamp('female', i) })), skins: SKINS.map((s, i) => ({ name: s.name, light: skinOf(0xf4cf9f, i), shade: skinOf(0xe7ae88, i) })) };
 export const hairRampOf = (/** @type {string} */ sex, /** @type {number} */ color) => hairRamp(sex, color);
 /** @param {{ sex: string, color: number, skin: number }} L */
-export function stillCell(L) {
-  const F = frameOf({ sex: L.sex, style: 0, color: L.color, skin: L.skin, outfit: 0 }, frameAt('idle', 0, BODY[L.sex === 'male' ? 'male' : 'female'].sprite));
+const STILLS = new Map();
+export function stillCell(L, t = 0) {
+  const f = frameAt('idle', t, BODY[L.sex === 'male' ? 'male' : 'female'].sprite), key = `${L.sex}|${L.color}|${L.skin}|${f.idle}|${f.sw}|${f.blink}`;
+  const got = STILLS.get(key); if (got) return got;
+  const F = frameOf({ sex: L.sex, style: 0, color: L.color, skin: L.skin, outfit: 0 }, f);
   const cv = document.createElement('canvas'); cv.width = CELL_W; cv.height = CELL_H;
   const g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d')), img = g.createImageData(CELL_W, CELL_H), d = img.data, r = F.runs;
   for (let i = 0, k = 0; i < r.length; i += 3, k++) for (let m = 0; m < r[i + 2]; m++) {
@@ -1383,7 +1386,7 @@ export function stillCell(L) {
     if (r[i] + m < 0 || r[i] + m >= CELL_W || r[i + 1] < 0 || r[i + 1] >= CELL_H) continue;
     d[o] = col >> 16 & 255; d[o + 1] = col >> 8 & 255; d[o + 2] = col & 255; d[o + 3] = 255;
   }
-  g.putImageData(img, 0, 0); return cv;
+  g.putImageData(img, 0, 0); STILLS.set(key, cv); return cv;
 }
 /** bake and keep a look as the wardrobe's DONE does; returns what the game reads (zabuza.atlas) */
 export function keepLook(/** @type {{ sex: string, color: number, skin: number }} */ L) {

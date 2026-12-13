@@ -171,7 +171,7 @@ export function createHud(W, H) {
       tap('name', fx, 90, fw, 18);
       if (name.trim()) { const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = Math.round(W / 2 - gw / 2); button(gx, 136, T.go, cap); tap('go', gx, 136, gw, 15); }
     },
-    /** the look: the figure as it stands (no animation), the body, the hair's colour, the skin; Enter goes on */
+    /** the look: the figure in its idle (a breath, a blink), the body, the hair's colour, the skin; Enter goes on */
     lookScreen(L, focus, cell, hair, skins, wait, touch) {
       rect(0, 0, W, H, '#0e0c12');
       text(T.lookQ, W / 2, 14, C.paper, FONT_BOLD, 'center');

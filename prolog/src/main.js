@@ -268,7 +268,6 @@ async function main() {
   // the user's own sprites: the hair's colour and the skin are chosen, nothing else; the figure stands still -----------
   let W8 = null;
   const wardrobe = () => (W8 ??= (globalThis.__wardrobeHeadless = true, import('../../wardrobe/main.js')));
-  const stills = new Map();
   if (QS.get('scene') === null) setTimeout(() => wardrobe().then((M) => { S.lookM = M; }, () => {}), 400);   // loaded while the warning is read
   async function toLook() {
     S.mode = 'look'; S.lookFocus = 3; S.lookWait = true;
@@ -279,11 +278,9 @@ async function main() {
     S.look = { sex, color: sv[sex]?.color ?? 0, skin: sv[sex]?.skin ?? 0 };
     S.lookWait = false;
   }
-  function stillOf(L) {
+  function stillOf(L) {                                       // the idle, breathing and blinking (the wardrobe caches each cell)
     if (!W8 || !S.lookM) return null;
-    const k = `${L.sex}|${L.color}|${L.skin}`; let c = stills.get(k);
-    if (!c) { c = S.lookM.stillCell(L); stills.set(k, c); }
-    return c;
+    return S.lookM.stillCell(L, performance.now() / 1000);
   }
   function lookSet(k, v) {
     if (!S.look || S.lookWait) return;
