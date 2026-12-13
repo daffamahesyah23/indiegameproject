@@ -152,9 +152,9 @@ function minimarket() {
   for (let y = 104; y < FLOOR_Y - 8; y++) for (let x = 451; x < 499; x++) {
     const sh = (y - 104) % 14 === 13, bottle = !sh && (y - 104) % 14 > 3 && ((x - 452) % 5) < 3;
     const col = bottle ? [0x3a7a9a, 0xa84030, 0x4a9a4a, 0xd0a040][((x - 452) / 5 | 0) % 4] : sh ? 0x8a9aa8 : 0x7aa0b4;
-    px.set(x, y, col); em.set(x, y, bottle ? mix(col, 0x000000, 0.35) : sh ? 0x5a7a90 : 0x5a8ab0);
+    px.set(x, y, col); em.set(x, y, bottle ? mix(col, 0x000000, 0.75) : sh ? 0x1a2630 : 0x1a2a3a);
   }
-  for (let y = 97; y < 103; y++) for (let x = 452; x < 498; x++) { px.set(x, y, 0x2a4a8a); em.set(x, y, 0x203a70); }
+  for (let y = 97; y < 103; y++) for (let x = 452; x < 498; x++) { px.set(x, y, 0x2a4a8a); em.set(x, y, 0x101c38); }
   // the door's glass, the night outside; the paper
   for (let y = 106; y < FLOOR_Y; y++) for (let x = 514; x < 550; x++) {
     if (x === 531 || x === 532 || (y >= 118 && y < 136 && x >= 516 && x < 544)) continue;
