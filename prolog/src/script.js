@@ -25,7 +25,7 @@ export const T = {
     { who: 'Bang Feri', text: 'Maaf, ya.' },
     { who: 'Bang Feri', text: 'Pusat yang mutusin. Aku juga baru tahu kemarin.' },
     { who: 'Aku', text: 'Nggak apa-apa, Bang.' },
-    { inner: 'Aku memang selalu bilang tidak apa-apa. Enam tahun kerja di sini membuatku pandai mengucapkannya.' },
+    { inner: 'Aku memang selalu bilang tidak apa-apa. Aku selalu pandai mengucapkannya.' },
   ],
   feri: [{ inner: 'Bang Feri melihatku dan tidak berkata apa-apa. Mungkin ia mengerti. Mungkin ia cuma capek.' }],
   rak: [
@@ -38,16 +38,16 @@ export const T = {
     { inner: '"Tutup permanen. Mohon maaf atas ketidaknyamanannya."' },
     { inner: 'Selotipnya sudah tidak lengket. Ujungnya terus melengkung ke dalam, seolah malu dibaca.' },
   ],
-  minimarketBlocked: [{ inner: 'Rak dulu. Kebiasaan.' }],
+  minimarketBlocked: [{ inner: 'Rapihkan rak dulu. Kebiasaan.' }],
 
   // ---- 1. the walk home (no dialogue: thoughts that pass) ---------------------------------------------------------
-  counting: ['Uang sewa bulan depan.', 'Obat Bapak.', 'Biaya Nala daftar ulang, kalau ia diterima.', 'Kalau.', 'Angkanya tetap sama.'],
+  counting: ['Uang sewa bulan depan.', 'Obat Bapak.', 'Biaya Nala daftar ulang, kalau ia diterima.', 'Aku sudah menabung untuk itu sih.', 'Bagaimana denganku?'],
 
   // ---- 2. home ------------------------------------------------------------------------------------------------------
   ibu: [{ inner: 'Ibu tertidur di depan mesin jahit, kepalanya di atas lengan. Kain seragam sekolah orang masih terjepit di bawah jarum.' }],
   tudung: [
-    { inner: 'Di bawah tudung saji: nasi, telur dadar, sedikit sambal.' },
-    { inner: 'Ibu menyiapkannya tadi pagi, seperti setiap pagi. Seperti setiap pagi, aku berangkat tanpa menyentuhnya.' },
+    { inner: 'Di bawah tudung saji: sisa nasi, potongan telur dadar, sedikit sambal.' },
+    { inner: 'Ibu menyiapkannya tadi pagi, seperti setiap pagi.' },
     { inner: 'Telurnya sudah dingin dan keras di pinggir.' },
   ],
   tudungClose: [{ inner: 'Aku menutup tudung saji itu lagi.' }],
@@ -62,13 +62,13 @@ export const T = {
     { inner: 'Belajar dari mana, ya, ngiket begini?' },
     { inner: 'Aku tidak ingat. Tanganku yang ingat.' },
   ],
-  kardusAgain: [{ inner: 'Ikatannya rapi. Aku masih tidak tahu dari mana.' }],
+  kardusAgain: [{ inner: 'Ikatannya rapi.' }],
   homeBlocked: [{ inner: 'Aku belum mau masuk kamar.' }],
 
   // ---- 3. the bedroom -----------------------------------------------------------------------------------------------
   kamarIn: [{ inner: 'Kamarku muat untuk kasur, meja kecil, dan satu orang yang tidak bergerak terlalu banyak.' }],
   buku: [
-    { inner: 'Di bawah kasur ada kardus lain. Di dalamnya buku sketsa, sampulnya berjamur di pojok.' },
+    { inner: 'Di bawah kasur ada kardus lain. Di dalamnya buku sketsa, sampulnya berjamur.' },
     { inner: 'Dulu aku menggambar di situ setiap malam: tempat-tempat yang tidak ada. Kota di atas kura-kura. Tangga yang naik ke awan.' },
     { inner: 'Aku berhenti waktu umur tujuh belas. Sejak itu kardusnya tidak pernah kubuka.' },
     { inner: 'Nanti aja.' },
@@ -76,13 +76,13 @@ export const T = {
   bukuAgain: [{ inner: 'Nanti aja.' }],
   pena: [
     { inner: 'Di bawah tumpukan tagihan ada set pena gambar, masih terbungkus plastik.' },
-    { inner: 'Hadiah ulang tahun dari Nala tahun lalu. "Iseng aja, Kakak, lagi diskon," katanya. Padahal aku tahu harganya.' },
-    { inner: 'Plastiknya masih utuh. Aku selalu bilang belum sempat.' },
+    { inner: 'Hadiah ulang tahun dari Nala tahun lalu. "Iseng aja Kak, lagi diskon," katanya.' },
+    { inner: 'Plastiknya masih utuh.' },
   ],
-  penaAgain: [{ inner: 'Dari Nala. Belum sempat.' }],
+  penaAgain: [{ inner: 'Dari Nala.' }],
   gambar: [{ inner: 'Gambarku waktu kecil. Kota di atas kura-kura. Masih kutempel, entah kenapa.' }],
   jendela: [{ inner: 'Di luar, rumah-rumah orang. Lampunya satu-satu padam.' }],
-  kamarBlocked: [{ inner: 'Aku tidak mau keluar lagi.' }],
+  kamarBlocked: [{ inner: 'Nanti dulu.' }],
   buzz: [{ inner: 'Ponselku bergetar.' }],
 
   // ---- the phone ----------------------------------------------------------------------------------------------------
@@ -91,9 +91,9 @@ export const T = {
   chatShot: 'Pengumuman',
   chatAfterRead: [{ inner: 'Aku membacanya tiga kali. Dadaku seperti mau lega, tapi lupa caranya.' }],
   drafts: [
-    { text: 'aku juga pengin', after: { inner: 'Aku menghapusnya.' } },
-    { text: 'kakak bangga', after: { inner: 'Itu benar. Tapi kalimat berikutnya yang mau keluar adalah "kakak capek".' } },
-    { text: 'kakak capek', cut: 6, after: { inner: 'Itu tidak boleh dikirim ke anak delapan belas tahun yang baru diterima kuliah.' } },
+    { text: 'aku juga pengen', after: { inner: 'Aku menghapusnya.' } },
+    { text: 'aku', halt: true, after: { inner: 'Aku menghapusnya sebelum kalimat itu selesai.' } },
+    { text: 'kakak senang', halt: true, after: { inner: 'Senang. Seharusnya memang itu yang kurasakan.' } },
   ],
   sent: 'selamat ya',
   typeHint: 'ketik',
@@ -103,9 +103,9 @@ export const T = {
   dark: [
     { inner: 'Aku duduk di lantai dan tidak menyalakan lampu.' },
     { inner: 'Enam tahun aku bekerja untuk hari ini. Untuk pesan berwarna hijau dengan nama Nala di dalamnya.' },
-    { inner: 'Dan hari ini datang, dan ternyata di baliknya tidak ada apa-apa. Tidak ada hari yang kusiapkan untuk diriku sendiri.' },
+    { inner: 'Dan hari ini datang. Tapi setelah membaca pesannya, masih tidak ada hari yang kusiapkan untuk diriku sendiri.' },
     { inner: 'Aku selalu bilang nanti. Nanti kalau Nala lulus. Nanti kalau Bapak membaik. Nanti.' },
-    { inner: 'Besok mau ngapain?', slow: true },
+    { inner: 'Nanti itu kapan?', slow: true },
     { inner: 'Aku menunggu jawaban, seperti menunggu bus di halte yang sudah tidak dilewati trayek apa pun.' },
   ],
   // the night (C42, C43): more of it is shown now, at the user's word, and it is told in the protagonist's own voice;
@@ -116,11 +116,11 @@ export const T = {
     ibu: [
       { inner: 'Ibu masih tertidur di atas lengannya.' },
       { inner: 'Kalau aku membangunkannya sekarang, ia akan bertanya kenapa aku belum tidur.' },
-      { inner: 'Dan aku akan bilang tidak apa-apa. Aku sudah terlalu pandai mengucapkannya.' },
+      { inner: 'Dan aku akan bilang tidak apa-apa.' },
     ],
     drawer: [
       { inner: 'Bunyi lacinya lebih keras dari yang kukira. Ibu tidak bergerak.' },
-      { inner: 'Tanganku meraba ke dalam laci sampai menemukan bungkusan kecil itu, lalu menggenggamnya.' },
+      { inner: 'Tanganku meraba ke dalam laci sampai menemukan bungkusan-bungkusan kecil itu, lalu menggenggamnya.' },
       { inner: 'Aku menutup laci lagi, pelan-pelan.' },
     ],
     sorry: { who: 'Aku', text: 'Maaf, Bu.' },
@@ -132,15 +132,15 @@ export const T = {
     ],
     long: [
       { inner: 'Aku lama sekali duduk begitu.', slow: true },
-      { inner: 'Aku tidak ingin mati. Aku tahu itu kedengarannya aneh.' },
-      { inner: 'Aku cuma ingin semuanya berhenti. Uang sewa, tagihan, kata nanti.' },
-      { inner: 'Orang-orang yang bertanya apa aku baik-baik saja, dan percaya waktu aku bilang iya.' },
-      { inner: 'Satu malam saja tanpa besok.', slow: true },
+      { inner: 'Aku tidak ingin mati.' },
+      { inner: 'Aku cuma ingin semuanya berhenti.' },
+      { inner: 'Aku lelah harus selalu menjawab bahwa semuanya baik-baik saja, hanya supaya tidak ada yang bertanya lagi.' },
+      { inner: 'Aku ingin waktu berhenti. Satu malam saja, tanpa hari esok.', slow: true },
     ],
     flip: 'Aku membalik ponsel itu. Cahayanya masih merembes dari pinggir.',
     nala: [
       { inner: 'Maaf, Nala. Kamu tidak salah apa-apa.' },
-      { inner: 'Kamu cuma datang di hari aku sudah tidak punya apa-apa lagi untuk diriku sendiri.' },
+      { inner: 'Kamu hanya tidak tahu betapa lama aku menunda hidupku sendiri, aku bahkan tidak tahu harus mulai dari mana.' },
     ],
     did: { inner: 'Aku melakukannya.', slow: true },
     after: [
@@ -149,8 +149,8 @@ export const T = {
     ],
     slump: { inner: 'Badanku merosot ke samping, pelan, sampai pipiku menyentuh lantai. Aku berbaring di situ.', slow: true },
     regret: [
-      { inner: 'Lalu, hampir seketika, aku ingin menariknya kembali.' },
-      { inner: 'Secepat itu. Seperti pintu yang terbanting, dan baru setelah itu aku sadar kuncinya tertinggal di dalam.' },
+      { inner: 'Aku takut.' },
+      { inner: 'Aku pikir aku sudah tidak peduli dengan apa pun.' },
     ],
     call: [
       { inner: 'Aku mau memanggil Ibu. Mulutku terbuka.' },
@@ -161,10 +161,10 @@ export const T = {
     power: 'Listrik padam.',
     song: 'Lagu lama. Suaranya tipis dan pecah-pecah, seperti dari ruangan lain, dari tahun lain.',
     ceiling: 'Langit-langit kamar mulai luruh.',
-    floor: 'Aku masih berbaring. Lantainya dingin di pipiku.',
+    floor: 'Jadi ini akhirnya.',
     answer: 'Aku ingin menjawab.',
   },
-  thanks: 'Kakak makasih ya. Buat semuanya.',
+  thanks: 'Kakak makasih ya.',
   nightTime: '23.52',
   call: '{nama}? {nama}!',
   outro: ['Lagunya masih terdengar.', 'Lalu, di bawah lagu itu, ada bunyi lain.', 'Angin.'],

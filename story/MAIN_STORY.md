@@ -28,12 +28,12 @@ Peringatan konten (C44) muncul sebelum prolog. Lihat `IMPLEMENTATION.md`.
    - kardus di bawah kasur, buku sketsa berdebu di dalamnya (tidak bisa dibuka: "Nanti aja.") **[F3]**;
    - set pena gambar masih terbungkus plastik, tertimbun tagihan. Teks: "Dari Nala. Belum sempat." **[F4]**
 6. Ponsel bergetar. Nala: "KAK AKU KETERIMA!!!" dengan foto layar pengumuman.
-   - Pemain mengetik balasan. Teks yang diketik terhapus sendiri beberapa kali ("aku juga pengin...", "kak bangga", "kak capek"). Yang terkirim: "selamat ya".
+   - Pemain mengetik balasan. Teks yang diketik terhapus sendiri beberapa kali ("aku juga pengen", "aku...", "kakak senang..."). Yang terkirim: "selamat ya".
 7. Duduk dalam gelap. Satu baris batin: "Besok mau ngapain?" Tidak ada jawaban.
 8. **Cutscene "Malam Itu" (C45).** Kontrol pemain dicabut. Tanpa musik, hanya suara rumah: kipas angin, mesin jahit yang berhenti, batuk ayah.
    - Protagonis berdiri dan keluar kamar. Kamera tetap di kamar yang kosong beberapa detik. Langkah kaki. Laci dibuka di ruangan lain (suara saja).
    - Kembali. Duduk di lantai bersandar ke kasur, kamera lebar dari pintu. Segelas air di lantai. Di tangannya bungkusan kecil tanpa label, hanya siluet. Tangannya gemetar.
-   - Ponsel menyala sekali lagi di lantai. Nala: "Kak makasih ya. Buat semuanya." Protagonis membalik ponsel ke bawah. Cahayanya merembes dari pinggir.
+   - Ponsel menyala sekali lagi di lantai. Nala: "Kakak makasih ya." Protagonis membalik ponsel ke bawah. Cahayanya merembes dari pinggir.
    - Tangan terangkat ke wajah, dalam siluet, dari jauh. Tidak ada close up, tidak ada hitungan. Gelas terguling pelan, air merembes ke lantai.
    - Listrik padam. Gelap total. Ponsel memutar lagu lama sendiri (P7), tipis, pecah pecah, seperti dari ruangan lain.
    - Pandangan protagonis: langit langit yang kabur, pixel pixel yang luruh satu per satu. Badan merosot ke lantai (siluet).

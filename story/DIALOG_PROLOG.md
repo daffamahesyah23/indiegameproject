@@ -108,7 +108,7 @@ Periksa meja:
 52. `pena.2` (batin) Hadiah ulang tahun dari Nala tahun lalu. "Iseng aja Kak, lagi diskon," katanya.
 53. `pena.3` (batin) Plastiknya masih utuh.
 Periksa lagi:
-54. `penaAgain` (batin) Dari Nala. 
+54. `penaAgain` (batin) Dari Nala.
 
 Periksa gambar lama:
 55. `gambar` (batin) Gambarku waktu kecil. Kota di atas kura-kura. Masih kutempel, entah kenapa.
@@ -196,7 +196,7 @@ Gelap:
 109. `night.power` (batin) Listrik padam.
 110. `night.song` (batin) Lagu lama. Suaranya tipis dan pecah-pecah, seperti dari ruangan lain, dari tahun lain.
 111. `night.ceiling` (batin) Langit-langit kamar mulai luruh.
-112. `night.floor` (batin) Jadi ini akhrinya. 
+112. `night.floor` (batin) Jadi ini akhirnya.
 
 Pintu terbuka:
 113. `call` **Ibu:** {nama}? {nama}!

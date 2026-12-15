@@ -401,7 +401,7 @@ async function main() {
     const typeOut = function* (s, n = s.length) { for (let i = 0; i < n; i++) { P.draft = s.slice(0, i + 1); snd.play('type'); yield 0.09 + (s[i] === ' ' ? 0.08 : 0); } };
     for (const d of T.drafts) {
       P.cursor = true; P.hint = T.typeHint; yield waitAct(); P.hint = '';
-      yield* typeOut(d.text, d.cut ?? d.text.length); yield d.cut ? 0.7 : 1.0;
+      yield* typeOut(d.text, d.cut ?? d.text.length); yield d.cut || d.halt ? 0.7 : 1.0;
       while (P.draft) { P.draft = P.draft.slice(0, -1); snd.play('del'); yield 0.05; }
       yield 0.3; yield say([d.after]);
     }
