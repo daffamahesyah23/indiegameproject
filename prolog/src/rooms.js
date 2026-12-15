@@ -872,17 +872,21 @@ function padang() {
     let [tx, ty] = tip;
     find: for (let y = ty + 3; y > ty - 14; y--) for (const dx of [0, -1, 1, -2, 2, -3, 3]) if (px.get(tx + dx, y) !== -1) { tx += dx; ty = y; break find; }
     const ex = poleX + 14, ey = PT + 4, n = Math.max(Math.abs(ex - tx), Math.abs(ey - ty));
-    const ROPE = [[0xa48c5c, 0xd6c290], [0xbca676, 0xeedfae]], EDGE = 0x5e4c32;
+    // as thick as the island is near: the big ones (closest-looking) get a 3 px cord, the middling 2, the small ones a
+    // single twisted strand with no edge, so a far island does not hang from a hawser
+    const core = Math.max(1, Math.min(3, Math.round(iw / 30)));
+    const ROPE = [[0xa48c5c, 0xd6c290], [0xb09a6a, 0xe2d2a0], [0xbca676, 0xeedfae]], EDGE = 0x5e4c32;
     for (let k = 0; k <= n * 2; k++) {
-      const x = Math.floor(tx + (ex - tx) * k / (n * 2) + 0.5), y = Math.round(ty + (ey - ty) * k / (n * 2));
-      if (px.get(x - 1, y) === -1 || k < 4) px.set(x - 1, y, EDGE);
-      for (const c of [0, 1]) px.set(x + c, y, ROPE[c][((y + x + c) >> 1) & 1]);
+      const xc = Math.floor(tx + (ex - tx) * k / (n * 2) + 0.5), y = Math.round(ty + (ey - ty) * k / (n * 2)), x = xc - ((core - 1) >> 1);
+      if (core > 1 && (px.get(x - 1, y) === -1 || k < 4)) px.set(x - 1, y, EDGE);
+      for (let c = 0; c < core; c++) px.set(x + c, y, ROPE[core === 1 ? 1 : Math.round(c * 2 / (core - 1))][((y + x + c) >> 1) & 1]);
     }
-    for (let y = ty - 3; y <= ty + 1; y++) {                                                // the lashing: coils round the fang
-      const w = y === ty + 1 ? 1 : 2;
-      for (let x = tx - w + 1; x <= tx + w; x++) px.set(x, y, x === tx - w + 1 ? EDGE : (y - ty) & 1 ? 0x9a8458 : 0xd6c290);
+    for (let y = ty - 1 - core; y <= ty + 1; y++) {                                         // the lashing: coils round the fang
+      const w = y === ty + 1 ? Math.max(1, core - 1) : core;
+      for (let x = tx - w + 1; x <= tx + w; x++) px.set(x, y, x === tx - w + 1 && core > 1 ? EDGE : (y - ty) & 1 ? 0x9a8458 : 0xd6c290);
     }
-    for (const [dx, dy] of [[-1, -1], [0, -2], [1, -2], [2, -1], [-1, 0], [2, 0]]) px.set(ex + dx, ey + dy, dy === -2 ? 0xd6c290 : 0xa48c5c);   // the loop
+    const loop = core > 1 ? [[-1, -1], [0, -2], [1, -2], [2, -1], [-1, 0], [2, 0]] : [[0, -1], [1, -1]];
+    for (const [dx, dy] of loop) px.set(ex + dx, ey + dy, dy === -2 || core === 1 ? 0xd6c290 : 0xa48c5c);   // the loop over the hook
     // washing on the bigger islands: a line between two sticks, a shirt, a sarong, a towel
     if (iw > 70) {
       const y0 = cy - 17, x0 = cx - 26, x1 = cx + 22;
