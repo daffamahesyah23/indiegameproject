@@ -85,6 +85,36 @@ export function createHud(W, H) {
     },
     /** a small mark over a thing still to be done */
     mark(x, y, t) { const b = Math.floor(t * 3) % 2; rect(x - 1, y + b, 3, 1, C.warm); rect(x, y + 1 + b, 1, 1, C.warm); },
+    /** an arrow pointing down at a thing that can be looked at: yellow, glowing and bobbing 1 px until it is looked at,
+     * then grey and still; a dark rim keeps it readable on the pale walls. The glow is two soft rings of whole px that
+     * breathe (the HUD is not lit, so the halo is drawn) */
+    arrow(x, y, t, seen) {
+      const b = seen ? 0 : Math.floor(t * 2.5) % 2, c = seen ? '#8c8794' : '#ffd23a', rim = '#140f16', yy = y + b;
+      const rows = [[-3, 7], [-2, 5], [-1, 3], [0, 1]];          // 7, 5, 3, 1 px wide: a solid triangle
+      if (!seen) {
+        const k = 0.75 + 0.25 * Math.sin(t * 4.2);
+        g.fillStyle = '#ffc828';
+        g.globalAlpha = 0.16 * k; g.fillRect(x - 6, yy - 6, 13, 13); g.fillRect(x - 7, yy - 4, 15, 8); g.fillRect(x - 4, yy - 7, 9, 15);
+        g.globalAlpha = 0.24 * k; g.fillRect(x - 5, yy - 4, 11, 8); g.fillRect(x - 3, yy - 5, 7, 11);
+        g.globalAlpha = 1;
+      }
+      rect(x - 1, yy - 3, 3, 3, rim); rect(x - 4, yy - 1, 9, 1, rim);
+      rows.forEach(([dx, w], i) => { rect(x + dx - 1, yy + i, w + 2, 1, rim); });
+      rect(x, yy + 4, 1, 1, rim);
+      rect(x, yy - 2, 1, 2, c);
+      rows.forEach(([dx, w], i) => rect(x + dx, yy + i, w, 1, c));
+      if (!seen) { rect(x - 2, yy, 2, 1, '#fff6c8'); rect(x, yy - 2, 1, 1, '#fff6c8'); }   // a lit edge, the hottest px
+    },
+    /** a drawing held up in the middle of the screen, under the dialogue: the paper, two strips of tape, a soft shadow */
+    drawing(img, a) {
+      const w = img.width + 8, h = img.height + 8, x = Math.round((W - w) / 2), y = 78 + Math.round((1 - a) * 6);
+      g.globalAlpha = a;
+      g.fillStyle = '#000'; g.globalAlpha = a * 0.45; g.fillRect(x + 3, y + 3, w, h); g.globalAlpha = a;
+      rect(x, y, w, h, '#2a2228'); rect(x + 1, y + 1, w - 2, h - 2, '#f6f3ec');
+      g.imageSmoothingEnabled = false; g.drawImage(img, x + 4, y + 4);
+      for (const tx of [x + 10, x + w - 26]) { rect(tx, y - 3, 16, 7, '#d8ccaa'); rect(tx, y - 3, 16, 1, '#ece2c4'); }
+      g.globalAlpha = 1;
+    },
     /** a thought that passes over the head, fading in and out */
     thought(s, x, y, a) {
       const hw = measure(s, FONT_UI) / 2 + 4, cx = Math.max(hw, Math.min(W - hw, x));   // kept on the screen near the edges

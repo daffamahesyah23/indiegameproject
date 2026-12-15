@@ -81,20 +81,36 @@ export function wrap(s, maxW, bold = false) {
   return out;
 }
 
+/** one glyph in one colour, painted once into its own small canvas: text is then a drawImage per letter, not a fillRect
+ * per pixel (the same px, the same colour, a lot less work each frame) */
+const CACHE = new Map();
+function glyphImage(gl, ch, color, bold) {
+  const k = color + (bold ? '|b|' : '||') + ch;
+  let c = CACHE.get(k);
+  if (c) return c;
+  let w = 1, h = 1;
+  for (let i = 0; i < gl.cells.length; i += 2) { w = Math.max(w, gl.cells[i] + 2); h = Math.max(h, gl.cells[i + 1] + 1); }
+  c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.fillStyle = color;
+  for (let i = 0; i < gl.cells.length; i += 2) {
+    const gx = gl.cells[i], gy = gl.cells[i + 1];
+    g.fillRect(gx, gy, 1, 1);
+    // bold thickens a stroke to the right, but never into a 1 px gap between two strokes (m, w, M, W stay open)
+    if (bold && !gl.set.has(gy * 16 + gx + 2)) g.fillRect(gx + 1, gy, 1, 1);
+  }
+  if (CACHE.size > 4000) CACHE.clear();
+  CACHE.set(k, c);
+  return c;
+}
+
 /** draws `s` with its cap line at `y`; returns the x after it */
 export function draw(g, s, x, y, color, bold = false) {
-  g.fillStyle = color;
   let cx = Math.round(x); y = Math.round(y);
   for (let i = 0; i < s.length; i++) {
     const ch = s[i];
     if (ch === ' ') { cx += FONT.space + FONT.gap; continue; }
     const gl = G.get(ch) ?? MISSING;
-    for (let k = 0; k < gl.cells.length; k += 2) {
-      const gx = gl.cells[k], gy = gl.cells[k + 1];
-      g.fillRect(cx + gx, y + gy, 1, 1);
-      // bold thickens a stroke to the right, but never into a 1 px gap between two strokes (m, w, M, W stay open)
-      if (bold && !gl.set.has(gy * 16 + gx + 2)) g.fillRect(cx + gx + 1, y + gy, 1, 1);
-    }
+    if (gl.cells.length) g.drawImage(glyphImage(gl, ch, color, bold), cx, y);
     cx += gl.w + (bold ? 1 : 0) + FONT.gap;
   }
   return cx - FONT.gap;

@@ -56,13 +56,17 @@ function openingFrame(L, x, w, top) { L.block(x, top, w, FLOOR_Y - top, RAMP.woo
 function openingFill(px, em, x, w, top, col, glow) {
   for (let y = top + 2; y < FLOOR_Y; y++) for (let i = x + 2; i < x + w - 2; i++) { px.set(i, y, col); if (glow) em.set(i, y, glow); }
 }
-/** a shut door: the frame and a leaf of two sunk panels */
+/** a shut door, kept simple: the frame and one plain leaf, no panels, no grain; the knob is painted after the bake
+ * (`knob`), on the side the door opens from */
 function shutDoor(L, x, w, top, R) {
   L.block(x, top, w, FLOOR_Y - top, RAMP.wood, { body: 4, vary: 0 });
-  const h = FLOOR_Y - top - 2, ph = Math.floor((h - 6) / 2);
-  L.block(x + 2, top + 2, w - 4, h, R, { body: 3, vary: 0 });
-  L.block(x + 5, top + 5, w - 10, ph - 2, R, { body: 2, vary: 0, profile: 'groove' });
-  L.block(x + 5, top + 5 + ph + 2, w - 10, ph - 2, R, { body: 2, vary: 0, profile: 'groove' });
+  L.flat(x + 2, top + 2, w - 4, FLOOR_Y - top - 2, R, { body: 3, vary: 0 });
+}
+/** a door knob: a round brass head with its lit top and the dark under it, at the height of a hand */
+function knob(px, x, y) {
+  px.set(x, y, 0xe8c878); px.set(x + 1, y, 0xc89a48);
+  px.set(x, y + 1, 0xb08038); px.set(x + 1, y + 1, 0x7a5424);
+  px.set(x - 1, y + 1, 0x5a3e1e);
 }
 /** far rooftops for the sky above a cut-open house or the street: plain dark blocks and gables, a few lit windows */
 function farRoofs(w, seed, top = 96) {
@@ -158,9 +162,9 @@ function minimarket() {
   // the door's glass, the night outside; the paper
   for (let y = 106; y < FLOOR_Y; y++) for (let x = 514; x < 550; x++) {
     if (x === 531 || x === 532 || (y >= 118 && y < 136 && x >= 516 && x < 544)) continue;
-    const streak = ((x - 514) - (y - 106) * 0.5 + 40) % 40 < 2;
-    px.set(x, y, streak ? 0x2e3a52 : 0x161c2c); em.set(x, y, streak ? 0x0c1220 : 0x060a12);
+    px.set(x, y, 0x161c2c); em.set(x, y, 0x060a12);                                  // plain glass, the night behind it
   }
+  for (let y = 140; y < 150; y++) { px.set(528, y, 0xb8bcc4); px.set(535, y, 0xb8bcc4); }   // the two pull handles
   stamp(px, 'TUTUP', 520, 121, 0x7a1e1e);
   for (let j = 0; j < 3; j++) for (let x = 519; x < 541; x++) px.set(x, 128 + j * 2, 0x5a5650);
   px.set(543, 118, -1); px.set(542, 119, 0xa8a496);                                        // the corner that will not stay down
@@ -226,9 +230,37 @@ function goods(px, x0, seed, messy, oy = 0) {
     }
   });
 }
+/** the instant noodle shelf: packs coloured like the common ones in every warung (a white pack, a red brand band, the
+ * bowl of noodles in the middle, a flavour stripe), one flavour to a row; messy or tidy as the shelf above */
+function noodles(px, x0, seed, messy, oy = 0) {
+  const WHITE = 0xf0ebe0, RED = 0xd0281c, BOWL = 0xc87a2c, NOODLE = 0xf0c050;
+  const FLAVOUR = [0xd0281c, 0x2e8a3a, 0xe8b020, 0xe06a1a];                        // goreng, soto, kari, ayam bawang
+  [124, 138, 152, 166].forEach((sy, r) => {
+    const fl = FLAVOUR[r % FLAVOUR.length], ph = 9 + (r === 3 ? 2 : 0);
+    for (let i = 0; i < 10; i++) {
+      if (messy && hash(i, r, seed + 3) < 0.28) continue;                                  // gaps
+      const x = x0 + 2 + i * 8 + (messy ? Math.round((hash(i, r, seed + 4) - 0.5) * 3) : 0);
+      const turned = messy && hash(i, r, seed + 5) < 0.3, flat = messy && hash(i, r, seed + 6) < 0.12;
+      const hh = flat ? 4 : ph, ww = flat ? 9 : 7;
+      for (let j = 0; j < hh; j++) for (let k = 0; k < ww; k++) {
+        const y = sy - hh + j - oy, edge = k === ww - 1 || j === hh - 1;
+        let c = WHITE;
+        if (turned) c = mix(WHITE, 0x9a9488, 0.35);                                    // the back: plain, the print turned away
+        else if (flat) c = j === 1 ? RED : j === 2 ? fl : WHITE;
+        else {
+          const b = hh - 9;                                                              // a taller pack keeps its print at the top
+          if (j === 1 + b || j === 2 + b) c = k > 0 && k < ww - 2 ? RED : WHITE;          // the brand band
+          else if (j >= 3 + b && j <= 5 + b && k >= 1 && k <= 4) c = (j === 4 + b && (k === 2 || k === 3)) ? NOODLE : BOWL;   // the bowl
+          else if (j === 6 + b) c = fl;                                                  // the flavour stripe
+        }
+        px.set(x + k, y, edge ? mix(c, 0x000000, 0.35) : j === 0 ? mix(c, 0xffffff, 0.2) : c);
+      }
+    }
+  });
+}
 function goodsSheet() {
   const s = new Sheet(84, 66, 2);   // the sheet's top is the shelf's top, y 112
-  s.paint(0, (px, em, ox) => goods(px, ox, 21, true, 112)).paint(1, (px, em, ox) => goods(px, ox, 21, false, 112));
+  s.paint(0, (px, em, ox) => noodles(px, ox, 21, true, 112)).paint(1, (px, em, ox) => noodles(px, ox, 21, false, 112));
   return s.flush();
 }
 
@@ -262,7 +294,8 @@ function street() {
     L.flat(x, top, bw, FLOOR_Y - top, R, { body: 3, vary: 0.05, seed: x });
     L.ribs(x - 2, top - 6, bw + 4, 6, RAMP.zinc, { along: 'v', period: 3, profile: 'vee', body: 3, vary: 0 });
     window_(x + 12, top + 12, hash(x, 2, 5) < 0.35);
-    L.block(x + bw - 34, top + 10, 20, FLOOR_Y - top - 10, RAMP.wood, { body: 2, vary: 0 });
+    L.flat(x + bw - 34, top + 10, 20, FLOOR_Y - top - 10, RAMP.wood, { body: 2, vary: 0 });
+    ops.push(['knob', x + bw - 31, 140]);
     L.block(x, 154, bw, FLOOR_Y - 154, R, { body: 2, vary: 0 });
     L.block(x - 1, 152, bw + 2, 3, R, { body: 4, vary: 0 });
     ops.push(['gate', x + bw - 38, 155, 28]);
@@ -306,6 +339,7 @@ function street() {
       }
     }
     else if (o[0] === 'sign') stamp(px, o[1], Math.round(o[2] - o[1].length * 2), o[3], 0xe0d6c0);
+    else if (o[0] === 'knob') knob(px, o[1], o[2]);
     else if (o[0] === 'gate') { const [, gx, gy, gw] = o; for (let y = gy; y < FLOOR_Y; y++) for (let i = 0; i < gw; i++) px.set(gx + i, y, i % 3 === 0 || y === gy || y === gy + 12 ? 0x41444c : 0x0e1016); }
   }
   for (let y = 102; y < FLOOR_Y; y++) for (let i = gangX + 3; i < gangX + gangW - 3; i++) px.set(i, y, y < 106 ? 0x101218 : NIGHT);
@@ -387,11 +421,11 @@ function home() {
   const chair = (cx, R) => { L.block(cx, 150, 11, 3, R, { body: 3, vary: 0 }); L.block(cx, 165, 11, 2, R, { body: 3, vary: 0 }); for (const lx of [cx, cx + 9]) L.block(lx, 153, 2, FLOOR_Y - 153, R, { body: 2, vary: 0 }); };
   chair(238, RAMP.red); chair(324, RAMP.green);
   shutDoor(L, 340, 34, DOOR_TOP, RAMP.teal);                                          // Bapak's door, shut
-  openingFrame(L, 408, 34, DOOR_TOP);                                                 // the bedroom doorway
+  shutDoor(L, 408, 34, DOOR_TOP, RAMP.wood);                                          // the bedroom door, shut (as it is seen from inside)
   L.bake(px);
   cutWall(px, 0, 6, 58, FLOOR_Y); cutWall(px, w - 6, w, 74, FLOOR_Y);
   openingFill(px, em, 6, 34, DOOR_TOP, NIGHT, 0x04060c);
-  openingFill(px, em, 408, 34, DOOR_TOP, 0x0e0e14, 0);
+  knob(px, 340 + 28, FLOOR_Y - 26); knob(px, 408 + 4, FLOOR_Y - 26);
   for (let x = 140; x < 158; x++) for (let y = 108; y < 113; y++) px.set(x, y, 0x9a2a26);
   for (let y = 116; y < 130; y += 3) for (let x = 142; x < 156; x += 3) px.set(x, y, 0x6a665c);
   for (const [hx, hy] of [[179, 115], [185, 116]]) { px.set(hx, hy, 0x6a5a50); px.set(hx, hy + 1, 0x4a3a36); }   // two faces, small
@@ -433,7 +467,6 @@ function home() {
       const Ls = [{ x: 124, y: 117, z: 30, color: [1.05, 0.78, 0.46], radius: 150, channel: 1 }];
       if (!S.houseNight) Ls.push({ x: 287, y: 117, z: 30, color: [0.5, 0.39, 0.24], radius: 120, channel: 1 });   // dim, at the user's word
       Ls.push({ x: 22, y: 150, z: 4, color: [0.08, 0.1, 0.18], radius: 40, channel: 2 });
-      if (!S.houseNight) Ls.push({ x: 394, y: 150, z: 16, color: [0.42, 0.34, 0.24], radius: 64, channel: 2 });   // the corner by the box, from the bedroom's door
       return Ls;
     },
     props: [
@@ -512,7 +545,7 @@ function kamar() {
   const w = VIEW_W, CEIL = 96, px = new Pix(w, VIEW_H), em = new Pix(w, VIEW_H), L = new Layer(w, VIEW_H);
   roofSection(L, 0, w, 74, 86, CEIL);
   houseWall(L, 6, w - 6, CEIL, FLOOR_Y, RAMP.slate, 47);
-  openingFrame(L, 6, 34, DOOR_TOP);                                                  // the doorway: the house's light lies in it
+  shutDoor(L, 6, 34, DOOR_TOP, RAMP.wood);                                            // the door, shut; the house's light under it
   const W0 = 104, W1 = 142, WY = 112;
   L.block(W0 - 3, WY - 3, W1 - W0 + 6, 34, RAMP.wood, { body: 3, vary: 0 });         // the window's frame
   L.block(160, 104, 22, 20, RAMP.paper, { body: 2, vary: 0 });                       // a drawing pinned up long ago
@@ -529,7 +562,8 @@ function kamar() {
   for (const lx of [d0 + 1, d1 - 3]) L.block(lx, 153, 2, FLOOR_Y - 153, RAMP.wood, { body: 2, vary: 0 });
   L.bake(px);
   cutWall(px, 0, 6, 72, FLOOR_Y); cutWall(px, w - 6, w, 84, FLOOR_Y);
-  openingFill(px, em, 6, 34, DOOR_TOP, 0x3a3024, 0x1a1208);
+  knob(px, 6 + 28, FLOOR_Y - 26);
+  for (let x = 9; x < 37; x++) { px.set(x, FLOOR_Y - 1, 0x6a5232); em.set(x, FLOOR_Y - 1, 0x2a1a08); }   // the gap under it
   for (let y = WY; y < WY + 28; y++) for (let x = W0; x < W1; x++) {
     if (x === (W0 + W1) / 2 || y === WY + 13) { px.set(x, y, 0x5c412c); continue; }
     const star = hash(x, y, 77) < 0.01, far = y > WY + 20 && hash(x >> 2, 0, 5) < 0.5;
@@ -561,7 +595,7 @@ function kamar() {
     lights(t, S) {
       const p = S.power === false ? 0 : 1, Ls = [];
       Ls.push({ x: 123, y: 128, z: 24, color: [0.3, 0.38, 0.6].map((c) => c * (p ? 1 : 0.35)), radius: 130, channel: 2 });
-      if (p && S.doorLight !== false) Ls.push({ x: 23, y: 150, z: 10, color: [0.55, 0.4, 0.26], radius: 80, channel: 2 });
+      if (p && S.doorLight !== false) Ls.push({ x: 23, y: 178, z: 4, color: [0.34, 0.25, 0.16], radius: 46, channel: 2 });   // only under the door
       if (S.phone === 'lit') Ls.push({ x: S.phoneX + 4, y: S.phoneY, z: 6, color: [0.45, 0.62, 0.95], radius: 64, channel: 2 });
       if (S.phone === 'down') Ls.push({ x: S.phoneX + 4, y: S.phoneY + 1, z: 1, color: [0.16, 0.22, 0.36], radius: 22, channel: 2 });
       if (S.torch > 0) Ls.push({ x: 25, y: 150, z: 20, color: [0.9, 0.94, 1.0].map((c) => c * S.torch), radius: 70 + 120 * S.torch, channel: 2 });

@@ -1,5 +1,7 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
-#view, #hud { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; image-rendering: pixelated; }
+#view, #hud { position: fixed; left: 0; top: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+#view { image-rendering: pixelated; }
+#hud { image-rendering: pixelated; }
 #hud { pointer-events: none; }
 #name { position: fixed; left: -200px; top: 0; width: 120px; opacity: 0; }
 .hidden { display: none !important; }

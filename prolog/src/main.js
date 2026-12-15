@@ -125,7 +125,12 @@ async function main() {
   const ceilCanvas = ceilingView().flush(), blocks = ceilingBlocks();
 
   const renderer = gl ? createRenderer(gl, floatRT, VIEW_W, VIEW_H) : createRenderer2D(canvas, VIEW_W, VIEW_H);
-  const hud = createHud(VIEW_W, VIEW_H), og = over.getContext('2d'), snd = createSound();
+  const hud = createHud(VIEW_W, VIEW_H), snd = createSound();
+  // the drawing pinned up in the bedroom, the user's own (a city on a turtle), made smaller once to the art's px
+  let drawingImg = null;
+  loadImage(new URL('../../assets/drawings/kota-di-atas-kura-kura-hud.png', import.meta.url).href).then((i) => { drawingImg = i; }, (e) => console.warn('the drawing did not load', e));
+  // the HUD's own art-size canvas is the one shown (no full-screen copy of it each frame)
+  hud.canvas.id = 'hud'; over.replaceWith(hud.canvas);
   const LOOK = lookOf('night'), V = valuesOf('night');
   Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
   const rgb = (c) => cssToRgb(c);
@@ -135,7 +140,7 @@ async function main() {
   let savedName = ''; try { savedName = localStorage.getItem('zabuza.name') ?? ''; } catch { /* private mode */ }
   const S = {
     t: 0, mode: 'warning', focus: 1, skip: QS.get('skip') === '1', name: QS.get('name') ?? savedName,
-    room: 0, cam: 0, flags: {}, fade: 0, dim: 0, card: null, dlg: null, phoneUI: null, thoughts: [], said: new Set(),
+    room: 0, cam: 0, flags: {}, fade: 0, dim: 0, card: null, dlg: null, phoneUI: null, thoughts: [], said: new Set(), seen: new Set(),
     lock: false, menu: false, sel: 0, showHelp: false, cutscene: false, skipNow: false, ceiling: -1, endA: 0, outro: null,
     // the bedroom's props (rooms.js reads these)
     power: true, doorLight: true, phone: null, phoneShow: false, phoneX: KAMAR.phoneFloor, phoneY: 188, glass: null, ripple: false, pack: false, water: 0, torch: 0, fanStop: 0,
@@ -232,7 +237,7 @@ async function main() {
   }
   // a pointer: the touch pad holds, a tap on a drawn target does what it says, anywhere else is the action key
   const toArt = (e) => [(e.clientX * devicePixelRatio - layout.off[0]) / layout.scale, (e.clientY * devicePixelRatio - layout.off[1]) / layout.scale];
-  canvas.addEventListener('pointerdown', (e) => {
+  document.addEventListener('pointerdown', (e) => {
     snd.unlock();
     const [x, y] = toArt(e);
     if (touch && S.mode === 'play' && !S.menu && y > VIEW_H - 32) {
@@ -246,7 +251,7 @@ async function main() {
     act = true;
   });
   const lift = () => { pad.left = pad.right = false; };
-  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+  document.addEventListener('pointerup', lift); document.addEventListener('pointercancel', lift);
   function tapped(id) {
     if (id === 'skip') { S.skip = !S.skip; S.focus = 0; }
     else if (id === 'go') { if (S.mode === 'warning') toName(); else if (S.mode === 'name' && S.name.trim()) fromName(); else if (S.mode === 'look') fromLook(); }
@@ -361,13 +366,13 @@ async function main() {
     },
     *buku() { if (done('buku')) return yield say(T.bukuAgain); snd.play('drawer'); yield 0.4; yield say(T.buku); S.flags.buku = true; },
     *pena() { if (done('pena')) return yield say(T.penaAgain); yield say(T.pena); S.flags.pena = true; },
-    *gambar() { yield say(T.gambar); },
+    *gambar() { S.drawing = { t0: S.t }; yield say(T.gambar); S.drawing = null; },
     *jendela() { yield say(T.jendela); },
   };
   const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }];
   function* blocked(dir) { S.lock = true; hero.x -= dir * 6; yield say(BLOCK[S.room].line); S.lock = false; }
   function* interact(p) {
-    S.lock = true;
+    S.lock = true; S.seen.add(p.id);
     // some things are looked at from beside them, so the body does not stand in front of what opens (the tudung saji)
     if (p.stand !== undefined && Math.abs(hero.x - p.stand) > 1) yield* walkTo(p.stand, 40)();
     hero.facing = p.face ?? (p.x >= hero.x ? 1 : -1);
@@ -655,9 +660,10 @@ async function main() {
     if (S.ceiling >= 0) drawCeiling(t - S.ceiling);
     // above things that can be looked at: the key, and a mark on what is still to do
     if (S.mode === 'play' && !S.cutscene) {
-      // just over a head (the people are 42 px tall): the prompt at the thing, a mark on what is still to do
+      // just over a head (the people are 42 px tall): the prompt at the thing near, an arrow over every other thing that
+      // can be looked at: yellow until it has been looked at, grey after
       const p = near();
-      for (const q of room().props) if (q.req && !done(q.id) && q !== p) hud.mark(Math.round(q.x - S.cam), FOOT - 52, t);
+      if (!S.dlg && !S.lock && !co) for (const q of room().props) if (q !== p) hud.arrow(Math.round(q.x - S.cam), FOOT - 54, t, S.seen.has(q.id) || done(q.id));
       if (p) hud.prompt(Math.round(p.x - S.cam), FOOT - 58, p.label, touch);
     }
     for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 58, a); }
@@ -665,6 +671,7 @@ async function main() {
     if (S.card) { const a = Math.min(1, (t - S.card.t0) / 1.2, (4.2 - (t - S.card.t0)) / 1.0); hud.card(a, S.card.top, S.card.main); }
     if (S.outro) hud.line(T.outro[S.outro.i], Math.min(1, (t - S.outro.t0) / 0.8, (3.4 - (t - S.outro.t0)) / 0.8));
     if (S.phoneUI) hud.phone(S.phoneUI, t);
+    if (S.drawing && drawingImg) hud.drawing(drawingImg, Math.min(1, (t - S.drawing.t0) / 0.4));
     if (S.dlg) {
       const l = lineOf(), s = textOf(l), n = Math.floor((t - S.dlg.t0) * (l.slow ? 18 : 42));
       const face = l.who ? faceFor(l.who, n < s.length, t, l.asleep) : null;
@@ -699,24 +706,32 @@ async function main() {
 
   // ---- the loop -------------------------------------------------------------------------------------------------------
   let acc = 0, last = performance.now(), frameNo = 0, layout = { scale: 1, off: [0, 0] };
+  // performance: the game and the HUD are drawn at the art size (384 x 216) and the browser scales both canvases up
+  // by a whole number of device px (image-rendering: pixelated), so the GPU never fills a full screen of px per frame
+  let sized = '';
   function resize() {
-    const w = Math.floor(canvas.clientWidth * devicePixelRatio), h = Math.floor(canvas.clientHeight * devicePixelRatio);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    if (over.width !== w || over.height !== h) { over.width = w; over.height = h; }
+    const dpr = devicePixelRatio || 1, cw = innerWidth * dpr, ch = innerHeight * dpr;
+    const k = Math.max(1, Math.floor(Math.min(cw / VIEW_W, ch / VIEW_H)));
+    const off = [Math.floor((cw - VIEW_W * k) / 2), Math.floor((ch - VIEW_H * k) / 2)];
+    const key = `${k}|${off}|${dpr}`;
+    if (key === sized) return false;
+    sized = key; layout = { scale: k, off };
+    if (canvas.width !== VIEW_W || canvas.height !== VIEW_H) { canvas.width = VIEW_W; canvas.height = VIEW_H; }
+    for (const c of [canvas, hud.canvas]) Object.assign(c.style, { left: off[0] / dpr + 'px', top: off[1] / dpr + 'px', width: VIEW_W * k / dpr + 'px', height: VIEW_H * k / dpr + 'px' });
+    return true;
   }
   function draw() {
     renderer.render(describe(frameNo++));
-    layout = renderer.present(canvas.width, canvas.height, false, 0.5);
+    renderer.present(VIEW_W, VIEW_H, false, 0.5);
     drawHud();
-    og.imageSmoothingEnabled = false;
-    og.clearRect(0, 0, over.width, over.height);
-    og.drawImage(hud.canvas, layout.off[0], layout.off[1], VIEW_W * layout.scale, VIEW_H * layout.scale);
   }
   function frame(now) {
-    resize();
+    const grew = resize();
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    acc += dt; while (acc >= STEP) { tick(); acc -= STEP; }
-    draw();
+    let ticks = 0;
+    acc += dt; while (acc >= STEP) { tick(); acc -= STEP; ticks++; }
+    // a new picture only when the game moved on: a 120 or 144 Hz screen does not draw the same frame twice
+    if (ticks || grew) draw();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
