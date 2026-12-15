@@ -202,20 +202,34 @@ Pintu terbuka:
 113. `call` **Ibu:** {nama}? {nama}!
 114. `night.answer` (batin) Aku ingin menjawab.
 
-Penutup (teks di layar hitam):
+Penutup (teks di layar hitam, tiap baris lanjut dengan E atau klik):
 115. `outro.1` (batin) Lagunya masih terdengar.
 116. `outro.2` (batin) Lalu, di bawah lagu itu, ada bunyi lain.
 117. `outro.3` (batin) Angin.
 
-## Layar akhir dan menu
+## Bab 1. Padang Gantung (awal)
 
-118. `endTitle` (teks layar) Prolog selesai
-119. `endNext` (teks layar) Bab 1: Padang Gantung (belum dibuat)
-120. `endAgain` (teks layar) Main lagi
-121. `menu.1` (teks layar) Lanjut
-122. `menu.2` (teks layar) Lewati adegan sensitif
-123. `menu.3` (teks layar) Ganti nama
-124. `menu.4` (teks layar) Info bantuan
-125. `menu.5` (teks layar) Mulai ulang
-126. `menuSkipScene` (teks layar) Lewati adegan ini
+Sesudah "Angin." layar hitam langsung fade masuk ke padang, tanpa layar tulisan. Diambil dari `story/buku/01_bagian_satu.md`.
+
+118. `bab1.wake.1` (batin) Rumputnya basah dan bau matahari.
+119. `bab1.wake.2` (batin) Itu hal pertama yang kusadari: bahwa rumput bisa bau matahari, dan bahwa aku berbaring di atasnya, dengan langit yang terlalu biru di atasku.
+120. `bab1.wake.3` (batin) Hal kedua: di langit itu ada pulau.
+121. `bab1.sit` (batin) Aku duduk. Badanku tidak sakit. Itu yang paling aneh.
+
+Periksa tiang jemuran:
+122. `bab1.tiang.1` (batin) Dari bawah setiap pulau menjuntai tali, turun ke tanah, terikat di tiang jemuran.
+123. `bab1.tiang.2` (batin) Tiang jemuran biasa. Besi, cat hijau yang mengelupas, persis seperti di gang rumahku.
+
+Periksa pulau:
+124. `bab1.pulau.1` (batin) Bukan awan. Pulau. Gumpalan tanah sebesar rumah, lengkap dengan rumput dan satu-dua pohon pisang, melayang pelan seperti balon yang kebanyakan isi.
+125. `bab1.pulau.2` (batin) Di beberapa pulau malah ada jemuran baju yang berkibar: kaus, sarung, entah milik siapa.
+
+## Menu
+
+126. `menu.1` (teks layar) Lanjut
+127. `menu.2` (teks layar) Lewati adegan sensitif
+128. `menu.3` (teks layar) Ganti nama
+129. `menu.4` (teks layar) Info bantuan
+130. `menu.5` (teks layar) Mulai ulang
+131. `menuSkipScene` (teks layar) Lewati adegan ini
 

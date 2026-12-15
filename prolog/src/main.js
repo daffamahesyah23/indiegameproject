@@ -10,6 +10,7 @@ import { Character, CHARACTERS, loadImage } from '../../playground/src/world/cha
 import { createRenderer } from '../../playground/src/fx/renderer.js';
 import { createRenderer2D } from '../../playground/src/fx/renderer2d.js';
 import { lookOf, valuesOf } from '../../playground/src/fx/settings.js';
+import { Particles } from '../../playground/src/world/particles.js';
 import { buildRooms, placeholderCell, ceilingView, ceilingBlocks, KAMAR, VIEW_W, VIEW_H, FOOT, FLAG } from './rooms.js';
 import { createHud } from './hud.js';
 import { createSound } from './sound.js';
@@ -90,22 +91,26 @@ async function main() {
   // px changed): on the side, the knees drawn up, the cheek on the floor, the head toward the glass. The defeat row's
   // last cell lies flat on the back with straight legs, a standing body laid down -------------------------------------
   const lies = new Map();
-  function lieOf(spr) {
-    let L = lies.get(spr); if (L) return L;
+  /** `up`: the first idle cell (standing, legs straight, eyes open) turned the other way, a quarter counter-clockwise,
+   * so the face points at the sky: lying on the back with the legs straight (Bab 1, waking in the grass). Otherwise the
+   * sit cell clockwise: on the side, knees drawn up (the floor, that night) */
+  function lieOf(spr, up = false) {
+    const key = up ? 'up' : 'side', got = lies.get(spr)?.[key]; if (got) return got;
+    let L;
     const { cell: [cw, ch], anims: A } = meta, src = document.createElement('canvas'); src.width = cw; src.height = ch;
-    const sg = src.getContext('2d', { willReadFrequently: true }); sg.drawImage(spr.img, 0, A.sit.row * ch, cw, ch, 0, 0, cw, ch);
+    const sg = src.getContext('2d', { willReadFrequently: true }); sg.drawImage(spr.img, 0, (up ? A.idle.row : A.sit.row) * ch, cw, ch, 0, 0, cw, ch);
     const a = sg.getImageData(0, 0, cw, ch), c = document.createElement('canvas'); c.width = ch; c.height = cw;
     const g = c.getContext('2d'), b = g.createImageData(ch, cw);
     let minX = ch, maxX = 0, maxY = 0;
     for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
-      const i = (y * cw + x) * 4, nx = ch - 1 - y, ny = x, j = (ny * ch + nx) * 4;
+      const i = (y * cw + x) * 4, nx = up ? y : ch - 1 - y, ny = up ? cw - 1 - x : x, j = (ny * ch + nx) * 4;
       for (let q = 0; q < 4; q++) b.data[j + q] = a.data[i + q];
       if (a.data[i + 3] > 127) { minX = Math.min(minX, nx); maxX = Math.max(maxX, nx); maxY = Math.max(maxY, ny); }
     }
     g.putImageData(b, 0, 0);
     const cx = Math.round((minX + maxX) / 2);
-    L = { tex: tex2(c), w: ch, h: cw, cx, head: maxX - cx, bottom: maxY };
-    lies.set(spr, L); return L;
+    L = { tex: tex2(c), w: ch, h: cw, cx, head: up ? cx - minX : maxX - cx, bottom: maxY };
+    lies.set(spr, { ...lies.get(spr), [key]: L }); return L;
   }
   function faceFor(who, moving, t, asleep = false) {
     let f = null;
@@ -142,11 +147,26 @@ async function main() {
     let P = PRESETS.get(name);
     if (P) return P;
     const LOOK = lookOf(name), V = valuesOf(name);
-    Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
-    if (name !== 'night') V.charKey = 0.35;
+    if (name === 'night') Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
+    else Object.assign(V, { rain: false, fireflies: false, embers: false, leaves: true, dust: true, godraysOn: false, charKey: 0.35 });   // no god rays here: islands across the sun broke them into a square halo
     const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
     P = { LOOK, V, grade }; PRESETS.set(name, P);
     return P;
+  }
+  // the clouds' three tones from the preset, as the playground makes them: white, with the sky mixed into the shade
+  const cloudToneBuf = new Float32Array(9);
+  function cloudTones(L) {
+    const white = rgb(L.clouds.tint), top = rgb(L.sky[0]), mid = rgb(L.sky[1]);
+    const air = top.map((c, i) => c * 0.55 + mid[i] * 0.45), mixc = (a) => white.map((c, i) => c * (1 - a) + air[i] * a);
+    cloudToneBuf.set([...mixc(0.5), ...mixc(0.05), ...white]);
+    return cloudToneBuf;
+  }
+  // the playground's particles in a place by day: motes in the sun, leaves off the banana plants, on the same wind
+  const PARTS = new Map();
+  function particlesOf(R) {
+    let p = PARTS.get(R.id);
+    if (!p) { p = new Particles({ footY: FOOT, fire: null, casters: R.casters ?? [] }, { w: VIEW_W, h: VIEW_H }); PARTS.set(R.id, p); }
+    return p;
   }
 
   // ---- the state ------------------------------------------------------------------------------------------------------
@@ -552,7 +572,7 @@ async function main() {
     S.cutscene = false; S.lock = true; S.fade = 1;
     Object.assign(S, { power: true, doorLight: true, torch: 0, glass: null, pack: false, phoneShow: false, phone: null, water: 0, ceiling: -1, houseNight: false, dim: 0, drawer: 0 });
     hero.visible = true; hero.rate = 1; wear(CASUAL); S.flags.bab1 = true;
-    enter(4, 150); hero.facing = 1; S.lie = true; snd.music('theme');
+    enter(4, 150); hero.facing = 1; S.lie = 'up'; snd.music('theme');
     yield 0.6; yield* fadeTo(0, 3.0);
     yield say(T.bab1.wake);
     S.lie = false; pose('sit'); yield 1.0;
@@ -574,6 +594,7 @@ async function main() {
   function tick() {
     if (S.menu) { act = false; return; }
     S.t += STEP;
+    { const R = room(); if (R.preset) particlesOf(R).update(STEP, S.t, S.cam, presetOf(R.preset).V); }
     if (S.mode === 'play') {
       const free = !S.lock && !co && !S.dlg && !S.phoneUI;
       const L = free && (held.has('KeyA') || held.has('ArrowLeft') || pad.left), R = free && (held.has('KeyD') || held.has('ArrowRight') || pad.right);
@@ -604,8 +625,10 @@ async function main() {
   // ---- the frame description ------------------------------------------------------------------------------------------
   function describe(frameNo) {
     const R = room(), t = S.t, cam = S.cam, sprites = [], casters = [];
-    const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag });
-    for (const Ly of R.L) if (Ly.slot !== 'mid') sprites.push(lay(Ly));
+    const { LOOK, V, grade } = presetOf(R.preset), day = !!R.preset;
+    const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax + (Ly.drift ? t * Ly.drift : 0)), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag,
+      sway: Ly.sway ?? 0, phase: Ly.parallax * 3, tones: Ly.clouds ? cloudTones(LOOK) : undefined });
+    for (const Ly of R.L) if (Ly.slot !== 'mid' && !Ly.front) sprites.push(lay(Ly));
     const dyn = R.dyn(S, t), sheet = (d) => { const s = R.S[d.sheet]; return { tex: s.tex, emis: s.emisTex, src: [d.frame * s.fw, 0, s.fw, s.fh], dst: [Math.round(d.x - cam), d.y, s.fw, s.fh], depth: 0.205, flag: FLAG.world }; };
     for (const d of dyn) if (!d.front) sprites.push(sheet(d));
     for (const n of R.npcs) {
@@ -615,7 +638,7 @@ async function main() {
     }
     for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
     if (hero.visible !== false && S.lie && S.mode === 'play') {
-      const L = lieOf(hero.sprite);
+      const L = lieOf(hero.sprite, S.lie === 'up');
       sprites.push({ tex: L.tex, src: [0, 0, L.w, L.h], dst: [Math.round(hero.x - cam - L.cx), FOOT - L.bottom, L.w, L.h], flip: false, depth: 0.19, flag: FLAG.character });
     } else if (hero.visible !== false && S.mode !== 'warning' && S.mode !== 'name') {
       const fr = hero.frame(), r = hero.rect(cam, FOOT), s = hero.sprite;
@@ -623,24 +646,38 @@ async function main() {
       casters.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, s.footRow + 1], foot: [Math.round(hero.x - cam), FOOT], size: [fr.sw, s.footRow + 1], flip: hero.facing < 0, contact: 14 });
     }
     for (const d of dyn) if (d.front) sprites.push(sheet(d));
+    for (const Ly of R.L) if (Ly.front) sprites.push(lay(Ly));
 
     const lights = R.lights(t, S).map((l) => ({ ...l, x: l.x - cam }));
     const lamp = lights.find((l) => l.channel === 1) ?? lights[0];
     const amb = R.look.ambient.map((c) => c * (1 - S.dim) * (S.power ? 1 : 0.45));
     const hx = hero.x - cam, keyAmt = R.look.keyAmt * (S.power ? 1 : 0.4) * (1 - S.dim * 0.5);
     const emisK = (R.tubeEmis ? R.tubeEmis(t) : R.lampEmis ? R.lampEmis(t) : 1) * (S.power ? 1 : 0.3);
-    const { LOOK, V, grade } = presetOf(R.preset), day = R.look.body === 1;
+    // by day (Bab 1): the preset's own sky, sun, haze and god rays, the sun's shadows of the hero and the poles, leaves
+    let sky = { top: rgb(R.look.sky?.[0] ?? '#000'), mid: rgb(R.look.sky?.[1] ?? '#000'), hor: rgb(R.look.sky?.[2] ?? '#000'), bodyCol: rgb('#d6e4ff'), body: [VIEW_W * 0.78, 30, 5, 2], stars: R.look.stars };
+    let sun = [0, 0, 0], sunDir = [0, -1], sunShadow = null, godSun = null, godCol = [0, 0, 0], solid = new Float32Array(0), points = dust(R, cam, t);
+    if (day) {
+      const b = LOOK.body, bp = [b.x * VIEW_W, b.y * VIEW_H], to = [bp[0] - hx, bp[1] - (FOOT - 20)], tl = Math.hypot(...to) || 1;
+      sky = { top: rgb(LOOK.sky[0]), mid: rgb(LOOK.sky[1]), hor: rgb(LOOK.sky[2]), bodyCol: rgb(b.color), body: [bp[0], bp[1], b.size ?? 7, 1], stars: 0 };
+      sun = rgb(LOOK.sunLight.color).map((c) => c * LOOK.sunLight.strength * V.ambient); sunDir = [to[0] / tl, to[1] / tl];
+      sunShadow = { shear: Math.max(-1.8, Math.min(1.8, (0.5 - b.x) * 3.2)), strength: Math.min(1, LOOK.sunLight.strength * 2.4) };
+      godSun = bp; godCol = rgb(LOOK.rays);
+      for (const c of R.casters ?? []) {
+        if (c.kind !== 'pole') continue; const cx = (c.x0 + c.x1) / 2 - cam; if (cx < -60 || cx > VIEW_W + 60) continue;
+        casters.push({ tex: R.L.find((l) => l.name === 'back').tex, src: [c.x0, c.top, c.x1 - c.x0, c.foot - c.top], foot: [Math.round(cx), c.foot], size: [c.x1 - c.x0, c.foot - c.top], contact: 6 });
+      }
+      const pts = particlesOf(R).build(cam, V, { rainRGB: [0, 0, 0] }); solid = pts.solid; points = pts.add;
+    }
     return {
       res: [VIEW_W, VIEW_H], time: t, frame: frameNo, camX: cam, values: V, lightingOn: true,
-      sky: { top: rgb(R.look.sky[0]), mid: rgb(R.look.sky[1]), hor: rgb(R.look.sky[2]), bodyCol: rgb(day ? '#fff4d8' : '#d6e4ff'), body: day ? [VIEW_W * 0.2, 26, 9, 1] : [VIEW_W * 0.78, 30, 5, 2], stars: R.look.stars },
-      sprites, solidPoints: new Float32Array(0), points: dust(R, cam, t),
-      casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow: null,
-      lights, ambient: amb, sun: R.look.sun ?? [0, 0, 0], sunDir: R.look.sunDir ?? [0, -1],
+      sky, sprites, solidPoints: solid, points,
+      casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow,
+      lights, ambient: day ? rgb(LOOK.ambient).map((c) => c * V.ambient * (1 - S.dim)) : amb, sun, sunDir,
       shadowAmt: V.shadow, rim: V.rim, rimOn: V.rimLight,
       charKey: { pos: [hx + hero.facing * 13, FOOT - 24, 30, keyAmt], color: R.look.key },
-      godSun: null, godCol: [0, 0, 0], emisGain: LOOK.emissive * emisK,
+      godSun, godCol, emisGain: LOOK.emissive * emisK,
       vol: { lamp: [-999, 0, 0, 0], lampCol: [0, 0, 0], win: [0, 0, 0, 0], winCol: [0, 0, 0, 0] },
-      groundY: 178, fogCol: rgb(LOOK.fog), mist: 0.15, grade,
+      groundY: 178, fogCol: rgb(LOOK.fog), mist: day ? LOOK.mist : 0.15, grade,
     };
   }
   /** a few motes of dust, drifting in whole px; they show only where the light is (the renderer's mode 0) */

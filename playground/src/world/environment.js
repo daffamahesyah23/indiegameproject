@@ -665,3 +665,6 @@ export function buildWorld(seed = 7) {
     objectsPix: objects,
   };
 }
+
+// the painters, for other pages that build a scene on the same layered concept (the prologue's Bab 1 meadow)
+export { paintClouds, paintMountains, paintFarForest, paintMidTrees, paintGround, paintFrontGrass, paintForeground, P as PALETTE };
