@@ -44,6 +44,7 @@ export function createSound() {
       const t = now() + 0.005, side = (foot++ & 1) ? 1 : 0.92, k = g * side;
       if (floor === 'tile') { noise(master, t, 'highpass', 3200, 2600, 0.8, 0.028, 0.12 * k, 0.001); tone(master, t, 'sine', 150 * side, 90, 0.05, 0.11 * k, 0.002); }
       else if (floor === 'street') { noise(master, t, 'bandpass', 1300 * side, 700, 0.9, 0.07, 0.13 * k, 0.003); noise(master, t + 0.03, 'highpass', 4200, 3000, 0.6, 0.05, 0.04 * k, 0.004); tone(master, t, 'sine', 110, 70, 0.06, 0.1 * k, 0.002); }
+      else if (floor === 'grass') { noise(master, t, 'highpass', 2400 * side, 1800, 0.7, 0.09, 0.08 * k, 0.01); noise(master, t + 0.02, 'lowpass', 700, 400, 0.7, 0.05, 0.05 * k, 0.004); }
       else if (floor === 'soft') { noise(master, t, 'lowpass', 900 * side, 300, 0.7, 0.06, 0.09 * k, 0.006); tone(master, t, 'sine', 95, 60, 0.06, 0.06 * k, 0.004); }
       else { noise(master, t, 'bandpass', 1900 * side, 1100, 1.1, 0.045, 0.1 * k, 0.002); noise(master, t + 0.055, 'bandpass', 2400, 1800, 1.4, 0.02, 0.035 * k, 0.001); tone(master, t, 'sine', 120, 80, 0.05, 0.08 * k, 0.002); }
     },
@@ -101,7 +102,7 @@ export function createSound() {
     if (!ok()) return;
     for (const [k, b] of beds) if (k !== id) { b.stop(1.2); beds.delete(k); }
     if (!id || beds.has(id)) return;
-    const map = { neon: ['hum', 0.55], street: ['wind', 0.32], house: ['hum', 0.2], fan: ['machine', 0.5], wind: ['wind', 1.1] };
+    const map = { neon: ['hum', 0.55], street: ['wind', 0.32], house: ['hum', 0.2], fan: ['machine', 0.5], wind: ['wind', 1.1], meadow: ['wind', 0.5] };
     const [loop, g] = map[id] ?? ['hum', 0.3];
     beds.set(id, startSynthLoop(ctx, master, loop, { gain: g * gain }));
   }

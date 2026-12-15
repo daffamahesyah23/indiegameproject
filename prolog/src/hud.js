@@ -85,11 +85,11 @@ export function createHud(W, H) {
     },
     /** a small mark over a thing still to be done */
     mark(x, y, t) { const b = Math.floor(t * 3) % 2; rect(x - 1, y + b, 3, 1, C.warm); rect(x, y + 1 + b, 1, 1, C.warm); },
-    /** an arrow pointing down at a thing that can be looked at: yellow, glowing and bobbing 1 px until it is looked at,
-     * then grey and still; a dark rim keeps it readable on the pale walls. The glow is two soft rings of whole px that
+    /** an arrow pointing down at a thing that can be looked at: yellow and glowing until it is looked at, then grey;
+     * both float 1 px up and down; a dark rim keeps it readable on the pale walls. The glow is two soft rings of whole px that
      * breathe (the HUD is not lit, so the halo is drawn) */
     arrow(x, y, t, seen) {
-      const b = seen ? 0 : Math.floor(t * 2.5) % 2, c = seen ? '#8c8794' : '#ffd23a', rim = '#140f16', yy = y + b;
+      const b = Math.floor(t * 2.5) % 2, c = seen ? '#8c8794' : '#ffd23a', rim = '#140f16', yy = y + b;
       const rows = [[-3, 7], [-2, 5], [-1, 3], [0, 1]];          // 7, 5, 3, 1 px wide: a solid triangle
       if (!seen) {
         const k = 0.75 + 0.25 * Math.sin(t * 4.2);
@@ -105,13 +105,12 @@ export function createHud(W, H) {
       rows.forEach(([dx, w], i) => rect(x + dx, yy + i, w, 1, c));
       if (!seen) { rect(x - 2, yy, 2, 1, '#fff6c8'); rect(x, yy - 2, 1, 1, '#fff6c8'); }   // a lit edge, the hottest px
     },
-    /** a drawing held up in the middle of the screen, under the dialogue: the paper, two strips of tape, a soft shadow */
-    drawing(img, a) {
-      const w = img.width + 8, h = img.height + 8, x = Math.round((W - w) / 2), y = 78 + Math.round((1 - a) * 6);
-      g.globalAlpha = a;
+    /** the card a drawing is held up on, in the middle of the screen under the dialogue: the paper, two strips of tape,
+     * a soft shadow. The drawing itself is an <img> in full resolution laid on `at` (art px: x, y, w, h) */
+    drawing(at, a, dy) {
+      const [ix, iy, iw, ih] = at, x = ix - 4, y = iy - 4 + dy, w = iw + 8, h = ih + 8;
       g.fillStyle = '#000'; g.globalAlpha = a * 0.45; g.fillRect(x + 3, y + 3, w, h); g.globalAlpha = a;
       rect(x, y, w, h, '#2a2228'); rect(x + 1, y + 1, w - 2, h - 2, '#f6f3ec');
-      g.imageSmoothingEnabled = false; g.drawImage(img, x + 4, y + 4);
       for (const tx of [x + 10, x + w - 26]) { rect(tx, y - 3, 16, 7, '#d8ccaa'); rect(tx, y - 3, 16, 1, '#ece2c4'); }
       g.globalAlpha = 1;
     },
@@ -202,41 +201,22 @@ export function createHud(W, H) {
       if (name.trim()) { const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = Math.round(W / 2 - gw / 2); button(gx, 136, T.go, cap); tap('go', gx, 136, gw, 15); }
     },
     /** the look: the figure in its idle (a breath, a blink), the body, the hair's colour, the skin; Enter goes on */
-    lookScreen(L, focus, cell, hair, skins, wait, touch) {
+    /** the body: a woman or a man, the user's own sprite breathing at 2x beside the choice */
+    lookScreen(sex, focus, fig, touch) {
       rect(0, 0, W, H, '#0e0c12');
       text(T.lookQ, W / 2, 14, C.paper, FONT_BOLD, 'center');
-      // the figure at 2x on a lit ground
       frame(22, 36, 132, 136, C.ink2, C.line);
       rect(23, 150, 130, 21, '#1a1620');
-      if (cell) { g.imageSmoothingEnabled = false; g.drawImage(cell, 0, 0, 80, 56, 8, 170 - 112 + 2 * 4, 160, 112); }
-      const X = 176, rowY = [44, 84, 120];
-      const label = (s, i, y) => text(s, X, y, focus === i ? C.warm : C.dim);
-      // the body
-      label(T.lookBody, 0, rowY[0]);
+      if (fig) { const f = fig.fr; g.imageSmoothingEnabled = false; g.drawImage(fig.img, f.sx, f.sy, f.sw, f.sh, 88 - f.sw, 170 - f.sh * 2 + 8, f.sw * 2, f.sh * 2); }
+      const X = 176, y0 = 70;
+      text(T.lookBody, X, y0, focus === 0 ? C.warm : C.dim);
       [['female', T.lookFemale], ['male', T.lookMale]].forEach(([k, s], j) => {
-        const w = 86, x = X + j * (w + 4), y = rowY[0] + 12, on = L.sex === k;
+        const w = 86, x = X + j * (w + 4), y = y0 + 12, on = sex === k;
         frame(x, y, w, 15, on ? '#3a2e1c' : C.ink2, on ? C.warm : C.line);
         text(s, x + w / 2, y + 4, on ? C.warm : C.paper, false, 'center'); tap(`look:sex:${k}`, x, y, w, 15);
       });
-      // the hair: its ramp, as in the wardrobe
-      label(T.lookHair, 1, rowY[1]);
-      hair.forEach((R, i) => {
-        const x = X + i * 29, y = rowY[1] + 12, on = L.color === i;
-        frame(x, y, 26, 14, on ? C.warm : C.line, on ? C.warm : C.line); rect(x + 1, y + 1, 24, 12, C.ink);
-        for (let k = 0; k < 4; k++) rect(x + 2 + k * 6, y + 3, 5, 8, '#' + R[k + 1].toString(16).padStart(6, '0'));
-        tap(`look:color:${i}`, x, y, 26, 14);
-      });
-      // the skin: the light step over the shade step
-      label(T.lookSkin, 2, rowY[2]);
-      skins.forEach((s, i) => {
-        const x = X + i * 29, y = rowY[2] + 12, on = L.skin === i;
-        frame(x, y, 26, 14, on ? C.warm : C.line, on ? C.warm : C.line); rect(x + 1, y + 1, 24, 12, C.ink);
-        rect(x + 3, y + 3, 20, 5, '#' + s.light.toString(16).padStart(6, '0')); rect(x + 3, y + 8, 20, 3, '#' + s.shade.toString(16).padStart(6, '0'));
-        tap(`look:skin:${i}`, x, y, 26, 14);
-      });
-      if (!touch) text(T.lookNote, X, 158, C.dim);
-      if (wait) text(T.lookWait, W - 16, H - 18, C.warm, false, 'right');
-      else { const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = W - gw - 16, gy = H - 24; button(gx, gy, T.go, cap, focus === 3); tap('go', gx, gy, gw, 15); }
+      if (!touch) text(T.lookNote, X, y0 + 40, C.dim);
+      const cap = touch ? 'OK' : 'Enter', gw = btnW(T.go, cap), gx = W - gw - 16, gy = H - 24; button(gx, gy, T.go, cap, focus === 1); tap('go', gx, gy, gw, 15);
     },
     card(a, top, main, sub) {
       g.globalAlpha = Math.max(0, Math.min(1, a));
@@ -245,6 +225,8 @@ export function createHud(W, H) {
       if (sub) text(sub, W / 2, H / 2 + 12, C.dim, FONT_UI, 'center');
       g.globalAlpha = 1;
     },
+    /** a small mark under a line on the black: it waits for the player (E or a click) */
+    more(t) { if (Math.floor(t * 2) % 2) return; const x = W / 2, y = H / 2 + 12; rect(x - 2, y, 5, 1, C.dim); rect(x - 1, y + 1, 3, 1, C.dim); rect(x, y + 2, 1, 1, C.dim); },
     line(s, a, y = H / 2 - 4, color = C.inner) { g.globalAlpha = Math.max(0, Math.min(1, a)); text(s, W / 2, y, color, FONT_UI, 'center'); g.globalAlpha = 1; },
     /** the end: the next chapter, and help again (C41) */
     end(a) {

@@ -548,7 +548,7 @@ function kamar() {
   shutDoor(L, 6, 34, DOOR_TOP, RAMP.wood);                                            // the door, shut; the house's light under it
   const W0 = 104, W1 = 142, WY = 112;
   L.block(W0 - 3, WY - 3, W1 - W0 + 6, 34, RAMP.wood, { body: 3, vary: 0 });         // the window's frame
-  L.block(160, 104, 22, 20, RAMP.paper, { body: 2, vary: 0 });                       // a drawing pinned up long ago
+  L.block(160, 120, 22, 20, RAMP.paper, { body: 2, vary: 0 });                       // a drawing pinned up long ago, low on the wall
   // the bed against the wall: a low wooden dipan, a thin mattress, a pillow, a blanket; the dark under it
   const [b0, b1] = KAMAR.bed;
   L.block(b0, 158, b1 - b0, 8, ramp(0x56627e), { body: 3, vary: 0 });
@@ -571,9 +571,9 @@ function kamar() {
     px.set(x, y, c); em.set(x, y, star ? 0x4a5a78 : mix(0x060a16, 0x0c1424, (y - WY) / 28));
   }
   for (let y = WY - 2; y < WY + 32; y++) for (let x = W1 - 13; x < W1 + 4; x++) px.set(x, y, x % 4 === 0 ? 0x5a4a62 : 0x6a5a72);   // the curtain
-  px.set(170, 105, 0xa02a2a);
-  px.ellipse(171, 119, 8, 3, (x, y, nx, ny) => (ny < -0.3 || Math.abs(nx) > 0.85 ? 0x4a4a52 : undefined));
-  for (const [hx, hh] of [[166, 6], [169, 9], [172, 5], [175, 7]]) for (let j = 0; j < hh; j++) px.set(hx, 117 - j, 0x4a4a52);
+  px.set(170, 121, 0xa02a2a);
+  px.ellipse(171, 135, 8, 3, (x, y, nx, ny) => (ny < -0.3 || Math.abs(nx) > 0.85 ? 0x4a4a52 : undefined));
+  for (const [hx, hh] of [[166, 6], [169, 9], [172, 5], [175, 7]]) for (let j = 0; j < hh; j++) px.set(hx, 133 - j, 0x4a4a52);
   for (let y = 170; y < FLOOR_Y; y++) for (let x = b0 + 2; x < b1 - 2; x++) px.set(x, y, 0x0e0e14);
   for (let y = 171; y < FLOOR_Y; y++) for (let x = 196; x < 224; x++) px.set(x, y, y === 171 ? 0x8a6c48 : 0x745a3c);   // the box, in the dark under the bed
   for (let k = 0; k < 5; k++) for (let x = d0 + 3; x < d0 + 17; x++) px.set(x + (k % 2), 149 - k, k % 2 ? 0xc2bdae : 0xd8d3c2);
@@ -604,8 +604,8 @@ function kamar() {
     props: [
       { id: 'buku', x: 210, label: 'Kardus di bawah kasur', req: true, stand: 238, face: -1 },
       { id: 'pena', x: 330, label: 'Meja', req: true },
-      { id: 'gambar', x: 171, label: 'Gambar lama' },
-      { id: 'jendela', x: 123, label: 'Jendela' },
+      { id: 'gambar', x: 171, label: 'Gambar lama', ay: 112 },                          // the arrow just over the drawing
+      { id: 'jendela', x: 123, label: 'Jendela', ay: 100 },
     ],
     npcs: [],
     sheets: { fan: fanSheet(), phone: phoneSheet(), glass: glassSheet(), pack: packSheet(), water: waterSheet(), torch: torchSheet() },
@@ -709,4 +709,101 @@ export function ceilingBlocks(size = 4, seed = 5) {
   return B;
 }
 
-export function buildRooms() { return [minimarket(), street(), home(), kamar()]; }
+// ======================================================================================================================
+// Bab 1. Padang Gantung: a meadow by day under islands that float, each tied down to a clothes-line pole
+// ======================================================================================================================
+const GRASS = ramp(0x447a2e, 6, 0.42), DIRT = ramp(0x6a4a30, 6, 0.4), HILL = ramp(0x3a6a4e, 5, 0.3), FARHILL = ramp(0x587e94, 4, 0.25);
+const POLE = [0x24402c, 0x2e5a3a, 0x3e7a4c, 0x5a9a62];                              // green paint over iron
+const RUST = [0x6a4a30, 0x8a6a48];                                                   // where the paint has come off
+/** one island: a cap of grass, the earth under it narrowing to a point, a banana plant or two; returns the tip */
+function island(L, ops, cx, cy, iw, seed) {
+  const top = cy, dep = Math.round(iw * 0.55);
+  L.poly([[cx - iw / 2, top + 2], [cx + iw / 2, top + 2], [cx + iw * 0.18, top + dep * 0.7], [cx + 2, top + dep], [cx - iw * 0.22, top + dep * 0.6]], DIRT, { body: 3, vary: 0.06, seed });
+  L.round(cx - iw / 2 - 2, top - 3, iw + 4, 8, GRASS, { body: 3, vary: 0.05, seed });
+  if (iw > 40) {
+    const bx = cx + Math.round((hash(seed, 1, 3) - 0.5) * iw * 0.5);
+    L.block(bx, top - 16, 2, 15, RAMP.wood, { body: 3, vary: 0 });
+    for (const [dx, dy, w] of [[-9, -20, 10], [1, -21, 10], [-6, -24, 12]]) L.poly([[bx + dx, top + dy + 3], [bx + dx + w / 2, top + dy], [bx + dx + w, top + dy + 3], [bx + dx + w / 2, top + dy + 5]], GRASS, { body: 4, vary: 0 });
+  }
+  for (let k = 0; k < 3 + (iw >> 4); k++) {
+    const rx = Math.round(cx - iw * 0.3 + hash(seed, k, 11) * iw * 0.6), len = 3 + Math.floor(hash(seed, k, 12) * 6);
+    const ry = top + Math.round(dep * (0.55 - Math.abs(rx - cx) / iw * 0.7));
+    ops.push(['root', rx, ry, len]);
+  }
+  return [cx + 2, top + dep];
+}
+function padang() {
+  const w = 900, px = new Pix(w, VIEW_H), em = new Pix(w, VIEW_H), L = new Layer(w, VIEW_H), ops = [];
+  // the islands, each over its pole; the pole's foot on the ground, the rope from the tip straight down to the pole
+  const ISL = [[150, 46, 58, 1], [330, 30, 74, 2], [520, 58, 40, 3], [690, 38, 64, 4], [840, 66, 36, 5]];
+  const ties = [];
+  for (const [cx, cy, iw, sd] of ISL) {
+    const tip = island(L, ops, cx, cy, iw, sd), poleX = cx + Math.round((hash(sd, 2, 9) - 0.5) * 40);
+    ties.push({ tip, poleX, sd, cx, cy, iw });
+  }
+  L.bake(px);
+  for (const [, rx, ry, len] of ops) for (let j = 0; j < len; j++) px.set(rx + (j > len / 2 ? 1 : 0), ry + j, j % 3 === 2 ? 0x3a2a1c : 0x4c3826);
+  for (const { tip, poleX, sd, cx, cy, iw } of ties) {
+    // the pole: a post with a crossbar, the paint peeling in whole patches
+    const pTop = 126;
+    for (let y = pTop; y < FLOOR_Y + 2; y++) for (let i = 0; i < 2; i++) {
+      const peel = hash(poleX, y >> 2, sd) < 0.12;
+      px.set(poleX + i, y, peel ? RUST[i] : POLE[i === 0 ? 3 : 1]);
+    }
+    for (let x = poleX - 8; x < poleX + 10; x++) { px.set(x, pTop, POLE[3]); px.set(x, pTop + 1, POLE[1]); }
+    // the rope, taut: from the island's tip to the crossbar's end, a line of px (the light twist every other px)
+    const [tx, ty] = tip, ex = poleX + 9, ey = pTop;
+    const n = Math.max(Math.abs(ex - tx), Math.abs(ey - ty));
+    for (let k = 0; k <= n; k++) { const x = Math.round(tx + (ex - tx) * k / n), y = Math.round(ty + (ey - ty) * k / n); px.set(x, y, k % 2 ? 0xd8c8a0 : 0xb0a078); }
+    // washing on the bigger islands: a line between two sticks, shirts, a sarong
+    if (iw > 60) {
+      const y0 = cy - 14, x0 = cx - 20, x1 = cx + 18;
+      for (const sx of [x0, x1]) for (let y = y0; y < cy - 1; y++) px.set(sx, y, 0x6a4c36);
+      for (let x = x0; x <= x1; x++) px.set(x, y0 + 1, 0xcfc6b0);
+      const CL = [[0xd8d0c0, 6, 7], [0x3a6ab0, 5, 8], [0xc84a50, 7, 6], [0x8a5a9a, 6, 9]];
+      let x = x0 + 3;
+      for (const [c, cw, ch] of CL) { for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) px.set(x + i, y0 + 2 + j, j === 0 ? mix(c, 0xffffff, 0.2) : i === cw - 1 ? mix(c, 0x000000, 0.25) : c); x += cw + 3; }
+    }
+  }
+  // tall grass at the meadow's edge, in clumps, over the ground line
+  for (let x = 0; x < w; x++) {
+    const h = 2 + Math.floor(hash(x >> 2, 7, 31) * 5) + (hash(x, 8, 31) < 0.3 ? 1 : 0);
+    for (let j = 0; j < h; j++) px.set(x, FLOOR_Y - 1 - j, j === h - 1 ? 0x76a84a : j > h / 2 ? 0x5a8a3c : 0x40702e);
+  }
+  for (let i = 0; i < 40; i++) { const x = Math.floor(hash(i, 3, 41) * w); px.set(x, FLOOR_Y - 5, [0xf0e070, 0xf0f0f0, 0xe88aa0][i % 3]); }   // small flowers
+  // the far plane: soft hills, a few far islands with their threads
+  const fw = 700, F = new Layer(fw, VIEW_H), fpx = new Pix(fw, VIEW_H);
+  F.poly([[0, 150], [90, 128], [200, 140], [330, 118], [470, 136], [600, 122], [700, 140], [700, VIEW_H], [0, VIEW_H]], FARHILL, { body: 2, vary: 0.04, seed: 3 });
+  F.poly([[0, 166], [120, 150], [260, 160], [380, 146], [520, 158], [700, 150], [700, VIEW_H], [0, VIEW_H]], HILL, { body: 2, vary: 0.04, seed: 4 });
+  for (const [cx, cy, iw] of [[60, 70, 16], [250, 54, 22], [430, 80, 14], [610, 60, 18]]) {
+    F.round(cx - iw / 2, cy - 2, iw, 5, HILL, { body: 3, vary: 0 });
+    F.poly([[cx - iw / 2, cy + 1], [cx + iw / 2, cy + 1], [cx + 1, cy + iw * 0.5]], FARHILL, { body: 1, vary: 0 });
+  }
+  F.bake(fpx);
+  for (const [cx, cy, iw] of [[60, 70, 16], [250, 54, 22], [430, 80, 14], [610, 60, 18]]) for (let y = Math.round(cy + iw * 0.5); y < 140; y += 2) fpx.set(cx + 1, y, 0xa8c0c8);
+  // the ground: grass seen from a little above
+  const G = new Layer(w, 38), gpx = new Pix(w, 38);
+  G.ground(0, 0, w, 38, GRASS, { body: 2, vary: 0.14, seed: 61 });
+  G.bake(gpx);
+  for (let i = 0; i < 260; i++) { const x = Math.floor(hash(i, 1, 63) * w), y = 2 + Math.floor(hash(i, 2, 63) * 34); gpx.set(x, y, 0x5a8a3a); gpx.set(x, y - 1, 0x6e9e48); }
+  return {
+    id: 'padang', w, enter: 120, preset: 'natural',
+    look: { sky: ['#2f6cc0', '#6aa6e0', '#cfe6f0'], stars: 0, ambient: [0.8, 0.82, 0.8], key: [1.0, 0.9, 0.72], keyAmt: 0.3, sun: [0.55, 0.5, 0.42], sunDir: [-0.5, -0.85], body: 1 },
+    layers: [
+      { name: 'far', albedo: fpx.flush(), emissive: null, parallax: 0.35, y: 0, depth: 0.7, flag: FLAG.world },
+      { name: 'back', albedo: px.flush(), emissive: em.flush(), parallax: 1, y: 0, depth: 0.22, flag: FLAG.world },
+      { name: 'floor', albedo: gpx.flush(), parallax: 1, y: FLOOR_Y, depth: 0.2, flag: FLAG.ground },
+    ],
+    lights() { return []; },
+    props: [
+      { id: 'tiang', x: ties[1].poleX, label: 'Tiang jemuran', ay: 116 },
+      { id: 'pulau', x: 690, label: 'Pulau', ay: 112 },
+    ],
+    npcs: [],
+    sheets: {},
+    dyn() { return []; },
+    floor: 'grass',
+  };
+}
+
+export function buildRooms() { return [minimarket(), street(), home(), kamar(), padang()]; }

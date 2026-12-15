@@ -15,8 +15,8 @@ export const T = {
   nameQ: 'Siapa namamu?',
   nameNote: 'Nama ini dipakai di cerita. Ketik, lalu Enter.',
   // the look, chosen in the prologue itself (the wardrobe's colours, nothing else: the hair's colour and the skin)
-  lookQ: 'Seperti apa dirimu?', lookBody: 'Tubuh', lookHair: 'Warna rambut', lookSkin: 'Kulit',
-  lookFemale: 'Perempuan', lookMale: 'Laki-laki', lookNote: 'Panah untuk memilih, Enter untuk lanjut.', lookWait: 'Sebentar...',
+  lookQ: 'Seperti apa dirimu?', lookBody: 'Tubuh',
+  lookFemale: 'Perempuan', lookMale: 'Laki-laki', lookNote: 'Panah untuk memilih, Enter untuk lanjut.',
   chapter: 'Prolog',
   title: 'A Life Without Tomorrow',
 
@@ -163,6 +163,23 @@ export const T = {
     ceiling: 'Langit-langit kamar mulai luruh.',
     floor: 'Jadi ini akhirnya.',
     answer: 'Aku ingin menjawab.',
+  },
+  // ---- Bab 1. Padang Gantung (from story/buku/01_bagian_satu.md) ----------------------------------------------------
+  bab1: {
+    wake: [
+      { inner: 'Rumputnya basah dan bau matahari.', slow: true },
+      { inner: 'Itu hal pertama yang kusadari: bahwa rumput bisa bau matahari, dan bahwa aku berbaring di atasnya, dengan langit yang terlalu biru di atasku.' },
+      { inner: 'Hal kedua: di langit itu ada pulau.' },
+    ],
+    sit: [{ inner: 'Aku duduk. Badanku tidak sakit. Itu yang paling aneh.' }],
+    pulau: [
+      { inner: 'Bukan awan. Pulau. Gumpalan tanah sebesar rumah, lengkap dengan rumput dan satu-dua pohon pisang, melayang pelan seperti balon yang kebanyakan isi.' },
+      { inner: 'Di beberapa pulau malah ada jemuran baju yang berkibar: kaus, sarung, entah milik siapa.' },
+    ],
+    tiang: [
+      { inner: 'Dari bawah setiap pulau menjuntai tali, turun ke tanah, terikat di tiang jemuran.' },
+      { inner: 'Tiang jemuran biasa. Besi, cat hijau yang mengelupas, persis seperti di gang rumahku.' },
+    ],
   },
   thanks: 'Kakak makasih ya.',
   nightTime: '23.52',

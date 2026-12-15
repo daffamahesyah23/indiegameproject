@@ -6,7 +6,7 @@
 
 import { createContext, texFromCanvas, texture } from '../../playground/src/core/gl.js';
 import { cssToRgb } from '../../playground/src/core/pixel.js';
-import { Character, CHARACTERS, loadImage, wardrobeLook } from '../../playground/src/world/character.js';
+import { Character, CHARACTERS, loadImage } from '../../playground/src/world/character.js';
 import { createRenderer } from '../../playground/src/fx/renderer.js';
 import { createRenderer2D } from '../../playground/src/fx/renderer2d.js';
 import { lookOf, valuesOf } from '../../playground/src/fx/settings.js';
@@ -19,8 +19,8 @@ const SPRITES = new URL('../../wardrobe/sprites/', import.meta.url);
 const NPC = new URL('../../assets/characters/npc/', import.meta.url);   // the user's own atlases of Bang Feri and Ibu, when drawn
 const QS = new URLSearchParams(location.search);
 const STEP = 1 / 60;
-const BEDS = ['neon', 'street', 'house', 'fan'];
-const SCORE = ['theme', 'theme', 'theme', 'room'];          // music.js: piano alone until the bedroom, where the violin joins
+const BEDS = ['neon', 'street', 'house', 'fan', 'meadow'];
+const SCORE = ['theme', 'theme', 'theme', 'room', 'theme'];          // music.js: piano alone until the bedroom, where the violin joins
 
 async function main() {
   const canvas = document.getElementById('view'), over = document.getElementById('hud'), field = document.getElementById('name');
@@ -30,26 +30,28 @@ async function main() {
   const texImg = (img) => (gl ? texture(gl, img.width, img.height, { data: img }) : img);
   const meta = await (await fetch(new URL('anims.json', SPRITES))).json();
 
-  // ---- the protagonist: the wardrobe's look when its bake holds every row played here, else the user's own atlas ----
+  // ---- the protagonist: the user's own atlas as it was drawn (Najwa for a woman, Daffa for a man), no recolouring.
+  // Each has its minimarket uniform in assets/characters/uniform, worn until it is folded into the box at home ------
   const USED = ['idle', 'walk', 'sit'];
   const hero = new Character(meta);
-  let key = CHARACTERS.wardrobe ? 'wardrobe' : 'najwa';
-  let img = await loadImage(CHARACTERS[key].data ?? new URL(CHARACTERS[key].file, SPRITES).href);
-  hero.add(key, img, null); hero.key = key;
-  if (!hero.hasAnims(USED)) {
-    key = key === 'wardrobe' && wardrobeLook()?.sex === 'male' ? 'daffa' : 'najwa';
-    img = await loadImage(new URL(CHARACTERS[key].file, SPRITES).href);
+  const BODY = { female: 'najwa', male: 'daffa' }, bodies = {};
+  for (const [sex, k] of Object.entries(BODY)) {
+    const im = await loadImage(new URL(CHARACTERS[k].file, SPRITES).href);
+    const um = await loadImage(new URL(`../../assets/characters/uniform/${k}-uniform.png`, import.meta.url).href).catch(() => null);
+    bodies[sex] = { key: k, im, um, tex: texImg(im), utex: um ? texImg(um) : null };
   }
-  hero.add(key, img, texImg(img)); hero.key = key;
-  // the minimarket uniform, worn until it is folded into the box at home: the wardrobe bakes it beside the look; the
-  // user's raw atlases have theirs in assets/characters/uniform (baked by the wardrobe from the same sprites)
-  let CASUAL = key; const look = wardrobeLook();
-  let uni = null;
-  if (key === 'wardrobe') { if (look?.uniform) uni = await loadImage(look.uniform); else console.warn('the wardrobe look has no uniform yet: open the wardrobe once to bake it again'); }
-  else uni = await loadImage(new URL(`../../assets/characters/uniform/${key}-uniform.png`, import.meta.url).href).catch(() => null);
-  if (uni) hero.add('uniform', uni, texImg(uni));
+  let sexNow = (() => { try { return localStorage.getItem('zabuza.sex') === 'male' ? 'male' : 'female'; } catch { return 'female'; } })();
+  let CASUAL = 'najwa', uni = null;
+  /** the body chosen: its own atlas for the house and the bedroom, its uniform for the minimarket and the walk */
+  function body(sex) {
+    const B = bodies[sex]; sexNow = sex;
+    hero.add(B.key, B.im, B.tex); CASUAL = B.key; uni = B.um;
+    if (B.um) hero.add('uniform', B.um, B.utex);
+  }
+  body(sexNow);
   const wear = (k) => { if (k === 'uniform' && !uni) return; hero.key = k; };
   wear('uniform');
+  if (!hero.hasAnims(USED)) console.warn('the atlas lacks a row the prologue plays:', USED);
 
   // ---- the others: the user's atlas if it is there, else a flat placeholder marked "?" ------------------------------
   let drawn = []; try { drawn = await (await fetch(new URL('list.json', NPC))).json(); } catch { /* none yet */ }
@@ -126,15 +128,26 @@ async function main() {
 
   const renderer = gl ? createRenderer(gl, floatRT, VIEW_W, VIEW_H) : createRenderer2D(canvas, VIEW_W, VIEW_H);
   const hud = createHud(VIEW_W, VIEW_H), snd = createSound();
-  // the drawing pinned up in the bedroom, the user's own (a city on a turtle), made smaller once to the art's px
-  let drawingImg = null;
-  loadImage(new URL('../../assets/drawings/kota-di-atas-kura-kura-hud.png', import.meta.url).href).then((i) => { drawingImg = i; }, (e) => console.warn('the drawing did not load', e));
+  // the drawing pinned up in the bedroom, the user's own (a city on a turtle), shown in full resolution over the HUD's
+  // paper card: an <img> laid exactly on the card's picture area, so the crayon stays sharp at any screen size
+  const drawingEl = document.getElementById('drawing');
+  const DRAW_AT = [129, 82, 125, 104];                          // the picture area in art px (the card is 8 px larger)
   // the HUD's own art-size canvas is the one shown (no full-screen copy of it each frame)
   hud.canvas.id = 'hud'; over.replaceWith(hud.canvas);
-  const LOOK = lookOf('night'), V = valuesOf('night');
-  Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
   const rgb = (c) => cssToRgb(c);
-  const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
+  // the look of a place: the prologue's night everywhere, Bab 1's meadow in the playground's natural daylight (the
+  // character key light and the film grade stay on in both)
+  const PRESETS = new Map();
+  function presetOf(name = 'night') {
+    let P = PRESETS.get(name);
+    if (P) return P;
+    const LOOK = lookOf(name), V = valuesOf(name);
+    Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
+    if (name !== 'night') V.charKey = 0.35;
+    const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
+    P = { LOOK, V, grade }; PRESETS.set(name, P);
+    return P;
+  }
 
   // ---- the state ------------------------------------------------------------------------------------------------------
   let savedName = ''; try { savedName = localStorage.getItem('zabuza.name') ?? ''; } catch { /* private mode */ }
@@ -162,8 +175,8 @@ async function main() {
       if (typeof v === 'number') { const end = S.t + Math.max(v, STEP / 2); wait = () => S.t >= end; } else wait = v ?? null;
     }
   }
-  /** lines in the box: the player reads them on (E), or, in the night, they go on by themselves */
-  function say(lines, auto = S.cutscene) {
+  /** lines in the box: the player reads them on (E or a click), in the night as well (nothing goes on by itself) */
+  function say(lines, auto = false) {
     S.dlg = { lines, i: 0, t0: S.t, auto };
     return () => !S.dlg;
   }
@@ -269,52 +282,30 @@ async function main() {
     toLook();
   }
 
-  // ---- the look: the wardrobe merged into the prologue. Its composer (wardrobe/main.js, imported headless) recolours
-  // the user's own sprites: the hair's colour and the skin are chosen, nothing else; the figure stands still -----------
-  let W8 = null;
-  const wardrobe = () => (W8 ??= (globalThis.__wardrobeHeadless = true, import('../../wardrobe/main.js')));
-  if (QS.get('scene') === null) setTimeout(() => wardrobe().then((M) => { S.lookM = M; }, () => {}), 400);   // loaded while the warning is read
-  async function toLook() {
-    S.mode = 'look'; S.lookFocus = 3; S.lookWait = true;
-    let M = null;
-    try { M = S.lookM = await wardrobe(); } catch (e) { console.warn('the wardrobe could not load, the look stays as it is:', e.message); S.lookWait = false; S.mode = 'title'; run(opening()); return; }
-    const w = wardrobeLook(), sv = M.savedLook();
-    const sex = w?.sex === 'male' ? 'male' : 'female';
-    S.look = { sex, color: sv[sex]?.color ?? 0, skin: sv[sex]?.skin ?? 0 };
-    S.lookWait = false;
-  }
-  function stillOf(L) {                                       // the idle, breathing and blinking (the wardrobe caches each cell)
-    if (!W8 || !S.lookM) return null;
-    return S.lookM.stillCell(L, performance.now() / 1000);
-  }
-  function lookSet(k, v) {
-    if (!S.look || S.lookWait) return;
-    if (k === 'sex') { const sv = S.lookM.savedLook()[v] ?? {}; S.look = { sex: v, color: sv.color ?? 0, skin: sv.skin ?? 0 }; S.lookFocus = 0; }
-    else { S.look[k] = Math.max(0, Math.min(5, v)); S.lookFocus = k === 'color' ? 1 : 2; }
-    snd.play('tick', 100);
-  }
+  // ---- the body: a woman or a man, the user's own sprites as they are (no customising; the wardrobe is kept aside for
+  // making other characters later). The figure breathes in its own idle row --------------------------------------------
+  function toLook() { S.mode = 'look'; S.look = { sex: sexNow }; S.lookFocus = 1; }
+  function lookSet(k, v) { if (k !== 'sex' || !S.look) return; S.look.sex = v; S.lookFocus = 0; snd.play('tick', 100); }
   function lookKey(e) {
-    if (!S.look || S.lookWait) return;
-    const f = S.lookFocus;
-    if (e.code === 'ArrowUp') S.lookFocus = (f + 3) % 4;
-    else if (e.code === 'ArrowDown' || e.code === 'Tab') S.lookFocus = (f + 1) % 4;
-    else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
-      const d = e.code === 'ArrowLeft' ? -1 : 1;
-      if (f === 0) lookSet('sex', S.look.sex === 'male' ? 'female' : 'male');
-      else if (f === 1) lookSet('color', (S.look.color + d + 6) % 6);
-      else if (f === 2) lookSet('skin', (S.look.skin + d + 6) % 6);
-    } else if (['Enter', 'NumpadEnter', 'KeyE', 'Space'].includes(e.code) && !e.repeat) fromLook();
+    if (!S.look) return;
+    if (e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'Tab') S.lookFocus = 1 - S.lookFocus;
+    else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') lookSet('sex', S.look.sex === 'male' ? 'female' : 'male');
+    else if (['Enter', 'NumpadEnter', 'KeyE', 'Space'].includes(e.code) && !e.repeat) fromLook();
     e.preventDefault();
   }
-  async function fromLook() {
-    if (!S.look || S.lookWait) return;
-    S.lookWait = true;
-    await new Promise((r) => setTimeout(r, 30));            // "Sebentar..." shows before the bake holds the page
-    const w = S.lookM.keepLook(S.look);
-    const im = await loadImage(w.png), um = await loadImage(w.uniform);
-    hero.add('wardrobe', im, texImg(im)); hero.add('uniform', um, texImg(um)); uni = um; CASUAL = 'wardrobe';
-    hero.key = 'uniform';
-    S.lookWait = false; S.mode = 'title'; run(opening());
+  function fromLook() {
+    if (!S.look) return;
+    try { localStorage.setItem('zabuza.sex', S.look.sex); } catch { /* private mode */ }
+    body(S.look.sex); hero.key = 'uniform';
+    if (!uni) hero.key = CASUAL;
+    S.mode = 'title'; run(opening());
+  }
+  /** the figure for the screen: the chosen body's idle cell at this moment */
+  const preview = new Character(meta);
+  for (const [sex, B] of Object.entries(bodies)) preview.add(sex, B.im, null);
+  function figureOf(sex) {
+    preview.key = sex; preview.anim = 'idle'; preview.t = performance.now() / 1000; preview.facing = 1;
+    return { img: bodies[sex].im, fr: preview.frame() };
   }
 
   // ---- moving between rooms -----------------------------------------------------------------------------------------
@@ -328,7 +319,7 @@ async function main() {
     S.cam = snap ? target : Math.round(S.cam + (target - S.cam) * 0.12);
   }
   // the door each way in leads through: the minimarket's glass door out, the house's front door, the bedroom's door
-  const DOOR_INTO = [null, 'glass', 'wood', 'wood'];
+  const DOOR_INTO = [null, 'glass', 'wood', 'wood', null];
   function* go(i) {
     S.lock = true; if (DOOR_INTO[i]) snd.play('doorOpen', DOOR_INTO[i]); yield* fadeTo(1, 0.6); enter(i); yield 0.3; yield* fadeTo(0, 0.6); S.lock = false;
     if (i === 3) yield say(T.kamarIn);
@@ -368,8 +359,10 @@ async function main() {
     *pena() { if (done('pena')) return yield say(T.penaAgain); yield say(T.pena); S.flags.pena = true; },
     *gambar() { S.drawing = { t0: S.t }; yield say(T.gambar); S.drawing = null; },
     *jendela() { yield say(T.jendela); },
+    *tiang() { yield say(T.bab1.tiang); },
+    *pulau() { yield say(T.bab1.pulau); },
   };
-  const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }];
+  const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }, null];
   function* blocked(dir) { S.lock = true; hero.x -= dir * 6; yield say(BLOCK[S.room].line); S.lock = false; }
   function* interact(p) {
     S.lock = true; S.seen.add(p.id);
@@ -545,10 +538,27 @@ async function main() {
     yield 0.6; yield say([{ inner: T.night.answer }]);
     yield* fadeTo(1, 2.0); S.torch = 0;
     snd.bed('wind'); snd.stopSong(9);
-    S.outro = { i: 0, t0: S.t };
-    for (let i = 0; i < T.outro.length; i++) { S.outro = { i, t0: S.t }; yield 3.4; }
-    S.outro = null; yield 1.2;
-    S.mode = 'end'; S.cutscene = false; snd.music('theme'); yield* tween((v) => { S.endA = v; }, 0, 1, 1.5);
+    // the last lines on the black, each read on by the player; after "Angin." the black opens on Bab 1, no card between
+    for (let i = 0; i < T.outro.length; i++) {
+      S.outro = { i, t0: S.t, out: null }; yield 0.8; takeAct(); yield waitAct();
+      S.outro.out = S.t; yield 0.8;
+    }
+    S.outro = null; yield 0.8;
+    yield* chapterOne();
+  }
+  /** Bab 1 begins: no card, no words between; the black of the wind opens on the meadow, by day. The protagonist is
+   * lying in the grass (the same pose as on the floor, in their own clothes), sits up, and the player walks */
+  function* chapterOne() {
+    S.cutscene = false; S.lock = true; S.fade = 1;
+    Object.assign(S, { power: true, doorLight: true, torch: 0, glass: null, pack: false, phoneShow: false, phone: null, water: 0, ceiling: -1, houseNight: false, dim: 0, drawer: 0 });
+    hero.visible = true; hero.rate = 1; wear(CASUAL); S.flags.bab1 = true;
+    enter(4, 150); hero.facing = 1; S.lie = true; snd.music('theme');
+    yield 0.6; yield* fadeTo(0, 3.0);
+    yield say(T.bab1.wake);
+    S.lie = false; pose('sit'); yield 1.0;
+    yield say(T.bab1.sit);
+    pose('idle'); yield 0.6;
+    S.lock = false;
   }
   /** the night skipped (C46): from leaving the room straight to a dark screen, the sound of it, the call */
   function* nightSkipped() {
@@ -619,12 +629,13 @@ async function main() {
     const amb = R.look.ambient.map((c) => c * (1 - S.dim) * (S.power ? 1 : 0.45));
     const hx = hero.x - cam, keyAmt = R.look.keyAmt * (S.power ? 1 : 0.4) * (1 - S.dim * 0.5);
     const emisK = (R.tubeEmis ? R.tubeEmis(t) : R.lampEmis ? R.lampEmis(t) : 1) * (S.power ? 1 : 0.3);
+    const { LOOK, V, grade } = presetOf(R.preset), day = R.look.body === 1;
     return {
       res: [VIEW_W, VIEW_H], time: t, frame: frameNo, camX: cam, values: V, lightingOn: true,
-      sky: { top: rgb(R.look.sky[0]), mid: rgb(R.look.sky[1]), hor: rgb(R.look.sky[2]), bodyCol: rgb('#d6e4ff'), body: [VIEW_W * 0.78, 30, 5, 2], stars: R.look.stars },
+      sky: { top: rgb(R.look.sky[0]), mid: rgb(R.look.sky[1]), hor: rgb(R.look.sky[2]), bodyCol: rgb(day ? '#fff4d8' : '#d6e4ff'), body: day ? [VIEW_W * 0.2, 26, 9, 1] : [VIEW_W * 0.78, 30, 5, 2], stars: R.look.stars },
       sprites, solidPoints: new Float32Array(0), points: dust(R, cam, t),
       casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow: null,
-      lights, ambient: amb, sun: [0, 0, 0], sunDir: [0, -1],
+      lights, ambient: amb, sun: R.look.sun ?? [0, 0, 0], sunDir: R.look.sunDir ?? [0, -1],
       shadowAmt: V.shadow, rim: V.rim, rimOn: V.rimLight,
       charKey: { pos: [hx + hero.facing * 13, FOOT - 24, 30, keyAmt], color: R.look.key },
       godSun: null, godCol: [0, 0, 0], emisGain: LOOK.emissive * emisK,
@@ -635,7 +646,7 @@ async function main() {
   /** a few motes of dust, drifting in whole px; they show only where the light is (the renderer's mode 0) */
   const DUST = new Float32Array(36 * 6);
   function dust(R, cam, t) {
-    if (!S.power || R.id === 'street') return new Float32Array(0);
+    if (!S.power || R.id === 'street' || R.id === 'padang') return new Float32Array(0);
     for (let i = 0; i < 36; i++) {
       const sx = (i * 97.3) % R.w, sy = 60 + (i * 53.7) % 110, k = Math.floor(t * 6);
       const x = Math.floor(((sx + k * (0.3 + (i % 3) * 0.2) * 0.5 - cam) % VIEW_W + VIEW_W) % VIEW_W) + 0.5;
@@ -651,27 +662,28 @@ async function main() {
     const t = S.t;
     if (S.mode === 'warning') { hud.warning(S, performance.now() / 1000); return; }
     if (S.mode === 'name') { hud.nameScreen(S.name, performance.now() / 1000, touch); return; }
-    if (S.mode === 'look') {
-      const M = S.lookM, L = S.look;
-      hud.lookScreen(L ?? { sex: 'female', color: -1, skin: -1 }, S.lookFocus, L && M ? stillOf(L) : null,
-        M && L ? [0, 1, 2, 3, 4, 5].map((i) => M.hairRampOf(L.sex, i)) : [], M ? M.LOOK_CHOICES.skins : [], S.lookWait || !L, touch);
-      return;
-    }
+    if (S.mode === 'look') { hud.lookScreen(S.look?.sex ?? 'female', S.lookFocus, figureOf(S.look?.sex ?? 'female'), touch); return; }
     if (S.ceiling >= 0) drawCeiling(t - S.ceiling);
     // above things that can be looked at: the key, and a mark on what is still to do
     if (S.mode === 'play' && !S.cutscene) {
       // just over a head (the people are 42 px tall): the prompt at the thing near, an arrow over every other thing that
       // can be looked at: yellow until it has been looked at, grey after
       const p = near();
-      if (!S.dlg && !S.lock && !co) for (const q of room().props) if (q !== p) hud.arrow(Math.round(q.x - S.cam), FOOT - 54, t, S.seen.has(q.id) || done(q.id));
-      if (p) hud.prompt(Math.round(p.x - S.cam), FOOT - 58, p.label, touch);
+      if (!S.dlg && !S.lock && !co) for (const q of room().props) if (q !== p) hud.arrow(Math.round(q.x - S.cam), q.ay ?? FOOT - 54, t, S.seen.has(q.id) || done(q.id));
+      if (p) hud.prompt(Math.round(p.x - S.cam), (p.ay ?? FOOT - 54) - 4, p.label, touch);
     }
     for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 58, a); }
     hud.fade(S.fade);
     if (S.card) { const a = Math.min(1, (t - S.card.t0) / 1.2, (4.2 - (t - S.card.t0)) / 1.0); hud.card(a, S.card.top, S.card.main); }
-    if (S.outro) hud.line(T.outro[S.outro.i], Math.min(1, (t - S.outro.t0) / 0.8, (3.4 - (t - S.outro.t0)) / 0.8));
+    if (S.outro) { const o = S.outro; hud.line(T.outro[o.i], Math.min(1, (t - o.t0) / 0.8, o.out === null ? 1 : 1 - (t - o.out) / 0.8)); if (o.out === null && t - o.t0 > 0.8) hud.more(t); }
     if (S.phoneUI) hud.phone(S.phoneUI, t);
-    if (S.drawing && drawingImg) hud.drawing(drawingImg, Math.min(1, (t - S.drawing.t0) / 0.4));
+    if (S.drawing) {
+      const a = Math.min(1, (t - S.drawing.t0) / 0.4), dy = Math.round((1 - a) * 6), dpr = devicePixelRatio || 1, k = layout.scale;
+      hud.drawing(DRAW_AT, a, dy);
+      Object.assign(drawingEl.style, { left: (layout.off[0] + DRAW_AT[0] * k) / dpr + 'px', top: (layout.off[1] + (DRAW_AT[1] + dy) * k) / dpr + 'px',
+        width: DRAW_AT[2] * k / dpr + 'px', height: DRAW_AT[3] * k / dpr + 'px', opacity: a });
+      drawingEl.classList.remove('hidden');
+    } else if (!drawingEl.classList.contains('hidden')) drawingEl.classList.add('hidden');
     if (S.dlg) {
       const l = lineOf(), s = textOf(l), n = Math.floor((t - S.dlg.t0) * (l.slow ? 18 : 42));
       const face = l.who ? faceFor(l.who, n < s.length, t, l.asleep) : null;
@@ -697,9 +709,10 @@ async function main() {
   const scene = QS.get('scene');
   if (scene !== null) {
     S.name = S.name || 'Kamu'; S.mode = 'play';
-    const n = Math.max(0, Math.min(4, +scene));
+    const n = Math.max(0, Math.min(5, +scene));
     if (n >= 3) wear(CASUAL);
-    if (n === 4) { Object.assign(S.flags, { rak: true, tudung: true, kardus: true, buku: true }); enter(3, 300); }
+    if (n === 5) run(chapterOne());
+    else if (n === 4) { Object.assign(S.flags, { rak: true, tudung: true, kardus: true, buku: true }); enter(3, 300); }
     else enter(n);
     if (n === 4) run(interact(room().props.find((p) => p.id === 'pena')));
   }
