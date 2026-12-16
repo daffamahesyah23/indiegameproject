@@ -226,6 +226,7 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
   - Cegah zoom (viewport, gesture), menu tekan lama, seleksi teks, highlight ketukan dan tarik untuk refresh.
 - Protagonis cowok dengan baju biasa sekarang memakai atlas versi wardrobe `assets/characters/wardrobe/daffa.png` (wajah tanpa hidung, sama seperti seragamnya). Atlas asli di `assets/characters/daffa/` tidak diubah; cara membuat ulang ada di README di folder itu.
 - NPC yang atlasnya tidak punya baris bicara (Ibu, Bang Feri) tetap memakai animasi diam saat dialog. Sebelumnya Ibu hilang di setiap baris narasi karena dianggap sedang bicara.
+- Cahaya karakter: look malam (charKey) meredupkan semua px karakter lalu menambah lampu hangat di samping tokohnya. Dulu lampunya hanya untuk protagonis, jadi Bang Simpul, penjual singkong dan NPC lain hanya kena redupnya dan tampak gelap. Sekarang setiap tokoh yang tampil punya lampunya sendiri (`charKeys` di renderer playground, sampai 6 tokoh); playground tetap satu.
 - URL uji: `?scene=0..5` (4: langsung ke ponsel, 5: Bab 1), `?skip=1`, `?name=...`.
 - Halaman tes Bab 1: `bab1/`. Tombol untuk mulai dari tiap beat (awal, tali, surat, siang, senja, malam, pagi); beat sebelumnya dianggap selesai. Juga bisa lewat `bab1/?dari=senja`. Tombol "Pilih beat" di pojok kanan atas kembali ke daftar.
 - Sebelum rilis: nomor bantuan di bagian 8 wajib diverifikasi.

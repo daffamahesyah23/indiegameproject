@@ -138,7 +138,7 @@ export function createRenderer2D(canvas, W, H) {
       for (const s of F.sprites) sprite(s);
       if (F.solidPoints) points(F.solidPoints, true);
       if (F.points) points(F.points, false);
-      const steps = v.pixelLight && lit ? v.lightSteps : 0, amb = F.ambient, sun = F.sun, Ls = F.lights, ck = F.charKey;
+      const steps = v.pixelLight && lit ? v.lightSteps : 0, amb = F.ambient, sun = F.sun, Ls = F.lights, cks = (F.charKey ? [F.charKey] : []).concat(F.charKeys ?? []).filter((k) => k.pos[3] > 0);
       const flagAt = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : flg[y * W + x]);
       const G = F.grade, grade = v.grade, temp = v.temperature, tint = G.tint ?? 0;
       const fogOn = v.fogOn && v.fog > 0, fog = v.fog, fc = F.fogCol;
@@ -178,14 +178,18 @@ export function createRenderer2D(canvas, W, H) {
           let a0 = la[i * 3], a1 = la[i * 3 + 1], a2 = la[i * 3 + 2];
           if (steps > 0) { const m = Math.max(a0, a1, a2); if (m > 0) { const dd = f === 4 ? 0.5 : 0.5 + (BAYER[(y & 3) * 4 + (x & 3)] - 0.5) * 0.4, q = (Math.floor(m * steps + dd) / steps) / m; a0 *= q; a1 *= q; a2 *= q; } }
           L[0] = b0 + a0; L[1] = b1 + a1; L[2] = b2 + a2;
-          if (f === 4 && F.rimOn && ck && ck.pos[3] > 0) {   // the night look on the character (lighting.js)
-            const ddx = x + 0.5 - ck.pos[0], ddy = y + 0.5 - ck.pos[1], dist = Math.hypot(ddx, ddy);
-            let a = Math.max(0, 1 - dist / ck.pos[2]); a = a * a * (3 - 2 * a);
-            const ux = -ddx / (dist || 1), uy = -ddy / (dist || 1);
-            if (flagAt(x + (Math.abs(ux) > 0.38 ? Math.sign(ux) : 0), y + (Math.abs(uy) > 0.38 ? Math.sign(uy) : 0)) !== 4) a *= 1 + Math.max(F.rim, 0.6) * 1.6;
-            let c0 = ck.color[0] * a, c1 = ck.color[1] * a, c2 = ck.color[2] * a; const m = Math.max(c0, c1, c2);
+          if (f === 4 && F.rimOn && cks.length) {   // the night look on the character (lighting.js), one key per figure
+            let c0 = 0, c1 = 0, c2 = 0, w = 0;
+            for (const ck of cks) {
+              const ddx = x + 0.5 - ck.pos[0], ddy = y + 0.5 - ck.pos[1], dist = Math.hypot(ddx, ddy);
+              let a = Math.max(0, 1 - dist / ck.pos[2]); a = a * a * (3 - 2 * a);
+              const ux = -ddx / (dist || 1), uy = -ddy / (dist || 1);
+              if (flagAt(x + (Math.abs(ux) > 0.38 ? Math.sign(ux) : 0), y + (Math.abs(uy) > 0.38 ? Math.sign(uy) : 0)) !== 4) a *= 1 + Math.max(F.rim, 0.6) * 1.6;
+              c0 += ck.color[0] * a; c1 += ck.color[1] * a; c2 += ck.color[2] * a; w = Math.max(w, ck.pos[3]);
+            }
+            const m = Math.max(c0, c1, c2);
             if (steps > 0 && m > 0) { const q = (Math.floor(m * steps + 0.5) / steps) / m; c0 *= q; c1 *= q; c2 *= q; }
-            const w = ck.pos[3]; L[0] += (L[0] * 0.42 + c0 - L[0]) * w; L[1] += (L[1] * 0.42 + c1 - L[1]) * w; L[2] += (L[2] * 0.42 + c2 - L[2]) * w;
+            L[0] += (L[0] * 0.42 + c0 - L[0]) * w; L[1] += (L[1] * 0.42 + c1 - L[1]) * w; L[2] += (L[2] * 0.42 + c2 - L[2]) * w;
           }
           r *= L[0]; gg *= L[1]; b *= L[2];
         }

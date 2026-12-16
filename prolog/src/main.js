@@ -1125,7 +1125,7 @@ async function main() {
 
   // ---- the frame description ------------------------------------------------------------------------------------------
   function describe(frameNo) {
-    const R = room(), t = S.t, cam = S.cam, sprites = [], casters = [];
+    const R = room(), t = S.t, cam = S.cam, sprites = [], casters = [], figs = [];
     const { LOOK, V, grade } = lookNow(R), day = !!R.preset, wt = S.windT ?? t, still = !!S.b1?.still;
     // (at dusk in Bab 1 the wind stops with everything else: the clouds hold, the leaves and grass stand still)
     const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax + (Ly.drift ? wt * Ly.drift : 0)), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag,
@@ -1142,7 +1142,9 @@ async function main() {
       if (n.hidden) continue;
       if (A.char) {
         const c = A.char; c.x = Math.round(n.x); c.facing = n.facing; c.anim = n.anim ?? (c.talks && talking(n.who) ? 'talk' : 'idle'); c.t = n.still ? 0 : t - (n.t0 ?? 0);
-        const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: n.depth ?? 0.195, flag: FLAG.character });
+        const fr = c.frame(), r = c.rect(cam, n.foot);
+        if (r.x + r.w > -30 && r.x < VIEW_W + 30) figs.push([x, n.facing < 0 ? -1 : 1, n.foot - 24]);   // its own key light (below)
+        sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: n.depth ?? 0.195, flag: FLAG.character });
         if (day) casters.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, c.sprite.footRow + 1], foot: [Math.round(n.x - cam), n.foot], size: [fr.sw, c.sprite.footRow + 1], flip: n.facing < 0, contact: 14 });
       }
       else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
@@ -1180,13 +1182,17 @@ async function main() {
       }
       const pts = particlesOf(R).build(cam, V, { rainRGB: [0, 0, 0] }); solid = pts.solid; points = pts.add;
     }
+    const heroKey = day ? charKeyOf(LOOK, V, hx, S.lieAt ? S.lieAt.y - 12 : FOOT - 24) : { pos: [hx + hero.facing * 13, S.lieAt ? S.lieAt.y - 12 : FOOT - 24, 30, keyAmt], color: R.look.key };
     return {
       res: [VIEW_W, VIEW_H], time: t, frame: frameNo, camX: cam, values: V, lightingOn: true,
       sky, sprites, solidPoints: solid, points,
       casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow,
       lights, ambient: day ? rgb(LOOK.ambient).map((c) => c * V.ambient * (1 - S.dim)) : amb, sun, sunDir,
       shadowAmt: V.shadow, rim: V.rim, rimOn: V.rimLight,
-      charKey: day ? charKeyOf(LOOK, V, hx, S.lieAt ? S.lieAt.y - 12 : FOOT - 24) : { pos: [hx + hero.facing * 13, S.lieAt ? S.lieAt.y - 12 : FOOT - 24, 30, keyAmt], color: R.look.key },
+      charKey: heroKey,
+      // every other figure on screen gets the same key beside itself: the night look pulls the light on all figures
+      // down, and a figure with no key of its own would only be darkened
+      charKeys: figs.map(([fx, ff, fy]) => ({ pos: [fx + ff * 13, fy, 30, heroKey.pos[3]], color: heroKey.color })),
       godSun, godCol, emisGain: LOOK.emissive * emisK,
       vol: { lamp: [-999, 0, 0, 0], lampCol: [0, 0, 0], win: [0, 0, 0, 0], winCol: [0, 0, 0, 0] },
       groundY: 178, fogCol: rgb(LOOK.fog), mist: day ? LOOK.mist : 0.15, grade,
