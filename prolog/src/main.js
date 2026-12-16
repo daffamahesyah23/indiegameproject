@@ -1072,7 +1072,7 @@ async function main() {
     let sun = [0, 0, 0], sunDir = [0, -1], sunShadow = null, godSun = null, godCol = [0, 0, 0], solid = new Float32Array(0), points = dust(R, cam, t);
     if (day) {
       const b = LOOK.body, bp = [b.x * VIEW_W, b.y * VIEW_H], to = [bp[0] - hx, bp[1] - (FOOT - 20)], tl = Math.hypot(...to) || 1;
-      sky = { top: rgb(LOOK.sky[0]), mid: rgb(LOOK.sky[1]), hor: rgb(LOOK.sky[2]), bodyCol: rgb(b.color), body: [bp[0], bp[1], b.size ?? 7, 1], stars: S.b1?.night ? 0.9 : Math.max(0, Math.min(0.9, ((S.b1?.eve ?? 0) - 0.4) * 1.5)) };
+      sky = { top: rgb(LOOK.sky[0]), mid: rgb(LOOK.sky[1]), hor: rgb(LOOK.sky[2]), bodyCol: rgb(b.color), body: [bp[0], bp[1], b.size ?? 7, b.kind === 'moon' ? 2 : 1], stars: S.b1?.night ? 0.9 : Math.max(0, Math.min(0.9, ((S.b1?.eve ?? 0) - 0.4) * 1.5)) };
       sun = rgb(LOOK.sunLight.color).map((c) => c * LOOK.sunLight.strength * V.ambient); sunDir = [to[0] / tl, to[1] / tl];
       sunShadow = { shear: Math.max(-1.8, Math.min(1.8, (0.5 - b.x) * 3.2)), strength: Math.min(1, LOOK.sunLight.strength * 2.4) };
       godSun = bp; godCol = rgb(LOOK.rays);

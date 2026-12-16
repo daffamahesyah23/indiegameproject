@@ -6,6 +6,8 @@
 // Interiors are cut open like a doll's house: the roof in section, the night sky above it.
 
 import { Pix, mix, hash, step, stamp, Sheet } from './paint.js';
+import { PixelBuf } from '../../playground/src/vendor/pixelcore/gfx/pixelbuf.js';
+import { starField } from '../../playground/src/vendor/pixelcore/paint/air.js';
 import { Layer, RAMP, ramp, mute, unifyPix, patternOf, shapeRect, shapePoly, shapeEllipse, shapeEdge, formFlat, formRound } from './pc.js';
 import { rng } from '../../playground/src/core/pixel.js';
 import { paintBroadleaf, LEAF } from '../../playground/src/world/pcpaint.js';
@@ -1333,12 +1335,17 @@ function padang() {
     },
     props: [],
     npcs: [],
-    sheets: { cat: catSheet(), letter: letterSheet(), mat: matSheet(), steam: steamSheet(), sketch: sketchSheet(), cart: cartSheet(), ropeL, fly: flySheet(), lamp: lampSheet(), stars: starSheet() },
+    sheets: { cat: catSheet(), letter: letterSheet(), mat: matSheet(), steam: steamSheet(), sketch: sketchSheet(), cart: cartSheet(), ropeL, fly: flySheet(), lamp: lampSheet(), ...Object.fromEntries(starSheet().map((s, i) => ['stars' + i, s])), meteor: meteorSheet() },
     dyn(S, t) {
       const B = S.b1 ?? {}, D = [];
       // the stars, on the sky behind everything, coming out with the evening (a touch of parallax: they are far)
       const sk = B.night ? 3 : B.eve > 0.3 ? Math.min(3, Math.floor((B.eve - 0.3) / 0.7 * 4)) : -1;
-      if (sk >= 0) D.push({ sheet: 'stars', frame: sk * 2 + (Math.floor(t * 1.6) % 2), x: Math.round(S.cam - S.cam * 0.08), y: 0, first: true, depth: 0.99, flag: FLAG.sky });
+      if (sk >= 0) D.push({ sheet: 'stars' + sk, frame: Math.floor(t * 2.5) % 4, x: Math.round(S.cam - S.cam * 0.08), y: 0, first: true, depth: 0.99, flag: FLAG.sky });
+      // now and then at night a star falls, somewhere across the sky in view (each cycle its own place)
+      if (B.night) {
+        const cyc = Math.floor(t / 9), a = t - cyc * 9 - 2;
+        if (a >= 0 && a < METEOR.frames / 15) D.push({ sheet: 'meteor', frame: Math.floor(a * 15), x: Math.round(S.cam + 40 + hash(cyc, 1, 61) * (VIEW_W - 80)), y: 63 + Math.round(hash(cyc, 2, 61) * 8), after: 'clouds', depth: 0.99, flag: FLAG.sky });
+      }
       D.push({ sheet: 'ropeL', frame: Math.max(0, Math.min(DROP_MAX / 2, Math.round((B.drop ?? 0) / 2))), x: ropeL.at[0], y: ropeL.at[1], before: 'islands' });
       if (B.mat) D.push({ sheet: 'mat', frame: 0, x: MAT, y: FOOT - 3 });
       if (B.lamp) D.push({ sheet: 'lamp', frame: Math.floor(t * 3) % 4 === 3 ? 1 : 0, x: pole.lurus - 9, y: PT + 1 });
@@ -1357,39 +1364,63 @@ function padang() {
   };
 }
 /** a firefly: a warm point that blinks, emissive (the night on Mbak Lurus) */
-/** the night sky over the meadow, "penuh bintang yang terlalu dekat": a field of stars on the sky plane, painted px by
- * px. Most are a single dim px, some brighter, a few big ones in a cross of 5 px (those come out first at dusk), a
- * handful warm or blue; a faint band of the galaxy across it, dense with the dimmest. Four levels (the stars coming out
- * as the evening deepens: the big ones first, the galaxy last) times two held frames of twinkling. The bright px are
- * emissive too, so the bloom gives them their glow */
+/** the night sky over the meadow, "penuh bintang yang terlalu dekat", painted with pixelcore's own sky painter
+ * (`starField`, paint/air.js): stars one per 6 px cell at most, their density following a slow noise so they gather in
+ * patches as real skies do, thinning toward the horizon; the bright few as 2x2 or a 5 px cross, emissive (the bloom
+ * gives them their glow, nothing drawn round them). The galaxy is a second field in a band across the sky, dense with
+ * the dimmest stars in clumps. Stars are the one place a lone px is right (pixelcore's law 7).
+ * Frames: 4 levels (the stars coming out as the evening deepens: the bright first, the galaxy last) times 4 steps of
+ * twinkle, held: each bright star flares once a cycle into a 4-point glint (arms 2 px, a white core) and dims once,
+ * on its own phase; some faint ones go out for a step. Whole cycles, so the loop closes */
 export const STARS_W = VIEW_W + 160, STARS_H = 150;
+const STAR = [0x4a5478, 0x6a74a0, 0x9aa4c0, 0xc8d0e8, 0xeef2ff];
 function starSheet() {
-  const W = STARS_W, H = STARS_H, s = new Sheet(W, H, 8), r = rng(2027), stars = [];
-  for (let i = 0; i < 340; i++) {
-    const k = r(), big = k > 0.965, bright = !big && k > 0.8;
-    const tint = r() < 0.08 ? (r() < 0.5 ? 0xffe6bc : 0xc4d6ff) : 0xf2f4ff;
-    stars.push({ x: Math.floor(r() * W), y: Math.floor(H * r() ** 0.75), big, bright, tint, tw: r() < 0.45, ph: r() < 0.5 ? 0 : 1, lvl: big ? 0 : bright ? (r() < 0.5 ? 1 : 2) : (r() < 0.4 ? 2 : 3) });
-  }
-  // the galaxy: a soft band from low left to high right, its dim px in small clusters
-  const band = (x) => 100 - x * 0.07;                                                  // across the sky seen under a top dialogue
-  for (let i = 0; i < 900; i++) {
-    const x = Math.floor(r() * W), off = (r() + r() + r() - 1.5) * 12, y = Math.round(band(x) + off);
-    if (y < 2 || y >= H) continue;
-    stars.push({ x, y, gal: true, lvl: 3, tint: r() < 0.5 ? 0x6a7498 : 0x7e88aa, tw: false, ph: 0 });
-  }
-  for (let L = 0; L < 4; L++) for (let f = 0; f < 2; f++) s.paint(L * 2 + f, (px, em, ox) => {
+  const W = STARS_W, H = STARS_H, main = new PixelBuf(W, H), gal = new PixelBuf(W, H);
+  const bright = starField(main, 0, 0, W, H, STAR.slice(1), { density: 30, bright: 0.07, fade: 0.3, emis: 70, seed: 2027 });
+  const band = (x) => 104 - x * 0.07;                                              // across the sky seen under a top dialogue
+  starField(gal, 0, 0, W, H, STAR.slice(0, 3), { density: 150, bright: 0.015, fade: 0, emis: 40, seed: 4049, mask: (x, y) => Math.abs(y - band(x)) < 10 + 6 * hash(x >> 4, 3, 7) });
+  const isB = new Set(); for (let i = 0; i < bright.length; i += 2) isB.add(bright[i + 1] * W + bright[i]);
+  // one sheet per level (4 frames each, 2176 px wide): a sheet of all 16 would pass the GPU's texture limit
+  const sheets = [0, 1, 2, 3].map(() => new Sheet(W, H, 4));
+  for (let L = 0; L < 4; L++) for (let f = 0; f < 4; f++) sheets[L].paint(f, (px, em, ox) => {
     const P = (x, y, c, e) => { if (x < 0 || x >= W || y < 0 || y >= H) return; px.set(ox + x, y, c); if (e) em.set(ox + x, y, e); };
-    for (const st of stars) {
-      if (st.lvl > L) continue;
-      const dim = st.tw && f === st.ph;                                                   // twinkling: one frame a step down
-      if (st.gal) { P(st.x, st.y, st.tint); continue; }
-      if (st.big) {
-        const c = dim ? mix(st.tint, 0x8a94b8, 0.3) : st.tint;
-        P(st.x, st.y, c, c);
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) P(st.x + dx, st.y + dy, mix(c, 0x6a74a0, 0.45), dim ? 0 : 0x404860);
-      } else if (st.bright) { const c = dim ? mix(st.tint, 0x6a74a0, 0.45) : st.tint; P(st.x, st.y, c, dim ? 0 : mix(c, 0x000000, 0.4)); }
-      else P(st.x, st.y, dim ? 0x5a6488 : mix(st.tint, 0x6a74a0, 0.5));
+    const layer = (pb, lvlOf) => {
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (!pb.has(x, y)) continue;
+        const lv = lvlOf(x, y); if (lv > L) continue;
+        const c = pb.colorAt(x, y), e = pb.aux[(y * W + x) * 4 + 1], h = hash(x, y, 51);
+        if (!isB.has(y * W + x) && h < 0.12 && Math.floor(hash(x, y, 52) * 4) === f) continue;   // a faint one out for a step
+        P(x, y, c, e ? mix(0x000000, c, e / 255 * 1.6) : 0);
+      }
+    };
+    layer(gal, () => 3);
+    layer(main, (x, y) => isB.has(y * W + x) ? 0 : hash(x, y, 53) < 0.45 ? 1 : 2);
+    // the bright ones twinkle: a flare into a 4-point glint once a cycle, a dim step once, on their own phases
+    for (let i = 0; i < bright.length; i += 2) {
+      const x = bright[i], y = bright[i + 1], ph = Math.floor(hash(x, y, 54) * 4);
+      if (f === ph) {
+        P(x, y, 0xffffff, 0xffffff); if (main.colorAt(x + 1, y + 1) === STAR[4]) P(x + 1, y + 1, 0xffffff, 0xffffff);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { P(x + dx, y + dy, STAR[3], 0x6a7090); P(x + dx * 2, y + dy * 2, STAR[1]); }
+      } else if (f === (ph + 2) % 4) P(x, y, STAR[2], 0x303448);
     }
+  });
+  return sheets.map((s) => { s.raw = true; return s.flush(); });
+}
+/** a star falling: a white head with a tail that grows to 16 px and fades, one unbroken line on a slant (2 across, 1
+ * down: whole-px steps, no gaps), down and to the left, in 8 frames (about half a second); the head and the first
+ * px of the tail emissive, so the bloom lights it; in the last frames the tail outlives the head */
+const METEOR = { fw: 48, fh: 20, frames: 8 };
+function meteorSheet() {
+  const { fw, fh, frames } = METEOR, s = new Sheet(fw, fh, frames);
+  for (let f = 0; f < frames; f++) s.paint(f, (px, em, ox) => {
+    const hx = fw - 2 - f * 5, hy = 1 + Math.floor(f * 2.5), tail = Math.min(16, 4 + f * 3), gone = f >= 6 ? (f - 5) * 3 : 0;
+    for (let i = gone; i <= tail; i++) {
+      const x = hx + i, y = hy - Math.floor(i / 2);
+      if (x < 0 || x >= fw || y < 0 || y >= fh) continue;
+      const k = i / tail, c = i === 0 ? 0xffffff : k < 0.25 ? STAR[4] : k < 0.55 ? STAR[3] : k < 0.8 ? STAR[2] : STAR[1];
+      px.set(ox + x, y, c); if (i < 3) em.set(ox + x, y, i === 0 ? 0xd8dcf0 : 0x5a6078);
+    }
+    if (!gone && hy + 1 < fh && hx >= 0) { px.set(ox + hx, hy + 1, STAR[3]); em.set(ox + hx, hy + 1, 0x40465a); }   // the head, 2 px
   });
   s.raw = true; return s.flush();
 }
