@@ -14,6 +14,7 @@ import { Particles } from '../../playground/src/world/particles.js';
 import { buildRooms, placeholderCell, ceilingView, ceilingBlocks, povView, CART, DROP_MAX, PT, KAMAR, VIEW_W, VIEW_H, FOOT, FLAG } from './rooms.js';
 import { createKnot } from './knot.js';
 import { createPayout } from './ulur.js';
+import { drawTouch, onAct, onMenu, HOME, TRAVEL } from './touchui.js';
 import { createHud } from './hud.js';
 import { createSound } from './sound.js';
 import { T, named } from './script.js';
@@ -39,8 +40,11 @@ async function main() {
   const USED = ['idle', 'walk', 'sit'];
   const hero = new Character(meta);
   const BODY = { female: 'najwa', male: 'daffa' }, bodies = {};
+  // a man wears the face the wardrobe gives him (hers under his own hair, no nose, the user's choice there): his atlas
+  // as the wardrobe bakes it, in his own clothes, like his uniform; his drawn atlas only if that file is missing
+  const WARD = { male: '../../assets/characters/wardrobe/daffa.png' };
   for (const [sex, k] of Object.entries(BODY)) {
-    const im = await loadImage(new URL(CHARACTERS[k].file, SPRITES).href);
+    const im = (WARD[sex] && await loadImage(new URL(WARD[sex], import.meta.url).href).catch(() => null)) || await loadImage(new URL(CHARACTERS[k].file, SPRITES).href);
     const um = await loadImage(new URL(`../../assets/characters/uniform/${k}-uniform.png`, import.meta.url).href).catch(() => null);
     bodies[sex] = { key: k, im, um, tex: texImg(im), utex: um ? texImg(um) : null };
   }
@@ -63,6 +67,11 @@ async function main() {
     if (drawn.includes(id)) try {
       const im = await loadImage(new URL(`${id}.png`, NPC).href), c = new Character(meta);
       c.add(id, im, texImg(im)); c.key = id; c.phase = 97;
+      // an atlas drawn with no talk row (Ibu asleep has her idle only): she keeps her idle while she speaks, never a blank cell
+      { const { cell: [cw, ch], anims: A } = meta, cv = document.createElement('canvas'); cv.width = cw * A.talk.frames; cv.height = ch;
+        const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, A.talk.row * ch, cw * A.talk.frames, ch, 0, 0, cw * A.talk.frames, ch);
+        const d = g.getImageData(0, 0, cv.width, ch).data; let any = false; for (let i = 3; i < d.length && !any; i += 4) any = d[i] > 0;
+        c.talks = any; }
       // the foot line is the atlas layout's, not the lowest px: Ibu's cells end at her seat, hidden by the table
       c.sprite.footRow = Math.max(c.sprite.footRow, hero.sprites.get(hero.key).footRow);
       return { char: c };
@@ -272,7 +281,7 @@ async function main() {
   }
   /** whether `who` is saying a line right now (its words still coming): the mouth moves only then */
   function talking(who) {
-    if (!S.dlg) return false;
+    if (!S.dlg || !who) return false;                                               // no name: never the narrator's lines
     const l = lineOf(); if (l.who !== who) return false;
     return Math.floor((S.t - S.dlg.t0) * 42) < textOf(l).length;
   }
@@ -285,7 +294,8 @@ async function main() {
   /** the action held down: a key (E, Enter, Space) or a finger on the screen */
   const holding = () => held.has('KeyE') || held.has('Space') || held.has('Enter') || held.has('NumpadEnter') || pHeld;
   const takeAct = () => { const a = act; act = false; return a; };
-  const touch = matchMedia('(pointer: coarse)').matches || QS.get('touch') === '1';
+  // a touch screen: from the start if the device says so, or from its first touch (a laptop with a touch screen)
+  let touch = matchMedia('(pointer: coarse)').matches || QS.get('touch') === '1';
   const pad = { left: false, right: false };
   addEventListener('keydown', (e) => {
     snd.unlock();
@@ -300,7 +310,7 @@ async function main() {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
   });
   addEventListener('keyup', (e) => held.delete(e.code));
-  addEventListener('blur', () => { held.clear(); pad.left = pad.right = false; });
+  addEventListener('blur', () => { held.clear(); releaseAll(); });
   function warnKey(e) {
     if (e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'Tab') { S.focus = 1 - S.focus; e.preventDefault(); }
     if (['KeyE', 'Enter', 'Space'].includes(e.code)) { if (S.focus === 0) S.skip = !S.skip; else toName(); }
@@ -329,24 +339,61 @@ async function main() {
     else if (it === T.menu[3]) S.showHelp = !S.showHelp;
     else if (it === T.menu[4]) location.reload();
   }
-  // a pointer: the touch pad holds, a tap on a drawn target does what it says, anywhere else is the action key
+  // a pointer: every finger is followed on its own (pointerId), so walking with one thumb and pressing with the other
+  // never cancel each other. On a touch screen, while the protagonist can walk, a thumb landing on the left of the
+  // screen becomes the analog stick (it appears under the thumb); the button on the right is the action key, and so is
+  // a tap anywhere else; a drawn target (a menu row, a button) does what it says.
   const toArt = (e) => [(e.clientX * devicePixelRatio - layout.off[0]) / layout.scale, (e.clientY * devicePixelRatio - layout.off[1]) / layout.scale];
+  const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, acts = new Set();
+  const canWalk = () => S.mode === 'play' && !S.menu && !S.cutscene && !S.lock && !co && !S.dlg && !S.phoneUI && !S.knot && !S.pay;
+  function stickDir() {
+    if (stick.id === null || !canWalk()) { pad.left = pad.right = false; return; }
+    const dx = stick.x - stick.ox; pad.left = dx < -4; pad.right = dx > 4;
+  }
+  function releaseAll() { stick.id = null; acts.clear(); pHeld = false; pad.left = pad.right = false; }
+  let wentFull = false;
+  /** on a phone: the whole screen, turned sideways, on the first touch (where the browser allows it; quietly not where not) */
+  function goFull() {
+    if (wentFull || !touch) return; wentFull = true;
+    const el = document.documentElement, rq = el.requestFullscreen ?? el.webkitRequestFullscreen;
+    if (!rq) return;
+    try { Promise.resolve(rq.call(el, { navigationUI: 'hide' })).then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch { /* not allowed here */ }
+  }
   document.addEventListener('pointerdown', (e) => {
     snd.unlock();
+    if (e.pointerType === 'touch') touch = true;
+    goFull();
     const [x, y] = toArt(e);
-    if (touch && S.mode === 'play' && !S.menu && y > VIEW_H - 32) {
-      if (x < 34) { pad.left = true; return; } if (x > 34 && x < 64) { pad.right = true; return; }
+    if (touch && (S.mode === 'play' || S.mode === 'end') && !S.menu && !S.knot && onMenu(x, y)) { S.menu = true; S.sel = 0; return; }
+    if (touch && canWalk() && x < VIEW_W * 0.42 && y > 60 && !onAct(x, y) && stick.id === null) {
+      const ox = Math.max(24, Math.min(VIEW_W * 0.42, x)), oy = Math.max(84, Math.min(VIEW_H - 24, y));
+      Object.assign(stick, { id: e.pointerId, ox, oy, x, y }); stickDir(); return;
     }
-    if (touch && S.mode === 'play' && !S.menu && x > VIEW_W - 30 && y < 18) { S.menu = true; S.sel = 0; return; }
     if (S.knot && S.mode === 'play' && !S.menu) { S.knot.click(x, y); return; }
     const hit = [...hud.taps].reverse().find((b) => b.id !== 'advance' && x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
     if (hit) return tapped(hit.id);
     if (S.mode === 'name') { field.focus(); return; }
     if (S.mode === 'look') return;
-    act = true; pHeld = true;
+    act = true; acts.add(e.pointerId); pHeld = true;
   });
-  const lift = () => { pad.left = pad.right = false; pHeld = false; };
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== stick.id) return;
+    const [x, y] = toArt(e); stick.x = x; stick.y = y;
+    // a thumb that runs far keeps the stick under it: the well follows (so the stick never sticks at its edge)
+    const dx = x - stick.ox, dy = y - stick.oy, l = Math.hypot(dx, dy), far = TRAVEL + 10;
+    if (l > far) { stick.ox = x - dx / l * far; stick.oy = y - dy / l * far; }
+    stickDir();
+  }, { passive: true });
+  const lift = (e) => {
+    if (e.pointerId === stick.id) { stick.id = null; stickDir(); }
+    acts.delete(e.pointerId); pHeld = acts.size > 0;
+  };
   document.addEventListener('pointerup', lift); document.addEventListener('pointercancel', lift);
+  // no long-press menu, no text picking, no pinch or double-tap zoom over the game
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  // the app sent to the background (a call, the home button): nothing stays held down when it comes back
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { held.clear(); releaseAll(); } });
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
   function tapped(id) {
     if (id === 'skip') { S.skip = !S.skip; S.focus = 0; }
     else if (id === 'go') { if (S.mode === 'warning') toName(); else if (S.mode === 'name' && S.name.trim()) fromName(); else if (S.mode === 'look') fromLook(); }
@@ -1050,6 +1097,7 @@ async function main() {
     if (S.b1?.flyStep) S.b1.flyStep();
     if (S.mode === 'play') {
       const free = !S.lock && !co && !S.dlg && !S.phoneUI;
+      stickDir();
       const L = free && (held.has('KeyA') || held.has('ArrowLeft') || pad.left), R = free && (held.has('KeyD') || held.has('ArrowRight') || pad.right);
       const Rm = room(), minX = Rm.exitL !== undefined ? Rm.exitL - 4 : 12, maxX = Rm.exitR !== undefined ? Rm.exitR + 4 : Rm.w - 12;
       if (free) hero.update({ left: L, right: R }, STEP, minX, maxX);
@@ -1093,7 +1141,7 @@ async function main() {
       const A = npcs[n.id], x = Math.round(n.x - cam);
       if (n.hidden) continue;
       if (A.char) {
-        const c = A.char; c.x = Math.round(n.x); c.facing = n.facing; c.anim = n.anim ?? (talking(n.who) ? 'talk' : 'idle'); c.t = n.still ? 0 : t - (n.t0 ?? 0);
+        const c = A.char; c.x = Math.round(n.x); c.facing = n.facing; c.anim = n.anim ?? (c.talks && talking(n.who) ? 'talk' : 'idle'); c.t = n.still ? 0 : t - (n.t0 ?? 0);
         const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: n.depth ?? 0.195, flag: FLAG.character });
         if (day) casters.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, c.sprite.footRow + 1], foot: [Math.round(n.x - cam), n.foot], size: [fr.sw, c.sprite.footRow + 1], flip: n.facing < 0, contact: 14 });
       }
@@ -1210,9 +1258,23 @@ async function main() {
       hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t, face, l.who === 'Aku' ? (S.name || 'Aku') : l.who, !!S.dlgLow);
     }
     if (S.mode === 'end') hud.end(S.endA);
-    if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('Menu', VIEW_W - 26, 5, '#8a8090'); }
+    if (touch && (S.mode === 'play' || S.mode === 'end') && !S.menu) drawTouch(hud, touchState());
     if (S.menu) menuItems = hud.menu(S, S.cutscene);
   }
+  /** what the touch controls show now: the stick while the protagonist can walk, the action button while there is
+   * something to do with it (a line to read on, a thing near, the rope to pay out), the menu button always (in the
+   * night's cutscene too: the way to skip it is in the menu) except over the knot, which has its own buttons */
+  function touchState() {
+    const play = S.mode === 'play', walk = canWalk(), near0 = walk ? near() : null;
+    let label = null;
+    if (play && S.pay && !S.dlg) label = T.touchHold;
+    else if (play && S.dlg && !S.dlg.auto) label = T.touchNext;
+    else if (play && S.pullUI) label = T.touchPull;
+    else if (near0) label = T.touchLook;
+    else if (play && (S.outro || S.phoneUI)) label = T.touchNext;
+    return { walk, stick: stick.id !== null && walk ? stick : null, act: !!label && !S.knot, actOn: acts.size > 0 || (S.pullUI && t0hit()), label, menu: !S.knot };
+  }
+  const t0hit = () => S.t - (S.pullUI?.hit ?? -9) < 0.15;
   /** the opening POV (Bab 1): nothing but the clear sky and the sun, its rays breathing in two held frames, two ghosts
    * of it in the eye; the eyes' focus in whole blocks (a mosaic of the picture, going finer), the glare as a wash of
    * white, the lids closing over it from above and below, warm with the light coming through them, lashes on their edges */
@@ -1301,7 +1363,16 @@ async function main() {
     renderer.present(VIEW_W, VIEW_H, false, 0.5);
     drawHud();
   }
+  // a phone held upright: a notice to turn it, and the game waits (no ticks, no held keys) until it is turned
+  const rotateEl = document.createElement('div');
+  rotateEl.id = 'rotate'; rotateEl.className = 'hidden';
+  rotateEl.innerHTML = `<div class="phone"></div><div>${T.rotate}</div><small>${T.rotateNote}</small>`;
+  document.body.appendChild(rotateEl);
+  let upright = false;
   function frame(now) {
+    const up = touch && innerHeight > innerWidth * 1.1 && S.mode !== 'name';
+    if (up !== upright) { upright = up; rotateEl.classList.toggle('hidden', !up); if (up) { releaseAll(); held.clear(); snd.pause?.(true); } else snd.pause?.(false); }
+    if (upright) { last = now; acc = 0; requestAnimationFrame(frame); return; }
     const grew = resize();
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     let ticks = 0;

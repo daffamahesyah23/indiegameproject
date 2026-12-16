@@ -2,10 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
 <title>Tes Bab 1: Padang Tali</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../prolog/style.css?v=3">
+<link rel="stylesheet" href="../prolog/style.css?v=4">
 <style>
   #pick { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #0b0d14; color: #e9e2d0; font: 15px/1.4 monospace; }
   #pick .box { max-width: 420px; padding: 20px 22px; }
@@ -14,7 +17,7 @@
   #pick button { display: block; width: 100%; margin: 6px 0; padding: 9px 12px; text-align: left; font: inherit; color: #e9e2d0; background: #1b1f2c; border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; }
   #pick button:hover, #pick button:focus { background: #283048; border-color: #f2b648; outline: none; }
   #pick button small { color: #8f8a80; }
-  #back { position: fixed; right: 8px; top: 8px; z-index: 9; padding: 4px 8px; font: 12px monospace; color: #e9e2d0; background: rgba(20, 22, 32, 0.7); border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; }
+  #back { position: fixed; left: 50%; transform: translateX(-50%); bottom: 6px; z-index: 9; padding: 4px 8px; font: 12px monospace; color: #e9e2d0; background: rgba(20, 22, 32, 0.6); border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; opacity: 0.8; }
 </style>
 </head>
 <body data-start="bab1">
@@ -38,7 +41,7 @@
 </div>
 <button id="back" class="hidden">Pilih beat</button>
 <script type="module">
-  import '../prolog/src/main.js?v=24';
+  import '../prolog/src/main.js?v=25';
   const pick = document.getElementById('pick'), back = document.getElementById('back');
   const name = new URLSearchParams(location.search).get('dari');
   function start(from) {

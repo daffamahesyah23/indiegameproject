@@ -54,7 +54,7 @@ export function createHud(W, H) {
     get taps() { return taps; },
     begin() { g.clearRect(0, 0, W, H); taps = []; },
     fade(a, col = '#000000') { if (a <= 0) return; g.globalAlpha = Math.min(1, a); rect(0, 0, W, H, col); g.globalAlpha = 1; },
-    text, para, rect,
+    text, para, rect, measure,
 
     /** the dialogue box: a speaker's name over the line, or the protagonist's own thought in a dimmer voice */
     /** the dialogue box: white, the words black. A spoken line has the speaker's face beside it (cut from their own
@@ -256,14 +256,6 @@ export function createHud(W, H) {
       });
       if (S.showHelp) { frame(16, H - 52, W - 32, 46, C.ink2); let yy = H - 46; for (const l of T.helpLines) { text(l, 24, yy, C.warm); yy += 11; } text(T.helpDraft, 24, yy + 2, C.dim, FONT_TINY); }
       return items;
-    },
-    /** touch: walk left and right, and the one action key */
-    touchPad(show) {
-      if (!show) return;
-      g.globalAlpha = 0.55;
-      frame(6, H - 30, 26, 24, C.ink2); frame(36, H - 30, 26, 24, C.ink2); frame(W - 34, H - 30, 28, 24, C.ink2);
-      text('<', 17, H - 22, C.paper); text('>', 47, H - 22, C.paper); text('E', W - 22, H - 22, C.warm);
-      g.globalAlpha = 1;
     },
     named,
   };

@@ -209,7 +209,7 @@ function minimarket() {
       { id: 'rak', x: 292, label: 'Rapikan rak', req: true },
       { id: 'kertas', x: 530, label: 'Baca kertas' },
     ],
-    npcs: [{ id: 'feri', x: 80, foot: 182, facing: 1, placeholder: 'feri' }],
+    npcs: [{ id: 'feri', who: 'Bang Feri', x: 80, foot: 182, facing: 1, placeholder: 'feri' }],
     sheets: { shelf: goodsSheet() },
     dyn(S) { return [{ sheet: 'shelf', frame: S.flags.rak ? 1 : 0, x: 250, y: 112 }]; },
     floor: 'tile',
@@ -480,7 +480,7 @@ function home() {
       { id: 'bapak', x: 357, label: 'Pintu kamar Bapak' },
       { id: 'kardus', x: 393, label: 'Kardus', req: true, stand: 368, face: 1 },
     ],
-    npcs: [{ id: 'ibu', x: 58, foot: 182, facing: 1, placeholder: 'ibu', still: true }],
+    npcs: [{ id: 'ibu', who: 'Ibu', x: 58, foot: 182, facing: 1, placeholder: 'ibu', still: true }],
     sheets: { tudung: tudungSheet(), kardus: kardusSheet(), drawer: drawerSheet() },
     dyn(S) {
       return [

@@ -179,6 +179,9 @@ export const T = {
   // ---- the menu -----------------------------------------------------------------------------------------------------
   menu: ['Lanjut', 'Lewati adegan sensitif', 'Ganti nama', 'Info bantuan', 'Mulai ulang'],
   menuSkipScene: 'Lewati adegan ini',
+  // the touch action button's word: what a press does now
+  rotate: 'Putar HP ke posisi mendatar', rotateNote: 'Game ini dimainkan dalam layar lebar.',
+  touchNext: 'Lanjut', touchLook: 'Periksa', touchHold: 'Ulur', touchPull: 'Tarik',
   on: 'ya', off: 'tidak',
   look: 'Periksa', act: 'E',
 };
