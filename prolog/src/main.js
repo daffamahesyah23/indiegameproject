@@ -625,7 +625,7 @@ async function main() {
     while (Math.abs(n.x - x) > 0.5) { n.x += Math.sign(x - n.x) * Math.min(speed * STEP, Math.abs(x - n.x)); yield 0; }
     n.x = x; n.anim = undefined; n.t0 = 0;
   }
-  function* chapterOne() {
+  function* chapterOne(from = 'awal') {
     S.cutscene = false; S.lock = true; S.fade = 1;
     Object.assign(S, { power: true, doorLight: true, torch: 0, glass: null, pack: false, phoneShow: false, phone: null, water: 0, ceiling: -1, houseNight: false, dim: 0, drawer: 0 });
     S.b1 = { jerk: {}, dusk: 0, night: false, still: false, mat: false, catUp: false, letter: null, sketch: 0 };
@@ -637,6 +637,7 @@ async function main() {
     setProps([]);
     hero.visible = true; hero.rate = 1; wear(CASUAL); S.flags.bab1 = true;
     enter(4, 150); hero.facing = 1; S.lie = 'up'; S.lieAt = null; snd.music('theme');
+    if (from !== 'awal') { yield* jumpTo(from); return; }
     yield 0.6; yield* fadeTo(0, 3.0);
     yield say(T.bab1.wake);
     S.lie = false; pose('sit'); yield 1.0;
@@ -744,7 +745,11 @@ async function main() {
     for (const n of P4().npcs) { n.still = false; if (n.id === 'simpul') n.facing = -1; }
     yield* lookAt(null, 2.4); S.camTo = null;
     yield say(T.bab1.what);
-    // the night on Mbak Lurus, the calm one, under stars too close
+    yield* islandNight();
+  }
+  // the night on Mbak Lurus, the calm one, under stars too close
+  function* islandNight() {
+    S.lock = true;
     yield* fadeTo(1, 1.6);
     S.b1.night = true; S.b1.dusk = 0; snd.bed('wind', 0.5);
     const lu = isle('lurus'); hero.x = lu.cx + 8; S.lie = 'up'; S.lieAt = { isle: 'lurus', y: lu.top - 1 };
@@ -753,7 +758,11 @@ async function main() {
     yield 0.8; yield* fadeTo(0, 2.2);
     S.dlgLow = true; yield say(T.bab1.night); S.dlgLow = false;
     yield* fadeTo(1, 2.0);
-    // beat 7: the morning; "Ke Nek Sumi sana"
+    yield* morning();
+  }
+  // beat 7: the morning; "Ke Nek Sumi sana"
+  function* morning() {
+    S.lock = true;
     S.b1.night = false; S.lie = false; S.lieAt = null; S.camTo = null;
     hero.x = P4().pole.lurus + 14; hero.facing = 1; pose('idle');
     const n = simpul(); n.hidden = false; n.x = P4().pole.lurus + 40; n.facing = -1;
@@ -768,6 +777,25 @@ async function main() {
     snd.play('perut'); yield 0.9;
     jerk('gendut', 2); yield say(T.bab1.laughs);
     S.flags.pagi = true; S.lock = false;
+  }
+  /** the Bab 1 test page (bab1/): start at a beat with what came before it already done */
+  function* jumpTo(from) {
+    const pole = P4().pole, at = (x) => { hero.x = x; hero.facing = 1; S.lie = false; pose('idle'); camFollow(true); };
+    const tali = () => setProps([{ id: 'tali3', x: pole.gendut - 6, stand: pole.gendut - 9, face: 1, label: 'Pegang tali', ay: 132 }]);
+    if (from === 'tali') { at(pole.gendut - 30); tali(); }
+    else if (from === 'surat') { Object.assign(S.flags, { lurus: true, bandel: true }); at(pole.bandel - 9); }
+    else if (from === 'siang') {
+      Object.assign(S.flags, { lurus: true, bandel: true }); at(240); S.b1.mat = true;
+      setProps([{ id: 'tikar', x: 280, stand: 274, face: 1, label: 'Duduk', ay: 168 }]);
+    } else if (from === 'senja') {
+      Object.assign(S.flags, { lurus: true, bandel: true }); at(pole.gendut - 9); S.b1.dusk = 0.35; snd.music(null, 0.5);
+    } else if (from === 'malam' || from === 'pagi') { Object.assign(S.flags, { lurus: true, bandel: true }); at(pole.gendut - 9); }
+    if (from === 'malam') { yield* islandNight(); return; }
+    if (from === 'pagi') { yield* morning(); return; }
+    yield 0.4; yield* fadeTo(0, 1.2);
+    if (from === 'surat') { yield* letter(); return; }
+    if (from === 'senja') { yield* dusk(); return; }
+    S.lock = false;
   }
   /** the end of what is built: the way to the village goes on into Bab 2, not made yet */
   function* toBab2() {
@@ -948,7 +976,11 @@ async function main() {
 
   // ---- debug: start in a room (?scene=0..4), with a name; the state for checks ---------------------------------------
   const scene = QS.get('scene');
-  if (scene !== null) {
+  if (document.body.dataset.start === 'bab1') {
+    // the Bab 1 test page: black and still until a beat is picked (the click also starts the sound)
+    S.name = S.name || 'Kamu'; S.mode = 'play'; S.fade = 1; S.lock = true; wear(CASUAL); enter(4, 150); hero.visible = false;
+    window.__bab1 = (from) => { snd.unlock(); co = null; S.dlg = null; run(chapterOne(from)); };
+  } else if (scene !== null) {
     S.name = S.name || 'Kamu'; S.mode = 'play';
     const n = Math.max(0, Math.min(5, +scene));
     if (n >= 3) wear(CASUAL);

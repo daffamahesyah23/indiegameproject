@@ -201,4 +201,5 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
   - Malam di Mbak Lurus (protagonis berbaring di atas pulau, ikut mengambang), lalu pagi dan beat 7: "Ke Nek Sumi sana", kamera menoleh ke kampung, perut berbunyi, Si Gendut ikut bergoyang. Pemain berjalan ke kanan; di ujung padang layar "Bersambung" dengan Bab 2 (belum dibuat) dan info bantuan (C41).
   - Dua baris baru ditambahkan ke buku dulu sebelum masuk game: "Mbak Lurus sama Pak Bandel juga kendor... Kencengin." dan "Udah siang... Makan dulu." Satu baris hanya untuk game: Bang Simpul menahan pemain yang mau pergi sebelum pagi.
 - URL uji: `?scene=0..5` (4: langsung ke ponsel, 5: Bab 1), `?skip=1`, `?name=...`.
+- Halaman tes Bab 1: `bab1/`. Tombol untuk mulai dari tiap beat (awal, tali, surat, siang, senja, malam, pagi); beat sebelumnya dianggap selesai. Juga bisa lewat `bab1/?dari=senja`. Tombol "Pilih beat" di pojok kanan atas kembali ke daftar.
 - Sebelum rilis: nomor bantuan di bagian 8 wajib diverifikasi.

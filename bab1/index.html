@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Bab 1: Padang Tali</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../prolog/style.css?v=3">
+<style>
+  #pick { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #0b0d14; color: #e9e2d0; font: 15px/1.4 monospace; }
+  #pick .box { max-width: 420px; padding: 20px 22px; }
+  #pick h1 { font-size: 18px; margin: 0 0 4px; color: #f2b648; }
+  #pick p { margin: 0 0 14px; color: #a9a296; font-size: 13px; }
+  #pick button { display: block; width: 100%; margin: 6px 0; padding: 9px 12px; text-align: left; font: inherit; color: #e9e2d0; background: #1b1f2c; border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; }
+  #pick button:hover, #pick button:focus { background: #283048; border-color: #f2b648; outline: none; }
+  #pick button small { color: #8f8a80; }
+  #back { position: fixed; right: 8px; top: 8px; z-index: 9; padding: 4px 8px; font: 12px monospace; color: #e9e2d0; background: rgba(20, 22, 32, 0.7); border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; }
+</style>
+</head>
+<body data-start="bab1">
+<canvas id="view"></canvas>
+<canvas id="hud"></canvas>
+<img id="drawing" class="hidden" src="../assets/drawings/kota-di-atas-kura-kura-crop.jpg" alt="Gambar kota di atas kura-kura">
+<input id="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nama">
+<div id="error" class="error hidden"></div>
+<div id="pick">
+  <div class="box">
+    <h1>Tes Bab 1: Padang Tali</h1>
+    <p>Pilih mulai dari mana. Beat sebelumnya dianggap sudah selesai. A/D jalan, E atau Spasi periksa dan lanjut.</p>
+    <button data-from="awal">1. Bangun di padang <small>(awal bab)</small></button>
+    <button data-from="tali">2. Tali nomor tiga <small>(pegang tali, nama pulau, kencangkan)</small></button>
+    <button data-from="surat">3. Surat salah alamat <small>(kucing Pak Haji)</small></button>
+    <button data-from="siang">4. Makan siang <small>(tikar, kancing, senandung)</small></button>
+    <button data-from="senja">5. Senja pertama <small>(semua diam, garis kota)</small></button>
+    <button data-from="malam">6. Malam di Mbak Lurus</button>
+    <button data-from="pagi">7. Pagi dan kampung <small>(sampai Bersambung)</small></button>
+  </div>
+</div>
+<button id="back" class="hidden">Pilih beat</button>
+<script type="module">
+  import '../prolog/src/main.js?v=18';
+  const pick = document.getElementById('pick'), back = document.getElementById('back');
+  const name = new URLSearchParams(location.search).get('dari');
+  function start(from) {
+    if (!window.__bab1) { setTimeout(() => start(from), 100); return; }
+    pick.classList.add('hidden'); back.classList.remove('hidden');
+    window.__bab1(from);
+    document.activeElement?.blur?.();
+  }
+  for (const b of pick.querySelectorAll('button')) b.addEventListener('click', (e) => { e.stopPropagation(); start(b.dataset.from); });
+  pick.addEventListener('pointerdown', (e) => e.stopPropagation());
+  back.addEventListener('pointerdown', (e) => e.stopPropagation());
+  back.addEventListener('click', () => { location.href = location.pathname; });
+  if (name) start(name);
+</script>
+</body>
+</html>
