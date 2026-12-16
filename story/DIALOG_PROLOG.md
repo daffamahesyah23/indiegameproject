@@ -1,6 +1,6 @@
 # Semua dialog prolog dan Bab 1
 
-Disalin dari `prolog/src/script.js`, urut sesuai alur main. Tulis revisimu langsung di file ini, atau kirim per nomor di chat.
+Disalin dari `prolog/src/script.js` (prolog) dan `prolog/dialog/bab1.js` (Bab 1), urut sesuai alur main. Dialog Bab 1 bisa kamu edit langsung di `prolog/dialog/bab1.js` (petunjuk dan alurnya ada di kepala file itu). Untuk yang lain, tulis revisimu di file ini atau kirim per nomor di chat.
 Kode di depan tiap baris (misalnya `feriOpen.2`) menunjuk tempatnya di kode, jadi revisimu bisa dipasang tepat. Kamu tidak perlu mengubah kodenya.
 
 Keterangan:
@@ -322,7 +322,7 @@ Senja pertama (sesudah baris ini semua berhenti tanpa teks):
 200. `bab1.what.5` (batin) Bang Simpul menatapku seperti aku bertanya kenapa air basah.
 201. `bab1.what.6` **Bang Simpul:** Udah jamnya.
 
-Senja ke malam (langit ungu, penjual pulang mendorong gerobak):
+Senja ke malam (langit ungu, penjual pulang mendorong gerobak, lampu teplok):
 202. `bab1.purple` (batin) Langit pelan-pelan turun dari jeruk ke ungu, lalu ke biru tua yang dalam, seperti tinta yang tumpah di air.
 203. `bab1.pack` (batin) Penjual singkong menutup dandangnya, melipat terpal, dan mendorong gerobaknya pulang. Roda sepedanya berderit di jalan tanah.
 204. `bab1.bye` **Penjual singkong:** Besok lagi, ya. Kalau dandangnya mau.
@@ -330,55 +330,58 @@ Senja ke malam (langit ungu, penjual pulang mendorong gerobak):
 206. `bab1.bed.2` **Bang Simpul:** Kamu tidur di situ. Paling tenang dia. Nggak pernah ngigo.
 207. `bab1.bed.3` **Aku ([nama pemain]):** Di atas?
 208. `bab1.bed.4` **Bang Simpul:** Di mana lagi? Di bawah banyak semut.
+209. `bab1.lamp.1` (batin) Di kaki tiang Mbak Lurus, Bang Simpul mengeluarkan lampu teplok kecil dari tasnya, menyalakannya dengan sebatang korek, lalu menggantungnya di ujung palang.
+210. `bab1.lamp.2` (batin) Apinya kuning, kecil, bergoyang pelan, dan tiba-tiba padang terasa lebih sempit dan lebih ramah.
+211. `bab1.lamp.3` **Bang Simpul:** Biar Mbak Lurus nggak kaget kalau gelap.
 
 Menarik Mbak Lurus turun (tekan E berulang), naik:
-209. `bab1.lower` (batin) Ia mengendurkan simpul di tiang, dan kami menarik talinya bersama-sama, pelan, tangan di atas tangan.
-210. `bab1.lowered.1` (batin) Mbak Lurus turun sedikit demi sedikit, seperti perahu yang ditarik ke dermaga, sampai akar-akar di bawahnya bisa kuraih dari palang tiang.
-211. `bab1.lowered.2` **Bang Simpul:** Naik.
-212. `bab1.climb` (batin) Aku memanjat. Tiang, palang, akar, lalu rumput. Rumput di atas pulau itu lebih lembut dari kasur di kamarku.
-213. `bab1.rise` (batin) Bang Simpul mengulur talinya lagi. Mbak Lurus naik pelan, dan padang menjauh di bawahku.
-214. `bab1.firstStar` (batin) Bintang pertama muncul tepat di atas kepala, seperti seseorang baru saja menyalakannya.
+212. `bab1.lower` (batin) Ia mengendurkan simpul di tiang, dan kami menarik talinya bersama-sama, pelan, tangan di atas tangan.
+213. `bab1.lowered.1` (batin) Mbak Lurus turun sedikit demi sedikit, seperti perahu yang ditarik ke dermaga, sampai akar-akar di bawahnya bisa kuraih dari palang tiang.
+214. `bab1.lowered.2` **Bang Simpul:** Naik.
+215. `bab1.climb` (batin) Aku memanjat. Tiang, palang, akar, lalu rumput. Rumput di atas pulau itu lebih lembut dari kasur di kamarku.
+216. `bab1.rise` (batin) Bang Simpul mengulur talinya lagi. Mbak Lurus naik pelan, dan padang menjauh di bawahku.
+217. `bab1.firstStar` (batin) Bintang pertama muncul tepat di atas kepala, seperti seseorang baru saja menyalakannya.
 
 Malam di Mbak Lurus:
-215. `bab1.night` (batin) Malam itu aku tidur di pulau kecil bernama Mbak Lurus, yang menurut Bang Simpul paling tenang. Langitnya penuh bintang yang terlalu dekat.
-216. `bab1.count` (batin) Aku mencoba menghitungnya. Sampai dua puluh tiga, lalu satu bintang bergeser sedikit ke kiri, seperti orang yang membetulkan duduknya, dan aku harus mulai lagi dari satu.
-217. `bab1.talk1.1` (batin) Dari bawah, dari kaki tiang, terdengar suara Bang Simpul.
-218. `bab1.talk1.2` **Bang Simpul:** Belum tidur?
-219. `bab1.talk1.3` **Aku ([nama pemain]):** Bintangnya kedeketan, Bang.
-220. `bab1.talk1.4` **Bang Simpul:** Ya namanya juga di atas.
-221. `bab1.talk1.5` **Bang Simpul:** Jangan ditunjuk-tunjuk. Nanti pada ge-er.
-222. `bab1.talk1.6` (batin) Aku menurunkan tanganku. Aku bahkan tidak sadar sedang menunjuk.
-223. `bab1.firefly` (batin) Seekor kunang-kunang naik dari rumput, lewat di depan mukaku, lalu terus naik, seperti mau ikut jadi bintang.
-224. `bab1.talk2.1` **Aku ([nama pemain]):** Bang.
-225. `bab1.talk2.2` **Bang Simpul:** Hm.
-226. `bab1.talk2.3` **Aku ([nama pemain]):** Besok aku ngapain?
-227. `bab1.talk2.4` (batin) Lama tidak ada jawaban. Kukira ia sudah tidur. Talinya berderit sekali, pelan, waktu angin lewat.
-228. `bab1.talk2.5` **Bang Simpul:** Besok ya besok. Malem ya tidur.
-229. `bab1.sway` (batin) Mbak Lurus bergoyang sedikit, ke kiri, ke kanan, seperti ayunan yang didorong angin, lalu diam.
-230. `bab1.nothingThought` (batin) Aku tidak memikirkan kamar. Aku tidak memikirkan apa-apa. Itu juga aneh.
+218. `bab1.night` (batin) Malam itu aku tidur di pulau kecil bernama Mbak Lurus, yang menurut Bang Simpul paling tenang. Langitnya penuh bintang yang terlalu dekat.
+219. `bab1.count` (batin) Aku mencoba menghitungnya. Sampai dua puluh tiga, lalu satu bintang bergeser sedikit ke kiri, seperti orang yang membetulkan duduknya, dan aku harus mulai lagi dari satu.
+220. `bab1.talk1.1` (batin) Dari bawah, dari kaki tiang, terdengar suara Bang Simpul.
+221. `bab1.talk1.2` **Bang Simpul:** Belum tidur?
+222. `bab1.talk1.3` **Aku ([nama pemain]):** Bintangnya kedeketan, Bang.
+223. `bab1.talk1.4` **Bang Simpul:** Ya namanya juga di atas.
+224. `bab1.talk1.5` **Bang Simpul:** Jangan ditunjuk-tunjuk. Nanti pada ge-er.
+225. `bab1.talk1.6` (batin) Aku menurunkan tanganku. Aku bahkan tidak sadar sedang menunjuk.
+226. `bab1.firefly` (batin) Seekor kunang-kunang naik dari rumput, lewat di depan mukaku, lalu terus naik, seperti mau ikut jadi bintang.
+227. `bab1.talk2.1` **Aku ([nama pemain]):** Bang.
+228. `bab1.talk2.2` **Bang Simpul:** Hm.
+229. `bab1.talk2.3` **Aku ([nama pemain]):** Besok aku ngapain?
+230. `bab1.talk2.4` (batin) Lama tidak ada jawaban. Kukira ia sudah tidur. Talinya berderit sekali, pelan, waktu angin lewat.
+231. `bab1.talk2.5` **Bang Simpul:** Besok ya besok. Malem ya tidur.
+232. `bab1.sway` (batin) Mbak Lurus bergoyang sedikit, ke kiri, ke kanan, seperti ayunan yang didorong angin, lalu diam.
+233. `bab1.nothingThought` (batin) Aku tidak memikirkan kamar. Aku tidak memikirkan apa-apa. Itu juga aneh.
 
 Pagi:
-231. `bab1.morning` (batin) Paginya Bang Simpul menurunkan Mbak Lurus dengan tali, dan aku melompat turun ke rumput.
-232. `bab1.village.1` **Bang Simpul:** Ke Nek Sumi sana.
-233. `bab1.village.2` (batin) Ia menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan.
-234. `bab1.breakfast.1` **Bang Simpul:** Belum sarapan kan, mukamu.
-235. `bab1.breakfast.2` (batin) Aku mau bilang aku tidak lapar.
-236. `bab1.laughs` (batin) Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.
+234. `bab1.morning` (batin) Paginya Bang Simpul menurunkan Mbak Lurus dengan tali, dan aku melompat turun ke rumput.
+235. `bab1.village.1` **Bang Simpul:** Ke Nek Sumi sana.
+236. `bab1.village.2` (batin) Ia menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan.
+237. `bab1.breakfast.1` **Bang Simpul:** Belum sarapan kan, mukamu.
+238. `bab1.breakfast.2` (batin) Aku mau bilang aku tidak lapar.
+239. `bab1.laughs` (batin) Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.
 
 Kalau pemain ke ujung kanan sebelum pagi:
-237. `bab1.notYet` **Bang Simpul:** Eh, mau ke mana? Talinya belum beres.
+240. `bab1.notYet` **Bang Simpul:** Eh, mau ke mana? Talinya belum beres.
 
 Layar akhir:
-238. `endTitle` (teks layar) Bersambung
-239. `endNext` (teks layar) Bab 2: Kampung Jam Tujuh (belum dibuat)
-240. `endAgain` (teks layar) Main lagi
+241. `endTitle` (teks layar) Bersambung
+242. `endNext` (teks layar) Bab 2: Kampung Jam Tujuh (belum dibuat)
+243. `endAgain` (teks layar) Main lagi
 
 ## Menu
 
-241. `menu.1` (teks layar) Lanjut
-242. `menu.2` (teks layar) Lewati adegan sensitif
-243. `menu.3` (teks layar) Ganti nama
-244. `menu.4` (teks layar) Info bantuan
-245. `menu.5` (teks layar) Mulai ulang
-246. `menuSkipScene` (teks layar) Lewati adegan ini
+244. `menu.1` (teks layar) Lanjut
+245. `menu.2` (teks layar) Lewati adegan sensitif
+246. `menu.3` (teks layar) Ganti nama
+247. `menu.4` (teks layar) Info bantuan
+248. `menu.5` (teks layar) Mulai ulang
+249. `menuSkipScene` (teks layar) Lewati adegan ini
 

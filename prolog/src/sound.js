@@ -37,23 +37,81 @@ export function createSound() {
     return o;
   }
 
-  /** Bang Simpul humming without knowing it: a tune of his own that rolls like a swell (6/8), the mouth shut, a little
-   * vibrato that comes late, as a voice does. Original, a few bars, once */
+  /** Bang Simpul humming without knowing it: a man's voice with the mouth shut ("hmm"), low (around A2 to D3), a tune
+   * of his own that rolls like a swell (6/8). The voice is made as a voice is: a buzzing source (the vocal folds: a
+   * sawtooth with a little jitter in its pitch and a soft breath under it) through the resonances of a closed mouth and
+   * the nose (a strong low formant near 250 Hz, a nasal one near 1 kHz, a faint third), the notes sliding into each
+   * other as a hum does, a vibrato that comes late on the long notes, the breath taken between phrases. Original */
   function hum(g = 1) {
-    const out = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 820; lp.Q.value = 0.7;
-    out.gain.value = 0.16 * g; lp.connect(out); out.connect(master);
-    const TUNE = [['A3', 1], ['D4', 2], ['E4', 1], ['F#4', 2], ['E4', 1], ['D4', 2], ['B3', 1], ['A3', 3], ['A3', 1], ['B3', 2], ['D4', 1], ['E4', 2], ['F#4', 1], ['G4', 2], ['F#4', 1], ['E4', 3], ['D4', 3]];
-    let t = now() + 0.1; const beat = 0.3;
+    const out = ctx.createGain(); out.gain.value = 0.5 * g; out.connect(master);
+    const voice = ctx.createGain(); voice.gain.value = 0;
+    const F = [[250, 6, 1.0], [1000, 9, 0.22], [2400, 10, 0.06]].map(([f, q, k]) => {
+      const bp = ctx.createBiquadFilter(), m = ctx.createGain(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; m.gain.value = k * 2.2;
+      voice.connect(bp); bp.connect(m); m.connect(out); return bp;
+    });
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = 0.5;
+    const body = ctx.createGain(); body.gain.value = 0.35; voice.connect(lp); lp.connect(body); body.connect(out);   // the chest
+    const src = ctx.createOscillator(); src.type = 'sawtooth';
+    const vib = ctx.createOscillator(), vg = ctx.createGain(); vib.frequency.value = 5.4; vg.gain.value = 0; vib.connect(vg); vg.connect(src.detune);
+    const jit = ctx.createBufferSource(), jf = ctx.createBiquadFilter(), jg = ctx.createGain(); jit.buffer = noiseBuffer(ctx); jit.loop = true; jf.type = 'lowpass'; jf.frequency.value = 18; jg.gain.value = 22;
+    jit.connect(jf); jf.connect(jg); jg.connect(src.detune);                                   // the pitch never quite still
+    src.connect(voice);
+    const breath = ctx.createBufferSource(), bf = ctx.createBiquadFilter(), bg = ctx.createGain(); breath.buffer = noiseBuffer(ctx); breath.loop = true; bf.type = 'bandpass'; bf.frequency.value = 700; bf.Q.value = 0.7; bg.gain.value = 0;
+    breath.connect(bf); bf.connect(bg); bg.connect(out);
+    // the tune, an octave below the old one, in phrases; a rest (0) is a breath
+    const TUNE = [['A2', 1], ['D3', 2], ['E3', 1], ['F#3', 2], ['E3', 1], ['D3', 2], ['B2', 1], ['A2', 3], [0, 1],
+      ['A2', 1], ['B2', 2], ['D3', 1], ['E3', 2], ['F#3', 1], ['G3', 2], ['F#3', 1], ['E3', 3], ['D3', 3]];
+    let t = now() + 0.15; const beat = 0.32, t0 = t;
+    src.frequency.setValueAtTime(noteFreq('A2'), t);
+    voice.gain.setValueAtTime(0, t);
     for (const [n, d] of TUNE) {
-      const f = noteFreq(n), dur = d * beat, o = ctx.createOscillator(), o2 = ctx.createOscillator(), e = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-      o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2.001;
-      lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.012, t + dur);
-      lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
-      const m = ctx.createGain(); m.gain.value = 0.18; o2.connect(m); m.connect(e); o.connect(e); e.connect(lp);
-      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(1, t + 0.08); e.gain.setValueAtTime(1, t + dur * 0.75); e.gain.linearRampToValueAtTime(0, t + dur + 0.05);
-      for (const x of [o, o2, lfo]) { x.start(t); x.stop(t + dur + 0.1); }
+      const dur = d * beat;
+      if (!n) {                                                                               // a breath between the phrases
+        voice.gain.setTargetAtTime(0, t, 0.05); bg.gain.setTargetAtTime(0.05, t + 0.05, 0.06); bg.gain.setTargetAtTime(0, t + dur * 0.8, 0.05);
+        t += dur; continue;
+      }
+      const f = noteFreq(n);
+      src.frequency.setTargetAtTime(f, t, 0.035);                                              // slide into the note
+      voice.gain.setTargetAtTime(0.55, t, 0.04);
+      voice.gain.setTargetAtTime(0.42, t + dur * 0.5, 0.2);                                    // and ease off along it
+      vg.gain.setValueAtTime(0, t); if (d >= 2) vg.gain.setTargetAtTime(14, t + dur * 0.4, 0.15);   // vibrato, late, in cents
+      F[0].frequency.setTargetAtTime(240 + (f > 150 ? 20 : 0), t, 0.1);
       t += dur;
     }
+    voice.gain.setTargetAtTime(0, t - 0.1, 0.12);
+    for (const x of [src, vib, jit, breath]) { x.start(t0); x.stop(t + 0.8); }
+  }
+  /** a stomach growling, as one does: a gurgle, low and wet, that wanders in pitch, bubbles in bursts and ends in a
+   * small squeak rising; liquid moving through a pipe, not a tone. Each time a little different */
+  function perut(g = 1) {
+    const t = now() + 0.02, dur = 1.5 + Math.random() * 0.3, N = 48;
+    const out = ctx.createGain(); out.gain.value = 0.9 * g; out.connect(master);
+    // the gurgle: noise through a narrow band whose centre wanders 90 to 320 Hz, its loudness in bubbles
+    const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), bp2 = ctx.createBiquadFilter(), e = ctx.createGain();
+    n.buffer = noiseBuffer(ctx); n.loop = true; bp.type = 'bandpass'; bp.Q.value = 9; bp2.type = 'bandpass'; bp2.Q.value = 5;
+    const fc = new Float32Array(N), am = new Float32Array(N);
+    let f = 140;
+    for (let i = 0; i < N; i++) {
+      const k = i / (N - 1);
+      f = Math.max(90, Math.min(320, f + (Math.random() - 0.5) * 70 + (k > 0.75 ? 25 : 0)));
+      fc[i] = f;
+      const env = Math.min(1, k * 8) * Math.min(1, (1 - k) * 5);
+      am[i] = env * (0.35 + 0.65 * (Math.random() < 0.55 ? Math.random() : 0.15));       // bubbles: bursts and gaps
+    }
+    bp.frequency.setValueCurveAtTime(fc, t, dur); bp2.frequency.setValueCurveAtTime(fc.map((v) => v * 2.1), t, dur);
+    e.gain.setValueAtTime(0, t); e.gain.setValueCurveAtTime(am.map((v) => v * 1.4), t + 0.001, dur);
+    n.connect(bp); bp.connect(e); n.connect(bp2); const m2 = ctx.createGain(); m2.gain.value = 0.35; bp2.connect(m2); m2.connect(e); e.connect(out);
+    n.start(t); n.stop(t + dur + 0.1);
+    // the rumble under it: a low tone that wobbles, a hollow body
+    const o = ctx.createOscillator(), og = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = 'triangle'; lp.type = 'lowpass'; lp.frequency.value = 180;
+    o.frequency.setValueCurveAtTime(fc.map((v) => v * 0.45), t, dur);
+    og.gain.setValueAtTime(0, t); og.gain.setValueCurveAtTime(am.map((v) => v * 0.22), t + 0.001, dur);
+    o.connect(lp); lp.connect(og); og.connect(out); o.start(t); o.stop(t + dur + 0.1);
+    // the squeak at the end, rising
+    const sq = ctx.createOscillator(), sg = ctx.createGain(), sb = ctx.createBiquadFilter(); sq.type = 'sawtooth'; sb.type = 'bandpass'; sb.frequency.value = 520; sb.Q.value = 6;
+    const ts = t + dur * 0.82; sq.frequency.setValueAtTime(260, ts); sq.frequency.exponentialRampToValueAtTime(520, ts + 0.25);
+    sg.gain.setValueAtTime(0, ts); sg.gain.linearRampToValueAtTime(0.08, ts + 0.05); sg.gain.exponentialRampToValueAtTime(0.0001, ts + 0.3);
+    sq.connect(sb); sb.connect(sg); sg.connect(out); sq.start(ts); sq.stop(ts + 0.35);
   }
   const SFX = {
     hum,
@@ -63,8 +121,9 @@ export function createSound() {
     paper() { const t = now(); noise(master, t, 'highpass', 3000, 5000, 0.6, 0.14, 0.06, 0.01); noise(master, t + 0.1, 'bandpass', 2200, 2800, 1, 0.1, 0.04, 0.01); },
     /** three shirt buttons put down on a palm */
     buttons() { const t = now(); for (let k = 0; k < 3; k++) tone(master, t + k * 0.16, 'sine', 2600 - k * 120, 2400, 0.05, 0.05, 0.002); },
-    /** a stomach, loudly */
-    perut() { const t = now(); for (let k = 0; k < 3; k++) { tone(master, t + k * 0.22, 'sawtooth', 110 - k * 12, 70, 0.28, 0.05, 0.03); noise(master, t + k * 0.22, 'lowpass', 300, 120, 2, 0.3, 0.08, 0.03); } },
+    perut,
+    /** a match struck: the scrape, the flare, the small roar settling to a flame */
+    match() { const t = now(); noise(master, t, 'highpass', 2600, 3600, 0.8, 0.12, 0.3, 0.01); noise(master, t + 0.1, 'bandpass', 900, 500, 0.6, 0.35, 0.25, 0.01); noise(master, t + 0.3, 'lowpass', 500, 300, 0.5, 0.6, 0.08, 0.1); },
     /** a step on `floor`: tile (the minimarket's ceramic), street (pavement grit, outside), tegel (the house's cement
      * tiles, in sandals), soft (the bedroom, barefoot); left and right a little apart */
     step(g = 1, floor = 'tegel') {

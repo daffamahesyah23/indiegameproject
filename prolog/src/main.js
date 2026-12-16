@@ -11,7 +11,7 @@ import { createRenderer } from '../../playground/src/fx/renderer.js';
 import { createRenderer2D } from '../../playground/src/fx/renderer2d.js';
 import { lookOf, valuesOf } from '../../playground/src/fx/settings.js';
 import { Particles } from '../../playground/src/world/particles.js';
-import { buildRooms, placeholderCell, ceilingView, ceilingBlocks, povView, CART, DROP_MAX, KAMAR, VIEW_W, VIEW_H, FOOT, FLAG } from './rooms.js';
+import { buildRooms, placeholderCell, ceilingView, ceilingBlocks, povView, CART, DROP_MAX, PT, KAMAR, VIEW_W, VIEW_H, FOOT, FLAG } from './rooms.js';
 import { createKnot } from './knot.js';
 import { createHud } from './hud.js';
 import { createSound } from './sound.js';
@@ -103,15 +103,19 @@ async function main() {
     const sg = src.getContext('2d', { willReadFrequently: true }); sg.drawImage(spr.img, 0, (up ? A.idle.row : A.sit.row) * ch, cw, ch, 0, 0, cw, ch);
     const a = sg.getImageData(0, 0, cw, ch), c = document.createElement('canvas'); c.width = ch; c.height = cw;
     const g = c.getContext('2d'), b = g.createImageData(ch, cw);
-    let minX = ch, maxX = 0, maxY = 0;
+    let minX = ch, maxX = 0;
+    const low = new Int32Array(ch).fill(-1);                                        // each column's lowest px, lying
     for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
       const i = (y * cw + x) * 4, nx = up ? y : ch - 1 - y, ny = up ? cw - 1 - x : x, j = (ny * ch + nx) * 4;
       for (let q = 0; q < 4; q++) b.data[j + q] = a.data[i + q];
-      if (a.data[i + 3] > 127) { minX = Math.min(minX, nx); maxX = Math.max(maxX, nx); maxY = Math.max(maxY, ny); }
+      if (a.data[i + 3] > 127) { minX = Math.min(minX, nx); maxX = Math.max(maxX, nx); low[nx] = Math.max(low[nx], ny); }
     }
     g.putImageData(b, 0, 0);
     const cx = Math.round((minX + maxX) / 2);
-    L = { tex: tex2(c), w: ch, h: cw, cx, head: up ? cx - minX : maxX - cx, bottom: maxY };
+    // the body rests on its back (or side), not on the hair that spreads under the head: the line it lies on is where
+    // most of its columns end, so the hair and a hand may sink a px or two into the grass, as they would
+    const lows = [...low].filter((v) => v >= 0).sort((p, q) => q - p), rest = lows[Math.floor(lows.length * 0.45)] ?? 0;
+    L = { tex: tex2(c), w: ch, h: cw, cx, head: up ? cx - minX : maxX - cx, bottom: lows[0] ?? 0, rest };
     lies.set(spr, { ...lies.get(spr), [key]: L }); return L;
   }
   const WHO = { 'Bang Feri': 'feri', 'Bang Simpul': 'simpul', 'Penjual singkong': 'penjual' };
@@ -701,8 +705,14 @@ async function main() {
     pose('idle'); yield 0.5;
     // beat 2: "Kok baru balik?", from the pole; the island above him tugs at its rope
     jerk('gendut', 1.5); yield 0.4;
-    hero.facing = 1; yield say(T.bab1.call);
-    setProps([{ id: 'tali3', x: pole.gendut - 6, stand: pole.gendut - 9, face: 1, label: 'Pegang tali', ay: 146 }]);
+    // the camera turns to the voice: both in view if they fit, else him, with the protagonist at the edge
+    {
+      const sx = simpul().x, mid = (hero.x + sx) / 2, fits = sx - hero.x < VIEW_W - 70;
+      hero.facing = 1; yield* lookAt(fits ? mid : sx - 60, 1.4);
+    }
+    yield say(T.bab1.call);
+    yield* lookAt(null, 1.2); S.camTo = null;
+    setProps([{ id: 'tali3', x: pole.gendut - 6, stand: pole.gendut - 9, face: 1, label: 'Pegang tali', ax: pole.gendut + 1, ay: PT - 9 }]);
     S.lock = false;
   }
   const B1 = {
@@ -718,8 +728,8 @@ async function main() {
       // the morning's work: Mbak Lurus and Pak Bandel are slack too
       yield say(T.bab1.chores);
       setProps([
-        { id: 'lurus', x: pole.lurus - 6, stand: pole.lurus - 9, face: 1, label: 'Kencangkan', ay: 146 },
-        { id: 'bandel', x: pole.bandel - 6, stand: pole.bandel - 9, face: 1, label: 'Kencangkan', ay: 146 },
+        { id: 'lurus', x: pole.lurus - 6, stand: pole.lurus - 9, face: 1, label: 'Kencangkan', ax: pole.lurus + 1, ay: PT - 9 },
+        { id: 'bandel', x: pole.bandel - 6, stand: pole.bandel - 9, face: 1, label: 'Kencangkan', ax: pole.bandel + 1, ay: PT - 9 },
       ]);
     },
     *lurus() { jerk('lurus', 1); yield 0.3; yield* tieKnot('lurus', 'lurus'); yield 0.3; yield say(T.bab1.lurus); S.flags.lurus = true; yield* afterChore('lurus'); },
@@ -767,7 +777,7 @@ async function main() {
     // beat 5 begins: noon. The cassava seller's cart under Si Gendut
     yield 0.4; yield say(T.bab1.noon);
     const R4 = P4();
-    setProps([{ id: 'jual', x: R4.cart + CART.seller + 20, stand: R4.cart + CART.seller + 30, face: -1, label: 'Beli singkong', ay: 140 }]);
+    setProps([{ id: 'jual', x: R4.cart + CART.seller + 20, stand: R4.cart + CART.seller + 30, face: -1, label: 'Beli singkong', ax: R4.cart + CART.seller, ay: FOOT - 54 }]);
     S.lock = false;
   }
   // beat 5: the seller (the book's added scene: "Baru, ya?", the pot that fills itself)
@@ -834,18 +844,25 @@ async function main() {
     yield say(T.bab1.pack);
     const cartAt = () => { S.b1.cartX = pj.x - CART.seller; }, creak = { d: 0 };
     const roll = (m) => { cartAt(); creak.d += 34 * STEP; if (creak.d > 26) { creak.d = 0; snd.play('creak', 0.5); } };
+    // she pushes it past us on the far side of the path: behind everyone, the cart behind her
+    pj.depth = 0.2;
     yield* npcWalk(pj, hero.x + CART.seller + 26, 26, roll); pj.facing = -1;
     yield say(T.bab1.bye);
-    yield* npcWalk(pj, hero.x - VIEW_W, 30, roll);
-    pj.hidden = true; S.b1.cartGone = true;
-    yield* tween((v) => { S.b1.eve = v; }, 0.25, 0.42, 2.4);
-    yield say(T.bab1.bed);
+    // and away; the moment she is out of the picture, on with the evening (no waiting on an empty path)
+    pj.anim = 'walk'; pj.t0 = S.t; pj.facing = -1;
+    while (pj.x - S.cam > -26) { pj.x -= 30 * STEP; roll(); yield 0; }
+    pj.anim = undefined; pj.hidden = true; pj.depth = undefined; S.b1.cartGone = true;
+    // the dusk deepens under the next lines, not before them
+    yield* together(tweenGen((v) => { S.b1.eve = v; }, 0.25, 0.42, 2.4), sayGen(T.bab1.bed));
     yield* lookAt(isle('lurus').cx, 1.6); yield 0.6; yield* lookAt(null, 1.2); S.camTo = null;
     // to Mbak Lurus's pole, side by side
     const pl = R4.pole.lurus;
     yield* together(npcWalk(n, pl + 18, 34), walkTo(pl - 22, 34)());
     n.facing = -1; hero.facing = 1;
-    setProps([{ id: 'turun', x: pl - 6, stand: pl - 9, face: 1, label: 'Tarik tali', ay: 146 }]);
+    // the teplok: a match struck, the lamp hung on the crossbar; from here to the morning it is the night's light
+    yield 0.4; snd.play('match'); yield 0.5; S.b1.lamp = S.t; yield 0.6;
+    yield say(T.bab1.lamp);
+    setProps([{ id: 'turun', x: pl - 6, stand: pl - 9, face: 1, label: 'Tarik tali', ax: pl + 1, ay: PT - 9 }]);
     S.lock = false;
   }
   /** pulling Mbak Lurus down, hand over hand: each press of the key a pull (2 px), Bang Simpul pulling too */
@@ -866,7 +883,7 @@ async function main() {
   function* climbUp() {
     const lu = isle('lurus'), n = simpul();
     yield* fadeTo(1, 0.9);
-    hero.x = lu.cx + 8; S.lie = 'up'; S.lieAt = { isle: 'lurus', y: lu.top - 1 - ((lu.ry ?? 5) - 5) };
+    hero.x = lu.cx + 8; S.lie = 'up'; S.lieAt = { isle: 'lurus', y: lu.top };
     n.x = P4().pole.lurus + 16; n.facing = -1; n.anim = 'sit'; n.t0 = S.t; n.still = true;
     S.camTo = Math.max(0, Math.round(lu.cx - VIEW_W / 2)); S.cam = S.camTo;
     yield 0.4; yield* fadeTo(0, 1.0);
@@ -882,6 +899,8 @@ async function main() {
     yield* islandNight();
   }
   /** a tween as a plain per-tick generator (for `together`) */
+  /** dialogue as a per-tick generator, to run beside others (together) */
+  function* sayGen(lines) { const w = say(lines); while (!w()) yield 0; }
   function* tweenGen(set, a, b, dur) { const t0 = S.t; while (S.t - t0 < dur) { const k = (S.t - t0) / dur; set(a + (b - a) * (k * k * (3 - 2 * k))); yield 0; } set(b); }
   // the night on Mbak Lurus, the calm one, under stars too close; Bang Simpul at the foot of the pole
   function* islandNight() {
@@ -919,7 +938,7 @@ async function main() {
   function* morning() {
     S.lock = true;
     const R4 = P4(), n = simpul(), pj = penjual();
-    Object.assign(S.b1, { night: false, eve: 0, dusk: 0, drop: DROP, packed: false, cartX: null, cartGone: false, star: null, fly: null });
+    Object.assign(S.b1, { night: false, eve: 0, dusk: 0, drop: DROP, packed: false, cartX: null, cartGone: false, star: null, fly: null, lamp: null });
     S.lie = false; S.lieAt = null; S.camTo = null;
     hero.x = R4.pole.lurus + 14; hero.facing = 1; pose('idle');
     Object.assign(n, { hidden: false, x: R4.pole.lurus + 40, facing: -1, anim: undefined, still: false });
@@ -941,14 +960,14 @@ async function main() {
   function* jumpTo(from) {
     const R4 = P4(), pole = R4.pole, at = (x) => { hero.x = x; hero.facing = 1; S.lie = false; pose('idle'); camFollow(true); };
     const morningDone = () => Object.assign(S.flags, { lurus: true, bandel: true });
-    if (from === 'tali') { at(pole.gendut - 30); setProps([{ id: 'tali3', x: pole.gendut - 6, stand: pole.gendut - 9, face: 1, label: 'Pegang tali', ay: 146 }]); }
+    if (from === 'tali') { at(pole.gendut - 30); setProps([{ id: 'tali3', x: pole.gendut - 6, stand: pole.gendut - 9, face: 1, label: 'Pegang tali', ax: pole.gendut + 1, ay: PT - 9 }]); }
     else if (from === 'surat') { morningDone(); at(pole.bandel - 9); }
-    else if (from === 'siang') { morningDone(); at(R4.cart + CART.seller + 40); setProps([{ id: 'jual', x: R4.cart + CART.seller + 20, stand: R4.cart + CART.seller + 30, face: -1, label: 'Beli singkong', ay: 140 }]); }
+    else if (from === 'siang') { morningDone(); at(R4.cart + CART.seller + 40); setProps([{ id: 'jual', x: R4.cart + CART.seller + 20, stand: R4.cart + CART.seller + 30, face: -1, label: 'Beli singkong', ax: R4.cart + CART.seller, ay: FOOT - 54 }]); }
     else if (from === 'senja') { morningDone(); at(pole.gendut - 9); S.b1.dusk = 0.35; snd.music(null, 0.5); }
     else if (from === 'malam') {
-      morningDone(); Object.assign(S.b1, { dusk: 1, eve: 0.42, packed: true, cartGone: true }); penjual().hidden = true; snd.music(null, 0.5);
+      morningDone(); Object.assign(S.b1, { dusk: 1, eve: 0.42, packed: true, cartGone: true, lamp: S.t - 1 }); penjual().hidden = true; snd.music(null, 0.5);
       const pl = pole.lurus; at(pl - 22); Object.assign(simpul(), { x: pl + 18, facing: -1 });
-      setProps([{ id: 'turun', x: pl - 6, stand: pl - 9, face: 1, label: 'Tarik tali', ay: 146 }]);
+      setProps([{ id: 'turun', x: pl - 6, stand: pl - 9, face: 1, label: 'Tarik tali', ax: pl + 1, ay: PT - 9 }]);
     } else if (from === 'pagi') { morningDone(); at(pole.gendut - 9); }
     if (from === 'pagi') { yield* morning(); return; }
     yield 0.4; yield* fadeTo(0, 1.2);
@@ -1024,7 +1043,7 @@ async function main() {
       if (n.hidden) continue;
       if (A.char) {
         const c = A.char; c.x = Math.round(n.x); c.facing = n.facing; c.anim = n.anim ?? (talking(n.who) ? 'talk' : 'idle'); c.t = n.still ? 0 : t - (n.t0 ?? 0);
-        const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
+        const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: n.depth ?? 0.195, flag: FLAG.character });
         if (day) casters.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, c.sprite.footRow + 1], foot: [Math.round(n.x - cam), n.foot], size: [fr.sw, c.sprite.footRow + 1], flip: n.facing < 0, contact: 14 });
       }
       else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
@@ -1032,8 +1051,8 @@ async function main() {
     for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
     if (hero.visible !== false && S.lie && S.mode === 'play') {
       const L = lieOf(hero.sprite, S.lie === 'up'), at = S.lieAt, I = at && R.I.find((i) => i.id === at.isle);
-      const fy = at ? at.y + (I ? isleDy(I, wt) : 0) : FOOT;                            // on an island: it floats with it
-      sprites.push({ tex: L.tex, src: [0, 0, L.w, L.h], dst: [Math.round(hero.x - cam - L.cx), fy - L.bottom, L.w, L.h], flip: false, depth: 0.19, flag: FLAG.character });
+      const out = R.id === 'padang', fy = at ? at.y + (I ? isleDy(I, wt) : 0) : FOOT + (out ? 1 : 0);                            // on an island: it floats with it
+      sprites.push({ tex: L.tex, src: [0, 0, L.w, L.h], dst: [Math.round(hero.x - cam - L.cx), fy - (out ? L.rest : L.bottom), L.w, L.h], flip: false, depth: 0.19, flag: FLAG.character });
     } else if (hero.visible !== false && S.mode !== 'warning' && S.mode !== 'name') {
       const fr = hero.frame(), r = hero.rect(cam, FOOT), s = hero.sprite;
       sprites.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: hero.facing < 0, depth: 0.19, flag: FLAG.character });
@@ -1068,11 +1087,20 @@ async function main() {
       casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow,
       lights, ambient: day ? rgb(LOOK.ambient).map((c) => c * V.ambient * (1 - S.dim)) : amb, sun, sunDir,
       shadowAmt: V.shadow, rim: V.rim, rimOn: V.rimLight,
-      charKey: { pos: [hx + hero.facing * 13, S.lieAt ? S.lieAt.y - 12 : FOOT - 24, 30, keyAmt], color: R.look.key },
+      charKey: day ? charKeyOf(LOOK, V, hx, S.lieAt ? S.lieAt.y - 12 : FOOT - 24) : { pos: [hx + hero.facing * 13, S.lieAt ? S.lieAt.y - 12 : FOOT - 24, 30, keyAmt], color: R.look.key },
       godSun, godCol, emisGain: LOOK.emissive * emisK,
       vol: { lamp: [-999, 0, 0, 0], lampCol: [0, 0, 0], win: [0, 0, 0, 0], winCol: [0, 0, 0, 0] },
       groundY: 178, fogCol: rgb(LOOK.fog), mist: day ? LOOK.mist : 0.15, grade,
     };
+  }
+  /** the character's own key light, as the playground makes it (its charKeyLight): a warm light a little in front of
+   * the figure at chest height, its colour the preset's fire (or its lamp's when there is no fire) leaned warm, its
+   * strength the preset's charKey, flickering a touch; so at noon, at dusk and at night the figure is lit by the hour */
+  function charKeyOf(LOOK, V, hx, y) {
+    const t = S.t, k = Math.floor(t * 12), fl = 0.86 + 0.07 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13.7 + 1.1) + 0.06 * Math.abs(Math.sin(k * 127.1) * 43758.5453 % 1);
+    const col = rgb(LOOK.fire.strength > 0 ? LOOK.fire.color : LOOK.lamp.color);
+    const warm = col.map((c, i) => (c * 0.75 + [1, 0.78, 0.52][i] * 0.25) * 0.95 * (0.94 + (fl - 0.9) * 0.6));
+    return { pos: [hx + hero.facing * 13, y, 30, Math.min(1, V.charKey ?? 0.35)], color: warm };
   }
   /** a few motes of dust, drifting in whole px; they show only where the light is (the renderer's mode 0) */
   const DUST = new Float32Array(36 * 6);
@@ -1102,8 +1130,8 @@ async function main() {
       // just over a head (the people are 42 px tall): the prompt at the thing near, an arrow over every other thing that
       // can be looked at: yellow until it has been looked at, grey after
       const p = near();
-      if (!S.dlg && !S.lock && !co) for (const q of room().props) if (q !== p) hud.arrow(Math.round(q.x - S.cam), q.ay ?? FOOT - 54, t, S.seen.has(q.id) || done(q.id));
-      if (p) hud.prompt(Math.round(p.x - S.cam), (p.ay ?? FOOT - 54) - 4, p.label, touch);
+      if (!S.dlg && !S.lock && !co) for (const q of room().props) if (q !== p) hud.arrow(Math.round((q.ax ?? q.x) - S.cam), q.ay ?? FOOT - 54, t, S.seen.has(q.id) || done(q.id));
+      if (p) hud.prompt(Math.round((p.ax ?? p.x) - S.cam), (p.ay ?? FOOT - 54) - 4, p.label, touch);
     }
     for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 58, a); }
     hud.fade(S.fade);

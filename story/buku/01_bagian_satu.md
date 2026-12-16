@@ -158,6 +158,10 @@ Bang Simpul menggulung sisa tali di bahunya dan menunjuk ke atas, ke Mbak Lurus.
 
 "Di mana lagi? Di bawah banyak semut."
 
+Di kaki tiang Mbak Lurus, Bang Simpul mengeluarkan lampu teplok kecil dari tasnya, menyalakannya dengan sebatang korek, lalu menggantungnya di ujung palang. Apinya kuning, kecil, bergoyang pelan, dan tiba-tiba padang terasa lebih sempit dan lebih ramah.
+
+"Biar Mbak Lurus nggak kaget kalau gelap," katanya.
+
 Ia mengendurkan simpul di tiang, dan kami menarik talinya bersama-sama, pelan, tangan di atas tangan. Mbak Lurus turun sedikit demi sedikit, seperti perahu yang ditarik ke dermaga, sampai akar-akar di bawahnya bisa kuraih dari palang tiang.
 
 "Naik."
