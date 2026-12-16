@@ -166,10 +166,12 @@ export const T = {
   },
   // ---- Bab 1. Padang Gantung (from story/buku/01_bagian_satu.md) ----------------------------------------------------
   bab1: {
-    eyes1: [{ inner: 'Mataku terbuka sendiri. Terang. Terlalu terang, sampai aku memejam lagi.' }],
+    eyes1: [{ inner: 'Terang.', slow: true }, { inner: 'Terlalu terang. Aku memejam lagi.' }],
     eyes2: [
-      { inner: 'Aku mengerjap. Sekali. Dua kali.' },
-      { inner: 'Langit pelan-pelan berhenti berenang dan diam di tempatnya: biru, bersih, dengan awan yang lewat tanpa buru-buru.' },
+      { inner: 'Aku mengerjap, sekali, dua kali, sampai terangnya mau diam.' },
+      { inner: 'Langit. Biru yang bersih sekali, tanpa awan, seperti kaca yang baru dilap.' },
+      { inner: 'Dan matahari. Bulat, hangat, tidak menyilaukan lagi, seperti sedang menunggu aku bangun.' },
+      { inner: 'Aku tidak ingat kapan terakhir aku melihat langit selebar ini.', slow: true },
     ],
     wake: [
       { inner: 'Rumputnya basah dan bau matahari.', slow: true },

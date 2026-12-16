@@ -2,9 +2,17 @@
 
 ## Bab 1. Padang Gantung
 
-Mataku terbuka sendiri. Terang. Terlalu terang, sampai aku memejam lagi.
+Terang.
 
-Aku mengerjap. Sekali. Dua kali. Langit pelan-pelan berhenti berenang dan diam di tempatnya: biru, bersih, dengan awan yang lewat tanpa buru-buru.
+Terlalu terang. Aku memejam lagi.
+
+Aku mengerjap, sekali, dua kali, sampai terangnya mau diam.
+
+Langit. Biru yang bersih sekali, tanpa awan, seperti kaca yang baru dilap.
+
+Dan matahari. Bulat, hangat, tidak menyilaukan lagi, seperti sedang menunggu aku bangun.
+
+Aku tidak ingat kapan terakhir aku melihat langit selebar ini.
 
 Rumputnya basah dan bau matahari.
 

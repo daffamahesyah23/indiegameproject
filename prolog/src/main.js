@@ -677,7 +677,6 @@ async function main() {
     yield* lids(0.85, 0, 0.08); povSet({ blur: 1, glare: 0 }); yield 0.1;
     yield* lids(0, 1.3, 0.45);
     yield 0.6; yield say(T.bab1.eyes2);
-    yield say(T.bab1.wake.slice(0, 4));
     yield* fadeTo(1, 0.8); S.pov = null; S.dlgLow = false;
   }
   function* chapterOne(from = 'awal') {
@@ -696,7 +695,7 @@ async function main() {
     yield 0.6;
     if (!S.skipPov) yield* openEyes();
     yield 0.3; yield* fadeTo(0, 1.6);
-    yield say(T.bab1.wake.slice(4));
+    yield say(T.bab1.wake);
     S.lie = false; pose('sit'); yield 1.0;
     yield say(T.bab1.sit);
     pose('idle'); yield 0.5;
@@ -1134,19 +1133,18 @@ async function main() {
     if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('Menu', VIEW_W - 26, 5, '#8a8090'); }
     if (S.menu) menuItems = hud.menu(S, S.cutscene);
   }
-  /** the opening POV (Bab 1): the sky, the clouds drifting, the islands over you, grass round the edge; the eyes'
-   * focus in whole blocks (a mosaic of the picture, going finer), the glare as a wash of white, the lids closing over
-   * it from above and below, warm with the light coming through them, the lashes along their edges */
+  /** the opening POV (Bab 1): nothing but the clear sky and the sun, its rays breathing in two held frames, two ghosts
+   * of it in the eye; the eyes' focus in whole blocks (a mosaic of the picture, going finer), the glare as a wash of
+   * white, the lids closing over it from above and below, warm with the light coming through them, lashes on their edges */
   const povBuf = document.createElement('canvas'), povSmall = document.createElement('canvas');
   povBuf.width = povSmall.width = VIEW_W; povBuf.height = povSmall.height = VIEW_H;
   function drawPov() {
     const P = S.pov, t = S.t - P.t0, g = hud.canvas.getContext('2d'), b = povBuf.getContext('2d'), sm = povSmall.getContext('2d');
     for (const c of [g, b, sm]) c.imageSmoothingEnabled = false;
     const swim = P.blur > 1.5, sx = swim ? Math.round(Math.sin(t * 1.6) * 2) : 0, sy = swim ? Math.round(Math.cos(t * 1.2)) : 0;
-    b.drawImage(POV.sky, 0, 0);
-    const off = Math.floor(t * 3) % (VIEW_W * 2); b.drawImage(POV.clouds, -off + sx, sy); b.drawImage(POV.clouds, VIEW_W * 2 - off + sx, sy);
-    b.drawImage(POV.isles, sx, sy + Math.round(Math.sin(t * 1.1) * 1.2));
-    b.drawImage(POV.grass[Math.floor(t * 1.3) % 2], 0, 0);
+    const sky = POV.rays[Math.floor(t * 1.2) % 2];
+    b.drawImage(sky, 0, 0); if (sx || sy) b.drawImage(sky, sx, sy);                  // the still copy fills the edge the swim uncovers
+    b.drawImage(POV.ghost, -sx, -sy);                                                // the ghosts are in the eye: they move against the sky
     const k = Math.max(1, Math.round(P.blur));
     if (k > 1) {
       const w = Math.ceil(VIEW_W / k), h = Math.ceil(VIEW_H / k);

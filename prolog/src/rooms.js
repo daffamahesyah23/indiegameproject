@@ -6,7 +6,7 @@
 // Interiors are cut open like a doll's house: the roof in section, the night sky above it.
 
 import { Pix, mix, hash, step, stamp, Sheet } from './paint.js';
-import { Layer, RAMP, ramp, unifyPix, patternOf, shapeRect, shapePoly, shapeEllipse, shapeEdge, formFlat, formRound } from './pc.js';
+import { Layer, RAMP, ramp, mute, unifyPix, patternOf, shapeRect, shapePoly, shapeEllipse, shapeEdge, formFlat, formRound } from './pc.js';
 import { rng } from '../../playground/src/core/pixel.js';
 import { paintBroadleaf, LEAF } from '../../playground/src/world/pcpaint.js';
 import { paintClouds, paintMountains, paintFarForest, paintMidTrees, paintGround, paintFrontGrass, paintForeground } from '../../playground/src/world/environment.js';
@@ -1256,59 +1256,73 @@ function flySheet() {
   s.raw = true; return s.flush();
 }
 
-/** the first thing seen in Bab 1, from the grass, looking up (the opening POV, as the ceiling was the prologue's last):
- * a sky deeper at the top and paler toward the feet, the sun just off the top right; clouds on a wider plane that
- * drifts; the undersides of two islands over you with their ropes coming down toward you, thicker as they near; grass
- * blades standing up round the edge of the view, in two frames for the wind. Each part is a canvas for the HUD */
+/** the first thing seen in Bab 1, lying in the grass and looking straight up (the opening POV, as the ceiling was the
+ * prologue's last): nothing but a clear sky and the sun. The sky is a ramp of the family (pc.js) laid out by the light:
+ * deepest blue away from the sun, paler toward it, in whole steps with a 4x4 ordered dither between them, so it is
+ * smooth without a single blurred px. The sun is a pixelcore round mass (a shape, a form, a material: a warm white
+ * ramp lit from within), ringed by a corona in stepped bands, with long thin rays that breathe in two held frames,
+ * and two small ghosts of it across the sky, as light does in an eye. Returns canvases for the HUD */
+export const POV_SUN = [292, 58];
 export function povView() {
-  const W = VIEW_W, H = VIEW_H, B = [0, 2, 3, 1];
-  const sky = new Pix(W, H), SKY = [0x2a5eae, 0x3068b8, 0x3874c2, 0x4282cc, 0x4e90d4, 0x5c9edc, 0x6cace2, 0x80bae8, 0x96c8ec];
+  const W = VIEW_W, H = VIEW_H, [sx, sy] = POV_SUN;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => v / 16 - 0.47);
+  const dith = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
+  // the sky: a deep zenith blue to a warm pale near the sun; mute() keeps it in the game's family
+  const SKY = [0x1f4fa0, 0x2458aa, 0x2a62b4, 0x316dbe, 0x3a79c6, 0x4585ce, 0x5292d6, 0x62a0dc, 0x76aee2, 0x8cbce6, 0xa4cae8, 0xbed8ea, 0xd8e6ea, 0xeef0e6].map((c) => mute(c, 0.92));
+  const sky = new Pix(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const v = (y / H) * (SKY.length - 1) * 0.85 + (x / W) * 0.6 + (B[(y & 1) * 2 + (x & 1)] / 4 - 0.375);
-    const d = Math.hypot(x - (W - 34), y - 14);
-    let c = SKY[Math.max(0, Math.min(SKY.length - 1, Math.floor(v)))];
-    if (d < 64) { const g = 1 - d / 64, q = Math.floor(g * 5 + B[(y & 1) * 2 + (x & 1)] / 4) / 5; c = mix(c, 0xf4f6ec, Math.min(1, q * 0.85)); }
-    if (d < 11) c = d < 8 ? 0xfffdf2 : 0xfff4d4;
-    sky.set(x, y, c);
+    const d = Math.hypot(x - sx, (y - sy) * 1.15), near = Math.max(0, 1 - d / 330) ** 1.7, low = y / H * 0.18;
+    const v = (near * 0.82 + low) * (SKY.length - 1) + dith(x, y) * 1.0;
+    sky.set(x, y, SKY[Math.max(0, Math.min(SKY.length - 1, Math.floor(v + 0.5)))]);
   }
-  // clouds: clusters of round masses, lit from the upper left, their undersides cooler
-  const CW = W * 2, CL = new Layer(CW, H), cpx = new Pix(CW, H), CLOUD = [0x8eaed2, 0xaac2de, 0xc4d6ea, 0xdce8f4, 0xeef4fa, 0xfafcff];
-  for (let k = 0; k < 9; k++) {
-    const x = 30 + k * 86 + Math.round(hash(k, 1, 31) * 40), y = 26 + Math.round(hash(k, 2, 31) * 150), n = 4 + Math.floor(hash(k, 3, 31) * 4), sz = 12 + hash(k, 4, 31) * 14;
-    for (let j = 0; j < n; j++) {
-      const ox = Math.round((j - n / 2) * sz * 0.7 + (hash(k, j, 32) - 0.5) * 8), oy = Math.round((hash(k, j, 33) - 0.5) * sz * 0.6 - (Math.abs(j - n / 2) < 1.5 ? sz * 0.25 : 0));
-      const rw = Math.round(sz * (0.8 + hash(k, j, 34) * 0.6)), rh = Math.round(rw * 0.62);
-      CL.round(x + ox - rw / 2, y + oy - rh / 2, rw, rh, CLOUD, { body: 4, vary: 0.03 });
-    }
+  // the corona: bands of warm white round the sun, falling off in steps, dithered at each edge
+  const HALO = [0xf2f2e2, 0xf6f4e0, 0xfaf6dc, 0xfdf6d2, 0xfff4c6];
+  for (let y = sy - 70; y <= sy + 70; y++) for (let x = sx - 80; x <= sx + 80; x++) {
+    const d = Math.hypot(x - sx, y - sy); if (d > 72 || d < 15) continue;
+    const k = (1 - (d - 15) / 57) ** 2.2 * 5 + dith(x, y) * 1.2;
+    const i = Math.floor(k); if (i < 0) continue;
+    sky.set(x, y, mix(sky.get(x, y), HALO[Math.min(4, i)], Math.min(1, 0.28 + i * 0.17)));
   }
-  CL.bake(cpx, 0, 0, 1.2);
-  // the islands overhead: their turf off the top of the view, the fangs coming toward you; the ropes down to you
-  const IL = new Layer(W, H), ipx = new Pix(W, H), roots = [];
-  const a = island(IL, roots, 112, -22, 196, 2), b = island(IL, roots, 304, 30, 80, 4), c = island(IL, roots, 220, 92, 26, 23);
-  IL.bake(ipx); for (const g of [a, b, c]) islandFinish(ipx, [], g.finish); islandFinish(ipx, roots, null);
-  const rope = (x0, y0, x1, y1, w0, w1) => {
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-    for (let k = 0; k <= n; k++) {
-      const t = k / n, cx = x0 + (x1 - x0) * t, y = Math.round(y0 + (y1 - y0) * t), wd = Math.round(w0 + (w1 - w0) * t);
-      for (let i = 0; i < wd; i++) { const x = Math.round(cx - wd / 2) + i, tw = ((y + i * 2) >> 1) & 1; ipx.set(x, y, i === 0 ? 0x5e4c32 : i === wd - 1 ? 0xeedfae : tw ? 0xd6c290 : 0xa48c5c); }
+  // the disk: pixelcore, a round mass in a warm-white ramp, its rim a step warmer; a bright core
+  const L = new Layer(W, H), SUN = [0xffd88a, 0xffe6a8, 0xfff0c8, 0xfff8e2, 0xfffdf4, 0xffffff];
+  L.round(sx - 14, sy - 14, 28, 28, SUN, { body: 4, vary: 0 });
+  L.bake(sky, 0, 0, 1.2);
+  for (let y = -15; y <= 15; y++) for (let x = -15; x <= 15; x++) {
+    const d = Math.hypot(x, y);
+    if (d > 13.6 && d <= 15.2) sky.set(sx + x, sy + y, d > 14.6 ? 0xffeab8 : 0xffe2a0);                // the rim
+    else if (d < 7) sky.set(sx + x, sy + y, d < 4 ? 0xffffff : 0xfffef6);
+  }
+  // the rays, in two frames: broad soft beams of a warmer light over the sky, every other one short, in two whole
+  // steps of strength dithered between, turning a little between the frames. Each frame is the whole sky, lit
+  const base = new Uint32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) base[y * W + x] = sky.get(x, y);
+  const BEAM = 0xfff6dc;
+  const rays = [0, 1].map((f) => {
+    const r = new Pix(W, H), n = 12, a0 = 0.35 + f * Math.PI / n / 3;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = base[y * W + x], dx = x - sx, dy = y - sy, d = Math.hypot(dx, dy);
+      if (d < 15 || d > 300) { r.set(x, y, c); continue; }
+      let a = Math.atan2(dy, dx) - a0; a = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const seg = a / (2 * Math.PI / n), k = Math.floor(seg), off = Math.abs(seg - k - 0.5) * 2;   // 0 on a beam's axis
+      const len = k % 2 ? 130 : 290, wid = k % 2 ? 0.16 : 0.24;
+      const s = off < wid && d < len ? (1 - d / len) ** 1.2 * (1 - (off / wid) ** 2) : 0;
+      const lv = Math.floor(s * 3.2 + dith(x, y) * 0.9);
+      r.set(x, y, lv <= 0 ? c : mix(c, BEAM, lv === 1 ? 0.16 : lv === 2 ? 0.32 : 0.5));
     }
-  };
-  rope(a.tip[0], a.tip[1] - 4, 150, H + 2, 2, 7); rope(b.tip[0], b.tip[1] - 3, 282, H + 2, 2, 5); rope(c.tip[0], c.tip[1] - 2, 214, H + 2, 1, 3);
-  // grass round the edge of the view, from the ground you lie on: tall in the corners, short along the bottom
-  const grass = [0, 1].map((f) => {
-    const g = new Pix(W, H), G = [0x14280e, 0x1e3a16, 0x2c5020, 0x3e6a2a, 0x5a8a36, 0x76a444];
-    for (let k = 0; k < 150; k++) {
-      const x = Math.round(hash(k, 1, 41) * (W + 20)) - 10, edge = Math.min(x, W - x) / (W / 2);
-      const h = Math.round((1 - Math.min(1, edge * 1.6)) ** 2 * 96 + 6 + hash(k, 2, 41) * 22), lean = (hash(k, 3, 41) - 0.5) * 0.5 + (x < W / 2 ? 0.18 : -0.18);
-      const near = hash(k, 4, 41), sway = f && k % 2 ? 1 : 0;
-      for (let j = 0; j < h; j++) {
-        const t = j / h, wd = Math.max(1, Math.round((near * 3 + 2) * (1 - t))), bx = Math.round(x + lean * j + (t > 0.6 ? sway : 0));
-        for (let i = 0; i < wd; i++) g.set(bx + i, H - 1 - j, G[Math.max(0, Math.min(5, Math.round((1 - near) * 2 + t * 3) + (i === 0 ? 1 : 0)))]);
-      }
-    }
-    return g.flush();
+    return r.flush();
   });
-  return { sky: sky.flush(), clouds: cpx.flush(), isles: ipx.flush(), grass };
+  // two ghosts of the sun across the sky (the light in the eye), toward the opposite corner: soft discs a step lighter
+  // than the sky under them, their rims a step more, never a lone px
+  const ghost = new Pix(W, H), gx = W - sx, gy = H - sy;
+  for (const [t, rad, tint] of [[0.62, 9, 0xd8f0ff], [0.9, 4, 0xfff0d0], [1.25, 14, 0xc8e4ff]]) {
+    const cx = Math.round(sx + (gx - sx) * t), cy = Math.round(sy + (gy - sy) * t);
+    for (let y = -rad - 1; y <= rad + 1; y++) for (let x = -rad - 1; x <= rad + 1; x++) {
+      const d = Math.hypot(x, y); if (d > rad) continue;
+      const under = sky.get(cx + x, cy + y); if (under < 0) continue;
+      ghost.set(cx + x, cy + y, mix(under, tint, d > rad - 1.5 ? 0.3 : 0.14));
+    }
+  }
+  return { rays, ghost: ghost.flush() };
 }
 
 export function buildRooms() { return [minimarket(), street(), home(), kamar(), padang()]; }
