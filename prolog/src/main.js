@@ -1051,6 +1051,7 @@ async function main() {
     yield say(T.bab1.breakfast);
     snd.play('perut'); yield 0.9;
     jerk('gendut', 2); yield say(T.bab1.laughs);
+    if (T.bab1.sumi) yield say(T.bab1.sumi);
     S.flags.pagi = true; S.lock = false;
   }
   /** the Bab 1 test page (bab1/): start at a beat with what came before it already done */

@@ -106,7 +106,7 @@ Siangnya kami makan singkong rebus di bawah Si Gendut. Bang Simpul membayar penj
 
 "Kancing jas lebih mahal," jelasnya, melihat wajahku. "Kancing celana jeans, wah, itu buat beli kambing."
 
-Aku bertanya, karena itu kebiasaanku, karena itu yang selalu kulakukan pada orang yang baru kukenal: "Abang ada yang... disesalin? Yang pengin dulu, tapi nggak jadi?"
+Aku cukup lama berbincang santai dengan Bang Simpul. Setelah itu aku bertanya, karena itu kebiasaanku, pertanyaan yang selalu kutanyakan pada orang yang baru kukenal: "Abang ada yang... disesalin? Yang pengin dulu, tapi nggak jadi?"
 
 Bang Simpul mengunyah lama.
 
@@ -208,6 +208,8 @@ Lalu Mbak Lurus sampai di tempatnya, dan talinya tegak lagi, tenang, seperti tid
 "Ke Nek Sumi sana," katanya, menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan. "Belum sarapan kan, mukamu."
 
 Aku mau bilang aku tidak lapar. Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.
+
+"Tuh kan. Udah, sana ke Nek Sumi," katanya, masih tertawa. "Jangan singkong melulu. Kemarin siang singkong, lama-lama lidahmu ikut bosen."
 
 ---
 

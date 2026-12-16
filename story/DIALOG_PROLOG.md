@@ -303,7 +303,7 @@ Siang, gerobak singkong (Beli singkong):
 Tikar di bawah Si Gendut (Duduk):
 184. `bab1.pay` (batin) Siangnya kami makan singkong rebus di bawah Si Gendut. Bang Simpul membayar penjualnya dengan tiga kancing baju.
 185. `bab1.buttons` **Bang Simpul:** Kancing jas lebih mahal. Kancing celana jeans, wah, itu bisa buat beli kambing.
-186. `bab1.ask.1` (batin) Aku mengangguk lalu bertanya, pertanyaan yang selalu kutanyakan pada orang yang baru kukenal:
+186. `bab1.ask.1` (batin) Aku cukup lama berbincang santai dengan Bang Simpul. Setelah itu aku bertanya, pertanyaan yang selalu kutanyakan pada orang yang baru kukenal:
 187. `bab1.ask.2` **Aku ([nama pemain]):** Maaf diluar topik, selama hidup Abang, Abang ada hal yang... disesalin?
 188. `bab1.ask.3` (batin) Bang Simpul mengunyah lama.
 189. `bab1.nothing.1` **Bang Simpul:** Aku?
@@ -376,26 +376,28 @@ Pagi, mengulur tali Mbak Lurus (puzzle ulur tali; paySlipped hanya kalau tali pe
 245. `bab1.breakfast.1` **Bang Simpul:** Belum sarapan kan, mukamu.
 246. `bab1.breakfast.2` (batin) Aku mau bilang aku tidak lapar.
 247. `bab1.laughs` (batin) Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.
+248. `bab1.sumi.1` **Bang Simpul:** Tuh kan. Udah, sana ke Nek Sumi.
+249. `bab1.sumi.2` **Bang Simpul:** Jangan singkong melulu. Kemarin siang singkong, lama-lama lidahmu ikut bosen.
 Tulisan di panel puzzle ulur tali:
-248. `bab1.payHint` (teks layar) Tekan terus E untuk mengulur
-249. `bab1.payHintTouch` (teks layar) Tekan terus layar untuk mengulur
-250. `bab1.payWind` (teks layar) Angin datang! Lepas dulu
-251. `bab1.paySlip` (teks layar) Lolos! Tunggu anginnya lewat
+250. `bab1.payHint` (teks layar) Tekan terus E untuk mengulur
+251. `bab1.payHintTouch` (teks layar) Tekan terus layar untuk mengulur
+252. `bab1.payWind` (teks layar) Angin datang! Lepas dulu
+253. `bab1.paySlip` (teks layar) Lolos! Tunggu anginnya lewat
 
 Kalau pemain ke ujung kanan sebelum pagi:
-252. `bab1.notYet` **Bang Simpul:** Eh, mau ke mana? Talinya belum beres.
+254. `bab1.notYet` **Bang Simpul:** Eh, mau ke mana? Talinya belum beres.
 
 Layar akhir:
-253. `endTitle` (teks layar) Bersambung
-254. `endNext` (teks layar) Bab 2: Kampung Jam Tujuh (belum dibuat)
-255. `endAgain` (teks layar) Main lagi
+255. `endTitle` (teks layar) Bersambung
+256. `endNext` (teks layar) Bab 2: Kampung Jam Tujuh (belum dibuat)
+257. `endAgain` (teks layar) Main lagi
 
 ## Menu
 
-256. `menu.1` (teks layar) Lanjut
-257. `menu.2` (teks layar) Lewati adegan sensitif
-258. `menu.3` (teks layar) Ganti nama
-259. `menu.4` (teks layar) Info bantuan
-260. `menu.5` (teks layar) Mulai ulang
-261. `menuSkipScene` (teks layar) Lewati adegan ini
+258. `menu.1` (teks layar) Lanjut
+259. `menu.2` (teks layar) Lewati adegan sensitif
+260. `menu.3` (teks layar) Ganti nama
+261. `menu.4` (teks layar) Info bantuan
+262. `menu.5` (teks layar) Mulai ulang
+263. `menuSkipScene` (teks layar) Lewati adegan ini
 

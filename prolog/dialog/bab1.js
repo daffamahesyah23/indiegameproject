@@ -145,7 +145,7 @@ export default {
   pay: [{ inner: 'Siangnya kami makan singkong rebus di bawah Si Gendut. Bang Simpul membayar penjualnya dengan tiga kancing baju.' }],
   buttons: [{ who: 'Bang Simpul', text: 'Kancing jas lebih mahal. Kancing celana jeans, wah, itu bisa buat beli kambing.' }],
   ask: [
-    { inner: 'Aku mengangguk lalu bertanya, pertanyaan yang selalu kutanyakan pada orang yang baru kukenal:' },
+    { inner: 'Aku cukup lama berbincang santai dengan Bang Simpul. Setelah itu aku bertanya, pertanyaan yang selalu kutanyakan pada orang yang baru kukenal:' },
     { who: 'Aku', text: 'Maaf diluar topik, selama hidup Abang, Abang ada hal yang... disesalin?' },
     { inner: 'Bang Simpul mengunyah lama.' },
   ],
@@ -240,7 +240,7 @@ export default {
   //   ditahan saat angin bertiup terlalu lama, tali lolos (paySlip di layar) dan Bang Simpul menangkapnya.
   //   payHint, payHintTouch, payWind, paySlip tampil di panel puzzle (satu kalimat pendek, bukan daftar).
   //   Setelah pulau sampai di tempatnya: paySlipped (hanya kalau tali pernah lolos), lalu payDone.
-  //   Lalu kamera ke desa: village, breakfast, perut berbunyi, laughs.
+  //   Lalu kamera ke desa: village, breakfast, perut berbunyi, laughs, sumi.
   payAsk: [
     { who: 'Bang Simpul', text: 'Bantu ulur.' },
     { who: 'Bang Simpul', text: 'Pelan. Kalau dilepas sekaligus, dia kaget, terus ngambek seharian.' },
@@ -258,5 +258,9 @@ export default {
   village: [{ who: 'Bang Simpul', text: 'Ke Nek Sumi sana.' }, { inner: 'Ia menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan.' }],
   breakfast: [{ who: 'Bang Simpul', text: 'Belum sarapan kan, mukamu.' }, { inner: 'Aku mau bilang aku tidak lapar.' }],
   laughs: [{ inner: 'Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.' }],
+  sumi: [
+    { who: 'Bang Simpul', text: 'Tuh kan. Udah, sana ke Nek Sumi.' },
+    { who: 'Bang Simpul', text: 'Jangan singkong melulu. Kemarin siang singkong, lama-lama lidahmu ikut bosen.' },
+  ],
   notYet: [{ who: 'Bang Simpul', text: 'Eh, mau ke mana? Talinya belum beres.' }],
 };
