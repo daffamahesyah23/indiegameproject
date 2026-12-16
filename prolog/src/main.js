@@ -13,6 +13,7 @@ import { lookOf, valuesOf } from '../../playground/src/fx/settings.js';
 import { Particles } from '../../playground/src/world/particles.js';
 import { buildRooms, placeholderCell, ceilingView, ceilingBlocks, povView, CART, DROP_MAX, PT, KAMAR, VIEW_W, VIEW_H, FOOT, FLAG } from './rooms.js';
 import { createKnot } from './knot.js';
+import { createPayout } from './ulur.js';
 import { createHud } from './hud.js';
 import { createSound } from './sound.js';
 import { T, named } from './script.js';
@@ -165,7 +166,8 @@ async function main() {
     if (P) return P;
     const LOOK = lookOf(name), V = valuesOf(name);
     if (name === 'night') Object.assign(V, { rain: false, leaves: false, fireflies: false, embers: false, dust: false, godraysOn: false });
-    else Object.assign(V, { rain: false, fireflies: false, embers: false, leaves: true, dust: true, godraysOn: false, charKey: 0.35 });   // no god rays here: islands across the sun broke them into a square halo
+    else if (name === 'natural') Object.assign(V, { rain: false, fireflies: false, embers: false });                            // the playground's Natural daylight as it is: its god rays, haze, dust, leaves and character light
+    else Object.assign(V, { rain: false, fireflies: false, embers: false, leaves: true, dust: true, godraysOn: false, charKey: 0.35 });
     const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
     P = { LOOK, V, grade }; PRESETS.set(name, P);
     return P;
@@ -259,6 +261,7 @@ async function main() {
   const textOf = (l) => (l.who ? named(l.text, S.name) : named(l.inner, S.name));
   function dlgTick() {
     const d = S.dlg; if (!d) return;
+    if (d.hold) { d.t0 += STEP; takeAct(); return; }                              // the typing waits (the camera is turning to what is named)
     const l = lineOf(), s = textOf(l), n = s.length, shown = Math.floor((S.t - d.t0) * (l.slow ? 18 : 42));
     const done = shown >= n;
     // the typing under the words: a soft key every other letter as it appears (spaces are silent)
@@ -278,7 +281,9 @@ async function main() {
   const waitAct = () => () => takeAct();
 
   // ---- input --------------------------------------------------------------------------------------------------------
-  const held = new Set(); let act = false;
+  const held = new Set(); let act = false, pHeld = false;
+  /** the action held down: a key (E, Enter, Space) or a finger on the screen */
+  const holding = () => held.has('KeyE') || held.has('Space') || held.has('Enter') || held.has('NumpadEnter') || pHeld;
   const takeAct = () => { const a = act; act = false; return a; };
   const touch = matchMedia('(pointer: coarse)').matches || QS.get('touch') === '1';
   const pad = { left: false, right: false };
@@ -338,9 +343,9 @@ async function main() {
     if (hit) return tapped(hit.id);
     if (S.mode === 'name') { field.focus(); return; }
     if (S.mode === 'look') return;
-    act = true;
+    act = true; pHeld = true;
   });
-  const lift = () => { pad.left = pad.right = false; };
+  const lift = () => { pad.left = pad.right = false; pHeld = false; };
   document.addEventListener('pointerup', lift); document.addEventListener('pointercancel', lift);
   function tapped(id) {
     if (id === 'skip') { S.skip = !S.skip; S.focus = 0; }
@@ -436,7 +441,7 @@ async function main() {
     *pena() { if (done('pena')) return yield say(T.penaAgain); yield say(T.pena); S.flags.pena = true; },
     *gambar() { S.drawing = { t0: S.t }; yield say(T.gambar); S.drawing = null; },
     *jendela() { yield say(T.jendela); },
-    *tali3() { yield* B1.tali3(); }, *lurus() { yield* B1.lurus(); }, *bandel() { yield* B1.bandel(); }, *tikar() { yield* B1.tikar(); }, *jual() { yield* B1.jual(); }, *turun() { yield* B1.turun(); },
+    *tali3() { yield* B1.tali3(); }, *lurus() { yield* B1.lurus(); }, *bandel() { yield* B1.bandel(); }, *tikar() { yield* B1.tikar(); }, *jual() { yield* B1.jual(); }, *turun() { yield* B1.turun(); }, *ulur() { yield* B1.ulur(); },
   };
   const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }, { need: ['pagi'], line: T.bab1.notYet }];
   function* blocked(dir) { S.lock = true; hero.x -= dir * 6; yield say(BLOCK[S.room].line); S.lock = false; }
@@ -645,6 +650,29 @@ async function main() {
     while (Math.abs(n.x - x) > 0.5) { n.x += Math.sign(x - n.x) * Math.min(speed * STEP, Math.abs(x - n.x)); if (each) each(n); yield 0; }
     n.x = x; n.anim = undefined; n.t0 = 0;
   }
+  /** lines in the box, and as the words come to an island's name the typing waits while the camera turns to that
+   * island (it stirs on its rope, as if it heard); after the last line the camera comes back to the protagonist */
+  function* sayLooking(lines, spots) {
+    const w = say(lines), seen = new Set(); let pan = null, moved = false;
+    while (!w()) {
+      const d = S.dlg;
+      if (pan) { if (pan.g.next().done) { pan.d.hold = false; jerk(pan.id, pan.id === 'bandel' ? 2 : 1); pan = null; } yield 0; continue; }
+      if (d && !d.hold) {
+        const s = textOf(lineOf()), shown = Math.floor((S.t - d.t0) * 42);
+        for (const [name, id] of spots) {
+          const k = s.indexOf(name), key = d.i + ':' + name;
+          if (k < 0 || seen.has(key) || shown < k + name.length) continue;
+          seen.add(key);
+          const R = room(), to = Math.max(0, Math.min(R.w - VIEW_W, Math.round(isle(id).cx - VIEW_W / 2)));
+          if (Math.abs(to - S.cam) < 24) { jerk(id, 1); break; }                       // already in view: it only stirs
+          d.hold = true; moved = true; pan = { g: lookAt(isle(id).cx, 0.9), d, id };
+          break;
+        }
+      }
+      yield 0;
+    }
+    if (moved) { yield* lookAt(null, 1.0); S.camTo = null; }
+  }
   /** generators that step once a tick, side by side, until all are done */
   function* together(...gs) { let live = gs; while (live.length) { live = live.filter((g) => !g.next().done); if (live.length) yield 0; } }
   /** the knot puzzle on the HUD, until the rope is tied; its events move the island and make the sounds */
@@ -685,7 +713,7 @@ async function main() {
   }
   function* chapterOne(from = 'awal') {
     S.cutscene = false; S.lock = true; S.fade = 1;
-    Object.assign(S, { power: true, doorLight: true, torch: 0, glass: null, pack: false, phoneShow: false, phone: null, water: 0, ceiling: -1, houseNight: false, dim: 0, drawer: 0 });
+    Object.assign(S, { pay: null, knot: null, power: true, doorLight: true, torch: 0, glass: null, pack: false, phoneShow: false, phone: null, water: 0, ceiling: -1, houseNight: false, dim: 0, drawer: 0 });
     S.b1 = { jerk: {}, dusk: 0, eve: 0, night: false, still: false, mat: false, catUp: false, letter: null, sketch: 0, drop: 0, packed: false, cartX: null, fly: null, star: null };
     const R4 = P4(), pole = R4.pole;
     R4.npcs = [
@@ -720,7 +748,7 @@ async function main() {
     *tali3() {
       const pole = P4().pole; setProps([]);
       yield say(T.bab1.hold); jerk('gendut', 2.2); yield 0.5;
-      yield say(T.bab1.names);
+      yield* sayLooking(T.bab1.names, [['Si Gendut', 'gendut'], ['Mbak Lurus', 'lurus'], ['Pak Bandel', 'bandel']]);
       yield say(T.bab1.tieIntro);
       yield* tieKnot('tali3', 'gendut');
       yield 0.3; yield say(T.bab1.tie);
@@ -742,6 +770,7 @@ async function main() {
     *jual() { yield* seller(); },
     *tikar() { yield* lunch(); },
     *turun() { yield* lowerLurus(); },
+    *ulur() { yield* payOut(); },
   };
   function* afterChore(id) {
     setProps(P4().props.filter((p) => p.id !== id));
@@ -934,21 +963,42 @@ async function main() {
     yield* fadeTo(1, 2.4);
     yield* morning();
   }
-  // beat 7: the morning; "Ke Nek Sumi sana". Mbak Lurus let down, a jump to the grass, the island back up
+  // beat 7: the morning; Mbak Lurus let down, a jump to the grass; the protagonist pays her rope out with Bang Simpul
+  // (the puzzle), then "Ke Nek Sumi sana"
   function* morning() {
     S.lock = true;
-    const R4 = P4(), n = simpul(), pj = penjual();
+    const R4 = P4(), n = simpul(), pj = penjual(), pl = R4.pole.lurus;
     Object.assign(S.b1, { night: false, eve: 0, dusk: 0, drop: DROP, packed: false, cartX: null, cartGone: false, star: null, fly: null, lamp: null });
     S.lie = false; S.lieAt = null; S.camTo = null;
-    hero.x = R4.pole.lurus + 14; hero.facing = 1; pose('idle');
-    Object.assign(n, { hidden: false, x: R4.pole.lurus + 40, facing: -1, anim: undefined, still: false });
+    hero.x = pl + 14; hero.facing = 1; pose('idle');
+    Object.assign(n, { hidden: false, x: pl + 40, facing: -1, anim: undefined, still: false });
     Object.assign(pj, { hidden: false, x: R4.cart + CART.seller, facing: -1 });
     snd.bed('meadow'); snd.music('theme'); camFollow(true);
     yield 0.6; yield* fadeTo(0, 2.0);
     yield say(T.bab1.morning);
-    snd.play('creak', 0.5);
-    yield* tween((v) => { S.b1.drop = Math.round(v / 2) * 2; }, DROP, 0, 2.4);
-    yield* lookAt(P4().w - VIEW_W / 2, 3.2); yield 0.6;
+    hero.facing = 1; yield say(T.bab1.payAsk);
+    setProps([{ id: 'ulur', x: pl - 6, stand: pl - 9, face: 1, label: 'Ulur tali', ax: pl + 1, ay: PT - 9 }]);
+    S.lock = false;
+  }
+  /** paying out Mbak Lurus's rope: held, the rope runs out and the island goes up; held through a gust it gets away */
+  function* payOut() {
+    const R4 = P4(), n = simpul(), pl = R4.pole.lurus;
+    setProps([]); S.lock = true; hero.facing = 1;
+    yield* npcWalk(n, pl + 16, 36); n.facing = -1;
+    yield say(T.bab1.payGrab);
+    act = false; let slides = 0;
+    const P = S.pay = createPayout(DROP, (ev) => {
+      if (ev === 'slide') { snd.play('slide', 0.8); if (++slides % 3 === 0) jerk('lurus', 0.4); }
+      else if (ev === 'gust') snd.play('gust');
+      else if (ev === 'slip') { jerk('lurus', 2.6); snd.play('creak', 1); snd.play('slide', 1.6); }
+      else if (ev === 'done') snd.play('rafia');
+    });
+    while (!P.done) { P.update(STEP, holding()); S.b1.drop = P.dropEven(); yield 0; }
+    S.b1.drop = 0; yield 0.6; S.pay = null; act = false;
+    jerk('lurus', 0.8); yield 0.4;
+    if (P.slips) yield say(T.bab1.paySlipped);
+    yield say(T.bab1.payDone);
+    yield* lookAt(R4.w - VIEW_W / 2, 3.2); yield 0.6;
     yield say(T.bab1.village);
     yield* lookAt(null, 2.6); S.camTo = null;
     yield say(T.bab1.breakfast);
@@ -1140,6 +1190,7 @@ async function main() {
     if (S.outro) { const o = S.outro; hud.line(T.outro[o.i], Math.min(1, (t - o.t0) / 0.8, o.out === null ? 1 : 1 - (t - o.out) / 0.8)); if (o.out === null && t - o.t0 > 0.8) hud.more(t); }
     if (S.phoneUI) hud.phone(S.phoneUI, t);
     if (S.knot) S.knot.draw(hud, t, touch);
+    if (S.pay && !S.dlg) S.pay.draw(hud, t, touch, T.bab1);
     if (S.pullUI) {
       const hit = t - (S.pullUI.hit ?? -9) < 0.15, s = touch ? T.bab1.lowerHintTouch : T.bab1.lowerHint, x = Math.round(hero.x - S.cam), k = Math.min(1, (S.b1.drop ?? 0) / DROP);
       hud.rect(x - 78, FOOT - 82, 156, 24, '#3a4058'); hud.rect(x - 77, FOOT - 81, 154, 22, hit ? '#2a2414' : '#141822');
@@ -1264,6 +1315,7 @@ async function main() {
     S, hero, get co() { return co; },
     press() { act = true; tick(); },
     hold(dir, on) { const k = dir === 'left' ? 'ArrowLeft' : 'ArrowRight'; if (on) held.add(k); else held.delete(k); },
+    holdAct(on) { if (on) held.add('KeyE'); else held.delete('KeyE'); },
     advance(sec, show = false) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(); if (show) draw(); },
     go(id) { tapped(id); },
     props() { return room().props.map((q) => ({ id: q.id, x: q.x, stand: q.stand })); },

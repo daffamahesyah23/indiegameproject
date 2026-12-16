@@ -6,10 +6,14 @@
 // turns a pass over again.
 //
 // The close-up is pixel art at the HUD's own resolution: the pole and the backdrop are pixelcore surfaces (a shape, a
-// form, a material) with the key baked in; every pass of rope is painted once, in front and behind, as a canvas.
+// form, a material) with the key baked in. The rope is one rope (rope.js): the whole coil is a single path, a helix round
+// the pole seen a little from above, painted a pass at a time so its laid strands run on unbroken; the passes behind sit
+// in the pole's shade, the passes in front cast a contact shadow onto the pole. The close-up is repainted only when
+// something in it changes (a pass turned, the coil drawn tight, the tail swinging).
 
 import { Pix, hash, mix } from './paint.js';
-import { Layer, ramp } from './pc.js';
+import { Layer, ramp, RAMP } from './pc.js';
+import { ropePath, paintRope, paintLashing } from './rope.js';
 
 /** the three ropes of the morning, easy to hard */
 export const KNOTS = {
@@ -21,8 +25,6 @@ export const KNOTS = {
 // the panel on the HUD and the close-up inside it, in art px
 const PX = 58, PY = 22, PW = 268, PH = 172, AX = PX + 6, AY = PY + 6, AW = 132, AH = PH - 12;
 const POLE_X = 66, POLE_W = 18, BX0 = 24, BX1 = 108, BAND = 7, SLANT = 8;
-const ROPE = [0x5e4c32, 0x8a7448, 0xa48c5c, 0xc4ae78, 0xd6c290, 0xeedfae];
-const css = (c) => '#' + c.toString(16).padStart(6, '0');
 
 let ART = null;
 /** the backdrop and the pole, baked once: a sky going pale toward a meadow, the far island's underside at the top,
@@ -52,27 +54,67 @@ function art() {
     if (x === POLE_X - 5 && y % 23 < 2) pole.set(x, y, 0x9ad09e);
   }
   for (let y = 11; y < 17; y++) bg.set(AW - 12, y, 0x1e3626); bg.set(AW - 11, 16, 0x1e3626);
-  ART = { bg: bg.flush(), pole: pole.flush() };
+  // a frame of planed wood round the close-up, its edges turned to the light, pegged at the corners
+  const FW = 5, fr = new Layer(AW + FW * 2, AH + FW * 2), frame = new Pix(AW + FW * 2, AH + FW * 2);
+  fr.block(0, 0, AW + FW * 2, FW, RAMP.wood, { edge: 1, seed: 21 }); fr.block(0, AH + FW, AW + FW * 2, FW, RAMP.wood, { edge: 1, seed: 22 });
+  fr.block(0, FW, FW, AH, RAMP.wood, { edge: 1, seed: 23 }); fr.block(AW + FW, FW, FW, AH, RAMP.wood, { edge: 1, seed: 24 });
+  fr.bake(frame);
+  for (const [x, y] of [[2, 2], [AW + FW * 2 - 3, 2], [2, AH + FW * 2 - 3], [AW + FW * 2 - 3, AH + FW * 2 - 3]]) { frame.set(x, y, RAMP.woodDark[1]); frame.set(x - 1, y - 1, RAMP.wood[5]); }
+  ART = { bgPix: bg, polePix: pole, frame: frame.flush(), FW };
+  bg.flush(); pole.flush();
   return ART;
 }
-/** one pass of rope across the pole: `dir` 1 runs from the upper right to the lower left, -1 the other way. Two
- * strands twisted round each other, the top edge lit, the lower edge dark; behind the pole it sits in shade */
-function bandCanvas(dir, back) {
-  const w = BX1 - BX0, h = BAND + SLANT, px = new Pix(w, h);
-  for (let u = 0; u < w; u++) {
-    const y0 = Math.round((dir > 0 ? (w - 1 - u) : u) * SLANT / (w - 1));
-    for (let v = 0; v < BAND; v++) {
-      const tw = ((u + v * 2) >> 2) & 1;
-      let c = v === 0 ? ROPE[5] : v === BAND - 1 ? ROPE[0] : v === BAND - 2 ? ROPE[1] : tw ? ROPE[4] : ROPE[2];
-      if ((u + v * 2) % 4 === 0 && v > 0 && v < BAND - 2) c = ROPE[3];
-      if (u < 2 || u > w - 3) c = mix(c, ROPE[0], 0.4);                                  // turning round the pole's side
-      px.set(u, y0 + v, back ? mix(c, 0x1e1a24, 0.38) : c);
+/** the coil as one path: the standing part down from the island to the first pass, every pass a half turn of a helix
+ * round the pole (bulging down in front of it, up behind it), the turns round the pole's sides between passes, and the
+ * tail hanging off the last. Each control point carries a label: 's', 'p<i>', 'l<i>' or 't' */
+function coil(K, passY, n, tail) {
+  const pts = [], lab = [], add = (x, y, l) => { pts.push([x, y]); lab.push(l); };
+  const L = BX0 + 2, Rr = BX1 - 2, cx = (L + Rr) / 2, rx = (Rr - L) / 2, e = 3, N = 28, y0 = passY(0) + 3;
+  for (const [x, y] of [[Rr + 20, -6], [Rr + 15, 2], [Rr + 8, 8], [Rr + 3, y0 - 8], [Rr + 0.5, y0 - 3]]) add(x, y, 's');
+  for (let i = 0; i < K.shown; i++) {
+    const right = i % 2 === 0, Y = passY(i) + 3, bulge = K.side[i] ? e : -e;
+    for (let k = 0; k <= N; k++) {
+      const f = k / N, ph = f * Math.PI;
+      add(cx + (right ? 1 : -1) * rx * Math.cos(ph), Y + SLANT * f + bulge * Math.sin(ph), 'p' + i);
+    }
+    const sx = right ? L : Rr, out = right ? -1 : 1, ya = Y + SLANT;
+    if (i + 1 < K.shown) {
+      const yb = passY(i + 1) + 3;
+      for (let k = 1; k < 8; k++) { const f = k / 8; add(sx + out * 3.2 * Math.sin(f * Math.PI), ya + (yb - ya) * f, 'l' + i); }
+    } else if (K.shown === n) {
+      for (let k = 1; k <= 6; k++) { const f = k / 6; add(sx + out * (1.5 + tail * f * f), ya + 18 * f, 't'); }
     }
   }
-  return px.flush();
+  const path = ropePath(pts, 0.3);
+  for (const s of path) s.lab = lab[Math.min(lab.length - 1, s.seg + (s === path[path.length - 1] ? 1 : 0))];
+  return path;
 }
-let BANDS = null;
-const bands = () => BANDS ?? (BANDS = { f: [bandCanvas(1, false), bandCanvas(-1, false)], b: [bandCanvas(1, true), bandCanvas(-1, true)] });
+let CU = null, CUkey = '';
+/** the close-up: the meadow, the passes behind, the pole, then the standing part, the turns, the passes in front and the
+ * tail (each casting its shadow), the knots made fast; repainted only when the key changes */
+function closeUp(K, passY, n, fixed, tail) {
+  const key = K.shown + '|' + K.side.join('') + '|' + passY(n - 1) + '|' + tail;
+  if (key === CUkey) return CU.canvas;
+  const A = art(), px = new Pix(AW, AH); px.u32.set(A.bgPix.u32);
+  const path = coil(K, passY, n, tail), part = (l) => path.filter((s) => s.lab === l);
+  const sh = { dx: 1, dy: 2, amt: 0.38 };
+  for (let i = 0; i < K.shown; i++) if (!K.side[i]) paintRope(px, null, { path: part('p' + i), w: 6, back: true, shadow: { dx: 1, dy: 1, amt: 0.25 } });
+  const P = A.polePix.u32, D = px.u32; for (let i = 0; i < P.length; i++) if (P[i] >>> 24) D[i] = P[i];
+  // round the pole's side the rope is half behind it: the turns go first, the standing part and the front passes over
+  for (let i = 0; i + 1 < K.shown; i++) paintRope(px, null, { path: part('l' + i), w: 6, shadow: sh });
+  paintRope(px, null, { path: part('s'), w: 6, shadow: sh });
+  for (let i = 0; i < K.shown; i++) if (K.side[i]) paintRope(px, null, { path: part('p' + i), w: 6, shadow: sh });
+  if (K.shown === n) paintRope(px, null, { path: part('t'), w: 5, shadow: sh, fray: 4 });
+  // a knot made fast sits where its pass can be seen: on the pole in front, just off the pole's edge behind it
+  for (const i of fixed) {
+    if (i >= K.shown) continue;
+    const x = K.side[i] ? POLE_X : POLE_X + POLE_W / 2 + 6, ps = part('p' + i);
+    const s = ps.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), ps[0]);
+    paintLashing(px, x, Math.round(s.y));
+  }
+  px.flush(); CU = px; CUkey = key;
+  return px.canvas;
+}
 
 /** a knot to tie: `on(event)` hears 'wrap', 'flip', 'slip', 'tight', 'miss', 'pull', 'tug' (for sound and the island) */
 export function createKnot(id, on = () => {}) {
@@ -83,7 +125,7 @@ export function createKnot(id, on = () => {}) {
     pulls: 0, ph: 0, missT: -9, tightT: -9, done: false, flash: -9,
   };
   const gap = n <= 4 ? 22 : 17, top = 30;
-  const passY = (i) => top + i * gap - (K.stage === 'pull' ? Math.round(Math.min(1, (K.t - K.tightT) * 4) * i * 2) : 0);
+  const passY = (i) => top + i * gap - (K.stage !== 'wrap' ? Math.round(Math.min(1, (K.t - K.tightT) * 4) * i * 2) : 0);
   const solved = () => { for (let i = 0; i + 1 < n; i++) if (K.side[i] === K.side[i + 1]) return false; return true; };
   const movable = (i) => !fixed.has(i);
   function flip(i) { if (!movable(i) || K.stage !== 'wrap') return; K.side[i] ^= 1; K.sel = i; on('flip'); }
@@ -123,30 +165,14 @@ export function createKnot(id, on = () => {}) {
     for (let i = 0; i < K.shown; i++) if (lx >= BX0 - 4 && lx < BX1 + 4 && ly >= passY(i) - 2 && ly < passY(i) + BAND + SLANT + 2) { flip(i); return; }
   };
   K.draw = (hud, t, touch) => {
-    const g = hud.canvas.getContext('2d'), A = art(), Bd = bands(), R = hud.rect;
+    const g = hud.canvas.getContext('2d'), A = art(), R = hud.rect;
     g.globalAlpha = 0.66; R(0, 0, 384, 216, '#080a10'); g.globalAlpha = 1;
     R(PX, PY, PW, PH, '#3a4058'); R(PX + 1, PY + 1, PW - 2, PH - 2, '#141822'); R(PX + 1, PY + 1, PW - 2, 1, '#262c3c');
     // the close-up; it shakes a px when the rope slips or the island tugs
     const shake = (K.t - K.slipT < 0.4 || K.t - K.tugMsg < 0.35 || K.t - K.missT < 0.3) ? ((Math.floor(K.t * 30) & 1) ? 1 : -1) : 0;
     g.save(); g.beginPath(); g.rect(AX, AY, AW, AH); g.clip();
-    g.drawImage(A.bg, AX + shake, AY);
-    const ox = AX + BX0 + shake, dirOf = (i) => (i % 2 ? -1 : 1);
-    const sideRope = (x, y0, y1) => { for (let y = y0; y <= y1; y++) for (let k = 0; k < 6; k++) R(x + k + Math.round(Math.sin((y - y0) / Math.max(1, y1 - y0) * Math.PI) * 3), y, 1, 1, css(k === 0 ? ROPE[5] : k === 5 ? ROPE[0] : ((y + k) >> 1) & 1 ? ROPE[4] : ROPE[2])); };
-    // the standing part: down from the island to the hook, then along the pole's side to the first pass
-    for (let y = 0; y < 14; y++) R(AX + BX1 + 2 + shake + Math.round((14 - y) * 0.9), AY + y, 3, 1, css(y & 1 ? ROPE[2] : ROPE[4]));
-    sideRope(AX + BX1 - 4 + shake, AY + 13, AY + passY(0) + 1);
-    for (let i = 0; i < K.shown; i++) if (!K.side[i]) g.drawImage(Bd.b[dirOf(i) > 0 ? 0 : 1], ox, AY + passY(i));
-    g.drawImage(A.pole, AX + shake, AY);
-    for (let i = 0; i < K.shown; i++) if (K.side[i]) g.drawImage(Bd.f[dirOf(i) > 0 ? 0 : 1], ox, AY + passY(i));
-    // round the pole's sides between passes, and the tail hanging off the last
-    for (let i = 0; i + 1 < K.shown; i++) { const right = dirOf(i) < 0; sideRope(AX + (right ? BX1 - 4 : BX0 - 2) + shake, AY + passY(i) + SLANT + 2, AY + passY(i + 1) + 2); }
-    if (K.shown === n) {
-      const right = dirOf(n - 1) < 0, tx = AX + (right ? BX1 - 3 : BX0) + shake, ty = AY + passY(n - 1) + SLANT + 3;
-      for (let y = 0; y < 16; y++) R(tx + Math.round(Math.sin(y * 0.4 + t * 2) * 0.6), ty + y, 4, 1, css(y > 13 ? ROPE[1] : (y >> 1) & 1 ? ROPE[4] : ROPE[2]));
-      for (const dx of [-1, 1, 3, 5]) R(tx + dx, ty + 16 + (dx & 1), 1, 2, css(ROPE[3]));
-    }
-    // knotted-fast passes: a cross lashing in their middle; the selected pass outlined; the slipped pairs in red
-    for (const i of fixed) if (i < K.shown) { const y = AY + passY(i) + 4 + (K.side[i] ? 0 : 0), x = AX + POLE_X - 3 + shake; R(x, y - 3, 6, 9, '#3a2a1c'); R(x + 1, y - 2, 4, 7, '#6a5232'); R(x + 2, y - 1, 2, 5, '#3a2a1c'); }
+    const tail = Math.round(Math.sin(t * 2) * 1.4);
+    g.drawImage(closeUp(K, passY, n, fixed, tail), AX + shake, AY);
     if (K.stage === 'wrap' && K.shown >= n) {
       const y = AY + passY(K.sel), blink = Math.floor(t * 3) & 1;
       R(AX + BX0 - 6, y + 4, 3, 7, blink ? '#f2b648' : '#c8902c'); R(AX + BX0 - 7, y + 5, 1, 5, '#f2b648'); R(AX + BX0 - 8, y + 6, 1, 3, '#f2b648');
@@ -155,7 +181,7 @@ export function createKnot(id, on = () => {}) {
     }
     if (K.stage !== 'wrap') { g.globalAlpha = Math.max(0, 0.5 - (K.t - (K.stage === 'done' ? K.doneT : K.flash)) * 1.2); R(AX, AY, AW, AH, '#fff6d8'); g.globalAlpha = 1; }
     g.restore();
-    R(AX - 1, AY - 1, AW + 2, 1, '#3a4058'); R(AX - 1, AY + AH, AW + 2, 1, '#3a4058'); R(AX - 1, AY, 1, AH, '#3a4058'); R(AX + AW, AY, 1, AH, '#3a4058');
+    g.drawImage(A.frame, AX - A.FW, AY - A.FW);
     // the words beside it
     const IX = AX + AW + 8, IW = PX + PW - IX - 6;
     let y = hud.para(spec.name, IX, AY + 1, IW, '#f2b648', true);

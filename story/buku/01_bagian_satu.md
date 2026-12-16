@@ -199,6 +199,12 @@ Aku tidak memikirkan kamar. Aku tidak memikirkan apa-apa. Itu juga aneh.
 
 Paginya Bang Simpul menurunkan Mbak Lurus dengan tali, dan aku melompat turun ke rumput.
 
+"Bantu ulur," katanya, menyodorkan ujung tali padaku. "Pelan. Kalau dilepas sekaligus, dia kaget, terus ngambek seharian."
+
+Tali itu hidup di tanganku. Mbak Lurus ingin pulang ke tempatnya di atas sana, dan setiap kali angin lewat, tarikannya jadi dua kali lebih kuat. Aku belajar dengan cepat: ulur waktu angin diam, tahan waktu angin datang. Telapak tanganku panas. Sekali tali itu lolos sejengkal dan pulaunya tersentak, dan Bang Simpul menangkap tali di belakangku tanpa berkata apa-apa.
+
+Lalu Mbak Lurus sampai di tempatnya, dan talinya tegak lagi, tenang, seperti tidak pernah diganggu. Bang Simpul mengikat ujungnya ke tiang dengan satu simpul yang tidak sempat kulihat.
+
 "Ke Nek Sumi sana," katanya, menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan. "Belum sarapan kan, mukamu."
 
 Aku mau bilang aku tidak lapar. Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.

@@ -12,7 +12,8 @@
 //   1. Jangan ganti nama kunci di depan titik dua (eyes1, wake, call, dan seterusnya): game memanggil dialog lewat nama itu.
 //      Isi di dalam [ ] boleh ditambah, dikurangi, atau ditulis ulang sesukamu, asal tiap baris diakhiri koma.
 //   2. Kalimat ditulis di antara tanda petik satu ' '. Kalau kalimatnya butuh petik satu, tulis \' (contoh: 'Jum\'at').
-//   3. Kunci yang isinya teks biasa, bukan daftar (lowerHint, lowerHintTouch), tetap satu kalimat.
+//   3. Kunci yang isinya teks biasa, bukan daftar (lowerHint, lowerHintTouch, payHint, payHintTouch, payWind, paySlip),
+//      tetap satu kalimat pendek.
 //   4. Hindari tanda pisah panjang, pakai koma, titik, atau titik dua.
 //
 // Komentar "Alur" di atas tiap kelompok menjelaskan kapan dialog itu muncul dan apa yang terjadi di antaranya
@@ -230,10 +231,30 @@ export default {
   sway: [{ inner: 'Mbak Lurus bergoyang sedikit, ke kiri, ke kanan, seperti ayunan yang didorong angin, lalu diam.' }],
   nothingThought: [{ inner: 'Aku tidak memikirkan apa-apa. Bahkan tidak sadar sejak kapan pikiranku menjadi sesunyi ini.' }],
   // ===== ADEGAN 9. PAGI =====
-  // Alur: layar terang lagi, protagonis sudah di rumput: morning, village, breakfast,
-  //   lalu bunyi perut keroncongan dan laughs. Pemain bebas jalan ke kanan (ke desa, Bab 2).
+  // Alur: layar terang lagi, Mbak Lurus diturunkan, protagonis sudah di rumput: morning.
+  //   Lalu puzzle ulur tali (lihat di bawah). Setelah itu pemain bebas jalan ke kanan (ke desa, Bab 2).
   //   notYet dipakai kalau pemain mencoba pergi sebelum waktunya.
   morning: [{ inner: 'Paginya aku melompat turun ke rumput. Bang Simpul masih dibawah, lalu ia mengulur tali Mbak Lurus' }],
+  // Alur: Bang Simpul minta dibantu, payAsk. Panah di tiang Mbak Lurus ("Ulur tali"). Pemain menekan E: payGrab,
+  //   lalu PUZZLE ULUR TALI: tekan terus E (atau layar) untuk mengulur, lepas saat angin datang. Kalau tali
+  //   ditahan saat angin bertiup terlalu lama, tali lolos (paySlip di layar) dan Bang Simpul menangkapnya.
+  //   payHint, payHintTouch, payWind, paySlip tampil di panel puzzle (satu kalimat pendek, bukan daftar).
+  //   Setelah pulau sampai di tempatnya: paySlipped (hanya kalau tali pernah lolos), lalu payDone.
+  //   Lalu kamera ke desa: village, breakfast, perut berbunyi, laughs.
+  payAsk: [
+    { who: 'Bang Simpul', text: 'Bantu ulur.' },
+    { who: 'Bang Simpul', text: 'Pelan. Kalau dilepas sekaligus, dia kaget, terus ngambek seharian.' },
+  ],
+  payGrab: [{ inner: 'Tali itu hidup di tanganku. Mbak Lurus ingin pulang ke tempatnya di atas sana, dan setiap kali angin lewat, tarikannya jadi dua kali lebih kuat.' }],
+  payHint: 'Tekan terus E untuk mengulur',
+  payHintTouch: 'Tekan terus layar untuk mengulur',
+  payWind: 'Angin datang! Lepas dulu',
+  paySlip: 'Lolos! Tunggu anginnya lewat',
+  paySlipped: [{ inner: 'Sekali tali itu lolos sejengkal dan pulaunya tersentak, dan Bang Simpul menangkap tali di belakangku tanpa berkata apa-apa.' }],
+  payDone: [
+    { inner: 'Lalu Mbak Lurus sampai di tempatnya, dan talinya tegak lagi, tenang, seperti tidak pernah diganggu.' },
+    { inner: 'Bang Simpul mengikat ujungnya ke tiang dengan satu simpul yang tidak sempat kulihat.' },
+  ],
   village: [{ who: 'Bang Simpul', text: 'Ke Nek Sumi sana.' }, { inner: 'Ia menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan.' }],
   breakfast: [{ who: 'Bang Simpul', text: 'Belum sarapan kan, mukamu.' }, { inner: 'Aku mau bilang aku tidak lapar.' }],
   laughs: [{ inner: 'Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.' }],
