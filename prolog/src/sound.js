@@ -102,6 +102,10 @@ export function createSound() {
     send() { playSynth(ctx, master, 'swish', { gain: 0.25 }); },
     drawer() { const t = now() + 0.02; noise(master, t, 'lowpass', 700, 260, 1, 0.45, 0.12, 0.06); noise(master, t + 0.5, 'lowpass', 400, 120, 1, 0.1, 0.18); },
     lid() { noise(master, now(), 'bandpass', 2400, 1600, 2, 0.12, 0.06); },
+    /** a rope or a wheel creaking: a slow wobble in a dry tone */
+    creak(g = 1) { const t = now(); for (let k = 0; k < 2; k++) { tone(master, t + k * 0.21, 'sawtooth', 240 + k * 40, 180 + k * 30, 0.18, 0.025 * g, 0.03); noise(master, t + k * 0.21, 'bandpass', 1300, 900, 5, 0.16, 0.03 * g, 0.03); } },
+    /** a pass of rope turned over on the pole: a short rub */
+    rub() { const t = now(); noise(master, t, 'bandpass', 1500, 2400, 1.4, 0.12, 0.07, 0.01); },
     rafia() { const t = now(); for (let k = 0; k < 3; k++) noise(master, t + k * 0.18, 'highpass', 2600, 3600, 0.7, 0.1, 0.06, 0.02); },
     glass() { const t = now(); tone(master, t, 'sine', 2300, 2200, 0.25, 0.05); noise(master, t + 0.05, 'lowpass', 1200, 400, 0.7, 0.5, 0.05, 0.05); },
     power() { const t = now(); tone(master, t, 'sine', 90, 30, 0.5, 0.35, 0.002); noise(master, t, 'lowpass', 600, 80, 0.7, 0.35, 0.18, 0.002); },

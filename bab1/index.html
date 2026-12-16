@@ -27,18 +27,18 @@
   <div class="box">
     <h1>Tes Bab 1: Padang Tali</h1>
     <p>Pilih mulai dari mana. Beat sebelumnya dianggap sudah selesai. A/D jalan, E atau Spasi periksa dan lanjut.</p>
-    <button data-from="awal">1. Bangun di padang <small>(awal bab)</small></button>
-    <button data-from="tali">2. Tali nomor tiga <small>(pegang tali, nama pulau, kencangkan)</small></button>
+    <button data-from="awal">1. Buka mata <small>(cutscene POV, awal bab)</small></button>
+    <button data-from="tali">2. Tali nomor tiga <small>(puzzle simpul, nama pulau)</small></button>
     <button data-from="surat">3. Surat salah alamat <small>(kucing Pak Haji)</small></button>
-    <button data-from="siang">4. Makan siang <small>(tikar, kancing, senandung)</small></button>
+    <button data-from="siang">4. Makan siang <small>(penjual singkong, tikar, senandung)</small></button>
     <button data-from="senja">5. Senja pertama <small>(semua diam, garis kota)</small></button>
-    <button data-from="malam">6. Malam di Mbak Lurus</button>
+    <button data-from="malam">6. Senja ke malam <small>(tarik Mbak Lurus turun, malam di atasnya)</small></button>
     <button data-from="pagi">7. Pagi dan kampung <small>(sampai Bersambung)</small></button>
   </div>
 </div>
 <button id="back" class="hidden">Pilih beat</button>
 <script type="module">
-  import '../prolog/src/main.js?v=18';
+  import '../prolog/src/main.js?v=19';
   const pick = document.getElementById('pick'), back = document.getElementById('back');
   const name = new URLSearchParams(location.search).get('dari');
   function start(from) {

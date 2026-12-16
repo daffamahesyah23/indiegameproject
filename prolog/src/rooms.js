@@ -726,7 +726,7 @@ const RUST = [0x5a3a26, 0x7a5236, 0x946a46];                                    
  * hanging over the rim, roots and vines from the soil, so no layer floats loose of the next. Returns the tip (where
  * its rope hangs from), the turf's top (trees go there) and what the finish needs */
 function island(L, roots, cx, cy, iw, seed) {
-  const small = iw <= 32, top = cy, dep = Math.round(iw * (small ? 0.85 : 0.62)), h = (k) => hash(seed, k, 17), cell = Math.max(2, Math.round(iw / 14));
+  const small = iw <= 32, top = cy, dep = Math.round(iw * (small ? 0.85 : iw > 100 ? 0.5 : 0.6)), ry = small ? 3 : iw > 100 ? 7 : iw > 60 ? 6 : 5, h = (k) => hash(seed, k, 17), cell = Math.max(2, Math.round(iw / 14));
   // the underside: a cluster of rock fangs hanging from the turf, the main one longest (the rope hangs from its tip),
   // one on each side shorter, a third small one on the big islands; the notches between them sit high, so each fang
   // reads on its own. All one surface: nothing hangs loose
@@ -750,7 +750,7 @@ function island(L, roots, cx, cy, iw, seed) {
   L.surf(shapeEdge(under, { kind: 'wobble', amp: 2, cell: 5, seed }), roundOf(cx - iw / 2, top - dep * 0.4, iw, dep * 1.4),
     { ramp: DIRT, body: 3, vary: 0.05, seed, pattern: patternOf('streaks', { cell: [cell * 6, cell], along: 'u', amount: 0.45, seed }) });
   // the topsoil under the turf: darker, fine-grained, its lower edge ragged into the earth
-  L.surf(shapeEdge(shapeRect(cx - iw / 2 + 1, top + 2, iw - 2, 4 + (iw >> 5)), { kind: 'wobble', amp: 1, cell: 3, sides: 'bottom', seed: seed + 3 }),
+  L.surf(shapeEdge(shapeRect(cx - iw / 2 + 1, top + 2, iw - 2, ry - 1 + (iw >> 5)), { kind: 'wobble', amp: 1, cell: 3, sides: 'bottom', seed: seed + 3 }),
     roundOf(cx - iw / 2, top - 4, iw, 14), { ramp: SOIL, body: 2, vary: 0.04, seed, pattern: patternOf('grain', { cell: Math.max(2, cell - 1), seed }) });
   // the clay core, cracked, lower down toward the point
   L.surf(shapeEdge(shapePoly([[cx - iw * 0.1, top + dep * 0.5], [cx + iw * 0.12, top + dep * 0.5], [cx + iw * 0.05, top + dep * 0.75], [cx + 2, top + dep - 2], [cx - iw * 0.03, top + dep * 0.72]]), { kind: 'wobble', amp: 1, cell: 4, seed: seed + 1 }),
@@ -758,7 +758,7 @@ function island(L, roots, cx, cy, iw, seed) {
   // stones bedded in the earth: a few, of different sizes
   if (!small) for (let k = 0; k < 2 + (iw >> 5); k++) L.round(Math.round(cx - iw * 0.3 + h(k) * iw * 0.5), Math.round(top + 7 + h(k + 9) * dep * 0.3), 4 + Math.round(h(k + 4) * 4), 3 + Math.round(h(k + 5) * 2), ROCK, { body: 3 });
   // the turf: a rounded cap of grass clumps, a little wider than the earth so it overhangs
-  L.surf(shapeEdge(shapeEllipse(cx, top + 1, iw / 2 + (small ? 1 : 3), small ? 3 : 5), { kind: 'wobble', amp: 1, cell: 4, sides: 'bottom', seed: seed + 2 }), roundOf(cx - iw / 2 - 3, top - 4, iw + 6, 10),
+  L.surf(shapeEdge(shapeEllipse(cx, top + 1, iw / 2 + (small ? 1 : 3), ry), { kind: 'wobble', amp: 1, cell: 4, sides: 'bottom', seed: seed + 2 }), roundOf(cx - iw / 2 - 3, top - ry, iw + 6, ry * 2),
     { ramp: GRASS, body: 4, vary: 0.05, seed, pattern: patternOf('clumps', { cell: Math.max(3, cell + 1), seed }) });
   if (iw > 36) {
     const mx = cx + (h(70) < 0.5 ? -1 : 1) * iw * 0.22, mw = iw * 0.36;
@@ -769,7 +769,7 @@ function island(L, roots, cx, cy, iw, seed) {
       roundOf(rx - rw / 2, top - 4, rw, 12), { ramp: ROCK, body: 3, vary: 0.05, seed: seed + 6, pattern: patternOf('cells', { cell: 3, cracks: 0.4, seed }) });
   }
   if (!small) for (let k = 0; k < 3 + (iw >> 4); k++) roots.push([Math.round(cx - iw * 0.34 + h(k + 20) * iw * 0.68), top + 6 + Math.round(h(k + 30) * dep * 0.35), 3 + Math.floor(h(k + 40) * 7)]);
-  return { tip: [cx + 2, top + dep], top, finish: { cx, top, iw, dep, seed } };
+  return { tip: [cx + 2, top + dep], top, finish: { cx, top, iw, dep, seed, ry } };
 }
 /** after the bake: the grass lip hanging over the rim and blades standing on it, roots out of the soil (each starting
  * inside the earth, so none hangs loose), vines with leaves from under the lip */
@@ -778,21 +778,21 @@ function island(L, roots, cx, cy, iw, seed) {
  * shadows it), the left of each fang turns away into shade and its right edge catches a lit rim; the turf is lit on
  * its crown and right, darker on its lower left. Whole steps, a 2x2 order between them, so it stays pixel art */
 function shadeIsland(px, f) {
-  const { cx, top, iw, dep } = f, hw = iw / 2, B = [0, 2, 3, 1];
+  const { cx, top, iw, dep } = f, hw = iw / 2, B = [0, 2, 3, 1], T = (f.ry ?? 5) - 1;
   const solid = (x, y) => px.get(x, y) !== -1;
   for (let y = top - 9; y <= top + dep + 2; y++) for (let x = Math.floor(cx - hw - 5); x <= Math.ceil(cx + hw + 5); x++) {
     const c = px.get(x, y); if (c === -1) continue;
     const nx = Math.max(-1, Math.min(1, (x - cx) / hw)), d = y - top;
     let k;
-    if (d <= 4) {                                                                       // the turf and what stands on it
-      k = 1 + 0.16 * nx + (solid(x, y - 1) ? 0 : 0.18) - (d >= 3 ? 0.12 : 0) - (solid(x + 1, y) ? 0 : -0.06) - (solid(x - 1, y) ? 0 : 0.1);
+    if (d <= T) {                                                                       // the turf and what stands on it
+      k = 1 + 0.16 * nx + (solid(x, y - 1) ? 0 : 0.18) - (d >= T - 1 ? 0.12 : 0) - (solid(x + 1, y) ? 0 : -0.06) - (solid(x - 1, y) ? 0 : 0.1);
     } else {                                                                            // the earth and the fangs
-      const ny = Math.min(1, (d - 4) / Math.max(1, dep - 4));
+      const ny = Math.min(1, (d - T) / Math.max(1, dep - T));
       // where this px sits across its own fang (the solid run of its row): each fang shades like a rounded cone
       let l = x, r = x; while (solid(l - 1, y) && x - l < 60) l--; while (solid(r + 1, y) && r - x < 60) r++;
       const across = r > l ? (x - l) / (r - l) : 0.5;
       k = 1.02 - 0.42 * ny ** 1.15 + 0.12 * nx + 0.36 * (across - 0.45);
-      if (d <= 8) k -= (9 - d) * 0.06;                                                  // under the overhang
+      if (d <= T + 4) k -= (T + 5 - d) * 0.06;                                                  // under the overhang
       if (!solid(x + 1, y)) k += 0.2; else if (!solid(x + 2, y)) k += 0.08;             // the lit rim, sun side
       if (!solid(x - 1, y)) k -= 0.14; else if (!solid(x - 2, y)) k -= 0.06;            // turning away
       if (!solid(x, y + 1)) k -= 0.08;                                                  // the underside of a ledge
@@ -804,7 +804,7 @@ function shadeIsland(px, f) {
 }
 function islandFinish(px, roots, f) {
   if (f) shadeIsland(px, f);
-  const { cx, top, iw, seed } = f ?? { cx: 0, top: 0, iw: 0, seed: 0 }, small = iw <= 32, rx = iw / 2 + (small ? 1 : 3), ry = small ? 3 : 5, G = [0x2c4a22, 0x3a5e2a, 0x4a7432, 0x5e8a3a, 0x76a246];
+  const { cx, top, iw, seed } = f ?? { cx: 0, top: 0, iw: 0, seed: 0 }, small = iw <= 32, rx = iw / 2 + (small ? 1 : 3), ry = small ? 3 : iw > 100 ? 7 : iw > 60 ? 6 : 5, G = [0x2c4a22, 0x3a5e2a, 0x4a7432, 0x5e8a3a, 0x76a246];
   if (f) for (let x = Math.ceil(cx - rx) + 1; x < cx + rx - 1; x++) {
     const e = Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2)), rim = Math.round(top + 1 + ry * e), up = Math.round(top + 1 - ry * e);
     const hang = hash(x, seed, 81) < (small ? 0.25 : 0.5) ? 1 + Math.floor(hash(x, seed, 82) * (small ? 1 : 3)) : 0;               // blades over the rim
@@ -969,46 +969,164 @@ function sketchSheet() {
 }
 
 /** the islands, left to right: Mbak Lurus (the calm one, where the night is spent), Si Gendut (the big one, rope number
- * three, the lunch under it), Pak Bandel (small, tilted, always trying to drift east), the washing island over pole
- * number four (Pak Haji asleep under it), and one more far right */
+ * three, the lunch under it), Pak Bandel (tilted, always trying to drift east), the washing island over pole number
+ * four (Pak Haji asleep under it), and one more far right. Big, as things that float over you are */
 export const ISLANDS = [
-  { id: 'lurus', cx: 110, cy: 54, iw: 52, sd: 1 }, { id: 'gendut', cx: 300, cy: 28, iw: 86, sd: 2 },
-  { id: 'bandel', cx: 500, cy: 62, iw: 44, sd: 3, tilt: 0.16 }, { id: 'jemuran', cx: 680, cy: 34, iw: 76, sd: 4 },
-  { id: 'ujung', cx: 850, cy: 70, iw: 40, sd: 5 },
+  { id: 'lurus', cx: 180, cy: 66, iw: 96, sd: 1 }, { id: 'gendut', cx: 500, cy: 40, iw: 150, sd: 2 },
+  { id: 'bandel', cx: 830, cy: 74, iw: 80, sd: 3, tilt: 0.14 }, { id: 'jemuran', cx: 1110, cy: 46, iw: 126, sd: 4 },
+  { id: 'ujung', cx: 1370, cy: 80, iw: 70, sd: 5 },
 ];
+export const PT = 140; const PF = FOOT + 1;                                                         // the poles' crossbar and foot
+const ropeCore = (iw) => Math.max(1, Math.min(3, Math.round(iw / 45)));
+/** a rope, taut and unbroken, from inside the fang (3 px up, behind the island, so it holds when the island floats a px
+ * up or down) to the hook at the crossbar's end: two strands twisted round each other, the sun side lighter, a dark
+ * edge on the shade side, as thick as the island is near, and a loop over the hook */
+function ropeLine(px, tx, ty, ex, ey, core) {
+  const n = Math.max(1, Math.abs(ex - tx), Math.abs(ey - ty));
+  const ROPE = [[0xa48c5c, 0xd6c290], [0xb09a6a, 0xe2d2a0], [0xbca676, 0xeedfae]], EDGE = 0x5e4c32;
+  for (let k = 0; k <= n * 2; k++) {
+    const xc = Math.floor(tx + (ex - tx) * k / (n * 2) + 0.5), y = Math.round(ty + (ey - ty) * k / (n * 2)), x = xc - ((core - 1) >> 1);
+    if (core > 1) px.set(x - 1, y, EDGE);
+    for (let c = 0; c < core; c++) px.set(x + c, y, ROPE[core === 1 ? 1 : Math.round(c * 2 / (core - 1))][((y + x + c) >> 1) & 1]);
+  }
+  const loop = core > 1 ? [[-1, -1], [0, -2], [1, -2], [2, -1], [-1, 0], [2, 0]] : [[0, -1], [1, -1]];
+  for (const [dx, dy] of loop) px.set(ex + dx, ey + dy, dy === -2 || core === 1 ? 0xd6c290 : 0xa48c5c);
+}
+/** the turf's top at x on an island (the ellipse of its cap), for things that stand on it */
+const turfAt = (cx, cy, iw, ry, x) => Math.round(cy + 1 - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / (iw / 2 + 3)) ** 2)));
+
+/** the cassava seller's cart (gerobak): a wooden box painted teal on a bicycle wheel, a stand leg at the front, two
+ * handles at the back; on its shelf a glass case of cassava and a clay stove under a tall aluminium pot (dandang) with
+ * its lid and knob; a blue tarp roof on two bamboo poles; a bundle of banana leaves and a bamboo fan hanging off it.
+ * Every big surface is pixelcore (a shape, a form, a material) with the key baked in; the coals are emissive.
+ * Frames: 0 open for trade; 1 and 2 packed up (tarp folded, lid on, coals out), the wheel's spokes in two phases */
+export const CART = { fw: 76, fh: 62, pot: [44, 3], seller: 84 };
+function cartSheet() {
+  const { fw, fh } = CART, F = 3, s = new Sheet(fw, fh, F), L = new Layer(fw * F, fh);
+  const TEAL = ramp(0x3a8478, 6, 0.5), WOOD = ramp(0x8a6038, 6, 0.5), BAMBOO = ramp(0xa89a4a, 5, 0.5), TARP = ramp(0x1f5cc8, 6, 0.6);
+  const ALU = ramp(0x8a9098, 7, 0.85), CLAYR = ramp(0x9a5a3a, 5, 0.5), GLASS = [0x7a9aa4, 0x9ab6be, 0xbcd2d8, 0xe2eef0];
+  for (let f = 0; f < F; f++) {
+    const o = f * fw, open = f === 0;
+    L.block(o + 2, 30, 56, 16, TEAL, { body: 3, vary: 0.05, seed: 3, pattern: patternOf('boards', { cell: [56, 5], seed: 3 }) });   // the box
+    L.block(o + 0, 27, 61, 3, WOOD, { body: 3, vary: 0.04 });                                                      // the shelf
+    L.block(o + 0, 45, 61, 2, WOOD, { body: 2, vary: 0 });                                                         // the frame under
+    L.block(o + 6, 46, 3, 15, WOOD, { body: 2, vary: 0 });                                                         // the stand leg
+    L.round(o + 37, 21, 18, 7, CLAYR, { of: 'cylinder', ellipse: false, body: 2, vary: 0.05 });                     // the clay stove
+    L.round(o + 38, 9, 16, 13, ALU, { of: 'cylinder', ellipse: false, body: 3, vary: 0 });                         // the pot (dandang)
+    L.round(o + 37, 8, 18, 2, ALU, { of: 'cylinderX', ellipse: false, body: 4, vary: 0 });                         // its rolled lip
+    L.round(o + 38, 3, 16, 7, ALU, { body: 4, vary: 0 });                                                          // the lid, a dome
+    L.round(o + 44, 1, 4, 3, WOOD, { body: 2, vary: 0 });                                                          // its wooden knob
+    if (open) {
+      L.block(o + 3, 4, 2, 24, BAMBOO, { body: 2, vary: 0 }); L.block(o + 56, 4, 2, 24, BAMBOO, { body: 2, vary: 0 });   // the poles
+      L.surf(shapeEdge(shapePoly([[o + 0, 2], [o + 61, 2], [o + 61, 7], [o + 31, 9], [o + 0, 7]]), { kind: 'wobble', amp: 1, cell: 4, sides: 'bottom', seed: 9 }),
+        formRound({ of: 'cylinderX', box: [o, 1, 62, 9], tilt: [0.6, -0.35] }), { ramp: TARP, body: 3, vary: 0.04, seed: 9, pattern: patternOf('boards', { cell: [8, 9], seed: 9 }) });
+      L.block(o + 6, 14, 26, 14, WOOD, { body: 3, vary: 0 });                                                     // the glass case's frame
+    } else {
+      L.surf(shapePoly([[o + 5, 19], [o + 33, 19], [o + 34, 27], [o + 4, 27]]), formRound({ of: 'cylinderX', box: [o + 4, 18, 31, 10], tilt: [0.6, -0.35] }),
+        { ramp: TARP, body: 3, vary: 0.05, seed: 11, pattern: patternOf('boards', { cell: [5, 9], seed: 11 }) });   // the tarp, folded on the case
+      L.block(o + 2, 25, 4, 3, BAMBOO, { body: 2, vary: 0 }); L.block(o + 33, 25, 26, 2, BAMBOO, { body: 2, vary: 0 });
+    }
+    L.round(o + 58, 32, 17, 3, WOOD, { of: 'cylinderX', ellipse: false, body: 3, vary: 0 });                        // the handle
+  }
+  L.bake(s.px); s.raw = true;                                                         // (ramp() has muted it once: the tarp stays blue)
+  const P = s.px, E = s.em;
+  for (let f = 0; f < F; f++) {
+    const o = f * fw, open = f === 0;
+    // the glass case: cassava piled inside, seen through glass, a highlight running across it
+    if (open) for (let y = 15; y < 27; y++) for (let x = 7; x < 31; x++) {
+      const pile = y >= 21 + Math.round(Math.sin(x * 0.7) * 1.2);
+      let c = pile ? ((x * 3 + y * 5) % 7 === 0 ? 0x7a5236 : (x + y) % 3 ? 0xe2cc8a : 0xf0dca0) : GLASS[1 + ((x + y) % 5 === 0 ? 1 : 0)];
+      if ((x - y) % 9 === 0 || (x - y) % 9 === 1) c = mix(c, 0xffffff, 0.45);
+      if (x === 19) c = mix(c, 0x2a2a30, 0.35);                                                  // the sliding door's edge
+      P.set(o + x, y, pile ? mix(c, GLASS[2], 0.25) : c);
+    }
+    // the sign on the box, hand-lettered, cream on teal, a red stripe under it
+    stamp(P, 'SINGKONG', o + 14, 34, 0xf0e2bc);
+    for (let x = 12; x < 48; x++) P.set(o + x, 41, (x & 1) ? 0xb0443c : 0x8e3a32);
+    // the pot: a bright stripe down its lit side, the bands round it, a dent, its two handles
+    for (let y = 10; y < 21; y++) { P.set(o + 41, y, 0xeef2f4); if (y > 11) P.set(o + 42, y, 0xd4dadf); }
+    for (const [x, y] of [[41, 4], [42, 4], [40, 5]]) P.set(o + x, y, 0xf4f6f8);                                // the lid's shine
+    P.set(o + 38, 21, 0x6a3a26); P.set(o + 53, 21, 0x6a3a26);                                                   // its base rounded off
+    for (let y = 33; y < 40; y++) for (let x = 62; x < 67; x++) P.set(o + x, y, ((x >> 1) + (y >> 1)) & 1 ? 0xe8e0d0 : 0xc0443c);   // a checked cloth on the handle
+    for (let x = 38; x < 54; x++) { P.set(o + x, 13, mix(P.get(o + x, 13) < 0 ? 0x8a9098 : P.get(o + x, 13), 0x2a2e34, 0.35)); P.set(o + x, 18, mix(P.get(o + x, 18) < 0 ? 0x8a9098 : P.get(o + x, 18), 0x2a2e34, 0.3)); }
+    P.set(o + 49, 16, 0x5a6068); P.set(o + 50, 16, 0x6a7078); P.set(o + 49, 17, 0xb8c0c8);
+    for (const hx of [36, 54]) { P.set(o + hx, 11, 0x4a5058); P.set(o + hx, 12, 0x4a5058); P.set(o + hx + (hx < 40 ? 0 : 1), 10, 0x6a7078); }
+    // the stove's mouth: coals that glow while it is open
+    for (let x = 42; x < 50; x++) for (let y = 24; y < 27; y++) {
+      const c = open ? ((x + y) % 3 ? 0xf08a2a : 0xffc860) : 0x2a1e1a;
+      P.set(o + x, y, y === 24 ? 0x3a2418 : c);
+      if (open && y > 24) E.set(o + x, y, (x + y) % 3 ? 0x8a3a10 : 0xc87020);
+    }
+    // the tarp's ties and the bamboo nodes; the banana leaves and the fan hanging off the side
+    if (open) {
+      for (const bx of [3, 56]) for (let y = 9; y < 27; y += 5) { P.set(o + bx, y, 0x6a6230); P.set(o + bx + 1, y, 0x6a6230); }
+      for (const [x, y] of [[1, 8], [2, 9], [60, 8], [59, 9]]) P.set(o + x, y, 0xd6c290);
+      for (let y = 15; y < 21; y++) for (let x = 58; x < 63; x++) if (Math.abs(x - 60) <= (y - 14) >> 1) P.set(o + x, y, (x + y) & 1 ? 0xc8a860 : 0xa8884a);
+      for (let y = 21; y < 25; y++) P.set(o + 60, y, 0x6a4c36);
+    }
+    for (let y = 31; y < 41; y++) for (let x = 0; x < 3; x++) P.set(o + x, y, y === 31 ? 0x7aa44a : (x + y) % 3 ? 0x4a7a32 : 0x5e8e3a);
+    P.set(o + 1, 30, 0xd6c290); P.set(o + 2, 30, 0xd6c290);
+    P.set(o + 74, 31, 0x2a1e14); P.set(o + 74, 32, 0x2a1e14); P.set(o + 73, 33, 0x3a2a1c);                     // the grip
+    // the wheel: a black tyre, a steel rim, eight spokes turning, the hub
+    const wx = o + 30, wy = 51, ph = f === 2 ? Math.PI / 8 : 0;
+    for (let y = -10; y <= 10; y++) for (let x = -10; x <= 10; x++) {
+      const d = Math.hypot(x, y);
+      if (d <= 10.4 && d > 8.4) P.set(wx + x, wy + y, d > 9.6 ? 0x16161a : y < 0 && x < 0 ? 0x34343a : 0x24242a);
+      else if (d <= 8.4 && d > 7.4) P.set(wx + x, wy + y, x + y < 0 ? 0xc8ccd2 : 0x8a9098);
+    }
+    for (let k = 0; k < 8; k++) { const a = ph + k * Math.PI / 4; for (let r = 2; r < 8; r++) P.set(wx + Math.round(Math.cos(a) * r), wy + Math.round(Math.sin(a) * r), 0xa8aeb6); }
+    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) P.set(wx + x, wy + y, x + y < 0 ? 0x8a9098 : 0x4a4e56);
+  }
+  return s.flush();
+}
+/** Mbak Lurus's rope in frames, one per 2 px the island is let down (beat 6: lowered to climb on, raised for the night) */
+export const DROP_MAX = 30;
+function ropeSheet(tip, ex, ey, core) {
+  const [tx, ty] = tip, x0 = Math.min(tx, ex) - 4, x1 = Math.max(tx, ex) + 5, y0 = Math.min(ty - 4, ey - 4), y1 = Math.max(ty + DROP_MAX, ey) + 3;
+  const fw = x1 - x0, fh = y1 - y0, n = DROP_MAX / 2 + 1, s = new Sheet(fw, fh, n);
+  for (let f = 0; f < n; f++) s.paint(f, (px, em, ox) => ropeLine(px, ox + tx - x0, ty - 3 + f * 2 - y0, ox + ex - x0, ey - y0, core));
+  s.raw = true; s.flush(); s.at = [x0, y0]; return s;
+}
+
 function padang() {
-  const w = 900, px = new Pix(w, VIEW_H), em = new Pix(w, VIEW_H), L = new Layer(w, VIEW_H);
+  const w = 1500, px = new Pix(w, VIEW_H), em = new Pix(w, VIEW_H), L = new Layer(w, VIEW_H);
   // the islands over the play plane, each over its own pole. Each island is painted on its own plane and cut out, so it
-  // can float (a px up, a px down) and jerk on its rope; the rope runs up into the fang, behind it, so it never parts
-  const ties = [], canopies = [], islands = [], PT = 124, PF = FOOT + 1;              // the poles' crossbar and foot
+  // can float (a px up, a px down), jerk on its rope, and be let down; the rope runs up into the fang, behind it
+  const ties = [], canopies = [], islands = [];
   const PAINT = ramp(0x2a6e3a, 6, 0.4), TREE_LEAF = [LEAF.spring, LEAF.summer, LEAF.summer, LEAF.olive];
   for (const I of ISLANDS) {
     const { cx, cy, iw, sd } = I, IL = new Layer(w, VIEW_H), ipx = new Pix(w, VIEW_H), roots = [];
-    const got = island(IL, roots, cx, cy, iw, sd);
+    const got = island(IL, roots, cx, cy, iw, sd), ry = got.finish.ry, on = (x) => turfAt(cx, cy, iw, ry, x) + 3;
     IL.bake(ipx); islandFinish(ipx, [], got.finish); islandFinish(ipx, roots, null);
-    // on the bigger islands: banana plants (the book's) and a young tree of the playground's
-    if (iw >= 50) {
-      bananaPlant(ipx, cx + (iw > 70 ? 16 : -17), cy + 1, iw > 70 ? 17 : 14, sd * 13 + 1, iw > 80);
-      if (iw > 80) bananaPlant(ipx, cx + 30, cy + 2, 11, sd * 13 + 2);
-      // (Mbak Lurus keeps its turf clear but for the banana: the night is spent lying on it)
-      if (iw > 80) { const T = paintBroadleaf(ipx, cx - 20, cy + 1, 12, { kind: 'young', leaf: TREE_LEAF[(sd + 1) % 4], seed: 900 + sd * 7 + 1, grass: false }); canopies.push({ x0: T.x0, x1: T.x1, top: T.top }); }
+    // banana plants (the book's "satu-dua pohon pisang"), a young tree on the big one; Mbak Lurus keeps the middle of
+    // its turf clear: the night is spent lying on it
+    if (I.id === 'lurus') bananaPlant(ipx, cx - 32, on(cx - 32), 20, sd * 13 + 1);
+    if (I.id === 'gendut') {
+      bananaPlant(ipx, cx + 34, on(cx + 34), 26, sd * 13 + 1, true); bananaPlant(ipx, cx + 58, on(cx + 58), 16, sd * 13 + 2);
+      const T = paintBroadleaf(ipx, cx - 42, on(cx - 42), 17, { kind: 'young', leaf: TREE_LEAF[(sd + 1) % 4], seed: 900 + sd * 7 + 1, grass: false });
+      canopies.push({ x0: T.x0, x1: T.x1, top: T.top });
+      paintBroadleaf(ipx, cx - 12, on(cx - 12) - 1, 8, { kind: 'bush', leaf: TREE_LEAF[sd % 4], seed: 940 + sd, grass: false });
     }
-    // the washing on the island over pole four: a line between two sticks, a shirt, a sarong, a towel
+    if (I.id === 'bandel') bananaPlant(ipx, cx + 18, on(cx + 18), 14, sd * 13 + 1);
+    if (I.id === 'ujung') bananaPlant(ipx, cx - 14, on(cx - 14), 15, sd * 13 + 1, true);
+    // the washing on the island over pole four: a line between two sticks, shirts, sarongs, a towel
     if (I.id === 'jemuran') {
-      const y0 = cy - 17, x0 = cx - 26, x1 = cx + 22;
-      for (const sx of [x0, x1]) for (let y = y0; y < cy - 2; y++) { ipx.set(sx, y, 0x6a4c36); ipx.set(sx + 1, y, 0x4a3628); }
-      for (let x = x0; x <= x1; x++) ipx.set(x, y0 + 1 + (Math.abs(x - (x0 + x1) / 2) < (x1 - x0) * 0.3 ? 1 : 0), 0xd8cfb8);
-      const CL = [[0xe8e2d4, 7, 8, 'shirt'], [0x3a6ab0, 6, 11, 'sarong'], [0xd0484c, 6, 7, 'shirt'], [0xe0b040, 5, 9, 'towel']];
-      let x = x0 + 3;
+      const x0 = cx - 46, x1 = cx + 40, y0 = cy - 24;
+      for (const sx of [x0, x1]) for (let y = y0; y < on(sx); y++) { ipx.set(sx, y, 0x6a4c36); ipx.set(sx + 1, y, 0x4a3628); }
+      const sagAt = (x) => Math.round(Math.sin((x - x0) / (x1 - x0) * Math.PI) * 3);
+      for (let x = x0; x <= x1; x++) ipx.set(x, y0 + 1 + sagAt(x), 0xd8cfb8);
+      const CL = [[0xe8e2d4, 9, 10, 'shirt'], [0x3a6ab0, 7, 14, 'sarong'], [0xd0484c, 9, 9, 'shirt'], [0xe0b040, 6, 11, 'towel'], [0x6aa060, 8, 9, 'shirt'], [0x9a4a8a, 7, 13, 'sarong']];
+      let x = x0 + 4;
       for (const [c, cw, ch, k] of CL) {
-        const sag = Math.abs(x + cw / 2 - (x0 + x1) / 2) < (x1 - x0) * 0.3 ? 1 : 0;
+        const sag = sagAt(x + (cw >> 1));
         for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
-          if (k === 'shirt' && j > 2 && (i === 0 || i === cw - 1)) continue;
+          if (k === 'shirt' && j > 3 && (i < 2 || i > cw - 3)) continue;
           if (k === 'sarong' && j === ch - 1 && i % 2) continue;
-          const col = j === 0 ? mix(c, 0xffffff, 0.25) : i === cw - 1 ? mix(c, 0x000000, 0.22) : (k === 'sarong' && (i + j) % 4 === 0) ? mix(c, 0x000000, 0.3) : c;
+          const col = j === 0 ? mix(c, 0xffffff, 0.25) : i === cw - 1 ? mix(c, 0x000000, 0.22) : (k === 'sarong' && (i + j) % 4 === 0) ? mix(c, 0x000000, 0.3) : (k === 'towel' && j % 3 === 2) ? mix(c, 0xffffff, 0.2) : c;
           ipx.set(x + i, y0 + 2 + sag + j, col);
         }
-        x += cw + 3;
+        for (const pin of [x + 1, x + cw - 2]) ipx.set(pin, y0 + 1 + sag, 0x8a6a4a);
+        x += cw + 4;
       }
     }
     // Pak Bandel leans: each row shifted along, so the whole island tips toward the east
@@ -1018,14 +1136,14 @@ function padang() {
     }
     // where the rope meets the fang: the lowest solid px of the island near its point
     let tx = cx + 2, ty = cy;
-    for (let y = VIEW_H - 1; y > cy; y--) { let hit = false; for (let dx = -6; dx <= 6; dx++) if (ipx.get(cx + 2 + dx, y) !== -1) { tx = cx + 2 + dx; ty = y; hit = true; break; } if (hit) break; }
-    const core = Math.max(1, Math.min(3, Math.round(iw / 30)));
+    for (let y = VIEW_H - 1; y > cy; y--) { let hit = false; for (let dx = -8; dx <= 8; dx++) if (ipx.get(cx + 2 + dx, y) !== -1) { tx = cx + 2 + dx; ty = y; hit = true; break; } if (hit) break; }
+    const core = ropeCore(iw);
     for (let y = ty - 1 - core; y <= ty + 1; y++) {                                       // the lashing: coils round the fang
       const ww = y === ty + 1 ? Math.max(1, core - 1) : core;
       for (let x = tx - ww + 1; x <= tx + ww; x++) ipx.set(x, y, x === tx - ww + 1 && core > 1 ? 0x5e4c32 : (y - ty) & 1 ? 0x9a8458 : 0xd6c290);
     }
     const b = boundsOf(ipx, 1);
-    islands.push({ id: I.id, albedo: cropOf(ipx, b), x: b.x, y: b.y, w: b.w, h: b.h, cx, top: cy, ph: sd * 1.7 });
+    islands.push({ id: I.id, albedo: cropOf(ipx, b), x: b.x, y: b.y, w: b.w, h: b.h, cx, top: cy, ry, ph: sd * 1.7 });
     const poleX = cx + Math.round((hash(sd, 2, 9) - 0.5) * 50);
     ties.push({ id: I.id, tip: [tx, ty], poleX, sd, cx, cy, iw, core });
   }
@@ -1034,27 +1152,20 @@ function padang() {
     L.round(poleX - 11, PT - 1, 26, 3, PAINT, { of: 'cylinderX', ellipse: false, body: 3, vary: 0 });
     L.round(poleX - 3, PF - 3, 8, 3, PAINT, { of: 'cylinderX', ellipse: false, body: 2, vary: 0 });       // the collar it is set in
   }
-  // the cassava seller's cart under Si Gendut: a wooden box on two wheels, a pot with its lid, a handle
-  const CART = ramp(0x8a5a32, 5, 0.45), POT = ramp(0x6a6a70, 5, 0.5), CX = 354;
-  L.block(CX, 164, 30, 12, CART, { body: 3, vary: 0.06 });
-  L.surf(shapeRect(CX, 164, 30, 12), formFlat({ origin: [CX, 164] }), { ramp: CART, body: 3, vary: 0.06, pattern: patternOf('boards', { cell: [30, 4] }) });
-  L.round(CX + 6, 152, 16, 12, POT, { of: 'cylinder', ellipse: false, body: 3, vary: 0 });
-  L.round(CX + 5, 150, 18, 3, POT, { of: 'cylinderX', ellipse: false, body: 4, vary: 0 });
-  L.round(CX + 2, 174, 10, 10, IRON, { of: 'sphere', body: 2, vary: 0 }); L.round(CX + 19, 174, 10, 10, IRON, { of: 'sphere', body: 2, vary: 0 });
-  L.block(CX + 29, 166, 12, 2, CART, { body: 2, vary: 0 });
   L.bake(px);
+  const pole = Object.fromEntries(ties.map((t) => [t.id, t.poleX]));
+  // the cart stands right of Si Gendut's pole, the mat for lunch to its left
+  const CX = pole.gendut + 44, MAT = pole.gendut - 76;
   // trees and bushes on the meadow behind the path, as in the playground's world. They are the canopies leaves fall from
-  for (const [x, size, kind] of [[40, 28, 'oak'], [228, 24, 'tall'], [444, 30, 'oak'], [598, 22, 'young'], [792, 27, 'tall']]) {
+  for (const [x, size, kind] of [[40, 28, 'oak'], [330, 24, 'tall'], [700, 30, 'oak'], [972, 22, 'young'], [1240, 27, 'tall'], [1462, 28, 'oak']]) {
     const T = paintBroadleaf(px, x, FLOOR_Y + 2, size, { kind, leaf: TREE_LEAF[x % 4], seed: 500 + x });
     canopies.push({ x0: T.x0, x1: T.x1, top: T.top });
   }
-  for (const x of [130, 372, 540, 700, 870]) paintBroadleaf(px, x, FLOOR_Y + 2, 10 + hash(x, 1, 73) * 4, { kind: 'bush', leaf: TREE_LEAF[(x >> 3) % 4], seed: 700 + x });
-  bananaPlant(px, 262, FLOOR_Y + 2, 22, 77, true);                                       // one by the path, under Si Gendut
-  // the wheels' hubs and the cart's cloth, after the trees
-  for (const hx of [CX + 7, CX + 24]) { px.set(hx, 179, 0x2a2a30); px.set(hx - 1, 179, 0x4a4a52); }
-  for (let x = CX + 1; x < CX + 29; x++) px.set(x, 165, (x >> 1) & 1 ? 0xd8d0c0 : 0xb8b0a0);
+  for (const x of [110, 404, 760, 1024, 1296, 1490]) paintBroadleaf(px, x, FLOOR_Y + 2, 10 + hash(x, 1, 73) * 4, { kind: 'bush', leaf: TREE_LEAF[(x >> 3) % 4], seed: 700 + x });
+  bananaPlant(px, MAT - 22, FLOOR_Y + 2, 22, 77, true);                                // one by the path, by the mat
   const poles = [];
-  for (const { tip, poleX, sd, core } of ties) {
+  let ropeL = null;
+  for (const { id, tip, poleX, sd, core } of ties) {
     // the paint peeling off the pole in whole patches (rust under it), the hooks at the crossbar's ends
     for (let y = PT + 4; y < PF - 3; y++) for (let i = 0; i < 4; i++) {
       const peel = hash(poleX + i, y >> 2, sd) < 0.08 || (y > PF - 16 && hash(poleX + (i >> 1), y >> 1, sd + 1) < 0.3);
@@ -1062,22 +1173,13 @@ function padang() {
     }
     for (const hx of [poleX - 11, poleX + 14]) { px.set(hx, PT + 2, POLE[1]); px.set(hx, PT + 3, POLE[1]); px.set(hx, PT + 4, POLE[0]); }
     poles.push({ kind: 'pole', x0: poleX - 11, x1: poleX + 15, top: PT - 1, foot: PF });
-    // the rope, taut and unbroken from inside the fang (3 px up, behind the island, so it holds when the island floats a
-    // px up or down) to the hook at the crossbar's end: two strands twisted round each other, the sun side lighter, a dark
-    // edge on the shade side, as thick as the island is near, and a loop over the hook
-    const tx = tip[0], ty = tip[1] - 3, ex = poleX + 14, ey = PT + 4, n = Math.max(Math.abs(ex - tx), Math.abs(ey - ty));
-    const ROPE = [[0xa48c5c, 0xd6c290], [0xb09a6a, 0xe2d2a0], [0xbca676, 0xeedfae]], EDGE = 0x5e4c32;
-    for (let k = 0; k <= n * 2; k++) {
-      const xc = Math.floor(tx + (ex - tx) * k / (n * 2) + 0.5), y = Math.round(ty + (ey - ty) * k / (n * 2)), x = xc - ((core - 1) >> 1);
-      if (core > 1) px.set(x - 1, y, EDGE);
-      for (let c = 0; c < core; c++) px.set(x + c, y, ROPE[core === 1 ? 1 : Math.round(c * 2 / (core - 1))][((y + x + c) >> 1) & 1]);
-    }
-    const loop = core > 1 ? [[-1, -1], [0, -2], [1, -2], [2, -1], [-1, 0], [2, 0]] : [[0, -1], [1, -1]];
-    for (const [dx, dy] of loop) px.set(ex + dx, ey + dy, dy === -2 || core === 1 ? 0xd6c290 : 0xa48c5c);
+    // Mbak Lurus's rope is a sheet, so it follows the island when it is let down; the others are painted here
+    if (id === 'lurus') ropeL = ropeSheet(tip, poleX + 14, PT + 4, core);
+    else ropeLine(px, tip[0], tip[1] - 3, poleX + 14, PT + 4, core);
   }
   // far islands on a plane of their own, in the haze, their threads down to a far meadow
   const fw = Math.ceil((w - VIEW_W) * 0.42) + VIEW_W + 16, F = new Layer(fw, VIEW_H), fpx = new Pix(fw, VIEW_H), fr = [];
-  const FAR_ISL = [[60, 84, 22, 21], [200, 64, 30, 22], [360, 96, 16, 23], [520, 70, 26, 24], [690, 90, 20, 25]];
+  const FAR_ISL = [[60, 84, 24, 21], [190, 62, 34, 22], [330, 96, 18, 23], [460, 72, 28, 24], [590, 90, 22, 25]];
   const farFin = [];
   for (const [cx, cy, iw, sd] of FAR_ISL) { farFin.push(island(F, fr, cx, cy, iw, sd).finish); F.block(cx + 5, 158, 2, 24, PAINT, { body: 2, vary: 0 }); F.block(cx + 1, 158, 9, 1, PAINT, { body: 3, vary: 0 }); }
   F.bake(fpx);
@@ -1105,7 +1207,6 @@ function padang() {
   }
   // the playground's own planes, painted by its painters (seeded: the meadow is the same every time)
   const r = rng(41), ground = paintGround(r), front = paintFrontGrass(r, ground.pathBot);
-  const pole = Object.fromEntries(ties.map((t) => [t.id, t.poleX]));
   return {
     id: 'padang', w, enter: 150, preset: 'natural', exitR: w - 14,
     look: { ambient: [0.9, 0.92, 0.94], key: [1.0, 0.9, 0.72], keyAmt: 0.3, body: 1 },
@@ -1120,24 +1221,94 @@ function padang() {
       { name: 'front grass', albedo: front.albedo, parallax: 1, y: front.y, depth: 0.12, flag: FLAG.foliage, sway: 1.2, front: true },
       { name: 'foreground', ...paintForeground(r), parallax: 1.3, y: 0, depth: 0.02, flag: FLAG.foliage, sway: 0.8, front: true },
     ],
-    islands, pole, cart: CX,
+    islands, pole, cart: CX, mat: MAT,
     casters: [...canopies.map((c) => ({ kind: 'tree', ...c, foot: c.top + 20 })), ...poles],
     lights() { return []; },
     props: [],
     npcs: [],
-    sheets: { cat: catSheet(), letter: letterSheet(), mat: matSheet(), steam: steamSheet(), sketch: sketchSheet() },
+    sheets: { cat: catSheet(), letter: letterSheet(), mat: matSheet(), steam: steamSheet(), sketch: sketchSheet(), cart: cartSheet(), ropeL, fly: flySheet() },
     dyn(S, t) {
       const B = S.b1 ?? {}, D = [];
-      if (B.mat) D.push({ sheet: 'mat', frame: 0, x: 270, y: FOOT - 3 });
-      D.push({ sheet: 'steam', frame: Math.floor(t * 5) % 3, x: CX + 10, y: 138 });
+      D.push({ sheet: 'ropeL', frame: Math.max(0, Math.min(DROP_MAX / 2, Math.round((B.drop ?? 0) / 2))), x: ropeL.at[0], y: ropeL.at[1], before: 'islands' });
+      if (B.mat) D.push({ sheet: 'mat', frame: 0, x: MAT, y: FOOT - 3 });
+      // the cart: open for trade, or packed and pushed away at dusk (its wheel turns with the distance)
+      const cx = Math.round(B.cartX ?? CX), packed = !!B.packed;
+      if (!B.cartGone) D.push({ sheet: 'cart', frame: packed ? 1 + (Math.floor((cx - CX) / 5) & 1) : 0, x: cx, y: FOOT - CART.fh + 2 });
+      if (!packed && !B.cartGone) D.push({ sheet: 'steam', frame: Math.floor(t * 5) % 3, x: cx + CART.pot[0] + 1, y: FOOT - CART.fh + 2 + CART.pot[1] - 12 });
       const cat = pole.jemuran + 6;
       D.push({ sheet: 'cat', frame: B.catUp ? 2 + (Math.floor(t * 0.7) % 4 === 0 ? 1 : 0) : Math.floor(t * 0.8) % 2, x: cat, y: B.catUp ? FOOT - 13 : FOOT - 12 });
       if (B.letter) D.push({ sheet: 'letter', frame: B.letter.f ?? 0, x: Math.round(B.letter.x) - 4, y: Math.round(B.letter.y) - 3, front: true });
       if (B.sketch > 0) D.push({ sheet: 'sketch', frame: Math.min(2, B.sketch - 1), x: Math.round(S.cam * 0.9 + 242), y: 40, depth: 0.8, after: 'mountains' });
+      if (B.fly) D.push({ sheet: 'fly', frame: Math.floor(t * 3) % 2, x: Math.round(B.fly.x) - 2, y: Math.round(B.fly.y) - 2, front: true });
       return D;
     },
     floor: 'grass',
   };
+}
+/** a firefly: a warm point that blinks, emissive (the night on Mbak Lurus) */
+function flySheet() {
+  const s = new Sheet(5, 5, 2);
+  for (let f = 0; f < 2; f++) s.paint(f, (px, em, ox) => {
+    const k = f ? 0.55 : 1;
+    for (const [x, y] of [[2, 2], [2, 1], [1, 2], [3, 2], [2, 3]]) { const c = x === 2 && y === 2 ? 0xfffbc0 : 0xe8e070; px.set(ox + x, y, c); em.set(ox + x, y, mix(0x000000, c, k)); }
+    if (!f) for (const [x, y] of [[1, 1], [3, 1], [1, 3], [3, 3], [2, 0], [0, 2], [4, 2], [2, 4]]) { px.set(ox + x, y, 0x8a9050); em.set(ox + x, y, 0x3a3810); }
+  });
+  s.raw = true; return s.flush();
+}
+
+/** the first thing seen in Bab 1, from the grass, looking up (the opening POV, as the ceiling was the prologue's last):
+ * a sky deeper at the top and paler toward the feet, the sun just off the top right; clouds on a wider plane that
+ * drifts; the undersides of two islands over you with their ropes coming down toward you, thicker as they near; grass
+ * blades standing up round the edge of the view, in two frames for the wind. Each part is a canvas for the HUD */
+export function povView() {
+  const W = VIEW_W, H = VIEW_H, B = [0, 2, 3, 1];
+  const sky = new Pix(W, H), SKY = [0x2a5eae, 0x3068b8, 0x3874c2, 0x4282cc, 0x4e90d4, 0x5c9edc, 0x6cace2, 0x80bae8, 0x96c8ec];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const v = (y / H) * (SKY.length - 1) * 0.85 + (x / W) * 0.6 + (B[(y & 1) * 2 + (x & 1)] / 4 - 0.375);
+    const d = Math.hypot(x - (W - 34), y - 14);
+    let c = SKY[Math.max(0, Math.min(SKY.length - 1, Math.floor(v)))];
+    if (d < 64) { const g = 1 - d / 64, q = Math.floor(g * 5 + B[(y & 1) * 2 + (x & 1)] / 4) / 5; c = mix(c, 0xf4f6ec, Math.min(1, q * 0.85)); }
+    if (d < 11) c = d < 8 ? 0xfffdf2 : 0xfff4d4;
+    sky.set(x, y, c);
+  }
+  // clouds: clusters of round masses, lit from the upper left, their undersides cooler
+  const CW = W * 2, CL = new Layer(CW, H), cpx = new Pix(CW, H), CLOUD = [0x8eaed2, 0xaac2de, 0xc4d6ea, 0xdce8f4, 0xeef4fa, 0xfafcff];
+  for (let k = 0; k < 9; k++) {
+    const x = 30 + k * 86 + Math.round(hash(k, 1, 31) * 40), y = 26 + Math.round(hash(k, 2, 31) * 150), n = 4 + Math.floor(hash(k, 3, 31) * 4), sz = 12 + hash(k, 4, 31) * 14;
+    for (let j = 0; j < n; j++) {
+      const ox = Math.round((j - n / 2) * sz * 0.7 + (hash(k, j, 32) - 0.5) * 8), oy = Math.round((hash(k, j, 33) - 0.5) * sz * 0.6 - (Math.abs(j - n / 2) < 1.5 ? sz * 0.25 : 0));
+      const rw = Math.round(sz * (0.8 + hash(k, j, 34) * 0.6)), rh = Math.round(rw * 0.62);
+      CL.round(x + ox - rw / 2, y + oy - rh / 2, rw, rh, CLOUD, { body: 4, vary: 0.03 });
+    }
+  }
+  CL.bake(cpx, 0, 0, 1.2);
+  // the islands overhead: their turf off the top of the view, the fangs coming toward you; the ropes down to you
+  const IL = new Layer(W, H), ipx = new Pix(W, H), roots = [];
+  const a = island(IL, roots, 112, -22, 196, 2), b = island(IL, roots, 304, 30, 80, 4), c = island(IL, roots, 220, 92, 26, 23);
+  IL.bake(ipx); for (const g of [a, b, c]) islandFinish(ipx, [], g.finish); islandFinish(ipx, roots, null);
+  const rope = (x0, y0, x1, y1, w0, w1) => {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (let k = 0; k <= n; k++) {
+      const t = k / n, cx = x0 + (x1 - x0) * t, y = Math.round(y0 + (y1 - y0) * t), wd = Math.round(w0 + (w1 - w0) * t);
+      for (let i = 0; i < wd; i++) { const x = Math.round(cx - wd / 2) + i, tw = ((y + i * 2) >> 1) & 1; ipx.set(x, y, i === 0 ? 0x5e4c32 : i === wd - 1 ? 0xeedfae : tw ? 0xd6c290 : 0xa48c5c); }
+    }
+  };
+  rope(a.tip[0], a.tip[1] - 4, 150, H + 2, 2, 7); rope(b.tip[0], b.tip[1] - 3, 282, H + 2, 2, 5); rope(c.tip[0], c.tip[1] - 2, 214, H + 2, 1, 3);
+  // grass round the edge of the view, from the ground you lie on: tall in the corners, short along the bottom
+  const grass = [0, 1].map((f) => {
+    const g = new Pix(W, H), G = [0x14280e, 0x1e3a16, 0x2c5020, 0x3e6a2a, 0x5a8a36, 0x76a444];
+    for (let k = 0; k < 150; k++) {
+      const x = Math.round(hash(k, 1, 41) * (W + 20)) - 10, edge = Math.min(x, W - x) / (W / 2);
+      const h = Math.round((1 - Math.min(1, edge * 1.6)) ** 2 * 96 + 6 + hash(k, 2, 41) * 22), lean = (hash(k, 3, 41) - 0.5) * 0.5 + (x < W / 2 ? 0.18 : -0.18);
+      const near = hash(k, 4, 41), sway = f && k % 2 ? 1 : 0;
+      for (let j = 0; j < h; j++) {
+        const t = j / h, wd = Math.max(1, Math.round((near * 3 + 2) * (1 - t))), bx = Math.round(x + lean * j + (t > 0.6 ? sway : 0));
+        for (let i = 0; i < wd; i++) g.set(bx + i, H - 1 - j, G[Math.max(0, Math.min(5, Math.round((1 - near) * 2 + t * 3) + (i === 0 ? 1 : 0)))]);
+      }
+    }
+    return g.flush();
+  });
+  return { sky: sky.flush(), clouds: cpx.flush(), isles: ipx.flush(), grass };
 }
 
 export function buildRooms() { return [minimarket(), street(), home(), kamar(), padang()]; }

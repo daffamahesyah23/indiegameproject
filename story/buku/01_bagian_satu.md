@@ -2,6 +2,10 @@
 
 ## Bab 1. Padang Gantung
 
+Mataku terbuka sendiri. Terang. Terlalu terang, sampai aku memejam lagi.
+
+Aku mengerjap. Sekali. Dua kali. Langit pelan-pelan berhenti berenang dan diam di tempatnya: biru, bersih, dengan awan yang lewat tanpa buru-buru.
+
 Rumputnya basah dan bau matahari.
 
 Itu hal pertama yang kusadari: bahwa rumput bisa bau matahari, dan bahwa aku berbaring di atasnya, telentang, dengan langit yang terlalu biru di atasku. Hal kedua: di langit itu ada pulau.
@@ -32,7 +36,7 @@ Aku menyebutkan namaku. Ia mengangguk seperti orang yang mendengar nama yang sud
 
 "Iket," katanya sambil menyodorkan ujung tali. "Ke tiang."
 
-Aku melilitkannya. Satu lilitan, satu lipatan, ditarik dari bawah.
+Aku melilitkannya. Tanganku tahu urutannya lebih dulu dari kepalaku: depan tiang, belakang tiang, depan lagi, selang seling seperti anyaman tikar. Satu lilitan, satu lipatan, ditarik dari bawah.
 
 Bang Simpul menatap ikatan itu, lalu menatapku.
 
@@ -69,6 +73,26 @@ Untuk pertama kali sejak entah kapan, aku hampir tertawa.
 ---
 
 "Udah siang," kata Bang Simpul akhirnya. "Makan dulu."
+
+Gerobak singkong itu mangkal di bawah Si Gendut: gerobak kayu beroda sepeda, beratap terpal biru, dengan dandang aluminium yang tidak berhenti mengepul. Penjualnya seorang ibu yang mengipasi tungku dengan kipas bambu, tanpa berhenti, bahkan waktu bicara.
+
+"Baru, ya?" katanya sebelum aku sempat bilang apa-apa.
+
+"Kelihatan, Bu?"
+
+"Kelihatan. Yang baru biasanya laper. Yang lama biasanya lupa laper." Ia menyendok singkong ke selembar daun pisang. Uapnya naik, wangi, manis.
+
+"Ibu udah lama jualan di sini?"
+
+Kipasnya berhenti, sebentar saja. "Dari dulu," katanya, lalu mengipas lagi. "Singkongnya juga dari dulu. Tiap sore dandangnya kosong, tiap pagi penuh lagi."
+
+"Siapa yang ngisi, Bu?"
+
+Ia menatapku, lalu menatap dandangnya, seolah pertanyaan itu belum pernah lewat di kepalanya.
+
+"Ya dandangnya," katanya.
+
+"Dua, Bu," kata Bang Simpul dari belakangku. "Yang satu buat anak baru ini."
 
 Siangnya kami makan singkong rebus di bawah Si Gendut. Bang Simpul membayar penjualnya dengan tiga kancing baju. Kancing kemeja, putih, yang biasa.
 
@@ -112,7 +136,52 @@ Bang Simpul menatapku seperti aku bertanya kenapa air basah.
 
 ---
 
+Langit pelan-pelan turun dari jeruk ke ungu, lalu ke biru tua yang dalam, seperti tinta yang tumpah di air.
+
+Penjual singkong menutup dandangnya, melipat terpal, dan mendorong gerobaknya pulang. Roda sepedanya berderit di jalan tanah.
+
+"Besok lagi, ya," katanya padaku waktu lewat. "Kalau dandangnya mau."
+
+Bang Simpul menggulung sisa tali di bahunya dan menunjuk ke atas, ke Mbak Lurus.
+
+"Kamu tidur di situ," katanya. "Paling tenang dia. Nggak pernah ngigo."
+
+"Di atas?"
+
+"Di mana lagi? Di bawah banyak semut."
+
+Ia mengendurkan simpul di tiang, dan kami menarik talinya bersama-sama, pelan, tangan di atas tangan. Mbak Lurus turun sedikit demi sedikit, seperti perahu yang ditarik ke dermaga, sampai akar-akar di bawahnya bisa kuraih dari palang tiang.
+
+"Naik."
+
+Aku memanjat. Tiang, palang, akar, lalu rumput. Rumput di atas pulau itu lebih lembut dari kasur di kamarku. Bang Simpul mengulur talinya lagi, Mbak Lurus naik pelan, padang menjauh di bawahku, dan bintang pertama muncul tepat di atas kepala, seperti seseorang baru saja menyalakannya.
+
+
 Malam itu aku tidur di pulau kecil bernama Mbak Lurus, yang menurut Bang Simpul paling tenang, di atas tikar yang ia pinjamkan. Langitnya penuh bintang yang terlalu dekat.
+
+Aku mencoba menghitungnya. Sampai dua puluh tiga, lalu satu bintang bergeser sedikit ke kiri, seperti orang yang membetulkan duduknya, dan aku harus mulai lagi dari satu.
+
+Dari bawah, dari kaki tiang, terdengar suara Bang Simpul. "Belum tidur?"
+
+"Bintangnya kedeketan, Bang."
+
+"Ya namanya juga di atas." Jeda. "Jangan ditunjuk-tunjuk. Nanti pada ge-er."
+
+Aku menurunkan tanganku. Aku bahkan tidak sadar sedang menunjuk.
+
+Seekor kunang-kunang naik dari rumput, lewat di depan mukaku, lalu terus naik, seperti mau ikut jadi bintang.
+
+"Bang."
+
+"Hm."
+
+"Besok aku ngapain?"
+
+Lama tidak ada jawaban. Kukira ia sudah tidur. Talinya berderit sekali, pelan, waktu angin lewat.
+
+"Besok ya besok," katanya akhirnya. "Malem ya tidur."
+
+Mbak Lurus bergoyang sedikit, ke kiri, ke kanan, seperti ayunan yang didorong angin, lalu diam.
 
 Aku tidak memikirkan kamar. Aku tidak memikirkan apa-apa. Itu juga aneh.
 

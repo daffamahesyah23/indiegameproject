@@ -15,5 +15,5 @@ Butuh server lokal di root repo (python3 -m http.server 8765) dan Playwright.
 5. Bab 1, Bang Simpul (tali melintang di dada, gulungan di pinggang):
    node tools/npc/bake.mjs '[{"out":"simpul-base.png","look":{"sex":"male","style":2,"color":1,"skin":4,"outfit":4}}]'
    python3 -I tools/npc/simpul.py simpul-base.png assets/characters/npc/simpul.png
-6. Bab 1, penjual singkong (tanpa ubahan lain):
-   node tools/npc/bake.mjs '[{"out":"assets/characters/npc/penjual.png","look":{"sex":"female","style":3,"color":0,"skin":3,"outfit":2}}]'
+6. Bab 1, penjual singkong (rambut Ash, abu, supaya tidak mirip protagonis; tanpa ubahan lain):
+   node tools/npc/bake.mjs '[{"out":"assets/characters/npc/penjual.png","look":{"sex":"female","style":3,"color":4,"skin":3,"outfit":2}}]'
