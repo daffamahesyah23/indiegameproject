@@ -1032,12 +1032,13 @@ async function main() {
     // (at dusk in Bab 1 the wind stops with everything else: the clouds hold, the leaves and grass stand still)
     const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax + (Ly.drift ? wt * Ly.drift : 0)), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag,
       sway: still ? 0 : Ly.sway ?? 0, phase: Ly.parallax * 3, tones: Ly.clouds ? cloudTones(LOOK) : undefined });
-    const dyn = R.dyn(S, t), sheet = (d) => { const s = R.S[d.sheet]; return { tex: s.tex, emis: s.emisTex, src: [d.frame * s.fw, 0, s.fw, s.fh], dst: [Math.round(d.x - cam), d.y, s.fw, s.fh], depth: d.depth ?? 0.205, flag: FLAG.world }; };
+    const dyn = R.dyn(S, t), sheet = (d) => { const s = R.S[d.sheet]; return { tex: s.tex, emis: s.emisTex, src: [d.frame * s.fw, 0, s.fw, s.fh], dst: [Math.round(d.x - cam), d.y, s.fw, s.fh], depth: d.depth ?? 0.205, flag: d.flag ?? FLAG.world }; };
+    for (const d of dyn) if (d.first) sprites.push(sheet(d));
     for (const Ly of R.L) if (Ly.slot !== 'mid' && !Ly.front) { sprites.push(lay(Ly)); for (const d of dyn) if (d.after === Ly.name) sprites.push(sheet(d)); }
     // the islands, each on its own: floating a px up and down on its own slow beat, jerking on its rope when pulled
     for (const d of dyn) if (d.before === 'islands') sprites.push(sheet(d));
     for (const I of R.I) { const x = I.x - cam; if (x > VIEW_W || x + I.w < 0) continue; sprites.push({ tex: I.tex, src: [0, 0, I.w, I.h], dst: [x, I.y + isleDy(I, wt), I.w, I.h], depth: 0.21, flag: FLAG.world }); }
-    for (const d of dyn) if (!d.front && !d.after && !d.before) sprites.push(sheet(d));
+    for (const d of dyn) if (!d.front && !d.after && !d.before && !d.first) sprites.push(sheet(d));
     for (const n of R.npcs) {
       const A = npcs[n.id], x = Math.round(n.x - cam);
       if (n.hidden) continue;
@@ -1071,7 +1072,7 @@ async function main() {
     let sun = [0, 0, 0], sunDir = [0, -1], sunShadow = null, godSun = null, godCol = [0, 0, 0], solid = new Float32Array(0), points = dust(R, cam, t);
     if (day) {
       const b = LOOK.body, bp = [b.x * VIEW_W, b.y * VIEW_H], to = [bp[0] - hx, bp[1] - (FOOT - 20)], tl = Math.hypot(...to) || 1;
-      sky = { top: rgb(LOOK.sky[0]), mid: rgb(LOOK.sky[1]), hor: rgb(LOOK.sky[2]), bodyCol: rgb(b.color), body: [bp[0], bp[1], b.size ?? 7, 1], stars: 0 };
+      sky = { top: rgb(LOOK.sky[0]), mid: rgb(LOOK.sky[1]), hor: rgb(LOOK.sky[2]), bodyCol: rgb(b.color), body: [bp[0], bp[1], b.size ?? 7, 1], stars: S.b1?.night ? 0.9 : Math.max(0, Math.min(0.9, ((S.b1?.eve ?? 0) - 0.4) * 1.5)) };
       sun = rgb(LOOK.sunLight.color).map((c) => c * LOOK.sunLight.strength * V.ambient); sunDir = [to[0] / tl, to[1] / tl];
       sunShadow = { shear: Math.max(-1.8, Math.min(1.8, (0.5 - b.x) * 3.2)), strength: Math.min(1, LOOK.sunLight.strength * 2.4) };
       godSun = bp; godCol = rgb(LOOK.rays);
