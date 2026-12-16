@@ -21,6 +21,7 @@ const NPC = new URL('../../assets/characters/npc/', import.meta.url);   // the u
 const QS = new URLSearchParams(location.search);
 const STEP = 1 / 60;
 const BEDS = ['neon', 'street', 'house', 'fan', 'meadow'];
+const TAU = Math.PI * 2;
 const SCORE = ['theme', 'theme', 'theme', 'room', 'theme'];          // music.js: piano alone until the bedroom, where the violin joins
 
 async function main() {
@@ -66,7 +67,7 @@ async function main() {
     } catch (e) { console.warn(`npc/${id}.png could not be read, using the placeholder:`, e.message); }
     return { tex: tex2(placeholderCell(id)) };
   }
-  const npcs = { feri: await npcArt('feri'), ibu: await npcArt('ibu') };
+  const npcs = { feri: await npcArt('feri'), ibu: await npcArt('ibu'), simpul: await npcArt('simpul'), penjual: await npcArt('penjual') };
   // Ibu awake, for her face only (her atlas in the room is asleep): the same wardrobe bake, before the sleeping pose
   const ibuAwake = await loadImage(new URL('ibu-awake.png', NPC).href).catch(() => null);
 
@@ -112,10 +113,20 @@ async function main() {
     L = { tex: tex2(c), w: ch, h: cw, cx, head: up ? cx - minX : maxX - cx, bottom: maxY };
     lies.set(spr, { ...lies.get(spr), [key]: L }); return L;
   }
+  const WHO = { 'Bang Feri': 'feri', 'Bang Simpul': 'simpul', 'Penjual singkong': 'penjual' };
+  /** an island's float, in whole px: a slow beat of its own (one px up, one down), and a jerk on its rope that dies
+   * away (two px up at most, one down: the rope runs three px up inside the fang, so it never shows a gap) */
+  function isleDy(I, wt) {
+    let d = Math.round(Math.sin(wt * TAU / (5.5 + I.ph * 0.4) + I.ph) * 1.2);
+    const j = S.b1?.jerk?.[I.id];
+    if (j) { const a = S.t - j.t0; if (a < 1.6) d += Math.round(-j.amp * Math.exp(-a * 2.6) * Math.cos(a * 14)); }
+    return Math.max(-2, Math.min(1, d));
+  }
   function faceFor(who, moving, t, asleep = false) {
     let f = null;
+    const id = WHO[who];
     if (who === 'Aku') f = faceOf(hero.sprite.img, hero.sprite.cells);
-    else if (who === 'Bang Feri' && npcs.feri.char) f = faceOf(npcs.feri.char.sprite.img, npcs.feri.char.sprite.cells);
+    else if (id && npcs[id]?.char) f = faceOf(npcs[id].char.sprite.img, npcs[id].char.sprite.cells);
     else if (who === 'Ibu') f = faceOf(ibuAwake, null);
     if (!f) return null;
     if (asleep) return { img: f.img, s: f.s, sx: 7 * f.cw + f.ox, sy: f.idleRow * f.ch + f.oy };   // the idle's eyes-shut cell
@@ -128,6 +139,7 @@ async function main() {
     ...R,
     L: R.layers.map((Ly) => ({ ...Ly, tex: tex2(Ly.albedo), emisTex: Ly.emissive ? tex2(Ly.emissive) : null, w: Ly.albedo.width, h: Ly.albedo.height })),
     S: Object.fromEntries(Object.entries(R.sheets).map(([k, s]) => [k, { ...s, tex: tex2(s.albedo), emisTex: tex2(s.emissive) }])),
+    I: (R.islands ?? []).map((I) => ({ ...I, tex: tex2(I.albedo) })),
   }));
   const ceilCanvas = ceilingView().flush(), blocks = ceilingBlocks();
 
@@ -152,6 +164,34 @@ async function main() {
     const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
     P = { LOOK, V, grade }; PRESETS.set(name, P);
     return P;
+  }
+  // Bab 1's day turning: two presets mixed number by number and colour by colour (the sky, the sun's place and colour,
+  // the haze, the grade), held in 32 steps so the light changes in whole steps and nothing is rebuilt each tick
+  const hexOf = (c) => parseInt(c.slice(1), 16), toHex = (v) => '#' + v.toString(16).padStart(6, '0');
+  function mixAny(a, b, k) {
+    if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * k;
+    if (typeof a === 'string' && typeof b === 'string' && /^#[0-9a-f]{6}$/i.test(a) && /^#[0-9a-f]{6}$/i.test(b)) {
+      const A = hexOf(a), B = hexOf(b), ch = (sh) => Math.round(((A >> sh) & 255) + (((B >> sh) & 255) - ((A >> sh) & 255)) * k) << sh;
+      return toHex(ch(16) | ch(8) | ch(0));
+    }
+    if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => mixAny(v, b[i], k));
+    if (a && b && typeof a === 'object' && typeof b === 'object') { const o = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) o[key] = key in a && key in b ? mixAny(a[key], b[key], k) : (a[key] ?? b[key]); return o; }
+    return k < 0.5 ? a : b;
+  }
+  function blendOf(a, b, k) {
+    const q = Math.round(k * 32) / 32, key = `${a}>${b}@${q}`;
+    let P = PRESETS.get(key); if (P) return P;
+    if (q <= 0) return presetOf(a); if (q >= 1) return presetOf(b);
+    const A = presetOf(a), B = presetOf(b), LOOK = mixAny(A.LOOK, B.LOOK, q), V = mixAny(A.V, B.V, q);
+    const grade = { lift: LOOK.lift ?? [0, 0, 0], gamma: LOOK.gamma, gain: LOOK.gain, splitS: rgb(LOOK.split.shadows), splitH: rgb(LOOK.split.highlights), splitAmt: LOOK.split.amount, tint: LOOK.tint };
+    P = { LOOK, V, grade }; PRESETS.set(key, P); return P;
+  }
+  /** the look of the room now: its preset, or in Bab 1 the hour (morning, the dusk coming in, the night) */
+  function lookNow(R) {
+    const B = S.b1;
+    if (R.id !== 'padang' || !B) return presetOf(R.preset);
+    if (B.night) return blendOf('natural', 'night', 0.8);                          // a night out of doors, the moon up: dim, never black
+    return B.dusk > 0 ? blendOf('natural', 'sunset', B.dusk) : presetOf('natural');
   }
   // the clouds' three tones from the preset, as the playground makes them: white, with the sky mixed into the shade
   const cloudToneBuf = new Float32Array(9);
@@ -330,13 +370,13 @@ async function main() {
 
   // ---- moving between rooms -----------------------------------------------------------------------------------------
   function enter(i, x) {
-    S.room = i; hero.x = x ?? rooms[i].enter; hero.vx = 0; hero.facing = 1;
+    S.room = i; S.camTo = null; hero.x = x ?? rooms[i].enter; hero.vx = 0; hero.facing = 1;
     hero.anim = 'idle'; hero.t = 0; S.thoughts = []; snd.bed(BEDS[i]); if (!S.cutscene) snd.music(SCORE[i]);
     camFollow(true);
   }
   function camFollow(snap) {
-    const R = room(), target = Math.max(0, Math.min(R.w - VIEW_W, Math.round(hero.x - VIEW_W / 2)));
-    S.cam = snap ? target : Math.round(S.cam + (target - S.cam) * 0.12);
+    const R = room(), target = S.camTo ?? Math.max(0, Math.min(R.w - VIEW_W, Math.round(hero.x - VIEW_W / 2)));
+    S.cam = snap || S.camTo != null ? target : Math.round(S.cam + (target - S.cam) * 0.12);
   }
   // the door each way in leads through: the minimarket's glass door out, the house's front door, the bedroom's door
   const DOOR_INTO = [null, 'glass', 'wood', 'wood', null];
@@ -379,10 +419,9 @@ async function main() {
     *pena() { if (done('pena')) return yield say(T.penaAgain); yield say(T.pena); S.flags.pena = true; },
     *gambar() { S.drawing = { t0: S.t }; yield say(T.gambar); S.drawing = null; },
     *jendela() { yield say(T.jendela); },
-    *tiang() { yield say(T.bab1.tiang); },
-    *pulau() { yield say(T.bab1.pulau); },
+    *tali3() { yield* B1.tali3(); }, *lurus() { yield* B1.lurus(); }, *bandel() { yield* B1.bandel(); }, *tikar() { yield* B1.tikar(); },
   };
-  const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }, null];
+  const BLOCK = [{ need: ['rak'], line: T.minimarketBlocked }, null, { need: ['tudung', 'kardus'], line: T.homeBlocked }, { need: null, line: T.kamarBlocked }, { need: ['pagi'], line: T.bab1.notYet }];
   function* blocked(dir) { S.lock = true; hero.x -= dir * 6; yield say(BLOCK[S.room].line); S.lock = false; }
   function* interact(p) {
     S.lock = true; S.seen.add(p.id);
@@ -567,18 +606,173 @@ async function main() {
     yield* chapterOne();
   }
   /** Bab 1 begins: no card, no words between; the black of the wind opens on the meadow, by day. The protagonist is
-   * lying in the grass (the same pose as on the floor, in their own clothes), sits up, and the player walks */
+   * lying in the grass on their back, looks up, sits, and Bang Simpul calls from the pole of rope number three
+   * (MAIN_STORY Bab 1, beats 1 to 7; the words from the book, 01_bagian_satu.md) */
+  const P4 = () => rooms[4];
+  const simpul = () => P4().npcs.find((n) => n.id === 'simpul');
+  const isle = (id) => P4().I.find((i) => i.id === id);
+  function jerk(id, amp = 2) { S.b1.jerk[id] = { t0: S.t, amp }; snd.play('tug', amp > 1.5 ? 1 : 0.6); }
+  function setProps(list) { P4().props = list; }
+  /** the camera looks at x (null: back to following the protagonist), in whole px, eased */
+  function* lookAt(x, dur = 1.2) {
+    const R = room(), to = x === null ? null : Math.max(0, Math.min(R.w - VIEW_W, Math.round(x - VIEW_W / 2)));
+    const from = S.cam, end = to ?? Math.max(0, Math.min(R.w - VIEW_W, Math.round(hero.x - VIEW_W / 2)));
+    yield* tween((v) => { S.camTo = Math.round(from + (end - from) * (0.5 - Math.cos(v * Math.PI) / 2)); }, 0, 1, dur);
+    S.camTo = to === null ? null : end;
+  }
+  function* npcWalk(n, x, speed = 32) {
+    n.anim = 'walk'; n.t0 = S.t; n.facing = x > n.x ? 1 : -1;
+    while (Math.abs(n.x - x) > 0.5) { n.x += Math.sign(x - n.x) * Math.min(speed * STEP, Math.abs(x - n.x)); yield 0; }
+    n.x = x; n.anim = undefined; n.t0 = 0;
+  }
   function* chapterOne() {
     S.cutscene = false; S.lock = true; S.fade = 1;
     Object.assign(S, { power: true, doorLight: true, torch: 0, glass: null, pack: false, phoneShow: false, phone: null, water: 0, ceiling: -1, houseNight: false, dim: 0, drawer: 0 });
+    S.b1 = { jerk: {}, dusk: 0, night: false, still: false, mat: false, catUp: false, letter: null, sketch: 0 };
+    const pole = P4().pole;
+    P4().npcs = [
+      { id: 'simpul', who: 'Bang Simpul', x: pole.gendut + 20, facing: -1, foot: FOOT },
+      { id: 'penjual', who: 'Penjual singkong', x: P4().cart + 44, facing: -1, foot: FOOT },
+    ];
+    setProps([]);
     hero.visible = true; hero.rate = 1; wear(CASUAL); S.flags.bab1 = true;
-    enter(4, 150); hero.facing = 1; S.lie = 'up'; snd.music('theme');
+    enter(4, 150); hero.facing = 1; S.lie = 'up'; S.lieAt = null; snd.music('theme');
     yield 0.6; yield* fadeTo(0, 3.0);
     yield say(T.bab1.wake);
     S.lie = false; pose('sit'); yield 1.0;
     yield say(T.bab1.sit);
-    pose('idle'); yield 0.6;
+    pose('idle'); yield 0.5;
+    // beat 2: "Kok baru balik?", from the pole; the island above him tugs at its rope
+    jerk('gendut', 1.5); yield 0.4;
+    hero.facing = 1; yield say(T.bab1.call);
+    setProps([{ id: 'tali3', x: pole.gendut - 6, stand: pole.gendut - 9, face: 1, label: 'Pegang tali', ay: 132 }]);
     S.lock = false;
+  }
+  const B1 = {
+    // beat 3: holding the rope, the names, tying it without being taught
+    *tali3() {
+      const pole = P4().pole; setProps([]);
+      yield say(T.bab1.hold); jerk('gendut', 2.2); yield 0.5;
+      yield say(T.bab1.names);
+      for (const [i, line] of T.bab1.tie.entries()) { yield say([line]); snd.play('rafia'); if (i < 2) jerk('gendut', 0.8); yield 0.5; }
+      yield say(T.bab1.remember);
+      // the morning's work: Mbak Lurus and Pak Bandel are slack too
+      yield say(T.bab1.chores);
+      setProps([
+        { id: 'lurus', x: pole.lurus - 6, stand: pole.lurus - 9, face: 1, label: 'Kencangkan', ay: 132 },
+        { id: 'bandel', x: pole.bandel - 6, stand: pole.bandel - 9, face: 1, label: 'Kencangkan', ay: 132 },
+      ]);
+    },
+    *lurus() { jerk('lurus', 1); yield 0.5; yield say(T.bab1.lurus); S.flags.lurus = true; yield* afterChore('lurus'); },
+    *bandel() {
+      jerk('bandel', 2.4); yield 0.6; yield say(T.bab1.bandel); jerk('bandel', 1.6); yield 0.7; yield say(T.bab1.bandel2);
+      S.flags.bandel = true; yield* afterChore('bandel');
+    },
+    *tikar() { yield* lunch(); },
+  };
+  function* afterChore(id) {
+    setProps(P4().props.filter((p) => p.id !== id));
+    if (!done('lurus') || !done('bandel')) return;
+    yield 0.6; yield say(T.bab1.joy);
+    yield* letter();
+  }
+  // beat 4: the letter the wind brought to the wrong address: for Pak Haji, the cat under pole four
+  function* letter() {
+    S.lock = true;
+    const L = S.b1.letter = { x: hero.x + 200, y: 120, f: 0 }, x0 = L.x, t0 = S.t;
+    snd.play('paper');
+    while (S.t - t0 < 2.4) {
+      const k = (S.t - t0) / 2.4, e = k * k * (3 - 2 * k);
+      L.x = x0 + (hero.x + hero.facing * 4 - x0) * e; L.y = 120 + (FOOT - 26 - 120) * e - Math.round(Math.sin(k * 9) * 10 * (1 - k));
+      L.f = Math.floor(S.t * 6) % 2; yield 0;
+    }
+    L.f = 0; L.x = hero.x + hero.facing * 4; L.y = FOOT - 26; snd.play('paper');
+    yield say(T.bab1.letter);
+    yield* lookAt(P4().pole.jemuran + 16, 1.6); yield 0.4;
+    yield say(T.bab1.cat);
+    yield* lookAt(null, 1.2); S.camTo = null;
+    yield say(T.bab1.letterRead);
+    // the reply written on its back, and let go: it hesitates, then goes the right way
+    snd.play('paper'); const t1 = S.t, lx = L.x, ly = L.y;
+    while (S.t - t1 < 3.2) {
+      const k = (S.t - t1) / 3.2;
+      L.x = lx + (k < 0.3 ? -Math.sin(k / 0.3 * Math.PI) * 6 : (k - 0.3) / 0.7 * 260); L.y = ly - k * 90 + Math.round(Math.sin(k * 12) * 3);
+      L.f = Math.floor(S.t * 6) % 2; yield 0;
+    }
+    S.b1.letter = null;
+    yield say(T.bab1.laugh);
+    // beat 5 begins: noon, the cassava seller, a mat under Si Gendut
+    yield 0.4; yield say(T.bab1.noon);
+    S.b1.mat = true;
+    setProps([{ id: 'tikar', x: 280, stand: 274, face: 1, label: 'Duduk', ay: 168 }]);
+    S.lock = false;
+  }
+  // beat 5: sitting to eat (C38), the buttons that are money, "nggak ada yang nyangkut di aku", the sea song
+  function* lunch() {
+    setProps([]); const n = simpul();
+    pose('sit'); hero.facing = 1; yield 0.4;
+    yield* npcWalk(n, 306, 34); n.facing = -1; n.anim = 'sit'; n.t0 = S.t; yield 0.6;
+    yield say(T.bab1.pay); snd.play('buttons'); yield 0.6;
+    yield say(T.bab1.buttons);
+    yield say(T.bab1.ask);
+    yield say(T.bab1.nothing);
+    snd.play('hum'); yield 0.8;
+    yield say(T.bab1.hum);
+    // sitting, the hours go by (C38): the light slides toward evening
+    yield 0.6; snd.music(null, 3);
+    yield* tween((v) => { S.b1.dusk = v; }, 0, 0.35, 5.0);
+    pose('idle'); n.anim = undefined; yield 0.4;
+    yield* npcWalk(n, P4().pole.gendut + 20, 30); n.facing = -1;
+    yield* walkTo(P4().pole.gendut - 9, 30)(); hero.facing = 1; S.b1.mat = false;
+    yield* dusk();
+  }
+  // beat 6: the first dusk (F7). Everything stops and looks right, at a faint line at the edge of the sky
+  function* dusk() {
+    S.lock = true;
+    yield say(T.bab1.duskComes);
+    yield* tween((v) => { S.b1.dusk = v; }, 0.35, 1, 2.4);
+    yield say(T.bab1.everyone);
+    snd.bed(null); S.b1.still = true;
+    for (const n of P4().npcs) { n.facing = 1; n.anim = undefined; n.still = true; }
+    S.b1.catUp = true; hero.facing = 1; pose('idle');
+    yield 1.0;
+    yield* lookAt(P4().w - VIEW_W / 2, 3.2);
+    for (let k = 1; k <= 3; k++) { S.b1.sketch = k; yield 0.5; }
+    yield 3.6;                                                                        // nobody says anything
+    for (let k = 2; k >= 0; k--) { S.b1.sketch = k; yield 0.4; }
+    S.b1.still = false; snd.bed('meadow'); S.b1.catUp = false;
+    for (const n of P4().npcs) { n.still = false; if (n.id === 'simpul') n.facing = -1; }
+    yield* lookAt(null, 2.4); S.camTo = null;
+    yield say(T.bab1.what);
+    // the night on Mbak Lurus, the calm one, under stars too close
+    yield* fadeTo(1, 1.6);
+    S.b1.night = true; S.b1.dusk = 0; snd.bed('wind', 0.5);
+    const lu = isle('lurus'); hero.x = lu.cx + 8; S.lie = 'up'; S.lieAt = { isle: 'lurus', y: lu.top - 1 };
+    for (const n of P4().npcs) n.hidden = true;
+    S.camTo = Math.max(0, Math.round(lu.cx - VIEW_W / 2)); S.cam = S.camTo;
+    yield 0.8; yield* fadeTo(0, 2.2);
+    S.dlgLow = true; yield say(T.bab1.night); S.dlgLow = false;
+    yield* fadeTo(1, 2.0);
+    // beat 7: the morning; "Ke Nek Sumi sana"
+    S.b1.night = false; S.lie = false; S.lieAt = null; S.camTo = null;
+    hero.x = P4().pole.lurus + 14; hero.facing = 1; pose('idle');
+    const n = simpul(); n.hidden = false; n.x = P4().pole.lurus + 40; n.facing = -1;
+    P4().npcs.find((m) => m.id === 'penjual').hidden = false;
+    snd.bed('meadow'); snd.music('theme'); camFollow(true);
+    yield 0.6; yield* fadeTo(0, 2.0);
+    yield say(T.bab1.morning);
+    yield* lookAt(P4().w - VIEW_W / 2, 2.4); yield 0.6;
+    yield say(T.bab1.village);
+    yield* lookAt(null, 1.8); S.camTo = null;
+    yield say(T.bab1.breakfast);
+    snd.play('perut'); yield 0.9;
+    jerk('gendut', 2); yield say(T.bab1.laughs);
+    S.flags.pagi = true; S.lock = false;
+  }
+  /** the end of what is built: the way to the village goes on into Bab 2, not made yet */
+  function* toBab2() {
+    S.lock = true; yield* fadeTo(1, 1.6); snd.music(null, 2); snd.bed(null);
+    S.mode = 'end'; S.endA = 0; yield* tween((v) => { S.endA = v; }, 0, 1, 1.2);
   }
   /** the night skipped (C46): from leaving the room straight to a dark screen, the sound of it, the call */
   function* nightSkipped() {
@@ -594,7 +788,8 @@ async function main() {
   function tick() {
     if (S.menu) { act = false; return; }
     S.t += STEP;
-    { const R = room(); if (R.preset) particlesOf(R).update(STEP, S.t, S.cam, presetOf(R.preset).V); }
+    { const R = room(); if (R.preset && !S.b1?.still) particlesOf(R).update(STEP, S.t, S.cam, lookNow(R).V); }
+    if (!S.b1?.still) S.windT = (S.windT ?? 0) + STEP;
     if (S.mode === 'play') {
       const free = !S.lock && !co && !S.dlg && !S.phoneUI;
       const L = free && (held.has('KeyA') || held.has('ArrowLeft') || pad.left), R = free && (held.has('KeyD') || held.has('ArrowRight') || pad.right);
@@ -602,7 +797,7 @@ async function main() {
       if (free) hero.update({ left: L, right: R }, STEP, minX, maxX);
       else { if (hero.anim === 'walk' && !S.walking) { hero.anim = 'idle'; hero.t = 0; } hero.t += STEP * (hero.rate ?? 1); }
       if (free) {
-        if (Rm.exitR !== undefined && hero.x >= Rm.exitR) { const B = BLOCK[S.room]; if (B && (!B.need || B.need.some((k) => !done(k)))) run(blocked(1)); else run(go(S.room + 1)); }
+        if (Rm.exitR !== undefined && hero.x >= Rm.exitR) { const B = BLOCK[S.room]; if (B && (!B.need || B.need.some((k) => !done(k)))) run(blocked(1)); else run(S.room === 4 ? toBab2() : go(S.room + 1)); }
         else if (Rm.exitL !== undefined && hero.x <= Rm.exitL) run(blocked(-1));
         else { const p = near(); if (p && takeAct()) run(interact(p)); }
       }
@@ -625,21 +820,30 @@ async function main() {
   // ---- the frame description ------------------------------------------------------------------------------------------
   function describe(frameNo) {
     const R = room(), t = S.t, cam = S.cam, sprites = [], casters = [];
-    const { LOOK, V, grade } = presetOf(R.preset), day = !!R.preset;
-    const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax + (Ly.drift ? t * Ly.drift : 0)), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag,
-      sway: Ly.sway ?? 0, phase: Ly.parallax * 3, tones: Ly.clouds ? cloudTones(LOOK) : undefined });
-    for (const Ly of R.L) if (Ly.slot !== 'mid' && !Ly.front) sprites.push(lay(Ly));
-    const dyn = R.dyn(S, t), sheet = (d) => { const s = R.S[d.sheet]; return { tex: s.tex, emis: s.emisTex, src: [d.frame * s.fw, 0, s.fw, s.fh], dst: [Math.round(d.x - cam), d.y, s.fw, s.fh], depth: 0.205, flag: FLAG.world }; };
-    for (const d of dyn) if (!d.front) sprites.push(sheet(d));
+    const { LOOK, V, grade } = lookNow(R), day = !!R.preset, wt = S.windT ?? t, still = !!S.b1?.still;
+    // (at dusk in Bab 1 the wind stops with everything else: the clouds hold, the leaves and grass stand still)
+    const lay = (Ly) => ({ tex: Ly.tex, emis: Ly.emisTex, src: [Math.round(cam * Ly.parallax + (Ly.drift ? wt * Ly.drift : 0)), 0, VIEW_W, Ly.h], dst: [0, Ly.y, VIEW_W, Ly.h], depth: Ly.depth, flag: Ly.flag,
+      sway: still ? 0 : Ly.sway ?? 0, phase: Ly.parallax * 3, tones: Ly.clouds ? cloudTones(LOOK) : undefined });
+    const dyn = R.dyn(S, t), sheet = (d) => { const s = R.S[d.sheet]; return { tex: s.tex, emis: s.emisTex, src: [d.frame * s.fw, 0, s.fw, s.fh], dst: [Math.round(d.x - cam), d.y, s.fw, s.fh], depth: d.depth ?? 0.205, flag: FLAG.world }; };
+    for (const Ly of R.L) if (Ly.slot !== 'mid' && !Ly.front) { sprites.push(lay(Ly)); for (const d of dyn) if (d.after === Ly.name) sprites.push(sheet(d)); }
+    // the islands, each on its own: floating a px up and down on its own slow beat, jerking on its rope when pulled
+    for (const I of R.I) { const x = I.x - cam; if (x > VIEW_W || x + I.w < 0) continue; sprites.push({ tex: I.tex, src: [0, 0, I.w, I.h], dst: [x, I.y + isleDy(I, wt), I.w, I.h], depth: 0.21, flag: FLAG.world }); }
+    for (const d of dyn) if (!d.front && !d.after) sprites.push(sheet(d));
     for (const n of R.npcs) {
       const A = npcs[n.id], x = Math.round(n.x - cam);
-      if (A.char) { const c = A.char; c.x = n.x; c.facing = n.facing; c.anim = n.id === 'feri' && talking('Bang Feri') ? 'talk' : 'idle'; c.t = n.still ? 0 : t; const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character }); }
+      if (n.hidden) continue;
+      if (A.char) {
+        const c = A.char; c.x = Math.round(n.x); c.facing = n.facing; c.anim = n.anim ?? (talking(n.who) ? 'talk' : 'idle'); c.t = n.still ? 0 : t - (n.t0 ?? 0);
+        const fr = c.frame(), r = c.rect(cam, n.foot); sprites.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
+        if (day) casters.push({ tex: c.sprite.tex, src: [fr.sx, fr.sy, fr.sw, c.sprite.footRow + 1], foot: [Math.round(n.x - cam), n.foot], size: [fr.sw, c.sprite.footRow + 1], flip: n.facing < 0, contact: 14 });
+      }
       else sprites.push({ tex: A.tex, src: [0, 0, 80, 56], dst: [x - 40, n.foot - 51, 80, 56], flip: n.facing < 0, depth: 0.195, flag: FLAG.character });
     }
     for (const Ly of R.L) if (Ly.slot === 'mid') sprites.push(lay(Ly));
     if (hero.visible !== false && S.lie && S.mode === 'play') {
-      const L = lieOf(hero.sprite, S.lie === 'up');
-      sprites.push({ tex: L.tex, src: [0, 0, L.w, L.h], dst: [Math.round(hero.x - cam - L.cx), FOOT - L.bottom, L.w, L.h], flip: false, depth: 0.19, flag: FLAG.character });
+      const L = lieOf(hero.sprite, S.lie === 'up'), at = S.lieAt, I = at && R.I.find((i) => i.id === at.isle);
+      const fy = at ? at.y + (I ? isleDy(I, wt) : 0) : FOOT;                            // on an island: it floats with it
+      sprites.push({ tex: L.tex, src: [0, 0, L.w, L.h], dst: [Math.round(hero.x - cam - L.cx), fy - L.bottom, L.w, L.h], flip: false, depth: 0.19, flag: FLAG.character });
     } else if (hero.visible !== false && S.mode !== 'warning' && S.mode !== 'name') {
       const fr = hero.frame(), r = hero.rect(cam, FOOT), s = hero.sprite;
       sprites.push({ tex: s.tex, src: [fr.sx, fr.sy, fr.sw, fr.sh], dst: [r.x, r.y, r.w, r.h], flip: hero.facing < 0, depth: 0.19, flag: FLAG.character });
@@ -674,7 +878,7 @@ async function main() {
       casters, shadowLights: lamp ? [{ x: lamp.x, y: lamp.y, z: lamp.z ?? 30, radius: lamp.radius, channel: lamp.channel ?? 1, strength: 0.8 }] : [], sunShadow,
       lights, ambient: day ? rgb(LOOK.ambient).map((c) => c * V.ambient * (1 - S.dim)) : amb, sun, sunDir,
       shadowAmt: V.shadow, rim: V.rim, rimOn: V.rimLight,
-      charKey: { pos: [hx + hero.facing * 13, FOOT - 24, 30, keyAmt], color: R.look.key },
+      charKey: { pos: [hx + hero.facing * 13, S.lieAt ? S.lieAt.y - 12 : FOOT - 24, 30, keyAmt], color: R.look.key },
       godSun, godCol, emisGain: LOOK.emissive * emisK,
       vol: { lamp: [-999, 0, 0, 0], lampCol: [0, 0, 0], win: [0, 0, 0, 0], winCol: [0, 0, 0, 0] },
       groundY: 178, fogCol: rgb(LOOK.fog), mist: day ? LOOK.mist : 0.15, grade,
@@ -724,7 +928,7 @@ async function main() {
     if (S.dlg) {
       const l = lineOf(), s = textOf(l), n = Math.floor((t - S.dlg.t0) * (l.slow ? 18 : 42));
       const face = l.who ? faceFor(l.who, n < s.length, t, l.asleep) : null;
-      hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t, face, l.who === 'Aku' ? (S.name || 'Aku') : l.who);
+      hud.dialog(l.who ? { ...l, text: s } : { inner: s }, n, n >= s.length, t, face, l.who === 'Aku' ? (S.name || 'Aku') : l.who, !!S.dlgLow);
     }
     if (S.mode === 'end') hud.end(S.endA);
     if (S.mode === 'play' && !S.cutscene && !S.menu) { hud.touchPad(touch); if (touch) hud.text('Menu', VIEW_W - 26, 5, '#8a8090'); }
@@ -791,6 +995,7 @@ async function main() {
     hold(dir, on) { const k = dir === 'left' ? 'ArrowLeft' : 'ArrowRight'; if (on) held.add(k); else held.delete(k); },
     advance(sec, show = false) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(); if (show) draw(); },
     go(id) { tapped(id); },
+    props() { return room().props.map((q) => ({ id: q.id, x: q.x })); },
   };
 }
 

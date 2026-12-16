@@ -59,8 +59,9 @@ export function createHud(W, H) {
     /** the dialogue box: a speaker's name over the line, or the protagonist's own thought in a dimmer voice */
     /** the dialogue box: white, the words black. A spoken line has the speaker's face beside it (cut from their own
      * atlas, at 2x, never redrawn) and their name over it; a thought has neither, in a softer grey */
-    dialog(line, n, done, t, face = null, name = line.who) {
-      const x = 6, w = W - 12, h = 50, y = 17;                // at the top: the sky and the roof are always there, never a person
+    dialog(line, n, done, t, face = null, name = line.who, low = false) {
+      // at the top: the sky and the roof are always there, never a person (low: at the foot, when someone is up there)
+      const x = 6, w = W - 12, h = 50, y = low ? H - h - 6 : 17;
       frame(x, y, w, h, D.paper, D.edge); rect(x + 1, y + h - 2, w - 2, 1, D.shade);
       const inner = !line.who;
       let tx = x + 8;

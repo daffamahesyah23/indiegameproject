@@ -37,7 +37,34 @@ export function createSound() {
     return o;
   }
 
+  /** Bang Simpul humming without knowing it: a tune of his own that rolls like a swell (6/8), the mouth shut, a little
+   * vibrato that comes late, as a voice does. Original, a few bars, once */
+  function hum(g = 1) {
+    const out = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 820; lp.Q.value = 0.7;
+    out.gain.value = 0.16 * g; lp.connect(out); out.connect(master);
+    const TUNE = [['A3', 1], ['D4', 2], ['E4', 1], ['F#4', 2], ['E4', 1], ['D4', 2], ['B3', 1], ['A3', 3], ['A3', 1], ['B3', 2], ['D4', 1], ['E4', 2], ['F#4', 1], ['G4', 2], ['F#4', 1], ['E4', 3], ['D4', 3]];
+    let t = now() + 0.1; const beat = 0.3;
+    for (const [n, d] of TUNE) {
+      const f = noteFreq(n), dur = d * beat, o = ctx.createOscillator(), o2 = ctx.createOscillator(), e = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2.001;
+      lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.012, t + dur);
+      lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+      const m = ctx.createGain(); m.gain.value = 0.18; o2.connect(m); m.connect(e); o.connect(e); e.connect(lp);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(1, t + 0.08); e.gain.setValueAtTime(1, t + dur * 0.75); e.gain.linearRampToValueAtTime(0, t + dur + 0.05);
+      for (const x of [o, o2, lfo]) { x.start(t); x.stop(t + dur + 0.1); }
+      t += dur;
+    }
+  }
   const SFX = {
+    hum,
+    /** a rope pulled taut, the island above answering: a creak of fibre and a low thud of the weight */
+    tug(g = 1) { const t = now(); noise(master, t, 'bandpass', 900, 500, 3, 0.25, 0.12 * g, 0.02); tone(master, t, 'sawtooth', 160, 120, 0.22, 0.03 * g, 0.02); tone(master, t + 0.05, 'sine', 70, 45, 0.3, 0.12 * g, 0.01); },
+    /** paper: an envelope caught, opened, let go */
+    paper() { const t = now(); noise(master, t, 'highpass', 3000, 5000, 0.6, 0.14, 0.06, 0.01); noise(master, t + 0.1, 'bandpass', 2200, 2800, 1, 0.1, 0.04, 0.01); },
+    /** three shirt buttons put down on a palm */
+    buttons() { const t = now(); for (let k = 0; k < 3; k++) tone(master, t + k * 0.16, 'sine', 2600 - k * 120, 2400, 0.05, 0.05, 0.002); },
+    /** a stomach, loudly */
+    perut() { const t = now(); for (let k = 0; k < 3; k++) { tone(master, t + k * 0.22, 'sawtooth', 110 - k * 12, 70, 0.28, 0.05, 0.03); noise(master, t + k * 0.22, 'lowpass', 300, 120, 2, 0.3, 0.08, 0.03); } },
     /** a step on `floor`: tile (the minimarket's ceramic), street (pavement grit, outside), tegel (the house's cement
      * tiles, in sandals), soft (the bedroom, barefoot); left and right a little apart */
     step(g = 1, floor = 'tegel') {

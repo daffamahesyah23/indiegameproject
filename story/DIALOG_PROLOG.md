@@ -1,4 +1,4 @@
-# Semua dialog prolog
+# Semua dialog prolog dan Bab 1
 
 Disalin dari `prolog/src/script.js`, urut sesuai alur main. Tulis revisimu langsung di file ini, atau kirim per nomor di chat.
 Kode di depan tiap baris (misalnya `feriOpen.2`) menunjuk tempatnya di kode, jadi revisimu bisa dipasang tepat. Kamu tidak perlu mengubah kodenya.
@@ -207,29 +207,121 @@ Penutup (teks di layar hitam, tiap baris lanjut dengan E atau klik):
 116. `outro.2` (batin) Lalu, di bawah lagu itu, ada bunyi lain.
 117. `outro.3` (batin) Angin.
 
-## Bab 1. Padang Gantung (awal)
+## Bab 1. Padang Gantung
 
-Sesudah "Angin." layar hitam langsung fade masuk ke padang, tanpa layar tulisan. Diambil dari `story/buku/01_bagian_satu.md`.
+Sesudah "Angin." layar hitam langsung fade masuk ke padang, tanpa layar tulisan. Diambil dari `story/buku/01_bagian_satu.md`, urut tujuh beat di `MAIN_STORY.md`.
 
+
+Bangun:
 118. `bab1.wake.1` (batin) Rumputnya basah dan bau matahari.
 119. `bab1.wake.2` (batin) Itu hal pertama yang kusadari: bahwa rumput bisa bau matahari, dan bahwa aku berbaring di atasnya, dengan langit yang terlalu biru di atasku.
 120. `bab1.wake.3` (batin) Hal kedua: di langit itu ada pulau.
-121. `bab1.sit` (batin) Aku duduk. Badanku tidak sakit. Itu yang paling aneh.
+121. `bab1.wake.4` (batin) Bukan awan. Pulau. Gumpalan tanah sebesar rumah, lengkap dengan rumput dan satu-dua pohon pisang, melayang pelan seperti balon yang kebanyakan isi.
+122. `bab1.wake.5` (batin) Dan dari bawah setiap pulau menjuntai tali, turun ke tanah, terikat di tiang jemuran. Tiang jemuran biasa. Besi, cat hijau yang mengelupas, persis seperti di gang rumahku.
+123. `bab1.wake.6` (batin) Di beberapa pulau malah ada jemuran baju yang berkibar: kaus, sarung, entah milik siapa.
+124. `bab1.sit` (batin) Aku duduk. Badanku tidak sakit. Itu yang paling aneh.
 
-Periksa tiang jemuran:
-122. `bab1.tiang.1` (batin) Dari bawah setiap pulau menjuntai tali, turun ke tanah, terikat di tiang jemuran.
-123. `bab1.tiang.2` (batin) Tiang jemuran biasa. Besi, cat hijau yang mengelupas, persis seperti di gang rumahku.
+Bang Simpul memanggil dari tiang Si Gendut:
+125. `bab1.call.1` **Bang Simpul:** Kok baru balik?
+126. `bab1.call.2` (batin) Seorang laki-laki berdiri di dekat tiang terdekat, menarik tali dengan dua tangan. Badannya kurus tapi lengannya seperti akar pohon.
+127. `bab1.call.3` **Aku ([nama pemain]):** Maaf?
+128. `bab1.call.4` **Bang Simpul:** Tali nomor tiga dari tadi rewel. Sini, pegangin.
 
-Periksa pulau:
-124. `bab1.pulau.1` (batin) Bukan awan. Pulau. Gumpalan tanah sebesar rumah, lengkap dengan rumput dan satu-dua pohon pisang, melayang pelan seperti balon yang kebanyakan isi.
-125. `bab1.pulau.2` (batin) Di beberapa pulau malah ada jemuran baju yang berkibar: kaus, sarung, entah milik siapa.
+Memegang tali nomor tiga:
+129. `bab1.hold.1` (batin) Aku tidak tahu kenapa aku menurut. Mungkin karena enam tahun di minimarket mengajariku bahwa kalau orang menyuruh dengan yakin, lebih cepat dituruti daripada ditanya.
+130. `bab1.hold.2` (batin) Aku memegang tali itu. Pulau di atas kami bergoyang, menyentak, seperti kambing yang tidak mau dimandikan.
+131. `bab1.names.1` **Bang Simpul:** Nah. Diem, Si Gendut. Diem.
+132. `bab1.names.2` **Aku ([nama pemain]):** Pulaunya punya nama?
+133. `bab1.names.3` **Bang Simpul:** Semuanya punya nama. Itu Si Gendut, itu Mbak Lurus, yang di sana Pak Bandel, dia paling susah.
+134. `bab1.names.4` **Bang Simpul:** Aku Simpul. Orang-orang manggil Bang Simpul. Kamu?
+135. `bab1.names.5` **Aku ([nama pemain]):** {nama}.
+136. `bab1.names.6` (batin) Ia mengangguk seperti orang yang mendengar nama yang sudah lama ia tahu tapi lupa ejaannya.
+137. `bab1.names.7` **Bang Simpul:** Iket. Ke tiang.
+
+Mengikat (tiap baris dibaca dengan E):
+138. `bab1.tie.1` (batin) Aku melilitkannya. Satu lilitan,
+139. `bab1.tie.2` (batin) satu lipatan,
+140. `bab1.tie.3` (batin) ditarik dari bawah.
+141. `bab1.remember.1` (batin) Bang Simpul menatap ikatan itu, lalu menatapku.
+142. `bab1.remember.2` **Bang Simpul:** Tuh kan. Tanganmu inget.
+143. `bab1.remember.3` **Aku ([nama pemain]):** Inget apa?
+144. `bab1.remember.4` (batin) Ia membuka mulut, lalu menutupnya lagi. Keningnya berkerut, seperti orang yang mencari kacamata yang sedang ia pakai.
+145. `bab1.remember.5` **Bang Simpul:** Ya... inget.
+146. `bab1.chores` **Bang Simpul:** Mbak Lurus sama Pak Bandel juga kendor. Kencengin.
+
+Mengencangkan Mbak Lurus:
+147. `bab1.lurus` (batin) Mbak Lurus diam saja ditarik. Satu tarikan, dan talinya kencang.
+
+Mengencangkan Pak Bandel:
+148. `bab1.bandel.1` (batin) Pak Bandel terus mencoba kabur ke arah timur.
+149. `bab1.bandel.2` **Aku ([nama pemain]):** Diem, Pak Bandel.
+150. `bab1.bandel2` (batin) Ia menyentak sekali lagi, lalu diam. Kencang.
+
+Sesudah dua tambatan:
+151. `bab1.joy.1` (batin) Sepanjang pagi aku membantunya. Ternyata pekerjaan itu menyenangkan dengan cara yang sulit dijelaskan: ada tali yang kendur, kau tarik, lalu ia kencang. Selesai.
+152. `bab1.joy.2` (batin) Tidak ada yang menunggu di baliknya.
+
+Surat untuk Pak Haji (kamera menoleh ke kucing):
+153. `bab1.letter.1` (batin) Selembar amplop terbang rendah di atas rumput, berbelok tajam, menukik, dan menempel di dadaku.
+154. `bab1.letter.2` (batin) Untuk: Pak Haji. Gang Jemuran Nomor 4.
+155. `bab1.letter.3` **Bang Simpul:** Itu surat. Dianter angin. Angin di sini nggak bisa baca, jadi sering nyasar.
+156. `bab1.letter.4` **Aku ([nama pemain]):** Pak Haji siapa?
+157. `bab1.letter.5` (batin) Ia menunjuk dengan dagunya.
+158. `bab1.cat.1` (batin) Di bawah tiang jemuran nomor empat, seekor kucing belang tidur dengan perut ke atas.
+159. `bab1.cat.2` **Aku ([nama pemain]):** Kucing dapat surat?
+160. `bab1.cat.3` **Bang Simpul:** Kenapa nggak? Kalau nyasar ke kamu, kamu boleh baca. Asal dibales.
+161. `bab1.letterRead.1` (batin) Aku membukanya. Isinya satu kalimat, ditulis dengan huruf yang besar-besar: Ikan asinnya jangan diambil lagi.
+162. `bab1.letterRead.2` (batin) Aku menulis balasan di baliknya, Maaf, nanti tidak lagi. Salam, Pak Haji, lalu melepaskannya ke angin.
+163. `bab1.laugh.1` (batin) Amplop itu melayang, ragu-ragu, lalu terbang ke arah yang benar.
+164. `bab1.laugh.2` (batin) Untuk pertama kali sejak entah kapan, aku hampir tertawa.
+
+Siang, tikar di bawah Si Gendut (Duduk):
+165. `bab1.noon` **Bang Simpul:** Udah siang. Makan dulu.
+166. `bab1.pay` (batin) Siangnya kami makan singkong rebus di bawah Si Gendut. Bang Simpul membayar penjualnya dengan tiga kancing baju. Kancing kemeja, putih, yang biasa.
+167. `bab1.buttons` **Bang Simpul:** Kancing jas lebih mahal. Kancing celana jeans, wah, itu buat beli kambing.
+168. `bab1.ask.1` (batin) Aku bertanya, karena itu kebiasaanku, karena itu yang selalu kulakukan pada orang yang baru kukenal:
+169. `bab1.ask.2` **Aku ([nama pemain]):** Abang ada yang... disesalin? Yang pengin dulu, tapi nggak jadi?
+170. `bab1.ask.3` (batin) Bang Simpul mengunyah lama.
+171. `bab1.nothing.1` **Bang Simpul:** Aku?
+172. `bab1.nothing.2` **Bang Simpul:** Nggak ada yang nyangkut di aku. Hidupku ya ini. Megangin pulau.
+173. `bab1.hum.1` (batin) Lalu ia mulai bersenandung. Lagunya aneh, naik-turun seperti ombak, tentang tali dan pelabuhan dan bintang yang dipakai menunjuk jalan.
+174. `bab1.hum.2` (batin) Aku tidak tahu lagu itu. Ia sepertinya tidak sadar sedang menyanyikannya.
+175. `bab1.hum.3` (batin) Di padang yang tidak punya laut.
+
+Senja pertama (sesudah baris ini semua berhenti tanpa teks):
+176. `bab1.duskComes` (batin) Lalu senja datang.
+177. `bab1.everyone` (batin) Langit mendadak menjadi warna jeruk, lalu warna kunyit, lalu warna yang tidak ada namanya. Dan semua orang berhenti.
+178. `bab1.what.1` (batin) Lalu selesai. Semua meneruskan apa yang tadi mereka kerjakan, seolah tidak ada yang terjadi.
+179. `bab1.what.2` **Aku ([nama pemain]):** Itu tadi apa?
+180. `bab1.what.3` **Bang Simpul:** Apa?
+181. `bab1.what.4` **Aku ([nama pemain]):** Semua orang berhenti. Liat ke sana.
+182. `bab1.what.5` (batin) Bang Simpul menatapku seperti aku bertanya kenapa air basah.
+183. `bab1.what.6` **Bang Simpul:** Udah jamnya.
+
+Malam di Mbak Lurus, lalu pagi:
+184. `bab1.night.1` (batin) Malam itu aku tidur di pulau kecil bernama Mbak Lurus, yang menurut Bang Simpul paling tenang. Langitnya penuh bintang yang terlalu dekat.
+185. `bab1.night.2` (batin) Aku tidak memikirkan kamar. Aku tidak memikirkan apa-apa. Itu juga aneh.
+186. `bab1.morning` (batin) Paginya Bang Simpul menurunkan Mbak Lurus dengan tali, dan aku melompat turun ke rumput.
+187. `bab1.village.1` **Bang Simpul:** Ke Nek Sumi sana.
+188. `bab1.village.2` (batin) Ia menunjuk ke kanan, ke arah atap-atap rendah dan asap dapur di kejauhan.
+189. `bab1.breakfast.1` **Bang Simpul:** Belum sarapan kan, mukamu.
+190. `bab1.breakfast.2` (batin) Aku mau bilang aku tidak lapar.
+191. `bab1.laughs` (batin) Lalu perutku berbunyi, keras, dan Bang Simpul tertawa sampai Si Gendut ikut bergoyang.
+
+Kalau pemain ke ujung kanan sebelum pagi:
+192. `bab1.notYet` **Bang Simpul:** Eh, mau ke mana? Talinya belum beres.
+
+Layar akhir:
+193. `endTitle` (teks layar) Bersambung
+194. `endNext` (teks layar) Bab 2: Kampung Jam Tujuh (belum dibuat)
+195. `endAgain` (teks layar) Main lagi
 
 ## Menu
 
-126. `menu.1` (teks layar) Lanjut
-127. `menu.2` (teks layar) Lewati adegan sensitif
-128. `menu.3` (teks layar) Ganti nama
-129. `menu.4` (teks layar) Info bantuan
-130. `menu.5` (teks layar) Mulai ulang
-131. `menuSkipScene` (teks layar) Lewati adegan ini
+196. `menu.1` (teks layar) Lanjut
+197. `menu.2` (teks layar) Lewati adegan sensitif
+198. `menu.3` (teks layar) Ganti nama
+199. `menu.4` (teks layar) Info bantuan
+200. `menu.5` (teks layar) Mulai ulang
+201. `menuSkipScene` (teks layar) Lewati adegan ini
 

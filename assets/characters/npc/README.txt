@@ -7,8 +7,12 @@ Atlas NPC untuk prolog (prolog/src/main.js). Id yang dipakai ditulis di list.jso
             lengan yang terlipat di meja. Baris idle saja (napas: punggung naik 1 px).
   ibu-awake.png  Ibu terjaga, atlas dasar yang sama sebelum dibuat tertidur. Dipakai hanya
             untuk potret wajah di kotak dialog.
+  simpul.png  Bang Simpul (Bab 1): badan Daffa, rambut Messy, warna Raven, kulit Brown,
+            Outfit 5; kulit sabuk, tali selempang dan kantongnya diwarnai ulang jadi tali,
+            jadi ada tali melintang di dada dan gulungan di pinggang.
+  penjual.png  Penjual singkong (Bab 1): badan Najwa, rambut Low Bun, kulit Tan, Outfit 3.
 
-Keduanya dibuat dari px atlasmu lewat wardrobe, bukan digambar dari nol. Atlas aslimu tidak
+Semuanya dibuat dari px atlasmu lewat wardrobe, bukan digambar dari nol. Atlas aslimu tidak
 diubah. Cara membuat ulang ada di tools/npc/README.txt.
 Kalau kamu menggambar versimu sendiri, timpa saja file png-nya (sel 80 x 56, tata letak
 sama dengan assets/characters/anims.json).

@@ -42,6 +42,8 @@ Bang Simpul menatap ikatan itu, lalu menatapku.
 
 Ia membuka mulut, lalu menutupnya lagi. Keningnya berkerut, seperti orang yang mencari kacamata yang sedang ia pakai. "Ya... inget," katanya akhirnya, dan kembali menarik tali.
 
+"Mbak Lurus sama Pak Bandel juga kendor," katanya kemudian, tanpa menoleh. "Kencengin."
+
 ---
 
 Sepanjang pagi aku membantunya. Mengencangkan tambatan, memeriksa simpul, menegur Pak Bandel yang terus mencoba kabur ke arah timur. Ternyata pekerjaan itu menyenangkan dengan cara yang sulit dijelaskan: ada tali yang kendur, kau tarik, lalu ia kencang. Selesai. Tidak ada yang menunggu di baliknya.
@@ -65,6 +67,8 @@ Aku membukanya. Isinya satu kalimat, ditulis dengan huruf yang besar-besar: *Ika
 Untuk pertama kali sejak entah kapan, aku hampir tertawa.
 
 ---
+
+"Udah siang," kata Bang Simpul akhirnya. "Makan dulu."
 
 Siangnya kami makan singkong rebus di bawah Si Gendut. Bang Simpul membayar penjualnya dengan tiga kancing baju. Kancing kemeja, putih, yang biasa.
 

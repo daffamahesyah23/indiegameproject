@@ -12,3 +12,8 @@ Butuh server lokal di root repo (python3 -m http.server 8765) dan Playwright.
 3. Ibu (tertidur; angka: tinggi dingklik, geser kepala x, y, depan badan, pangkal lengan):
    python3 -I tools/npc/ibu.py ibu-base.png assets/characters/npc/ibu.png ibu-preview.png 15 6 8 45 38  (tambah "legs" di akhir kalau mau betisnya digambar)
 4. Potret Ibu terjaga untuk kotak dialog: salin ibu-base.png ke assets/characters/npc/ibu-awake.png
+5. Bab 1, Bang Simpul (tali melintang di dada, gulungan di pinggang):
+   node tools/npc/bake.mjs '[{"out":"simpul-base.png","look":{"sex":"male","style":2,"color":1,"skin":4,"outfit":4}}]'
+   python3 -I tools/npc/simpul.py simpul-base.png assets/characters/npc/simpul.png
+6. Bab 1, penjual singkong (tanpa ubahan lain):
+   node tools/npc/bake.mjs '[{"out":"assets/characters/npc/penjual.png","look":{"sex":"female","style":3,"color":0,"skin":3,"outfit":2}}]'
