@@ -72,11 +72,11 @@ export function createBab2(X) {
   }
   function reset() {
     S.b2 = {
-      dusk: 0, eve: 0, night: false, lamps: false, lit: 0, plate: null, plateAt: null, bib: null, fx: [], sarung: null,
+      dusk: 0, eve: 0, night: false, lamps: false, lit: 0, plate: null, plateAt: null, bib: null, chalk: null, ramp: null, fx: [], sarung: null,
       tea: false, sarungFold: false, tudung: false, serbet: null, letter: null, shots: [], dizzy: null, senter: null,
       said: new Set(), drawing: true, race: null, home: null, seen: new Set(),
     };
-    S.fight = null; S.ghost = null; S.heroFoot = null; S.lie = false; S.lieAt = null; S.camTo = null; S.thoughts = []; S.bubbles = [];
+    S.fight = null; S.ghost = null; S.bars = 0; S.flash = 0; S.cutscene = false; S.heroFoot = null; S.lie = false; S.lieAt = null; S.camTo = null; S.thoughts = []; S.bubbles = [];
     hero.gait = undefined; hero.walkSpeed = 46;
     movers.length = 0; people(); setProps([]);
   }
@@ -84,6 +84,8 @@ export function createBab2(X) {
   // ---- every tick -----------------------------------------------------------------------------------------------------
   function tick() {
     const B = S.b2; if (!B) return;
+    // the starter's pistol: a flash going in 0.7 s, the evening light going gold over 2.4 s
+    if (B.ramp) { const a = S.t - B.ramp.t0, [d0, d1] = B.ramp.dusk; S.flash = Math.max(0, 1 - a / 0.7); B.dusk = d0 + (d1 - d0) * Math.min(1, a / 2.4); if (a > 2.4) B.ramp = null; }
     for (const m of [...movers]) {
       const n = m.n, d = m.x - n.x;
       n.anim = m.anim; n.at = null; n.facing = Math.sign(d) || n.facing; n.t0 ??= S.t;
@@ -230,7 +232,13 @@ export function createBab2(X) {
       p.anim = 'run'; p.t0 = S.t;
       yield say(D.posPagi);
       walkOff(p, S.cam + VIEW_W + 40, 64, 'run', (m) => { m.hidden = true; m.anim = undefined; });
+      yield 1.4;
+      const r = npc('pelari'); Object.assign(r, { hidden: false, x: S.cam - 10, facing: 1, foot: FOOT, anim: 'run', t0: S.t, at: null });
+      walkOff(r, S.cam + 26, 30, 'run', (m) => { m.anim = 'run'; m.t0 = S.t; });
       yield 0.8;
+      yield say(D.posShadow.slice(0, 1));
+      yield* fadeTo(1, 0.1); r.hidden = true; r.anim = undefined; r.x = KP.end; yield 0.12; yield* fadeTo(0, 0.12);
+      yield say(D.posShadow.slice(1));
       yield say(D.posGosip); }
     S.b2.plate = null; S.heroFoot = null; pose('idle'); hero.x = KP.seat.hero + 4;
     // the children hop down and run off to play, the way they came
@@ -392,8 +400,8 @@ export function createBab2(X) {
     B.dizzy = Fo.stun > 0.25 && Fo.reel ? { x: r.x, y: FOOT - 52 } : null;
     // Pak Pos, behind: he flinches when the runner reaches him; with less left he turns about, lost
     p.x = KP.cam + ARENA.pos;
-    if (S.t - st.posHit < 0.4) { p.anim = 'hurt'; p.t0 = st.posHit; }
-    else { p.anim = undefined; p.facing = F.pos.mem <= 1 ? (Math.floor(S.t / 1.4) % 2 ? 1 : -1) : 1; }
+    if (S.t - st.posHit < 0.9) { p.anim = 'land'; p.at = colAt('land', 1); }                     // reached: he sags, not struck
+    else { p.anim = undefined; p.at = null; p.facing = F.pos.mem <= 1 ? (Math.floor(S.t / 1.4) % 2 ? 1 : -1) : 1; }
     // the envelopes kicked at the protagonist
     B.shots = F.shots.map((b) => ({ x: KP.cam + b.x, y: FOOT - b.y - 4, t0: S.t - (F.t - b.born), pop: !!b.pop }));
     for (const e of F.events) {
@@ -406,12 +414,14 @@ export function createBab2(X) {
       else if (e === 'parry') { snd.play('parry'); fx('guard', hero.x + P.facing * 9, FOOT - 22, P.facing < 0); fx('ring', hero.x + P.facing * 12, FOOT - 22); jolt(7, 2); st.ready = true; tellOnce('parry', D.parry); }
       else if (e === 'tell') { snd.play('knee'); fx('puff', r.x - Fo.facing * 3, FOOT, Fo.facing < 0); tellOnce('tell', D.tell); }
       else if (e === 'passTell') tellOnce('pass', D.passTell);
+      else if (e === 'sprint') tellOnce('sprint', D.sprint);
       else if (e === 'jump') { snd.play('whoosh', 0.5); fx('puff', r.x, FOOT, false); }
       else if (e === 'caught') { snd.play('thud', 1.5); snd.play('oof'); fx('hit', r.x, FOOT - 20, P.facing < 0); fx('ring', r.x, FOOT - 22); fx('puff', r.x, FOOT, false); jolt(9, 3); tellOnce('caught', D.caught); }
       else if (e === 'landed') { snd.play('thud', 0.4); fx('puff', r.x, FOOT, true); }
       else if (e === 'forget') {
         st.posHit = S.t; snd.play('fade'); jolt(3, 1);
-        fx('puff', p.x, FOOT, false);
+        // the runner does not hit him: he reaches him, and a little of Pak Pos comes away, pale flakes off his head
+        for (let q = 0; q < 8; q++) fx('flake', p.x - 6 + Math.floor(rnd() * 12), FOOT - 30 - Math.floor(rnd() * 14), false, { vx: 0.3 + rnd() * 0.5, vy: 1, ph: Math.floor(rnd() * 2) });
         bubble(D.memLost[Math.min(D.memLost.length - 1, F.pos.max - F.pos.mem - 1)], p.x);
       }
       else if (e === 'feint') tellOnce('feint', D.feint);
@@ -425,25 +435,63 @@ export function createBab2(X) {
     if (running && Fo.y === 0 && S.t - st.puffT > 0.15) { st.puffT = S.t; fx('puff', r.x - Fo.facing * 8, FOOT, Fo.facing < 0); snd.play('dash'); }
   }
   function* won() {
-    const r = npc('pelari'), p = npc('pakpos');
-    r.foot = FOOT; r.anim = 'land'; r.at = colAt('land', 1); hero.anim = 'idle'; hero.t = 0; S.b2.dizzy = null;
+    const r = npc('pelari'), p = npc('pakpos'), B = S.b2, crouch = (n) => { n.anim = 'land'; n.at = colAt('land', 1); };
+    r.foot = FOOT; crouch(r); hero.anim = 'idle'; hero.t = 0; B.dizzy = null;
     yield say(D.win);
-    // he shrinks and fades like a photo washed too long, in held steps of whole px, to the white cloth with 27 on it
-    S.ghost = X.dissolveOf(r);
-    r.hidden = true; snd.play('fade');
-    // flakes of him lift off as he goes, from wherever he still is, and ride the evening wind up and to the right
+    // ---- the cutscene: bars in, the wind gone, the camera in on the two of them; Pak Pos is the one who ends it ----
+    S.cutscene = true; S.bars = 0; S.flash = 0;
+    snd.play('swell');
+    yield* together(tween((v) => { S.bars = v; }, 0, 1, 0.9), lookAt(r.x - 40, 1.6));
+    yield say(D.cine1);
+    // he walks past the protagonist, slow, the way one walks up to a start line, and stops before his runner
+    hero.facing = 1; pose('idle');
+    p.facing = 1;
+    yield* npcWalk(p, r.x - 24, 20);
+    p.facing = 1; crouch(p); snd.play('breath');
+    yield* lookAt((p.x + r.x) / 2, 1.2);
+    yield 0.6;
+    yield say(D.cine2.slice(0, 1));
+    // his number said out loud: the race's chalk line comes up out of the road under the runner's feet
+    snd.play('heart', 2);
+    yield say(D.cine2.slice(1));
+    B.chalk = { x: r.x - 11, t0: S.t }; snd.play('rub');
+    yield 0.9;
+    r.anim = undefined; r.at = null;                                         // the runner lifts his head
+    yield 0.5;
+    yield say(D.cine3);
+    p.anim = undefined; p.at = null;                                         // Pak Pos straightens, slowly
+    yield 0.6;
+    yield say(D.cine4);
+    // the starter's pistol, from twenty years off: a flash, the light gone gold, and the runner is away to the city
+    snd.play('pistol'); jolt(5, 2);
+    B.ramp = { t0: S.t, dusk: [B.dusk, Math.min(1, B.dusk + 0.25)] };            // the flash and the gold, run by tick()
+    r.facing = 1; r.anim = 'run'; r.t0 = S.t; r.at = null;
+    fx('puff', r.x - 8, FOOT, true); fx('puff', r.x - 2, FOOT, true); snd.play('dash');
+    yield say(D.bib.slice(0, 1));
+    yield* lookAt(r.x + 90, 1.0);
+    // he runs, knees high; a few strides on he starts to go, shrinking and washing out as he runs, flakes coming off him
+    // on the evening wind, until a white cloth with 27 on it is left in the air, falling to the road
+    const SP = 150;
+    for (let k = 0; k < 24; k++) { r.x += SP / 60 * 2; if (k % 4 === 0) fx('puff', r.x - 8, FOOT, true); yield 2 / 60; }
+    S.ghost = X.dissolveOf(r); r.hidden = true; snd.play('fade');
     const g = S.ghost;
     while (!g.done) {
-      const k = Math.min(1, (S.t - g.t0) * g.fps / g.frames.length), hgt = Math.max(6, Math.round(40 * (1 - k * 0.9)));
-      for (let q = 0; q < 2; q++) fx('flake', r.x - 6 + Math.floor(rnd() * 12), FOOT - 3 - Math.floor(rnd() * hgt), false, { vx: 0.3 + rnd() * 0.5, vy: 1, ph: Math.floor(rnd() * 2) });
-      yield 0.09;
+      g.x += 2; const k = Math.min(1, (S.t - g.t0) * g.fps / g.frames.length), hgt = Math.max(6, Math.round(40 * (1 - k * 0.9)));
+      for (let q = 0; q < 2; q++) fx('flake', g.x - 6 + Math.floor(rnd() * 12), FOOT - 3 - Math.floor(rnd() * hgt), false, { vx: 0.3 + rnd() * 0.5, vy: 1, ph: Math.floor(rnd() * 2) });
+      yield 2 / 60;
     }
-    S.ghost = null; S.b2.bib = { x: r.x };
-    yield say(D.bib);
-    // the protagonist steps round the cloth to its far side, so Pak Pos has the near side to bend down on
-    if (hero.x < r.x + 20) { yield* walkTo(r.x + 26, 50)(); hero.facing = -1; pose('idle'); }
-    yield* npcWalk(p, r.x - 10, 34); p.anim = 'land'; p.at = colAt('land', 1); yield 0.5;
-    S.b2.bib = null; snd.play('paper'); p.anim = undefined; p.at = null; yield 0.3;
+    const bx = g.x; S.ghost = null;
+    // the cloth drifts down, rocking a px side to side, and lies on the road
+    for (let k = 0; k <= 30; k++) { B.bib = { x: bx + (Math.floor(k / 5) % 2 ? 1 : 0) + Math.floor(k / 6), y: Math.round(FOOT - 34 + 28 * (k / 30) ** 1.4) }; yield 2 / 60; }
+    B.bib = { x: bx + 5, y: FOOT - 6 }; snd.play('paper');
+    yield say(D.bib.slice(1));
+    yield* tween((v) => { S.bars = v; }, 1, 0, 0.8);
+    S.cutscene = false; B.chalk = null;
+    // Pak Pos walks over to it and picks it up; the protagonist comes along
+    const bib = B.bib.x;
+    yield* together(npcWalk(p, bib - 8, 34), walkTo(bib - 34, 46)());
+    p.facing = 1; hero.facing = 1; crouch(p); yield 0.5;
+    B.bib = null; snd.play('paper'); p.anim = undefined; p.at = null; p.facing = -1; yield 0.3;
     yield say(D.after);
     yield say(D.face);
     yield* homeward();

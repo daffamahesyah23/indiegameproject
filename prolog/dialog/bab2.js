@@ -112,7 +112,8 @@ export default {
     { inner: 'Aku tidak ingat kapan terakhir aku makan dua piring.', slow: true },
   ],
   // Alur: Pak Pos datang setengah berlari dari arah gang, berhenti di depan warung tapi kakinya tetap berlari di
-  //   tempat (posPagi), lalu lanjut berlari ke kanan dan hilang. Dua anak bergosip (posGosip), lalu lari main.
+  //   tempat (posPagi), lalu lanjut berlari ke kanan dan hilang. Di ujung kiri layar, jauh di belakangnya, sosok
+  //   pelari ikut berlari (posShadow baris 1), layar berkedip, sosok itu hilang (baris 2). Dua anak bergosip (posGosip), lalu lari main.
   posPagi: [
     { inner: 'Seorang lelaki tua berseragam cokelat datang setengah berlari, tas surat besar memantul di pinggangnya. Ia berhenti di depan warung, tapi kakinya tetap berlari di tempat.' },
     { who: 'Pak Pos', text: 'Pagi, Nek! Pagi, anak-anak!' },
@@ -121,6 +122,10 @@ export default {
     { inner: 'Ia menepuk tasnya dan menghitung tanpa melihat isinya.' },
     { who: 'Pak Pos', text: 'Bu Lastri nomor tiga. Pak Ronda nomor tujuh. Gang Seng nomor sebelas, itu rumah saya sendiri.' },
     { who: 'Pak Pos', text: 'Hafal semua, Nak. Tiap pagi saya lari keliling.' },
+  ],
+  posShadow: [
+    { inner: 'Jauh di belakangnya, di ujung jalan, aku seperti melihat seseorang lain ikut berlari. Bercelana pendek, lututnya naik tinggi.' },
+    { inner: 'Aku mengedip. Ujung jalan itu kosong.' },
   ],
   posGosip: [
     { who: 'Anak poni', text: 'Pak Pos dulu pelari, Kakak. Paling kenceng sekampung.' },
@@ -211,7 +216,9 @@ export default {
     { inner: 'Pak Pos menoleh. Ia tidak kaget. Ia menghela napas, seperti orang melihat tagihan yang sudah ia tahu akan datang.' },
     { who: 'Pak Pos', text: 'Waduh. Punyaku. Pantes.' },
     { who: 'Pak Pos', text: 'Yang hampir, Nak. Udah lama dia nggak nyusul.' },
-    { who: 'Pak Pos', text: 'Nak, tolong. Jangan sampai dia nyampe ke saya. Nanti saya...' },
+    { who: 'Pak Pos', text: 'Dia nggak jahat. Dia cuma pengin saya nengok.' },
+    { who: 'Pak Pos', text: 'Tapi kalo dia nyampe duluan sebelum saya sanggup nengok, saya yang ilang. Ingatan saya ketimpa.' },
+    { who: 'Pak Pos', text: 'Nak, tolong. Jangan sampai dia nyampe ke saya. Saya belum sanggup. Nanti saya...' },
   ],
   recogCut: [
     { inner: 'Pelari itu maju satu langkah. Pak Pos berhenti bicara.' },
@@ -245,6 +252,7 @@ export default {
   //   Babak terakhir: ia melambat (slow). Napas habis: lose dibaca, ronde diulang. Tidak ada kata mati.
   fightIn: [
     { inner: 'Pelari itu menabrakku seperti angin yang padat. Aku terhuyung, mendorong balik.' },
+    { inner: 'Ia tidak mau melawanku. Ia mau lewat. Ia mengejar Pak Pos seperti anak yang mengejar bapaknya di pasar, dan setiap kali sampai, ada yang terhapus dari wajah lelaki tua itu.' },
     { inner: 'Dan entah dari mana tanganku tahu harus apa: mengangkat lengan ketika ia menerjang, mendorong ketika ia lengah.' },
   ],
   hintKeys: 'A D geser. Tahan K tangkis. J dorong. Jangan biarkan ia lewat.',
@@ -254,6 +262,7 @@ export default {
   parry: 'Pas! Ia limbung.',
   combo: 'Dorong lagi!',
   passTell: 'Ia mundur. Ia mau melompatiku!',
+  sprint: 'Ia melesat. Dorong sekarang, sebelum ia lewat!',
   caught: 'Kena di udara!',
   feint: 'Tipuan. Jangan turunkan lengan.',
   letters: 'Ia menendang amplop-amplop Pak Pos!',
@@ -272,23 +281,48 @@ export default {
     { inner: 'Pak Pos berdiri diam, amplop merah muda di tangannya, menatap sawah seperti menatap tempat yang belum pernah ia datangi.' },
     { inner: 'Tidak. Belum. Aku bangkit lagi, dan berdiri di antara mereka.' },
   ],
-  // Alur: Pelari melambat, menunduk, tangan di lutut. win dibaca. Lalu ia mengecil dan memudar (kotak-kotak px)
-  //   sampai tinggal nomor dada di tanah. bib dibaca.
+  // Alur: Pelari melambat, menunduk, tangan di lutut. win dibaca. Lalu cutscene: layar bergaris hitam atas bawah,
+  //   suara angin hilang, kamera mendekat. Pak Pos berjalan melewati protagonis ke depan pelari, dua-duanya menunduk
+  //   (cine1). Pak Pos menyebut nomornya (cine2), garis start kapur muncul di jalan, pelari mengangkat kepala.
+  //   Pak Pos mengaku (cine3), menegakkan badan, menunjuk papan KOTA 12 KM (cine4). Bunyi pistol start, layar
+  //   berkilat. Pelari melesat ke arah kota dan memudar sambil berlari; nomor dada melayang turun ke jalan. bib dibaca.
   win: [
     { inner: 'Aku tidak tahu berapa lama. Sampai akhirnya ia melambat. Napasnya, atau sesuatu yang seperti napas, makin pendek.' },
     { inner: 'Ia berhenti di depanku, menunduk, tangan di lutut, persis seperti Pak Pos tadi.' },
   ],
+  cine1: [
+    { inner: 'Angin berhenti. Sawah berhenti berdesir. Rasanya seluruh kampung menahan napas.', slow: true },
+    { inner: 'Lalu ada langkah di belakangku. Pak Pos berjalan melewatiku, pelan, seperti orang yang berjalan ke garis start.' },
+  ],
+  cine2: [
+    { inner: 'Dua-duanya menunduk, tangan di lutut, napas putus-putus, seperti bayangan di cermin yang salah umur.' },
+    { who: 'Pak Pos', text: 'Dua tujuh.', slow: true },
+    { who: 'Pak Pos', text: 'Nomor dua tujuh.' },
+  ],
+  cine3: [
+    { inner: 'Pelari itu mengangkat kepala.' },
+    { who: 'Pak Pos', text: 'Lomba lari ke kota. Aku udah daftar. Seminggu sebelumnya lututku kena.' },
+    { who: 'Pak Pos', text: 'Terus aku jadi tukang pos. Tiap pagi aku lari keliling, biar kamu nggak nyusul.' },
+    { who: 'Pak Pos', text: 'Tapi aku nggak pernah nengok kamu.', slow: true },
+  ],
+  cine4: [
+    { inner: 'Ia menegakkan badannya. Pelan, seperti lututnya masih ingat.' },
+    { who: 'Pak Pos', text: 'Kamu cepet. Aku tahu. Maaf ya, dulu nggak jadi aku ajak.' },
+    { inner: 'Pelari itu ikut menegakkan badan. Untuk pertama kalinya sejak muncul di jembatan, ia tidak berlari.' },
+    { who: 'Pak Pos', text: 'Kamu dari tadi cuma pengin aku nengok, ya.' },
+    { inner: 'Pak Pos menunjuk ke ujung jalan, ke papan kecil bertuliskan KOTA 12 KM.' },
+    { who: 'Pak Pos', text: 'Sana. Lari.', slow: true },
+  ],
   bib: [
-    { inner: 'Lalu ia mengecil.' },
-    { inner: 'Bukan jatuh, bukan hancur. Mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa di tanah hanya selembar kain putih dengan angka hitam.' },
-    { inner: 'Nomor dada. 27.', slow: true },
+    { inner: 'Entah dari mana terdengar bunyi pistol start. Satu kali, kering, dari dua puluh tahun lalu.' },
+    { inner: 'Pelari itu melesat ke arah kota. Dan sambil berlari ia mengecil, dan memudar, seperti foto yang dicuci terlalu lama.' },
+    { inner: 'Yang tersisa hanya selembar kain putih yang melayang turun ke tengah jalan. Nomor dada. 27.', slow: true },
   ],
   // Alur: Pak Pos berjalan ke nomor dada, memungutnya (nomor hilang dari tanah). after dibaca.
   after: [
     { inner: 'Pak Pos memungutnya. Lama ia memandanginya.' },
     { who: 'Pak Pos', text: 'Lho. Aku dulu cepet, ya.' },
     { inner: 'Lalu aku melihat semuanya kembali ke wajahnya, satu per satu, seperti orang yang pulang ke rumahnya sendiri dan menyalakan lampunya.' },
-    { who: 'Pak Pos', text: 'Nomor dua tujuh. Lomba lari ke kota. Seminggu sebelumnya lututku kena. Ya udah.' },
     { inner: 'Ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas suratnya.' },
     { who: 'Pak Pos', text: 'Rumahku di Gang Seng, nomor sebelas. Ya ampun. Kok bisa lupa.' },
     { who: 'Pak Pos', text: 'Makasih, Nak. Kamu cepet juga.' },
@@ -301,13 +335,17 @@ export default {
     { inner: 'Ia menepuk nomor dada di tasnya.' },
     { who: 'Pak Pos', text: 'Kalo nggak diurus, bikin lupa.' },
     { who: 'Aku', text: 'Bapak tadi lupa semuanya.' },
-    { who: 'Pak Pos', text: 'Ya itu.' },
+    { who: 'Pak Pos', text: 'Ya itu. Dia nggak niat nyakitin. Tapi kalo dia nyampe duluan, dia yang jadi saya.' },
+    { who: 'Pak Pos', text: 'Makanya harus ditengok. Saya aja yang telat dua puluh tahun.' },
     { who: 'Pak Pos', text: 'Jarang yang sampe harus didorong kayak tadi. Kamu kok bisa, Nak?' },
     { inner: 'Aku tidak tahu jawabannya. Tanganku tahu. Aku tidak.' },
+    { inner: 'Pak Pos mengangkat amplop merah muda itu, membaca alamatnya sekali lagi, lalu tertawa sampai terbatuk.' },
+    { who: 'Pak Pos', text: 'Gang Seng nomor sebelas. Saya anter dulu, Nak. Ke rumah saya sendiri.' },
   ],
   face: [
     { inner: 'Aku memikirkan wajah pelari itu. Wajah Pak Pos, tapi berhenti di umur waktu ia tidak jadi ikut lomba.' },
     { inner: 'Bajunya baju lomba yang tidak pernah ia datangi.', slow: true },
+    { inner: 'Lalu, tanpa kumau, aku memikirkan set pena yang masih terbungkus plastik di meja kamarku.', slow: true },
   ],
 
   // ===== ADEGAN 7. PULANG SAAT SENJA =====

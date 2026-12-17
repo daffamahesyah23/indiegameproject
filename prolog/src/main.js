@@ -1492,6 +1492,9 @@ async function main() {
     for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 58, a); }
     // a word over someone else (Bab 2: Pak Pos forgetting, mid fight)
     for (const h of S.bubbles ?? []) { const a = Math.min(1, (t - h.t0) / 0.3, (3.2 - (t - h.t0)) / 0.5); hud.thought(h.s, Math.round(h.x - S.cam), FOOT - 58, a); }
+    // a cutscene's black bars, top and bottom, sliding in; a flash of light over everything (the starter's pistol)
+    if (S.bars > 0) { const h = Math.round(24 * S.bars); hud.rect(0, 0, VIEW_W, h, '#000000'); hud.rect(0, VIEW_H - h, VIEW_W, h, '#000000'); }
+    if (S.flash > 0) hud.fade(S.flash, '#fff3dc');
     hud.fade(S.fade);
     if (S.card) { const a = Math.min(1, (t - S.card.t0) / 1.2, (4.2 - (t - S.card.t0)) / 1.0); hud.card(a, S.card.top, S.card.main); }
     if (S.outro) { const o = S.outro; hud.line(T.outro[o.i], Math.min(1, (t - o.t0) / 0.8, o.out === null ? 1 : 1 - (t - o.out) / 0.8)); if (o.out === null && t - o.t0 > 0.8) hud.more(t); }

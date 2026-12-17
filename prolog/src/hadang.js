@@ -20,16 +20,16 @@ export const STEP = 1 / 60;
 export const ARENA = { left: 46, right: 366, pos: 30, chest: 22 };
 export const TUNE = {
   walk: 60, reach: 30, hit: markOf('light', 'hit'),
-  push: 6, chainPush: 4, bigPush: 10, chainGap: 0.7,
+  push: 8, chainPush: 6, bigPush: 16, chainGap: 0.7, caughtDmg: 16,
   keep: 74, speed: 52, dash: 250, slowDash: 160,
   tell: [0.6, 0.46, 0.8], rest: [0.8, 0.55, 1.1], gap: [[0.7, 1.2], [0.45, 0.9], [0.9, 1.4]],
-  parryWin: 0.2, lungeDmg: [12, 15, 10], shotDmg: 5, shotSpeed: 150,
-  jumpLen: 0.62, jumpH: 24, jumpDist: 96,
+  parryWin: 0.2, blockStun: 0.75, lungeDmg: [12, 15, 10], shotDmg: 5, shotSpeed: 150,
+  jumpLen: 0.8, jumpH: 26, jumpDist: 100, catchReach: 38, runUp: 0.75,
 };
 const animLen = (anims, n) => lengthOf({ anims }, n);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-export function createHadang({ anims, seed = 27, hp = 120 }) {
+export function createHadang({ anims, seed = 27, hp = 140 }) {
   return {
     t: 0, rand: rng(seed), anims, events: [], result: null, why: null, phase: 1, lunges: 0,
     player: { x: 130, facing: 1, hp: 100, max: 100, anim: 'idle', at: 0, lock: 0, guardAt: -9, hitDone: true, chain: 0, chainT: -9 },
@@ -77,8 +77,8 @@ function playerStep(S, inp, dt) {
       P.hitDone = true;
       const dx = (F.x - P.x) * P.facing, M = F.move;
       // in the air over you: brought down
-      if (M && M.kind === 'pass' && M.stage === 'air' && Math.abs(F.x - P.x) <= TUNE.reach - 2) {
-        F.hp = Math.max(0, F.hp - 12); F.move = null; F.y = 0; F.stun = 1.6; F.reel = true; F.x = clamp(P.x + 16, ARENA.left, ARENA.right);
+      if (M && M.kind === 'pass' && (M.stage === 'air' || (M.stage === 'sprint' && F.x - P.x <= TUNE.reach + 6)) && Math.abs(F.x - P.x) <= TUNE.catchReach) {
+        F.hp = Math.max(0, F.hp - TUNE.caughtDmg); F.move = null; F.y = 0; F.stun = 1.6; F.reel = true; F.x = clamp(P.x + 16, ARENA.left, ARENA.right);
         setAnim(F, 'hurt', t); P.chain = 0; P.chainT = t; S.events.push('caught'); return;
       }
       if (dx > 0 && dx <= TUNE.reach && F.y < 6) {
@@ -168,7 +168,7 @@ function foeStep(S, dt) {
       // turned away, he jogs back a few steps for a run-up, turns, sprints and jumps over the protagonist
       if (m.stage === 'back') {
         F.facing = 1; F.x = clamp(F.x + 50 * dt, ARENA.left, ARENA.right);
-        if (into >= 0.6) { m.stage = 'sprint'; m.at = t; F.facing = -1; setAnim(F, 'run', t); S.events.push('sprint'); }
+        if (into >= TUNE.runUp) { m.stage = 'sprint'; m.at = t; F.facing = -1; setAnim(F, 'run', t); S.events.push('sprint'); }
         return;
       }
       F.facing = -1;
@@ -216,7 +216,7 @@ function foeStep(S, dt) {
         if (F.x - P.x <= 14 && F.x > P.x - 4) {   // he meets the protagonist
           if (guarding(P, F.x)) {
             if (t - P.guardAt <= TUNE.parryWin) { F.stun = 1.4; F.reel = true; F.x = clamp(P.x + 20, ARENA.left, ARENA.right); F.move = null; setAnim(F, 'hurt', t); S.events.push('parry'); }
-            else { F.x = clamp(P.x + 26, ARENA.left, ARENA.right); P.x = clamp(P.x - 3, ARENA.left, ARENA.right); F.stun = 0.45; F.reel = false; F.move = null; setAnim(F, 'hurt', t); S.events.push('block'); }
+            else { F.x = clamp(P.x + 22, ARENA.left, ARENA.right); P.x = clamp(P.x - 3, ARENA.left, ARENA.right); F.stun = TUNE.blockStun; F.reel = false; F.move = null; setAnim(F, 'hurt', t); S.events.push('block'); }
           } else {
             hurtPlayer(S, TUNE.lungeDmg[ph - 1], 16); F.x = clamp(P.x + 30, ARENA.left, ARENA.right); startRest(S);
           }

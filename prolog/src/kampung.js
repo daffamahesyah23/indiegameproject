@@ -511,6 +511,21 @@ function clothSheets() {
   });
   return out;
 }
+/** the chalk start line of a race that never ran, across the road between the two of them: two px of chalk lying on
+ * the road, leaning hard (the road seen from the side, its far edge up the screen), worn in places; 3 frames, coming
+ * up out of the dirt. It spans only the strip of road above the feet, so it reads as a mark on the ground, not a stick */
+function chalkSheet() {
+  const s = new Sheet(12, 12, 3), C0 = 0xf2efe6, C1 = 0xcfcabd;
+  for (let f = 0; f < 3; f++) s.paint(f, (px, em, ox) => {
+    for (let y = 0; y < 12; y++) {
+      const x = 9 - Math.floor(y * 3 / 4);
+      if (((y * 7 + f * 3) % 9) > 2 + f * 3) continue;                       // worn chalk, less missing each frame
+      if ((y * 5) % 11 === 3) continue;                                        // a few gaps that stay
+      px.set(ox + x, y, C0); px.set(ox + x + 1, y, C1);
+    }
+  });
+  s.raw = true; return s.flush();
+}
 /** the race number off the runner's shirt: a square of white cloth with 27 on it in black, and the four pins */
 function bibSheet() {
   const s = new Sheet(13, 9, 1);
@@ -788,7 +803,7 @@ export function kampung(opt = {}) {
     },
     lampEmis(t, S) { return S?.b2?.lamps ? 1 : 0.25; },
     props: [], npcs: [],
-    sheets: { cat: cats, steam: steamSheet(), furn: furnSheet(), plate: plateSheet(), bib: bibSheet(), puff: puffSheet(), hit: hitSheet(), guard: guardSheet(), flake: flakeSheet(), sarung: sarungSheet(),
+    sheets: { cat: cats, steam: steamSheet(), furn: furnSheet(), plate: plateSheet(), bib: bibSheet(), chalk: chalkSheet(), puff: puffSheet(), hit: hitSheet(), guard: guardSheet(), flake: flakeSheet(), sarung: sarungSheet(),
       bulb: bulbSheet(), winlit: winlitSheet(), pend: pendSheet(), serbet: serbetSheet(), letter: letterSheet(), ripple: rippleSheet(), ring: ringSheet(), dizzy: dizzySheet(), table: tableSheet(),
       ...clothSheets(), ...Object.fromEntries(starSheet().map((s, i) => ['stars' + i, s])) },
     dyn(S, t) {
@@ -821,6 +836,7 @@ export function kampung(opt = {}) {
       if (B.letter) D.push({ sheet: 'letter', frame: B.letter.f, x: Math.round(B.letter.x) - 4, y: Math.round(B.letter.y), front: true });
       for (const sh of B.shots ?? []) D.push({ sheet: 'letter', frame: sh.pop ? 4 : Math.floor((S.t - sh.t0) * 14) % 4, x: Math.round(sh.x) - 4, y: Math.round(sh.y), front: true });
       if (B.dizzy) D.push({ sheet: 'dizzy', frame: Math.floor(t * 10) % 4, x: Math.round(B.dizzy.x) - 8, y: B.dizzy.y, front: true });
+      if (B.chalk) D.push({ sheet: 'chalk', frame: Math.min(2, Math.floor((S.t - B.chalk.t0) * 3)), x: Math.round(B.chalk.x) - 6, y: FOOT - 11 });
       if (B.bib) D.push({ sheet: 'bib', frame: 0, x: Math.round(B.bib.x) - 6, y: B.bib.y ?? FOOT - 6, front: true });
       // the fight's marks, each held a step (12 a second), and flakes riding the wind up, a whole px per step
       for (const p of B.fx ?? []) {

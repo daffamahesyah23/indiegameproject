@@ -265,7 +265,7 @@ Seorang lelaki tua berseragam cokelat datang dari arah gang, setengah berlari, t
 
 "Nanti! Masih banyak!" Ia menepuk tasnya dan menghitung tanpa melihat isinya. "Bu Lastri nomor tiga. Pak Ronda nomor tujuh. Gang Seng nomor sebelas, itu rumah saya sendiri." Ia menunjuk dirinya dengan jempol, lalu menunjukku. "Hafal semua, Nak. Tiap pagi saya lari keliling."
 
-Lalu ia berlari lagi, ke ujung jalan, dan hilang di balik rumah-rumah.
+Lalu ia berlari lagi, ke ujung jalan, dan hilang di balik rumah-rumah. Jauh di belakangnya, di ujung jalan, aku seperti melihat seseorang lain ikut berlari, bercelana pendek, lututnya naik tinggi. Aku mengedip. Ujung jalan itu kosong.
 
 "Pak Pos dulu pelari, Kakak," kata anak berponi. "Paling kenceng sekampung."
 
@@ -331,7 +331,7 @@ Wajahnya wajah Pak Pos. Lebih muda dua puluh tahun, tanpa uban, tanpa perut. Tap
 
 Pak Pos menoleh. Ia tidak kaget. Ia menghela napas, seperti orang melihat tagihan yang sudah ia tahu akan datang.
 
-"Waduh. Punyaku. Pantes." Ia mengusap tengkuknya. "Yang hampir, Nak. Udah lama dia nggak nyusul." Lalu ia memegang lenganku. "Nak, tolong. Jangan sampai dia nyampe ke saya. Nanti saya..."
+"Waduh. Punyaku. Pantes." Ia mengusap tengkuknya. "Yang hampir, Nak. Udah lama dia nggak nyusul. Dia nggak jahat. Dia cuma pengin saya nengok. Tapi kalo dia nyampe duluan sebelum saya sanggup nengok, saya yang ilang. Ingatan saya ketimpa." Lalu ia memegang lenganku. "Nak, tolong. Jangan sampai dia nyampe ke saya. Saya belum sanggup. Nanti saya..."
 
 Pelari itu maju satu langkah. Pak Pos berhenti bicara.
 
@@ -353,21 +353,39 @@ Aku tidak berpikir. Aku berdiri di antara mereka.
 
 Pelari itu menabrakku seperti angin yang padat. Aku terhuyung, mendorong balik, dan entah dari mana tanganku tahu harus apa: mengangkat lengan ketika ia menerjang, mendorong ketika ia lengah. Ia cepat, sangat cepat, tapi ia selalu menekuk lututnya dulu sebelum melesat, seperti mengumumkan dirinya. Setiap kali lutut itu menekuk, aku sudah siap.
 
-Ia tidak mau melawanku. Ia mau lewat. Kadang ia mundur beberapa langkah, mengambil ancang-ancang, lalu melompat, mencoba melewatiku ke arah Pak Pos. Kalau ia berhasil menyentuh Pak Pos, satu hal lagi hilang dari wajah lelaki tua itu. Kalau aku mendorongnya tepat ketika ia masih di udara, ia jatuh berguling di tanah. Kadang ia pura-pura menekuk lutut lalu diam, menunggu aku menurunkan lengan. Kadang ia menendang amplop-amplop yang tercecer dari tas Pak Pos ke arahku, dan angin membawanya seperti peluru kertas.
+Ia tidak mau melawanku. Ia mau lewat. Ia mengejar Pak Pos seperti anak yang mengejar bapaknya di pasar, dan setiap kali sampai, ada yang terhapus dari wajah lelaki tua itu. Kadang ia mundur beberapa langkah, mengambil ancang-ancang, lalu melompat, mencoba melewatiku ke arah Pak Pos. Kalau ia berhasil menyentuh Pak Pos, satu hal lagi hilang dari wajah lelaki tua itu. Kalau aku mendorongnya tepat ketika ia masih di udara, ia jatuh berguling di tanah. Kadang ia pura-pura menekuk lutut lalu diam, menunggu aku menurunkan lengan. Kadang ia menendang amplop-amplop yang tercecer dari tas Pak Pos ke arahku, dan angin membawanya seperti peluru kertas.
 
 Aku tidak tahu berapa lama. Sampai akhirnya ia melambat. Napasnya, atau sesuatu yang seperti napas, makin pendek. Ia berhenti di depanku, menunduk, tangan di lutut, persis seperti Pak Pos tadi.
 
-Lalu ia mengecil.
+Angin berhenti. Sawah berhenti berdesir. Rasanya seluruh kampung menahan napas.
 
-Bukan jatuh, bukan hancur. Mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa di tanah hanya selembar kain putih dengan angka hitam. Nomor dada. 27.
+Lalu ada langkah di belakangku. Pak Pos berjalan melewatiku, pelan, seperti orang yang berjalan ke garis start. Ia berhenti di depan pelari itu. Dua-duanya menunduk, tangan di lutut, napas putus-putus, seperti bayangan di cermin yang salah umur.
+
+"Dua tujuh," kata Pak Pos. Suaranya kecil. "Nomor dua tujuh."
+
+Pelari itu mengangkat kepala.
+
+"Lomba lari ke kota. Aku udah daftar. Seminggu sebelumnya lututku kena." Pak Pos tertawa sedikit, tapi tawanya tidak sampai ke mana-mana. "Terus aku jadi tukang pos. Tiap pagi aku lari keliling, biar kamu nggak nyusul. Tapi aku nggak pernah nengok kamu."
+
+Ia menegakkan badannya. Pelan, seperti lututnya masih ingat.
+
+"Kamu cepet. Aku tahu. Maaf ya, dulu nggak jadi aku ajak."
+
+Pelari itu ikut menegakkan badan. Untuk pertama kalinya sejak muncul di jembatan, ia tidak berlari.
+
+"Kamu dari tadi cuma pengin aku nengok, ya."
+
+Pak Pos menunjuk ke ujung jalan, ke papan kecil bertuliskan KOTA 12 KM. "Sana. Lari."
+
+Entah dari mana terdengar bunyi pistol start. Satu kali, kering, dari dua puluh tahun lalu.
+
+Pelari itu melesat. Lututnya naik tinggi, langkahnya panjang, lebih cepat dari apa pun yang pernah kulihat, menyeberangi jembatan kecil ke arah kota. Dan sambil berlari ia mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa hanya selembar kain putih yang melayang turun ke tengah jalan. Nomor dada. 27.
 
 Pak Pos memungutnya. Lama ia memandanginya.
 
 "Lho," katanya. "Aku dulu cepet, ya."
 
 Lalu aku melihat semuanya kembali ke wajahnya, satu per satu, seperti orang yang pulang ke rumahnya sendiri dan menyalakan lampunya.
-
-"Nomor dua tujuh. Lomba lari ke kota. Seminggu sebelumnya lututku kena. Ya udah."
 
 Ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas suratnya. "Rumahku di Gang Seng, nomor sebelas. Ya ampun. Kok bisa lupa." Ia menepuk bahuku. "Makasih, Nak. Kamu cepet juga."
 
@@ -377,11 +395,15 @@ Ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas surat
 
 "Bapak tadi lupa semuanya."
 
-"Ya itu." Ia menatapku agak lama. "Jarang yang sampe harus didorong kayak tadi. Kamu kok bisa, Nak?"
+"Ya itu. Dia nggak niat nyakitin. Tapi kalo dia nyampe duluan, dia yang jadi saya. Makanya harus ditengok. Saya aja yang telat dua puluh tahun." Ia menatapku agak lama. "Jarang yang sampe harus didorong kayak tadi. Kamu kok bisa, Nak?"
 
 Aku tidak tahu jawabannya. Tanganku tahu. Aku tidak.
 
+Pak Pos mengangkat amplop merah muda itu, membaca alamatnya sekali lagi, lalu tertawa sampai terbatuk. "Gang Seng nomor sebelas. Saya anter dulu, Nak. Ke rumah saya sendiri."
+
 Aku memikirkan wajah pelari itu. Wajah Pak Pos, tapi berhenti di umur waktu ia tidak jadi ikut lomba. Bajunya baju lomba yang tidak pernah ia datangi.
+
+Lalu, tanpa kumau, aku memikirkan set pena yang masih terbungkus plastik di meja kamarku.
 
 ---
 

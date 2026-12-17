@@ -218,6 +218,12 @@ export function createSound() {
     /** a cat purring under a hand */
     purr() { const t = now(); for (let k = 0; k < 6; k++) noise(master, t + k * 0.28, 'lowpass', 160, 120, 1, 0.22, 0.05, 0.06); },
     /** a glass of tea set on wood */
+    // a starter's pistol from twenty years off: one dry crack, a short slap back off the houses
+    pistol() { const t = now(); noise(master, t, 'highpass', 1800, 900, 0.7, 0.09, 0.5, 0.001); tone(master, t, 'square', 190, 60, 0.07, 0.12, 0.001); noise(master, t + 0.16, 'bandpass', 1300, 700, 1, 0.12, 0.08, 0.001); noise(master, t + 0.34, 'bandpass', 900, 500, 1, 0.2, 0.03, 0.01); },
+    // the held breath of the cutscene: a low swell, two soft notes a fifth apart, rising and gone
+    swell(g = 1) { const t = now(); for (const [f, d] of [[147, 0], [220, 0.4], [294, 0.9]]) tone(master, t + d, 'sine', f, f, 3.2, 0.05 * g, 1.2); noise(master, t, 'lowpass', 300, 600, 0.6, 3.5, 0.025 * g, 1.6); },
+    // a heartbeat, n of them
+    heart(n = 2) { const t = now(); for (let k = 0; k < n; k++) for (const d of [0, 0.22]) tone(master, t + k * 0.9 + d, 'sine', 62, 40, 0.16, d ? 0.16 : 0.24, 0.005); },
     cup() { const t = now(); tone(master, t, 'sine', 1900, 1880, 0.12, 0.03, 0.002); noise(master, t, 'lowpass', 1200, 400, 0.8, 0.05, 0.05, 0.002); },
     door() { const t = now() + 0.02; tone(master, t, 'sawtooth', 210, 330, 0.7, 0.03, 0.1); noise(master, t, 'bandpass', 900, 1400, 6, 0.7, 0.05, 0.1); },
   };
