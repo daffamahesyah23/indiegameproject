@@ -211,6 +211,14 @@ export function createSound() {
     fade() { const t = now(); for (let k = 0; k < 5; k++) tone(master, t + k * 0.18, 'sine', 880 * (1 + k * 0.25), 900 * (1 + k * 0.25), 0.7, 0.02, 0.1); noise(master, t, 'bandpass', 900, 2600, 0.7, 1.6, 0.05, 0.5); },
     /** dishes washed in the dark: a clink, water, another clink */
     dishes() { const t = now(); tone(master, t, 'sine', 2100, 2080, 0.18, 0.03, 0.002); noise(master, t + 0.15, 'bandpass', 1400, 900, 0.8, 0.6, 0.04, 0.1); tone(master, t + 0.9, 'sine', 1750, 1740, 0.16, 0.025, 0.002); },
+    /** the kentongan at the pos ronda: a hollow bamboo knock, seven of them, a beat apart */
+    tok(n = 7) { const t = now(); for (let k = 0; k < n; k++) { const d = t + k * 0.62; tone(master, d, 'triangle', 520, 470, 0.16, 0.14, 0.001); tone(master, d, 'sine', 1040, 980, 0.07, 0.04, 0.001); noise(master, d, 'bandpass', 900, 700, 3, 0.05, 0.08, 0.001); } },
+    /** a perfect guard: the knock, and a bright ring over it */
+    parry() { const t = now(); tone(master, t, 'triangle', 360, 200, 0.08, 0.14, 0.001); tone(master, t, 'sine', 1560, 1540, 0.6, 0.05, 0.002); tone(master, t + 0.02, 'sine', 2340, 2320, 0.45, 0.03, 0.002); noise(master, t, 'highpass', 3000, 2200, 1, 0.05, 0.1, 0.001); },
+    /** a cat purring under a hand */
+    purr() { const t = now(); for (let k = 0; k < 6; k++) noise(master, t + k * 0.28, 'lowpass', 160, 120, 1, 0.22, 0.05, 0.06); },
+    /** a glass of tea set on wood */
+    cup() { const t = now(); tone(master, t, 'sine', 1900, 1880, 0.12, 0.03, 0.002); noise(master, t, 'lowpass', 1200, 400, 0.8, 0.05, 0.05, 0.002); },
     door() { const t = now() + 0.02; tone(master, t, 'sawtooth', 210, 330, 0.7, 0.03, 0.1); noise(master, t, 'bandpass', 900, 1400, 6, 0.7, 0.05, 0.1); },
   };
 

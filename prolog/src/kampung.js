@@ -4,8 +4,10 @@
 //   the gate in from the meadow; a house with a mattress airing on a bamboo rack; the pos ronda on its stilts; a house;
 //   the clock tower in the middle, its hands painted red at seven; a house; the mouth of the gang; under a web of
 //   washing lines, Nek Sumi's warung, open to the street (its counter, the steamer on the stove, jars of crackers, a
-//   wall clock at seven); its side wall with Upik's crayon drawing; one last wooden house; then the road turns to earth
-//   and the rice fields open: the end of the village, where the almost-lives stand.
+//   wall clock with its pendulum, at seven); its side wall with Upik's crayon drawing; one last wooden house; then the
+//   road turns to earth and runs on along the bamboo fence of the rice fields, past a signpost to the town, over a small
+//   bridge across the irrigation ditch: the end of the village, where the almost-lives stand. Electric poles along the
+//   street carry the lines from span to span.
 // The furniture people sit on (the long table, the bench, the blue chair) is a sheet on the play plane, so the people
 // sitting on it are drawn over it. The hour (morning, dusk, night) is the room's preset, mixed in main.js (S.b2).
 
@@ -18,10 +20,12 @@ import { VIEW_W, VIEW_H, FOOT, FLOOR_Y, FLAG, catSheet, steamSheet, starSheet, f
 
 /** where things are, in the street's own px (main.js and bab2.js place people by these) */
 export const KP = {
-  w: 1600, gate: 64, kasur: [236, 284], jemur: 214, ronda: [330, 424], rondaSeat: 374, tower: 604, gang: 812,
+  w: 2080, gate: 64, kasur: [236, 284], jemur: 214, ronda: [330, 424], rondaSeat: 374, tower: 604, gang: 812,
   warung: [868, 1120], counter: [882, 936], stove: 958, table: [984, 1078], chair: 1090, bench: [980, 1060],
-  sumi: 912, wall: [1122, 1184], upik: 1160, house: [1196, 1284], dirt: 1300, tree: 1404,
-  seat: { hero: 1048, kid1: 1002, kid2: 1020 }, seatFoot: 182, cam: 1216, end: 1560,
+  sumi: 912, wall: [1122, 1184], upik: 1160, house: [1196, 1284], dirt: 1300, tree: 1952,
+  fence: [1330, 1660], post: 1690, bridge: [1768, 1836], finish: 1612,
+  seat: { hero: 1048, kid1: 1002, kid2: 1020 }, seatFoot: 182, kidFoot: 186, cam: 1508, end: 1800,
+  poles: [96, 436, 790, 1148, 1480, 1880],
 };
 const W = KP.w;
 const TERRA = ramp(0x9a5034, 7, 0.6), ZINC = RAMP.zinc, WOOD = RAMP.wood, BAMBOO = ramp(0xa08a52, 6, 0.6), THATCH = ramp(0x7a6440, 6, 0.5);
@@ -32,15 +36,20 @@ const WHITE = ramp(0xb2ada2, 6, 0.8), BRICK = ramp(0x8a4a36, 6, 0.5), CEMENT = r
 const DIRT = ramp(0x7a5838, 6, 0.5), GRASS = ramp(0x4e8034, 6, 0.55);
 
 // ---- the street -------------------------------------------------------------------------------------------------------
+/** what lights up in the evening, one by one from the end of the village back to the warung: the terrace lamps over
+ * the doors and the windows (filled by street(); `ORDER` is the order they come on) */
+export const GLOW = [];
+export let ORDER = [];
 function street() {
   const px = new Pix(W, VIEW_H), em = new Pix(W, VIEW_H), L = new Layer(W, VIEW_H), ops = [];
+  GLOW.length = 0;
   /** a window: a pale frame, a sill, two panes and a mullion (painted after), the louvre over it */
   const window_ = (wx, wy, ww = 18, wh = 16) => {
     L.block(wx - 2, wy - 6, ww + 4, 5, WOOD, { body: 4, vary: 0 });
     L.ribs(wx - 1, wy - 5, ww + 2, 3, WOOD, { along: 'v', period: 2, profile: 'vee', body: 3, vary: 0 });
     L.block(wx, wy, ww, wh, WHITE, { body: 4, vary: 0 });
     L.block(wx - 2, wy + wh, ww + 4, 2, WHITE, { body: 3, vary: 0 });
-    ops.push(['win', wx + 2, wy + 2, ww - 4, wh - 4]);
+    ops.push(['win', wx + 2, wy + 2, ww - 4, wh - 4]); GLOW.push({ kind: 'win', x: wx + 2, y: wy + 2, w: ww - 4, h: wh - 4 });
   };
   /** a house: a plastered wall in its own colour, a tiled roof slope over the front, a door, a window or two, the
    * terrace's cement step, a pot by the door; `wood`: walls of boards instead (the last house) */
@@ -59,14 +68,16 @@ function street() {
     L.block(x + door - 2, top + 14, 20, FLOOR_Y - 7 - top - 14, WOOD, { body: 4, vary: 0 });
     L.flat(x + door, top + 16, 16, FLOOR_Y - 7 - top - 16, ramp(o.doorC ?? 0x6a4c36), { body: 3, vary: 0 });
     ops.push(['knob', x + door + 12, top + 34]);
+    GLOW.push({ kind: 'lamp', x: x + door + 8, y: top + 6 });                                // the terrace lamp over the door
     window_(x + 12, top + 18);
     if (bw > 120) window_(x + door - 34, top + 18);
     ops.push(['pot', x + door - 8, FLOOR_Y - 7, seed]);
   };
   // the gate in from the meadow: two plastered pillars, the beam with the village's name
   for (const gx of [KP.gate - 26, KP.gate + 20]) { L.block(gx, 96, 7, FLOOR_Y - 96, WHITE, { body: 3, vary: 0 }); L.block(gx - 2, 92, 11, 5, WHITE, { body: 4, vary: 0 }); }
-  L.block(KP.gate - 30, 98, 64, 11, ramp(0x3e6a8a), { body: 3, vary: 0 });
-  ops.push(['sign', 'KP. JAM TUJUH', KP.gate + 2, 101, 0xece4cc]);
+  L.block(KP.gate - 34, 98, 72, 11, ramp(0x3e6a8a), { body: 3, vary: 0 });
+  L.block(KP.gate - 34, 98, 72, 1, ramp(0x3e6a8a), { body: 4, vary: 0 });
+  ops.push(['sign', 'KP. JAM TUJUH', KP.gate - 30, 101, 0xece4cc]);
   // houses along the street
   house(116, 196, 118, WALLS[0], 3, { roof: ROOFS[0] });
   house(444, 132, 114, WALLS[1], 5, { roof: ROOFS[1], doorC: 0x5a3a2a });
@@ -141,20 +152,47 @@ function street() {
     L.block(w0 - 12, 92, w1 - w0 + 24, 9, ramp(0xe8d490, 6, 0.9), { body: 3, vary: 0 });
     ops.push(['sign', 'NASI UDUK  NEK SUMI', Math.round((w0 + w1) / 2) - 38, 94, 0x9a2a24]);
     for (const p of [w0 - 8, w1 + 2]) L.block(p, 101, 4, FLOOR_Y - 101, WOOD, { body: 3, vary: 0 });
-    ops.push(['jars', w0 + 8, 124], ['clock', w0 + 76, 110, 5, false], ['calendar', w0 + 182, 104], ['bulb', w0 + 132, 106]);
+    ops.push(['jars', w0 + 8, 124], ['pclock', KP.warung[0] + 146, 96], ['calendar', w0 + 182, 104], ['bulb', w0 + 132, 106]);
     // the side wall, with the gable over it, where Upik draws
     const [s0, s1] = KP.wall;
     L.flat(s0, 98, s1 - s0, FLOOR_Y - 98, WALLS[4], { body: 3, vary: 0.06, seed: 23 });
     L.surf(shapePoly([[s0 - 4, 100], [(s0 + s1) / 2, 74], [s1 + 4, 100]]), formFlat({ origin: [s0, 74] }), { ramp: TERRA, body: 3, vary: 0.1, pattern: patternOf('scales', { cell: [6, 4] }) });
     L.block(s0 - 4, 99, s1 - s0 + 8, 2, WOOD, { body: 2, vary: 0 });
     L.block(s0 - 1, FLOOR_Y - 7, s1 - s0 + 2, 7, CEMENT, { body: 3, vary: 0 });
-    ops.push(['drawing', s0 + 8, 124]);
+    if (!OPT.upikArt) ops.push(['drawing', s0 + 8, 124]);   // the user's own drawing, when there is one, is laid on instead (dyn)
   }
-  // the end of the village: a bamboo fence along the rice field, the road going on as earth
-  for (let x = KP.dirt + 30; x < W; x += 22) L.block(x, 158 + (hash(x, 1, 3) < 0.4 ? 1 : 0), 3, FLOOR_Y - 158, BAMBOO, { body: 3, vary: 0 });
-  for (const y of [163, 171]) L.round(KP.dirt + 26, y, W - KP.dirt - 26, 2, BAMBOO, { of: 'cylinderX', ellipse: false, body: 3 });
-  // poles for the washing lines over the gang, and the electric line along the street
-  for (const p of [KP.gang + 20, 1148]) L.block(p, 64, 3, FLOOR_Y - 64, RAMP.wood, { body: 3, vary: 0 });
+  // the end of the village: a bamboo fence along the rice field (posts a little uneven, two rails), the road going on as
+  // earth; a signpost to the town; the small bridge over the irrigation ditch, its two low parapets painted white with
+  // the black bands of a road bridge; past it the open road
+  {
+    const [f0, f1] = KP.fence;
+    for (let x = f0; x <= f1; x += 22) L.block(x, 157 + (hash(x, 1, 3) < 0.4 ? 1 : 0), 3, FLOOR_Y - 157, BAMBOO, { body: 3, vary: 0 });
+    for (const y of [163, 171]) L.round(f0 - 4, y, f1 - f0 + 10, 2, BAMBOO, { of: 'cylinderX', ellipse: false, body: 3 });
+    // the signpost: a post, a board with an arrow out of the village
+    const sp = KP.post;
+    L.block(sp, 128, 3, FLOOR_Y - 128, WOOD, { body: 3, vary: 0 });
+    // the board long enough for its words, its right end cut to a point: the way out of the village
+    L.block(sp - 15, 124, 44, 9, ramp(0x2e6a4a), { body: 3, vary: 0 }); L.block(sp - 15, 124, 44, 1, ramp(0x2e6a4a), { body: 4, vary: 0 });
+    ops.push(['sign', 'KOTA 12 KM', sp - 13, 126, 0xf2ecd8], ['arrow', sp + 29, 128]);
+    // the bridge's parapets: a low wall each side of the ditch, white with black bands, a cap
+    const [b0, b1] = KP.bridge;
+    for (const [x0, x1] of [[b0 - 6, b0 + 10], [b1 - 10, b1 + 6]]) {
+      L.block(x0, 166, x1 - x0, FLOOR_Y - 166, WHITE, { body: 3, vary: 0 });
+      L.block(x0 - 1, 164, x1 - x0 + 2, 3, CEMENT, { body: 4, vary: 0 });
+      ops.push(['bands', x0, 167, x1 - x0, FLOOR_Y - 167]);
+    }
+    // an iron rail between them, on three posts
+    for (const x of [b0 + 10, (b0 + b1) >> 1, b1 - 12]) L.block(x, 168, 2, FLOOR_Y - 168, RAMP.iron, { body: 3, vary: 0 });
+    L.block(b0 + 10, 168, b1 - b0 - 20, 2, RAMP.iron, { body: 4, vary: 0 });
+  }
+  // the pole for the washing lines over the gang; the electric poles along the street: a concrete post, a crossarm,
+  // two insulators each side (the lines are drawn after the bake, span by span)
+  L.block(KP.gang + 20, 64, 3, FLOOR_Y - 64, RAMP.wood, { body: 3, vary: 0 });
+  for (const p of KP.poles) {
+    L.block(p, 52, 4, FLOOR_Y - 52, CEMENT, { body: 3, vary: 0 }); L.block(p, 52, 1, FLOOR_Y - 52, CEMENT, { body: 4, vary: 0 });
+    L.block(p - 7, 55, 18, 2, WOOD, { body: 3, vary: 0 });
+    ops.push(['insul', p - 6, 54], ['insul', p + 9, 54]);
+  }
   L.bake(px);
 
   // ---- what is painted by hand after the bake ----
@@ -169,6 +207,9 @@ function street() {
       for (let j = 0; j < wh; j++) { px.set(wx + 1, wy + j, 0xc8bca8); px.set(wx + ww - 2, wy + j, 0xb8ac98); }   // the curtains, drawn to the sides
     }
     else if (o[0] === 'sign') stamp(px, o[1], o[2], o[3], o[4]);
+    else if (o[0] === 'arrow') { const [, x, y] = o; for (let j = -4; j <= 4; j++) for (let i = 0; i <= 4 - Math.abs(j); i++) px.set(x + i, y + j, j === -4 + i ? 0x4e8a66 : i === 4 - Math.abs(j) ? 0x1e4a30 : 0x2e6a4a); }
+    else if (o[0] === 'bands') { const [, x, y, w, hh] = o; for (let i = 0; i < w; i++) if ((i >> 2) % 2) for (let j = 0; j < hh; j++) px.set(x + i, y + j, j === 0 ? 0x3a3a40 : i % 4 === 3 ? 0x1a1a1e : 0x26262c); }
+    else if (o[0] === 'insul') { const [, x, y] = o; px.set(x, y, 0xe8e4dc); px.set(x + 1, y, 0xb8b2a8); px.set(x, y - 1, 0xd0ccc4); }
     else if (o[0] === 'knob') { px.set(o[1], o[2], 0xe8c878); px.set(o[1] + 1, o[2], 0xc89a48); px.set(o[1], o[2] + 1, 0x7a5424); }
     else if (o[0] === 'pot') {
       const [, x, y, s] = o;
@@ -176,6 +217,7 @@ function street() {
       paintBroadleaf(px, x, y - 7, 5 + hash(s, 9) * 2, { kind: 'bush', leaf: LEAF.summer, seed: 300 + s, grass: false });
     }
     else if (o[0] === 'clock') clockFace(px, o[1], o[2], o[3], o[4]);
+    else if (o[0] === 'pclock') pendulumClock(px, o[1], o[2]);
     else if (o[0] === 'bulb') { const [, x, y] = o; for (let j = y - 6; j < y; j++) px.set(x, j, 0x2a2a2e); px.ellipse(x, y + 2, 2, 2.5, 0xf6e6b0); em.ellipse(x, y + 2, 2, 2.5, 0xffe2a0); }
     else if (o[0] === 'flame') { const [, x, y] = o; for (let i = -6; i <= 6; i += 3) { px.set(x + i, y, 0x4a6ad8); px.set(x + i, y - 1, 0x8aa8ff); em.set(x + i, y, 0x203a90); } }
     else if (o[0] === 'case') caseGoods(px, o[1], o[2], o[3], o[4]);
@@ -183,10 +225,26 @@ function street() {
     else if (o[0] === 'calendar') { const [, x, y] = o; for (let j = 0; j < 16; j++) for (let i = 0; i < 12; i++) px.set(x + i, y + j, j < 4 ? 0xb83a32 : (j > 5 && (i % 3 === 1) && (j % 3 === 0)) ? 0x6a6470 : 0xece6da); px.set(x + 5, y - 1, 0x3a3a3e); }
     else if (o[0] === 'drawing') crayon(px, o[1], o[2]);
   }
-  // wires: the street's electric line, and the washing lines across the gang (the clothes on them are a sheet)
-  wire(px, 0, 60, W, 64, 8, 0x26262a);
+  // wires: the electric lines from pole to pole, two of them, each span sagging on its own; and the washing lines
+  // across the gang (the clothes on them are a sheet)
+  for (let i = 0; i + 1 < KP.poles.length; i++) {
+    const a = KP.poles[i], b = KP.poles[i + 1], sag = 5 + Math.round((b - a) / 120);
+    wire(px, a - 6, 54, b - 6, 54, sag, 0x2a2a2e); wire(px, a + 9, 54, b + 9, 54, sag + 1, 0x2a2a2e);
+  }
+  // a big tree past the bridge, where the road runs into the fields, and a clump of bamboo by the ditch
+  paintBroadleaf(px, KP.tree, FLOOR_Y + 2, 30, { kind: 'oak', leaf: LEAF.summer, seed: 1952, grass: false });
+  for (const [x, hh] of [[KP.bridge[1] + 30, 70], [KP.bridge[1] + 36, 84], [KP.bridge[1] + 43, 64]]) for (let k = 0; k < hh; k++) {
+    const xx = x + Math.round(Math.pow(k / hh, 2) * 9);
+    px.set(xx, FLOOR_Y - k, k % 9 === 0 ? 0x6a7a3a : 0x8aa04a); px.set(xx + 1, FLOOR_Y - k, 0x5a6a30);
+    if (k > hh * 0.45 && k % 5 === 0) for (let q = 1; q < 6; q++) { px.set(xx + q, FLOOR_Y - k + (q >> 1), 0x6a9a44); px.set(xx - q + 1, FLOOR_Y - k + (q >> 1) + 1, 0x5a8a3a); }
+  }
+  wire(px, -8, 54, KP.poles[0] - 6, 54, 2, 0x2a2a2e); wire(px, -8, 54, KP.poles[0] + 9, 54, 2, 0x2a2a2e);
+  { const z = KP.poles[KP.poles.length - 1]; wire(px, z - 6, 54, W + 8, 54, 9, 0x2a2a2e); wire(px, z + 9, 54, W + 8, 54, 10, 0x2a2a2e); }
   for (const [a, b, y, sag] of LINES) wire(px, a, y, b, y, sag, 0xd8cfb8);
   unifyPix(px);
+  // the warung's bulb comes on with them, in its place in the street; the evening goes from the end of the village west
+  GLOW.push({ kind: 'warung', x: KP.warung[0] + 132, y: 106 });
+  ORDER = GLOW.map((g, i) => i).sort((a, b) => GLOW[b].x - GLOW[a].x);
   return { albedo: px.flush(), emissive: em.flush() };
 }
 /** the washing lines over the gang: [x0, x1, y, sag] */
@@ -194,20 +252,48 @@ export const LINES = [[KP.gang + 22, KP.warung[0] - 6, 66, 6], [KP.warung[0] + 4
 function wire(px, x0, y0, x1, y1, sag, c) {
   for (let x = x0; x <= x1; x++) { const u = (x - x0) / Math.max(1, x1 - x0); px.set(x, Math.round(y0 + (y1 - y0) * u + Math.sin(u * Math.PI) * sag), c); }
 }
-/** a clock's face: white, a dark rim, the four quarters marked, the hands at seven (the hour hand to 7, the minute hand
- * to 12); `red`: the tower's hands, painted red */
+/** a clock's face, after pixelcore's rules (whole px, lit from the upper left, clusters not specks): an iron bezel two
+ * px wide, lit on its upper left and dark on its lower right; a cream face a step darker toward the lower right with a
+ * glint of the glass at its upper left; twelve marks (the quarters two px); the hands at seven: the hour hand to the 7,
+ * two px thick, the minute hand to the 12 with a one px shadow beside it; the cap. `red`: the tower's hands, painted red */
 function clockFace(px, cx, cy, r, red) {
   for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) {
-    const d = Math.hypot(x, y); if (d > r + 0.6) continue;
-    px.set(cx + x, cy + y, d > r - 0.8 ? (x + y < 0 ? 0x6a6a6e : 0x2e2e34) : x + y < -r * 0.6 ? 0xfcfaf2 : 0xece8dc);
+    const d = Math.hypot(x, y); if (d > r + 0.5) continue;
+    const lit = x + y < 0;
+    if (d > r - 1.5) px.set(cx + x, cy + y, d > r - 0.5 ? (lit ? 0x5a5a60 : 0x2a2a30) : (lit ? 0x8a8a90 : 0x46464c));
+    else px.set(cx + x, cy + y, x + y > r * 0.7 ? 0xe2dccb : 0xf6f2e6);
   }
-  for (const [x, y] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) px.set(cx + Math.round(x * (r - 2)), cy + Math.round(y * (r - 2)), 0x3a3a40);
-  const H = red ? 0xc8302a : 0x2a2a30, M = red ? 0xe0483a : 0x2a2a30;
-  const a7 = 210 * Math.PI / 180;
-  for (let k = 1; k <= Math.round(r * 0.55); k++) px.set(cx + Math.round(Math.sin(a7) * k), cy + Math.round(-Math.cos(a7) * k), H);
-  for (let k = 1; k <= r - 2; k++) px.set(cx, cy - k, M);
-  if (red && r > 6) { for (let k = 2; k <= Math.round(r * 0.5); k++) px.set(cx + 1 + Math.round(Math.sin(a7) * k), cy + Math.round(-Math.cos(a7) * k), H); px.set(cx + 1, cy - 2, M); px.set(cx + 1, cy - 3, M); }
-  px.set(cx, cy, 0x1a1a1e);
+  const ink = 0x3a3a42, rr = r - 2.6;
+  for (let k = 0; k < 12; k++) {
+    if (r < 6 && k % 3) continue;
+    const a = k / 12 * Math.PI * 2, x = cx + Math.round(Math.sin(a) * rr), y = cy - Math.round(Math.cos(a) * rr);
+    px.set(x, y, ink);
+    if (k % 3 === 0 && r >= 6) px.set(x - Math.round(Math.sin(a)), y + Math.round(Math.cos(a)), ink);
+  }
+  if (r >= 6) { px.set(cx - Math.round(r * 0.45), cy - Math.round(r * 0.55), 0xffffff); px.set(cx - Math.round(r * 0.45) + 1, cy - Math.round(r * 0.55), 0xfcfaf4); }
+  const H = red ? 0xc0302a : 0x26262c, H2 = red ? 0x84201c : 0x101014, M = red ? 0xd8403a : 0x2e2e34;
+  // the minute hand straight up to the 12, its shadow a px to the right
+  for (let k = 1; k <= Math.round(r * 0.78); k++) { px.set(cx, cy - k, M); if (r >= 6 && k > 1) px.set(cx + 1, cy - k, red ? 0xd8cfc0 : 0xd8d2c4); }
+  // the hour hand to the 7 (210 degrees), two px thick on a big face
+  const a7 = 210 * Math.PI / 180, len = Math.round(r * (r >= 6 ? 0.55 : 0.6));
+  for (let k = 1; k <= len; k++) {
+    const x = cx + Math.round(Math.sin(a7) * k), y = cy - Math.round(Math.cos(a7) * k);
+    px.set(x, y, H); if (r >= 6) px.set(x + 1, y, H2);
+  }
+  px.set(cx, cy, 0x1a1a1e); if (r >= 6) { px.set(cx + 1, cy, 0x1a1a1e); px.set(cx, cy + 1, 0x1a1a1e); px.set(cx + 1, cy + 1, 0x101012); }
+}
+/** the warung's wall clock: a pendulum clock in a wooden case (a crown on top, the face, a glass door below where the
+ * pendulum swings: the pendulum is a sheet, it swings, and the hands stay at seven) */
+function pendulumClock(px, x, y) {
+  const W0 = 0xa8784a, W1 = 0x8a5e38, W2 = 0x6a4428, W3 = 0x4a2e1c;
+  for (let j = 0; j < 26; j++) for (let i = -6; i <= 6; i++) {
+    if (j < 3 && Math.abs(i) > 3 + j) continue;                               // the crown
+    const edge = i === -6 || i === 6 || j === 25;
+    px.set(x + i, y + j, j === 0 || i === -6 ? W0 : edge ? W3 : i > 3 ? W2 : W1);
+  }
+  for (let i = -5; i <= 5; i++) px.set(x + i, y + 13, W3);                    // the moulding between face and door
+  for (let j = 15; j < 24; j++) for (let i = -4; i <= 4; i++) px.set(x + i, y + j, i === -4 || j === 15 ? 0x2a2a30 : (i + j) % 7 === 0 && j < 19 ? 0x5a6270 : 0x34363e);
+  clockFace(px, x, y + 7, 5, false);
 }
 /** the glass case on the counter: fried tempe and fritters in rows, a glint on the glass */
 function caseGoods(px, x, y, w, h) {
@@ -306,6 +392,8 @@ function far() {
   return { albedo: px.flush() };
 }
 
+/** the bridge's deck runs from the gutter to this row of the floor (below it the deck's face, then water) */
+const DECK = 25;
 // ---- the ground: the gutter along the house fronts, the paved street, earth past the last house ----------------------
 function ground() {
   const h = VIEW_H - FLOOR_Y, F = new Layer(W, h), px = new Pix(W, h);
@@ -318,6 +406,26 @@ function ground() {
   for (let x = KP.dirt; x < KP.dirt + 40; x++) for (let y = 5; y < h; y++) if (hash(x >> 1, y >> 1, 19) < (x - KP.dirt) / 40) { const c = px.get(x + 50, y); if (c >= 0) px.set(x, y, c); }
   for (let x = KP.dirt + 20; x < W; x += 3) if (hash(x, 1, 31) < 0.3) for (let k = 0; k < 2; k++) px.set(x + k, 5, GRASS[3 + k]);
   for (let x = 4; x < W; x += 5) if (hash(x, 2, 31) < 0.12) { px.set(x, h - 2, 0x6a6a64); px.set(x + 1, h - 2, 0x8a8a84); }
+  // the ditch across the road at the bridge: its water behind the deck and in front of it, the deck of slabs where the
+  // road crosses, the deck's front face lit on top; earth banks either side (the ripples on it are a sheet)
+  const [b0, b1] = KP.bridge;
+  for (let x = b0; x < b1; x++) for (let y = 0; y < h; y++) {
+    const i = x - b0;
+    let c;
+    if (y < 4) c = y === 0 ? 0x3a565e : 0x4a6a72;
+    // the deck: old cement slabs the colour of the road's dust, the joints dark, earth tracked onto both ends by feet,
+    // its two ends a shade darker where the banks take the weight
+    else if (y < DECK) {
+      const end = Math.min(i, b1 - b0 - 1 - i), dusty = hash(x >> 1, y >> 1, 29) < 0.5 - end / 16;
+      c = y === 4 ? 0x9a9286 : i % 17 === 0 ? 0x5e5850 : end < 2 ? 0x6a6258 : dusty ? 0x7e6a54 : (y - 4) % 7 === 0 ? 0x6e685e : hash(x >> 1, y >> 1, 23) < 0.12 ? 0x847c70 : 0x787166;
+    }
+    else if (y < DECK + 2) c = y === DECK ? 0x948c80 : 0x4a453e;
+    else c = y === DECK + 2 ? 0x2e464e : (y - DECK) % 3 === 0 && hash(x, y, 51) < 0.3 ? 0x6a8a90 : 0x4a6a72;
+    px.set(x, y, c);
+  }
+  // the banks: wet dark earth at the water, the lip of the bank lit, tufts of grass hanging over
+  for (let y = DECK + 2; y < h; y++) for (const x of [b0 - 1, b0 - 2, b0 - 3, b1, b1 + 1, b1 + 2]) px.set(x, y, x === b0 - 1 || x === b1 ? 0x3a2e22 : x === b0 - 3 || x === b1 + 2 ? 0x7a5e40 : 0x5e4830);
+  for (const x of [b0 - 4, b0 - 2, b1 + 1, b1 + 3]) for (let k = 0; k < 2; k++) px.set(x + k, DECK + 2, GRASS[3 + k]);
   unifyPix(px);
   return { albedo: px.flush() };
 }
@@ -403,23 +511,6 @@ function clothSheets() {
   });
   return out;
 }
-/** a bicycle, pushed: two wheels whose spokes turn in two frames, the frame, the seat, the bars, a basket */
-function bikeSheet() {
-  const s = new Sheet(36, 22, 2), K = 0x2a2a30, F = 0x3a6a8a, F2 = 0x5a8aaa, M = 0x8a8a90;
-  for (let f = 0; f < 2; f++) s.paint(f, (px, em, ox) => {
-    const wheel = (cx) => {
-      for (let a = 0; a < 64; a++) { const t = a / 64 * Math.PI * 2; px.set(ox + cx + Math.round(Math.cos(t) * 7), 14 + Math.round(Math.sin(t) * 7), K); }
-      for (let k = 0; k < 4; k++) { const t = (k / 4 + f / 8) * Math.PI; for (let r = -6; r <= 6; r++) px.set(ox + cx + Math.round(Math.cos(t) * r), 14 + Math.round(Math.sin(t) * r), M); }
-      px.set(ox + cx, 14, K);
-    };
-    wheel(7); wheel(28);
-    const line = (x0, y0, x1, y1, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k <= n; k++) px.set(ox + Math.round(x0 + (x1 - x0) * k / n), Math.round(y0 + (y1 - y0) * k / n), c); };
-    line(7, 14, 15, 6, F); line(15, 6, 26, 6, F2); line(15, 6, 18, 14, F); line(7, 14, 18, 14, F); line(26, 6, 28, 14, F); line(18, 14, 26, 6, F);
-    line(14, 6, 13, 2, K); line(11, 2, 16, 2, K); line(26, 6, 25, 1, K); line(23, 1, 27, 1, K);
-    for (let j = 0; j < 4; j++) for (let i = 0; i < 7; i++) px.set(ox + 26 + i, 2 + j, j === 0 ? 0xb89a5a : (i + j) % 2 ? 0x9a7a40 : 0x8a6a34);
-  });
-  return s.flush();
-}
 /** the race number off the runner's shirt: a square of white cloth with 27 on it in black, and the four pins */
 function bibSheet() {
   const s = new Sheet(13, 9, 1);
@@ -435,7 +526,7 @@ function bibSheet() {
 /** dust kicked up where a foot pushes off or a body is stopped: clumps of 2 x 2 and 3 x 2, each with a lit top and a
  * shaded lower right, thrown back (to the left as drawn; flipped for a kick to the right), rising and thinning; 4 frames */
 const DUST = [0xe0d4b8, 0xc4b698, 0x9a8e76];
-export const FXN = { puff: 4, hit: 4, guard: 3, flake: 4 };
+export const FXN = { puff: 4, hit: 4, guard: 3, flake: 4, ring: 4 };
 function puffSheet() {
   const s = new Sheet(22, 12, 4);
   // each clump: where it starts, which way it goes per frame, its size; frame by frame some go
@@ -517,11 +608,145 @@ function sarungSheet() {
   return s.flush();
 }
 
-export function kampung() {
+/** a terrace lamp: a bulb under a little zinc shade, off (frame 0) and on (frame 1, it glows: bloom does the halo) */
+function bulbSheet() {
+  const s = new Sheet(7, 8, 2);
+  for (let f = 0; f < 2; f++) s.paint(f, (px, em, ox) => {
+    px.set(ox + 3, 0, 0x2a2a2e); px.set(ox + 3, 1, 0x2a2a2e);
+    for (let i = 0; i < 7; i++) px.set(ox + i, 2, i < 3 ? 0x9aa0a6 : 0x6a7076);
+    for (let i = 1; i < 6; i++) px.set(ox + i, 3, 0x4a5056);
+    const on = f === 1;
+    for (const [x, y] of [[2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [3, 6]]) { px.set(ox + x, y, on ? (x === 2 && y === 4 ? 0xfffbe8 : 0xffe6a0) : (x === 2 && y === 4 ? 0xe8e4dc : 0xb8b4aa)); if (on) em.set(ox + x, y, 0xffd890); }
+  });
+  return s.flush();
+}
+/** a window lit from inside: warm glass, the two curtains dark against it, the mullion; it glows */
+function winlitSheet() {
+  const s = new Sheet(14, 12, 1);
+  s.paint(0, (px, em) => {
+    for (let j = 0; j < 12; j++) for (let i = 0; i < 14; i++) {
+      const cur = i < 2 || i > 11, mull = i === 7;
+      const c = mull ? 0x8a7458 : cur ? (j % 3 === 0 ? 0xb06a3a : 0xc87a44) : j > 8 ? 0xf0c070 : j < 2 ? 0xffe8b0 : 0xf8d890;
+      px.set(i, j, c); if (!cur && !mull) em.set(i, j, j > 8 ? 0x805a20 : 0xa07a38);
+    }
+  });
+  return s.flush();
+}
+/** the wall clock's pendulum behind its glass: a brass bob on a rod, swinging in four held steps */
+function pendSheet() {
+  const s = new Sheet(7, 9, 4), SW = [-2, -1, 1, 2];
+  for (let f = 0; f < 4; f++) s.paint(f, (px, em, ox) => {
+    const d = SW[[0, 1, 3, 2][f]];
+    for (let k = 0; k < 6; k++) px.set(ox + 3 + Math.round(d * k / 8), k, 0x9a8a5a);
+    const bx = ox + 3 + Math.round(d * 6 / 8);
+    for (const [x, y, c] of [[-1, 6, 0xf0d070], [0, 6, 0xe0b850], [1, 6, 0xb08a30], [-1, 7, 0xd8b048], [0, 7, 0xc09a38], [1, 7, 0x8a6a20], [0, 8, 0x8a6a20]]) px.set(bx + x, y, c);
+  });
+  return s.flush();
+}
+/** the serbet in Nek Sumi's hand as she swats: white cotton with red checks; 4 frames: raised behind her, whipped over,
+ * snapping flat at the end of the swing, falling slack (drawn facing right) */
+function serbetSheet() {
+  // the hand at (3, 6) in every frame: the cloth hangs from it, whips forward, snaps out rising onto the top of a head,
+  // falls slack. A checked red and white cotton three px thick, a dark edge round it; the light side up and to the left
+  const s = new Sheet(18, 17, 4), W0 = 0xf6f2ea, W1 = 0xd8d0c2, R0 = 0xd04a3e, R1 = 0x9a2e2a, O = 0x3a2426, H = 0x8a5a44;
+  const spine = [
+    [[3, 6], [2, 7], [2, 8], [2, 9], [2, 10], [3, 11], [3, 12]],                       // raised: hanging back from the hand
+    [[3, 6], [4, 6], [5, 6], [6, 7], [7, 7], [8, 8], [9, 9]],                          // the whip, forward and down
+    [[3, 6], [4, 5], [5, 4], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3], [12, 4]],   // snapped out, rising onto the head
+    [[3, 6], [4, 7], [4, 8], [4, 9], [5, 10], [5, 11]],                                // slack, hanging from the hand
+  ];
+  spine.forEach((sp, f) => s.paint(f, (px, em, ox) => {
+    const cells = new Map();
+    sp.forEach(([x, y], i) => { if (i === 0) return; for (let k = 0; k < 3; k++) { const flat = f === 2 || f === 1; const cx = flat ? x : x + k - 1, cy = flat ? y + k - 1 : y; cells.set(cx + ',' + cy, [cx, cy, i, k]); } });
+    if (f === 2) for (const [x, y] of [[13, 2], [13, 3], [13, 4], [13, 5]]) cells.set(x + ',' + y, [x, y, 11, 1]);   // the end flares
+    for (const [x, y] of cells.values()) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + dx) + ',' + (y + dy); if (!cells.has(k) && !(x + dx === 3 && y + dy === 6)) px.set(ox + x + dx, y + dy, O); }
+    for (const [x, y, i, k] of cells.values()) { const red = ((i >> 1) + k) % 2 === 0, lit = k === 0; px.set(ox + x, y, red ? (lit ? R0 : R1) : (lit ? W0 : W1)); }
+    px.set(ox + 3, 6, H); px.set(ox + 3, 5, H);                                       // the fingers round it
+  }));
+  s.raw = true; return s.flush();
+}
+/** the pink envelope: 4 frames turning over in the wind (face, edge, back with the flap, edge); frame 4 lying flat */
+function letterSheet() {
+  const s = new Sheet(9, 7, 5), P0 = 0xf8c8d8, P1 = 0xe8a0b8, P2 = 0xc87894, O = 0x6a3a4a;
+  for (let f = 0; f < 5; f++) s.paint(f, (px, em, ox) => {
+    const put = (x, y, c) => px.set(ox + x, y, c);
+    if (f === 1 || f === 3) { for (let i = 1; i < 8; i++) { put(i, 3, i < 4 ? P0 : P1); put(i, 4, P2); } put(0, 3, O); put(8, 4, O); return; }
+    const h = f === 4 ? 4 : 6, y0 = f === 4 ? 3 : 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < 9; i++) {
+      const edge = i === 0 || i === 8 || j === 0 || j === h - 1;
+      put(i, y0 + j, edge ? (i === 0 || j === 0 ? P1 : P2) : P0);
+    }
+    if (f === 2) for (let i = 1; i < 8; i++) put(i, y0 + Math.min(h - 2, Math.abs(i - 4) < 4 ? 4 - Math.abs(i - 4) : 1) - 0, P2);
+    if (f === 0) { for (let i = 2; i < 6; i++) put(i, y0 + 3, 0x8a5a6a); put(6, y0 + 1, 0xd04a5a); put(7, y0 + 1, 0xd04a5a); }
+  });
+  s.raw = true; return s.flush();
+}
+/** the ditch's ripples running out from under the bridge: pale dashes moving with the water, 4 frames */
+function rippleSheet() {
+  const w = KP.bridge[1] - KP.bridge[0], s = new Sheet(w, 11, 4);
+  for (let f = 0; f < 4; f++) s.paint(f, (px, em, ox) => {
+    for (let k = 0; k < 9; k++) {
+      const y = 1 + (k * 5) % 10, x = (Math.floor(hash(k, 3, 7) * w) + f * 2) % w;
+      for (let i = 0; i < 3; i++) if (x + i < w) px.set(ox + x + i, y, i === 0 ? 0x9ab8bc : 0x7a9aa0);
+    }
+  });
+  s.raw = true; return s.flush();
+}
+/** a perfect guard: a bright ring bursting outward from the forearms, 4 frames, glowing */
+function ringSheet() {
+  const s = new Sheet(24, 24, 4), C = [0xffffff, 0xd8f0ff, 0x9ac8f0, 0x5a8ac0];
+  for (let f = 0; f < 4; f++) s.paint(f, (px, em, ox) => {
+    const r = 3 + f * 3;
+    for (let a = 0; a < 48; a++) {
+      if (f >= 2 && a % 4 === (f === 2 ? 1 : 0)) continue;
+      if (f === 3 && a % 2) continue;
+      const t = a / 48 * Math.PI * 2, x = 12 + Math.round(Math.cos(t) * r), y = 12 + Math.round(Math.sin(t) * r);
+      px.set(ox + x, y, C[f]); if (f < 2) em.set(ox + x, y, f === 0 ? 0x6080a0 : 0x304860);
+    }
+  });
+  s.raw = true; return s.flush();
+}
+/** stars circling the head of someone dazed: three 2 px stars going round, 4 frames */
+function dizzySheet() {
+  const s = new Sheet(16, 7, 4);
+  for (let f = 0; f < 4; f++) s.paint(f, (px, em, ox) => {
+    for (let k = 0; k < 3; k++) {
+      const t = (k / 3 + f / 12) * Math.PI * 2, x = 7 + Math.round(Math.cos(t) * 6), y = 3 + Math.round(Math.sin(t) * 2);
+      const front = Math.sin(t) > 0;
+      px.set(ox + x, y, front ? 0xfff0a0 : 0xc8b060); px.set(ox + x + 1, y, front ? 0xe8c850 : 0xa08a40);
+      if (front) px.set(ox + x, y - 1, 0xfff8d0);
+    }
+  });
+  s.raw = true; return s.flush();
+}
+/** on the table in the evening: a glass of hot tea (frame 0), the folded sarung (frame 1), the food cover over the blue
+ * chair's plate (frame 2) */
+function tableSheet() {
+  const s = new Sheet(16, 9, 3);
+  s.paint(0, (px, em, ox) => {
+    for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) px.set(ox + 6 + i, 3 + j, j === 0 ? 0xd8e4e8 : i === 0 ? 0xc87a3a : i === 3 ? 0x8a4a20 : j < 2 ? 0xd8904a : 0xb0662a);
+    px.set(ox + 10, 4, 0xb8c4c8); px.set(ox + 10, 5, 0xb8c4c8);
+  });
+  s.paint(1, (px, em, ox) => {
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 14; i++) { const chk = ((i >> 2) + (j >> 1)) % 2; px.set(ox + 1 + i, 5 + j, j === 0 ? 0xb85a4a : i % 4 === 0 ? 0x2a3a6a : chk ? 0x8a2e2a : 0x6a2426); }
+  });
+  s.paint(2, (px, em, ox) => {
+    for (let j = 0; j < 7; j++) for (let i = -7; i <= 7; i++) {
+      if (Math.abs(i) > 2 + j * 0.9) continue;
+      px.set(ox + 8 + i, 2 + j, j === 0 ? 0x9a6a3a : (i + j) % 3 === 0 ? 0x8a5a2a : i < 0 ? 0xc8945a : 0xa87440);
+    }
+  });
+  return s.flush();
+}
+
+let OPT = {};
+/** opt.upikArt: the user's drawing for Upik's wall is there (assets/drawings/), so the crayon one is not painted */
+export function kampung(opt = {}) {
+  OPT = opt;
   const r = rng(77), sky = paintClouds(), mtn = paintMountains(r), back = street(), cats = catSheet();
-  const CATS = [[KP.counter[0] - 14, FOOT - 12, 0, false], [KP.ronda[0] + 20, 154, 2, false], [KP.warung[0] + 60, 72, 2, true], [KP.chair + 14, FOOT - 13, 2, true], [KP.wall[0] + 40, 86, 0, false], [KP.gang - 40, FOOT - 13, 2, false]];
+  const CATS = [[KP.counter[0] - 14, FOOT - 12, 0, false], [KP.ronda[1] - 32, 149, 2, true], [KP.warung[0] + 60, 72, 2, true], [KP.chair + 14, FOOT - 13, 2, true], [KP.wall[0] + 40, 86, 0, false], [KP.gang - 40, FOOT - 13, 2, false]];
   return {
-    id: 'kampung', w: W, enter: 30, preset: 'natural', exitR: KP.end,
+    id: 'kampung', w: W, enter: 30, preset: 'natural', exitR: W - 40,
     look: { ambient: [0.9, 0.92, 0.94], key: [1.0, 0.9, 0.72], keyAmt: 0.3, body: 1 },
     layers: [
       { name: 'clouds', ...sky, parallax: 0.06, y: 0, depth: 0.985, flag: FLAG.sky, drift: 2.5, clouds: true },
@@ -534,9 +759,17 @@ export function kampung() {
     casters: [{ kind: 'tree', x0: KP.tree - 40, x1: KP.tree + 40, top: 90, foot: 110 }],
     // at dusk and at night: the warung's bulb, the pos ronda's, the clock tower faintly; by day nothing but the sun
     lights(t, S) {
-      const B = S.b2, L = [];
-      // a blow landing lights the faces near it for a moment: warm for a hit, cool for a guard
-      for (const p of B?.fx ?? []) { const a = S.t - p.t0; if (a < 0 || a > 0.12 || (p.kind !== 'hit' && p.kind !== 'guard')) continue; const k = 1 - a / 0.12; L.push({ x: p.x, y: p.y, z: 26, color: p.kind === 'hit' ? [0.8 * k, 0.6 * k, 0.36 * k] : [0.36 * k, 0.52 * k, 0.8 * k], radius: 30, channel: 0 }); }
+      const B = S.b2, L = [], seen = (x) => x > S.cam - 90 && x < S.cam + VIEW_W + 90;
+      // a blow landing lights the faces near it for a moment: warm for a hit, cool for a guard, white for a perfect one
+      for (const p of B?.fx ?? []) { const a = S.t - p.t0; if (a < 0 || a > 0.12 || (p.kind !== 'hit' && p.kind !== 'guard' && p.kind !== 'ring')) continue; const k = 1 - a / 0.12; L.push({ x: p.x, y: p.y, z: 26, color: p.kind === 'hit' ? [0.8 * k, 0.6 * k, 0.36 * k] : p.kind === 'ring' ? [0.8 * k, 0.9 * k, 1.0 * k] : [0.36 * k, 0.52 * k, 0.8 * k], radius: p.kind === 'ring' ? 44 : 30, channel: 0 }); }
+      // the evening: the terrace lamps and the windows that have come on, each a small warm light on what is under it
+      const lit = B?.night ? ORDER.length : B?.lit ?? 0;
+      for (let k = 0; k < lit; k++) {
+        const g = GLOW[ORDER[k]]; if (!seen(g.x) || g.kind === 'warung') continue;
+        if (g.kind === 'lamp') L.push({ x: g.x, y: g.y + 6, z: 16, color: [0.95, 0.72, 0.42], radius: 56, channel: 0 });
+        else L.push({ x: g.x + g.w / 2, y: g.y + g.h, z: 10, color: [0.5, 0.36, 0.2], radius: 30, channel: 0, soft: true });
+      }
+      if (B?.senter) L.push({ x: B.senter.x + B.senter.dir * 26, y: FOOT - 4, z: 8, color: [0.9, 0.9, 0.8], radius: 40, channel: 0 });
       if (!B?.lamps) return L;
       const k = Math.floor(t * 12), fl = 0.93 + 0.07 * Math.abs(Math.sin(k * 91.7) * 43758.5453 % 1);
       return [...L,
@@ -546,7 +779,9 @@ export function kampung() {
     },
     lampEmis(t, S) { return S?.b2?.lamps ? 1 : 0.25; },
     props: [], npcs: [],
-    sheets: { cat: cats, steam: steamSheet(), furn: furnSheet(), plate: plateSheet(), bike: bikeSheet(), bib: bibSheet(), puff: puffSheet(), hit: hitSheet(), guard: guardSheet(), flake: flakeSheet(), sarung: sarungSheet(), ...clothSheets(), ...Object.fromEntries(starSheet().map((s, i) => ['stars' + i, s])) },
+    sheets: { cat: cats, steam: steamSheet(), furn: furnSheet(), plate: plateSheet(), bib: bibSheet(), puff: puffSheet(), hit: hitSheet(), guard: guardSheet(), flake: flakeSheet(), sarung: sarungSheet(),
+      bulb: bulbSheet(), winlit: winlitSheet(), pend: pendSheet(), serbet: serbetSheet(), letter: letterSheet(), ripple: rippleSheet(), ring: ringSheet(), dizzy: dizzySheet(), table: tableSheet(),
+      ...clothSheets(), ...Object.fromEntries(starSheet().map((s, i) => ['stars' + i, s])) },
     dyn(S, t) {
       const B = S.b2 ?? {}, D = [], wt = S.windT ?? t;
       const sk = B.night ? 3 : B.eve > 0.3 ? Math.min(3, Math.floor((B.eve - 0.3) / 0.7 * 4)) : -1;
@@ -555,11 +790,28 @@ export function kampung() {
       LINES.forEach(([a, , y], i) => D.push({ sheet: 'cloth' + i, frame: Math.floor(wt * 2.4 + i * 1.3) % 4, x: a, y: y - 1 }));
       if (!B.night) D.push({ sheet: 'steam', frame: Math.floor(t * 5) % 3, x: KP.stove - 4, y: 108 });
       D.push({ sheet: 'furn', frame: 0, x: FURN.x, y: FOOT - FURN.h });
-      if (B.plate != null) D.push({ sheet: 'plate', frame: B.plate, x: KP.seat.hero + 6, y: 157 });
+      // the wall clock's pendulum swings (the hands stay at seven); the ditch runs under the bridge
+      D.push({ sheet: 'pend', frame: Math.floor(t * 4) % 4, x: KP.warung[0] + 143, y: 111 });
+      D.push({ sheet: 'ripple', frame: Math.floor(t * 5) % 4, x: KP.bridge[0], y: FLOOR_Y + DECK + 3 });
+      // terrace lamps (off by day) and the windows that are lit
+      { const lit = B.night ? ORDER.length : B.lit ?? 0;
+        ORDER.forEach((gi, k) => { const g = GLOW[gi], on = k < lit;
+          if (g.kind === 'lamp') D.push({ sheet: 'bulb', frame: on ? 1 : 0, x: g.x - 3, y: g.y });
+          else if (g.kind === 'win' && on) D.push({ sheet: 'winlit', frame: 0, x: g.x, y: g.y }); }); }
+      // the evening table: tea, the folded sarung; the cover over the blue chair's plate
+      if (B.tea) D.push({ sheet: 'table', frame: 0, x: KP.seat.hero - 4, y: 153 });
+      if (B.sarungFold) D.push({ sheet: 'table', frame: 1, x: KP.seat.hero + 6, y: 153 });
+      if (B.tudung) D.push({ sheet: 'table', frame: 2, x: KP.table[1] - 16, y: 153 });
+      if (OPT.upikArt) D.push({ sheet: 'upikArt', frame: 0, x: KP.wall[0] + 4, y: 122 });
+      if (B.plate != null) D.push({ sheet: 'plate', frame: B.plate, x: B.plateAt ? Math.round(B.plateAt.x) - 7 : KP.seat.hero + 6, y: B.plateAt ? Math.round(B.plateAt.y) : 157, front: !!B.plateAt && !B.plateAt.behind });
       // six cats at least: asleep under the counter, on the pos ronda, on the awning, by the blue chair, on the gable,
       // by the gang. Night: they are elsewhere, but two
-      CATS.forEach(([x, y, f, flip], i) => { if (B.night && i % 3) return; const sit = f === 2; D.push({ sheet: 'cat', frame: sit ? 2 + (Math.floor(t * 0.6 + i) % 5 === 0 ? 1 : 0) : Math.floor(t * 0.8 + i) % 2, x, y, flip }); });
-      if (B.bike) D.push({ sheet: 'bike', frame: Math.floor(Math.abs(B.bike.x) / 6) % 2, x: Math.round(B.bike.x) - 18, y: FOOT - 21, front: true, flip: B.bike.facing < 0 });
+      CATS.forEach(([x, y, f, flip], i) => { if (B.night && i % 3) return; const sit = f === 2; D.push({ sheet: 'cat', frame: sit ? 2 + (Math.floor(t * 0.6 + i) % 5 === 0 ? 1 : 0) : Math.floor(t * 0.8 + i) % 2, x, y, flip, front: i === 1 }); });
+      // the serbet in Nek Sumi's hand, the pink letter (flying, caught on the fence, in a hand), the runner's envelopes
+      if (B.serbet) D.push({ sheet: 'serbet', frame: B.serbet.f, x: Math.round(B.serbet.x) - (B.serbet.flip ? 14 : 3), y: Math.round(B.serbet.y) - 6, front: true, flip: B.serbet.flip });
+      if (B.letter) D.push({ sheet: 'letter', frame: B.letter.f, x: Math.round(B.letter.x) - 4, y: Math.round(B.letter.y), front: true });
+      for (const sh of B.shots ?? []) D.push({ sheet: 'letter', frame: sh.pop ? 4 : Math.floor((S.t - sh.t0) * 14) % 4, x: Math.round(sh.x) - 4, y: Math.round(sh.y), front: true });
+      if (B.dizzy) D.push({ sheet: 'dizzy', frame: Math.floor(t * 10) % 4, x: Math.round(B.dizzy.x) - 8, y: B.dizzy.y, front: true });
       if (B.bib) D.push({ sheet: 'bib', frame: 0, x: Math.round(B.bib.x) - 6, y: B.bib.y ?? FOOT - 6, front: true });
       // the fight's marks, each held a step (12 a second), and flakes riding the wind up, a whole px per step
       for (const p of B.fx ?? []) {
@@ -570,6 +822,7 @@ export function kampung() {
         }
         const a = Math.floor((S.t - p.t0) * 12);
         if (a < 0 || a >= FXN[p.kind]) continue;
+        if (p.kind === 'ring') { D.push({ sheet: 'ring', frame: a, x: Math.round(p.x) - 12, y: Math.round(p.y) - 12, front: true }); continue; }
         const half = p.kind === 'hit' ? 7 : p.kind === 'guard' ? 3 : 11, top = p.kind === 'guard' ? 12 : p.kind === 'hit' ? 7 : 12;   // a puff's y is the ground
         D.push({ sheet: p.kind, frame: a, x: Math.round(p.x) - (p.flip ? (p.kind === 'hit' ? 11 : p.kind === 'guard' ? 8 : 10) : half), y: Math.round(p.y) - top, front: true, flip: p.flip });
       }

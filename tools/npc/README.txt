@@ -28,5 +28,11 @@ Butuh server lokal di root repo (python3 -m http.server 8765) dan Playwright.
    node tools/npc/bake.mjs '[{"out":"b2/ronda-base.png","look":{"sex":"male","style":4,"color":4,"skin":5,"outfit":1}}]'
    node tools/npc/bake.mjs '[{"out":"b2/warga-base.png","look":{"sex":"male","style":0,"color":3,"skin":4,"outfit":5}}]'
    python3 -I tools/npc/bab2.py b2 assets/characters/npc
-   (bab2.py: anak dan Upik lewat child.py, Nek Sumi tiga baris lebih pendek, Pak Pos baju oranye, Pelari kaos biru dan tanda nomor.)
+   (bab2.py: anak dan Upik lewat kid.py, Nek Sumi tiga baris lebih pendek dengan kebaya merah tua, kain batik dan serbet di
+   bahu, Pak Pos baju oranye, Pelari kaos biru dan tanda nomor.)
+   kid.py sendiri: python3 -I tools/npc/kid.py base.png out.png poni|jambul|upik [preview.png]
+   (kepala tetap px asli dari bake; badan anak digambar baru: kaos atau rok, celana pendek, kaki telanjang, sandal.)
+8. Bab 2, bapak bersepeda (dari atlas warga, badan atas px asli, kaki sepanjang dan setebal kaki aslinya, sepeda ontel
+   seukuran kakinya; baris walk dan run mengayuh, idle berhenti dengan satu kaki di jalan):
+   python3 -I tools/npc/rider.py assets/characters/npc/warga.png assets/characters/npc/sepeda.png [preview.png]
    child.py sendiri: python3 -I tools/npc/child.py in.png out.png [baris yang dibuang, default 34,36,38,40,44,46,48]

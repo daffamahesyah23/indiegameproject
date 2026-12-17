@@ -73,7 +73,7 @@ export class Character {
     if (Math.abs(this.vx) < 1 && !dir) this.vx = 0;
     this.x = Math.max(minX, Math.min(maxX, this.x + this.vx * dt));
     if (dir) this.facing = dir;
-    const next = dir ? 'walk' : 'idle';
+    const next = dir ? (this.gait ?? 'walk') : 'idle';   // gait: a scene may set 'run' (and walkSpeed) for a while
     if (next !== this.anim) { this.anim = next; this.t = 0; }
     this.t += dt;
   }

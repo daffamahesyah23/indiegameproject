@@ -219,13 +219,13 @@ Semua jam di kampung itu menunjuk pukul tujuh.
 
 Jam dinding di warung. Jam tangan bapak-bapak yang duduk di pos ronda. Jam besar di menara kecil di tengah kampung, yang jarumnya dicat merah. Pukul tujuh, pukul tujuh, pukul tujuh. Padahal matahari sudah tinggi.
 
-"Pagi!" sapa seorang ibu yang menjemur kasur. "Udah sarapan?"
+"Pagi!" sapa Bu Lastri, yang sedang menjemur kasur di depan rumahnya yang hijau. "Udah sarapan?"
 
 "Belum, Bu."
 
 "Ya sarapan dulu, ini kan udah jam tujuh."
 
-Lima langkah kemudian, seorang bapak dengan sepeda: "Pagi! Udah sarapan?" Lalu dua anak kecil, berbarengan: "Pagi! Udah sarapan belum?"
+Lima langkah kemudian, seorang bapak bersepeda mengerem di sebelahku, kringnya dua kali: "Pagi! Udah sarapan?" Lalu ia mengayuh lagi, pelan, sambil bersiul. Lalu dua anak kecil, berbarengan: "Pagi! Udah sarapan belum?"
 
 Belakangan aku tahu waktu tetap berjalan di kampung itu. Siang datang, sore datang, malam datang. Tapi orang-orang di sana menganggap pukul tujuh itu jam yang benar, jadi semua orang selalu merasa baru mau sarapan, sepanjang hari. Tidak ada yang menganggapnya aneh. Tidak ada yang bisa menjelaskan kenapa.
 
@@ -233,7 +233,7 @@ Belakangan aku tahu waktu tetap berjalan di kampung itu. Siang datang, sore data
 
 Warung Nek Sumi ada di ujung gang, di bawah jalinan kabel jemuran dan setidaknya enam kucing.
 
-Nek Sumi sendiri kecil, bungkuk, serbet tersampir di bahu, dan bergerak lebih cepat dari siapa pun yang pernah kulihat. Ia menyendok nasi uduk ke piring, menyiramkan sambal kacang, menaruh tempe, menyerahkan piring, menerima kancing, dan menghitung kembalian dalam satu gerakan yang tidak putus.
+Nek Sumi sendiri kecil, bungkuk, berkebaya merah tua dengan kain batik, serbet tersampir di bahu, dan bergerak lebih cepat dari siapa pun yang pernah kulihat. Ia menyendok nasi uduk ke piring, menyiramkan sambal kacang, menaruh tempe, menyerahkan piring, menerima kancing, dan menghitung kembalian dalam satu gerakan yang tidak putus.
 
 "Duduk," katanya padaku, tanpa bertanya siapa aku.
 
@@ -243,13 +243,13 @@ Aku duduk di bangku panjang. Di ujung meja ada satu kursi yang berbeda dari yang
 
 "Buat hantu," ulang anak satunya, mengangguk dengan serius.
 
-Serbet Nek Sumi mendarat di kepala mereka berdua, *plak, plak*, tanpa ia menoleh.
+Nek Sumi lewat di belakang kami membawa piringku. Serbet di bahunya terangkat, dan mendarat di kepala mereka berdua, *plak, plak*, tanpa ia menoleh. Dua anak itu mengusap kepala. Piringku turun di depanku tanpa sebutir nasi pun tumpah.
 
 "Itu buat yang belum dateng," katanya.
 
 "Siapa, Nek?"
 
-Ia berhenti menyendok. Sebentar saja. Lalu melanjutkan.
+Ia berhenti. Sebentar saja. Lalu kembali ke balik etalase.
 
 "Ya yang belum dateng."
 
@@ -277,11 +277,31 @@ Upik mengangkat bahu, seperti pertanyaanku tidak masuk akal. "Ya kelihatan aja. 
 
 ---
 
-Pak Pos datang sore itu dengan napas putus-putus dan tas surat yang lebih besar dari badannya.
+Siang di kampung itu lewat pelan-pelan. Aku duduk di bangku warung dan menontonnya lewat: bayangan tiang jemuran memanjang melintasi gang, kucing-kucing pindah dari atap seng ke tempat yang teduh, Upik menambah satu lampion lagi di gambarnya. Jarum merah di menara tidak bergerak.
+
+Waktu matahari mulai miring, dua anak tadi muncul lagi di depanku, napas mereka sudah ngos-ngosan duluan.
+
+"Kakak! Lomba lari yuk! Sampe pager sawah!"
+
+"Yang kalah traktir es!"
+
+Mereka tidak menunggu jawabanku. Mereka langsung lari. Jadi aku juga lari.
+
+Kami melewati rumah kayu terakhir, melewati tempat jalan aspal berubah jadi tanah, sampai ke pagar bambu di pinggir sawah. Angin sore dari sawah mengibarkan bajuku. Rasanya enak. Aku lupa kapan terakhir aku lari bukan karena terlambat.
+
+Lalu dari kejauhan, dari arah rumah hijau, suara Bu Lastri: "Anak-anaaak! Pulang! Mandi!" Dua anak itu menggerutu, lalu berlari pulang tanpa pamit, seperti anak-anak di mana pun.
+
+Aku sendirian di pagar. Lalu angin datang lagi, kali ini dari arah kampung, kencang dan tiba-tiba. Semua jemuran di gang berkibar sekaligus. Selembar amplop merah muda melayang di atas atap, berputar, dan jatuh tersangkut di pagar bambu, tepat di sebelahku. Alamatnya ditulis tangan dengan huruf yang rapi: *Gg. Seng No. 11.*
+
+Pak Pos datang tidak lama kemudian dengan napas putus-putus dan tas surat yang lebih besar dari badannya.
 
 "Ada... ada yang liat... surat warna pink?" Ia membungkuk, tangan di lutut. "Angin... kurang ajar..."
 
-Di belakangnya, di ujung jalan, ada seseorang. Laki-laki muda bercelana pendek dan kaus tanpa lengan, dengan nomor dada tersemat di kausnya. Ia berlari di tempat, lututnya naik tinggi, seperti atlet yang menunggu tembakan pistol start.
+Aku mengulurkan amplop itu. Ia menerimanya dengan dua tangan, seperti menerima sesuatu yang mahal, lalu membaca alamatnya. Keningnya berkerut.
+
+"Gang Seng... Gang Seng itu di mana, ya?"
+
+Di belakang kami, di ujung jalan, di jembatan kecil tempat jalan tanah menyeberangi saluran air, ada seseorang. Laki-laki muda bercelana pendek dan kaus tanpa lengan, dengan nomor dada tersemat di kausnya. Ia berlari di tempat, lututnya naik tinggi, seperti atlet yang menunggu tembakan pistol start.
 
 Wajahnya wajah Pak Pos. Lebih muda dua puluh tahun, tanpa uban, tanpa perut. Tapi itu Pak Pos.
 
@@ -293,17 +313,23 @@ Wajahnya wajah Pak Pos. Lebih muda dua puluh tahun, tanpa uban, tanpa perut. Tap
 
 "Rumahku." Ia memutar badan, ke kiri, ke kanan, seperti anak yang terlepas dari tangan ibunya di pasar. "Tadi pagi aku dari rumah. Gang... gang apa..."
 
+Pelari itu maju satu langkah, berlari di tempat lagi. Pak Pos menatap amplop di tangannya seperti tidak tahu kenapa ia memegangnya. Pelari itu maju satu langkah lagi. Pak Pos menatapku dan bertanya dengan sopan, seperti kepada orang yang baru ia temui: "Maaf, Nak... ini kampung apa, ya?"
+
+Setiap kali pelari itu mendekat, ada yang hilang dari wajah Pak Pos. Aku tidak tahu apa yang terjadi kalau pelari itu sampai kepadanya. Tapi aku tahu aku tidak mau melihatnya.
+
 Pelari itu berhenti berlari di tempat. Ia menatap Pak Pos. Lalu melesat ke arah kami.
 
 Aku tidak berpikir. Aku berdiri di antara mereka.
 
 Pelari itu menabrakku seperti angin yang padat. Aku terhuyung, mendorong balik, dan entah dari mana tanganku tahu harus apa: mengangkat lengan ketika ia menerjang, mendorong ketika ia lengah. Ia cepat, sangat cepat, tapi ia selalu menekuk lututnya dulu sebelum melesat, seperti mengumumkan dirinya. Setiap kali lutut itu menekuk, aku sudah siap.
 
+Ia tidak mau melawanku. Ia mau lewat. Kadang ia mundur beberapa langkah, mengambil ancang-ancang, lalu melompat, mencoba melewatiku ke arah Pak Pos. Kalau ia berhasil menyentuh Pak Pos, satu hal lagi hilang dari wajah lelaki tua itu. Kalau aku mendorongnya tepat ketika ia masih di udara, ia jatuh berguling di tanah. Kadang ia pura-pura menekuk lutut lalu diam, menunggu aku menurunkan lengan. Kadang ia menendang amplop-amplop yang tercecer dari tas Pak Pos ke arahku, dan angin membawanya seperti peluru kertas.
+
 Aku tidak tahu berapa lama. Sampai akhirnya ia melambat. Napasnya, atau sesuatu yang seperti napas, makin pendek. Ia berhenti di depanku, menunduk, tangan di lutut, persis seperti Pak Pos tadi.
 
 Lalu ia mengecil.
 
-Bukan jatuh, bukan hancur. Mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa di aspal hanya selembar kain putih dengan angka hitam. Nomor dada. 27.
+Bukan jatuh, bukan hancur. Mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa di tanah hanya selembar kain putih dengan angka hitam. Nomor dada. 27.
 
 Pak Pos memungutnya. Lama ia memandanginya.
 
@@ -316,6 +342,36 @@ Lalu ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas 
 "Yang tadi?" Pak Pos membetulkan tas suratnya, seperti aku menanyakan cuaca. "Yang hampir. Biasa itu, Nak. Tiap orang sini kadang punya." Ia menepuk nomor dada di tasnya. "Kalo nggak diurus, bikin lupa."
 
 Aku memikirkan wajah pelari itu. Wajah Pak Pos, tapi berhenti di umur waktu ia tidak jadi ikut lomba. Bajunya baju lomba yang tidak pernah ia datangi.
+
+---
+
+Kami berjalan pulang berdua. Matahari sudah tenggelam di belakang menara, dan langit berubah dari jingga ke ungu dalam waktu yang terasa terlalu cepat dan terlalu lambat sekaligus.
+
+"Dulu lututku," kata Pak Pos tiba-tiba, tanpa kutanya. "Seminggu sebelum lomba. Ya udah. Jadi tukang pos aja. Sama-sama lari, kan." Ia tertawa lagi, lebih pelan.
+
+Di rumah kayu terakhir, lampu teras menyala sendiri. Lalu lampu di warung. Lalu satu per satu jendela di sepanjang jalan, kuning, seperti kampung itu menghitung warganya.
+
+Upik sedang memasukkan krayon-krayonnya ke kaleng biskuit, satu per satu, menurut warna.
+
+"Kakak tadi lari-lari sama Pak Pos," katanya, tanpa menoleh.
+
+"Upik liat?"
+
+"Upik kan liat yang kelihatan." Ia menutup kalengnya. "Besok Upik gambar."
+
+Di mulut gang Pak Pos berhenti, mengangkat amplop merah muda itu ke arahku seperti orang bersulang, lalu berbelok. "Kalo ada surat buat kamu, nanti aku anter, Nak." Aku tidak tahu siapa yang mau mengirimiku surat. Tapi kalimat itu terasa hangat.
+
+Dari arah pos ronda terdengar kentongan dipukul, tujuh kali. Pak Ronda datang tidak lama kemudian, sarung di leher, senter di tangan, dan mampir ke warung.
+
+"Kopi, Nek. Udah jam tujuh, waktunya ronda."
+
+"Dari tadi pagi juga jam tujuh," kata Nek Sumi, tapi ia menuang kopinya juga.
+
+Nek Sumi menaruh segelas teh panas di depanku, lalu sebuah sarung kotak-kotak yang dilipat rapi.
+
+"Nginep sini aja. Bangkunya kuat. Kucingnya nggak gigit."
+
+Aku tidak bertanya bagaimana ia tahu aku tidak punya tempat menginap.
 
 ---
 

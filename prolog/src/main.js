@@ -230,7 +230,7 @@ async function main() {
   async function npcArt(id) {
     if (drawn.includes(id)) try {
       const im = await loadImage(new URL(`${id}.png`, NPC).href), c = new Character(meta);
-      const art = id === 'pelari' ? unsword(im) : im;
+      const art = id === 'pelari' || id === 'sumi' ? unsword(im) : im;   // the runner pushes, Nek Sumi swats: bare hands
       c.add(id, art, texImg(art)); c.key = id; c.phase = 97 + id.length * 13;
       // an atlas drawn with no talk row (Ibu asleep has her idle only): she keeps her idle while she speaks, never a blank cell
       { const { cell: [cw, ch], anims: A } = meta, cv = document.createElement('canvas'); cv.width = cw * A.talk.frames; cv.height = ch;
@@ -245,7 +245,7 @@ async function main() {
   }
   const npcs = { feri: await npcArt('feri'), ibu: await npcArt('ibu'), simpul: await npcArt('simpul'), penjual: await npcArt('penjual') };
   // Bab 2's village: Nek Sumi, Upik, the two children, Pak Pos and his runner, the neighbours (only on its test page)
-  if (BAB2) for (const id of ['sumi', 'upik', 'anak1', 'anak2', 'pakpos', 'pelari', 'jemur', 'ronda', 'warga']) npcs[id] = await npcArt(id);
+  if (BAB2) for (const id of ['sumi', 'upik', 'anak1', 'anak2', 'pakpos', 'pelari', 'jemur', 'ronda', 'warga', 'sepeda']) npcs[id] = await npcArt(id);
   // Ibu awake, for her face only (her atlas in the room is asleep): the same wardrobe bake, before the sleeping pose
   const ibuAwake = await loadImage(new URL('ibu-awake.png', NPC).href).catch(() => null);
 
@@ -296,7 +296,7 @@ async function main() {
     lies.set(spr, { ...lies.get(spr), [key]: L }); return L;
   }
   const WHO = { 'Bang Feri': 'feri', 'Bang Simpul': 'simpul', 'Penjual singkong': 'penjual', 'Nek Sumi': 'sumi', 'Upik': 'upik', 'Anak poni': 'anak1', 'Anak jambul': 'anak2',
-    'Dua anak': 'anak1', 'Pak Pos': 'pakpos', 'Ibu di jemuran': 'jemur', 'Pak Ronda': 'ronda', 'Bapak bersepeda': 'warga' };
+    'Dua anak': 'anak1', 'Pak Pos': 'pakpos', 'Bu Lastri': 'jemur', 'Pak Ronda': 'ronda', 'Bapak bersepeda': 'sepeda', 'Pelari': 'pelari' };
   /** an island's float, in whole px: a slow beat of its own (one px up, one down), and a jerk on its rope that dies
    * away (two px up at most, one down: the rope runs three px up inside the fang, so it never shows a gap) */
   function isleDy(I, wt) {
@@ -318,12 +318,17 @@ async function main() {
   }
 
   // ---- the rooms, as textures -----------------------------------------------------------------------------------------
-  const rooms = [...buildRooms(), ...(BAB2 ? [kampung()] : [])].map((R) => ({
+  // Upik's drawing on the warung's wall: the user's own picture when it is listed in assets/drawings/list.json
+  const DRAWINGS = new URL('../../assets/drawings/', import.meta.url);
+  const upikArt = BAB2 && (await fetch(new URL('list.json', DRAWINGS)).then((r) => r.json()).catch(() => [])).includes('upik-lapangan')
+    ? await loadImage(new URL('upik-lapangan.png', DRAWINGS).href).catch(() => null) : null;
+  const rooms = [...buildRooms(), ...(BAB2 ? [kampung({ upikArt: !!upikArt })] : [])].map((R) => ({
     ...R,
     L: R.layers.map((Ly) => ({ ...Ly, tex: tex2(Ly.albedo), emisTex: Ly.emissive ? tex2(Ly.emissive) : null, w: Ly.albedo.width, h: Ly.albedo.height })),
     S: Object.fromEntries(Object.entries(R.sheets).map(([k, s]) => [k, { ...s, tex: tex2(s.albedo), emisTex: tex2(s.emissive) }])),
     I: (R.islands ?? []).map((I) => ({ ...I, tex: tex2(I.albedo) })),
   }));
+  if (upikArt) rooms[5].S.upikArt = { tex: texImg(upikArt), emisTex: undefined, fw: upikArt.width, fh: upikArt.height };
   const ceilCanvas = ceilingView().flush(), blocks = ceilingBlocks();
 
   const renderer = gl ? createRenderer(gl, floatRT, VIEW_W, VIEW_H) : createRenderer2D(canvas, VIEW_W, VIEW_H);
@@ -1300,6 +1305,15 @@ async function main() {
     bar(10, T.bab2.barMe, F.player.hp / F.player.max, '#7ac8e0', false);
     bar(VIEW_W - 120 - (touch ? 28 : 0), T.bab2.barFoe,                 // on a touch screen it stands clear of the menu button
        F.foe.hp / F.foe.max, '#e0a050', true);
+    // what Pak Pos still remembers: three pink envelopes in the middle; one goes grey each time the runner reaches him
+    const cx = Math.round(VIEW_W / 2 - (touch ? 14 : 0)), lost = S.t - F.pos.at < 0.6 && Math.floor(S.t * 10) % 2;
+    hud.text(T.bab2.barPos, cx, 8, '#efe6d2', true, 'center');
+    for (let k = 0; k < F.pos.max; k++) {
+      const x = cx - 22 + k * 16, on = k < F.pos.mem, flash = lost && k === F.pos.mem;
+      hud.rect(x - 1, 19, 12, 9, '#141018');
+      hud.rect(x, 20, 10, 7, flash ? '#ffffff' : on ? '#f8c8d8' : '#3a3240');
+      if (on) { hud.rect(x, 20, 10, 1, '#ffe8f0'); hud.rect(x + 2, 22, 6, 1, '#c87894'); hud.rect(x + 4, 23, 2, 1, '#c87894'); }
+    }
     if (B2.hintOn()) {
       const s = touch ? T.bab2.hintTouch : T.bab2.hintKeys, w = hud.measure(s) + 16, x = Math.round(VIEW_W / 2 - w / 2), y = touch ? 34 : VIEW_H - 22;
       hud.rect(x, y, w, 15, '#3a4058'); hud.rect(x + 1, y + 1, w - 2, 13, '#141822'); hud.text(s, VIEW_W / 2, y + 4, '#efe6d2', false, 'center');
@@ -1344,6 +1358,7 @@ async function main() {
     if (hero.anim === 'idle' && talking('Aku')) { hero.anim = 'talk'; hero.t = 0; }
     else if (hero.anim === 'talk' && !talking('Aku')) { hero.anim = 'idle'; hero.t = 0; }
     S.thoughts = S.thoughts.filter((h) => S.t - h.t0 < 3.6);
+    if (S.bubbles) S.bubbles = S.bubbles.filter((h) => S.t - h.t0 < 3.2);
     // a step every 13 px walked (the walk cycle's two contacts), sounding like the floor of the room
     if (hero.anim === 'walk' && hero.visible !== false && S.mode === 'play') { stepAcc += Math.min(4, Math.abs(hero.x - lastX)); if (stepAcc >= 13) { stepAcc -= 13; snd.play('step', S.cutscene ? 0.7 : 1, room().floor); } }
     else stepAcc = 9;
@@ -1472,6 +1487,8 @@ async function main() {
       if (p) hud.prompt(Math.round((p.ax ?? p.x) - S.cam), (p.ay ?? FOOT - 54) - 4, p.label, touch);
     }
     for (const h of S.thoughts) { const a = Math.min(1, (t - h.t0) / 0.5, (3.6 - (t - h.t0)) / 0.6); hud.thought(h.s, hero.x - S.cam, FOOT - 58, a); }
+    // a word over someone else (Bab 2: Pak Pos forgetting, mid fight)
+    for (const h of S.bubbles ?? []) { const a = Math.min(1, (t - h.t0) / 0.3, (3.2 - (t - h.t0)) / 0.5); hud.thought(h.s, Math.round(h.x - S.cam), FOOT - 58, a); }
     hud.fade(S.fade);
     if (S.card) { const a = Math.min(1, (t - S.card.t0) / 1.2, (4.2 - (t - S.card.t0)) / 1.0); hud.card(a, S.card.top, S.card.main); }
     if (S.outro) { const o = S.outro; hud.line(T.outro[o.i], Math.min(1, (t - o.t0) / 0.8, o.out === null ? 1 : 1 - (t - o.out) / 0.8)); if (o.out === null && t - o.t0 > 0.8) hud.more(t); }
@@ -1639,6 +1656,7 @@ async function main() {
     advance(sec, show = false) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(); if (show) draw(); },
     go(id) { tapped(id); },
     props() { return room().props.map((q) => ({ id: q.id, x: q.x, stand: q.stand })); },
+    npcs() { return room().npcs; },
   };
 }
 

@@ -33,14 +33,15 @@
     <button data-from="awal">1. Tiba di kampung <small>(jemuran, sepeda, dua anak, jam jam yang berhenti)</small></button>
     <button data-from="warung">2. Warung Nek Sumi <small>(kursi biru, sepiring nasi uduk)</small></button>
     <button data-from="upik">3. Upik dan gambarnya <small>(tembok samping warung)</small></button>
-    <button data-from="sore">4. Sore: Pak Pos dan si pelari <small>(sampai mulai bertarung)</small></button>
-    <button data-from="fight">5. Bertarung dengan Pelari <small>(tangan kosong: J dorong, tahan K tangkis)</small></button>
-    <button data-from="malam">6. Malam pertama <small>(bale warung, sampai Bersambung)</small></button>
+    <button data-from="sore">4. Siang ke sore <small>(bangku warung, lomba lari, amplop merah muda, Pak Pos)</small></button>
+    <button data-from="fight">5. Menghadang si pelari <small>(J dorong, tahan K tangkis, jaga ingatan Pak Pos)</small></button>
+    <button data-from="pulang">6. Pulang saat senja <small>(lampu menyala satu per satu, kentongan, teh dan sarung)</small></button>
+    <button data-from="malam">7. Malam pertama <small>(tidur di bangku warung, sampai Bersambung)</small></button>
   </div>
 </div>
 <button id="back" class="hidden">Pilih beat</button>
 <script type="module">
-  import '../prolog/src/main.js?v=28';
+  import '../prolog/src/main.js?v=29';
   const pick = document.getElementById('pick'), back = document.getElementById('back');
   const name = new URLSearchParams(location.search).get('dari');
   function start(from) {

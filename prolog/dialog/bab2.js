@@ -1,9 +1,9 @@
-// DIALOG BAB 2. KAMPUNG JAM TUJUH (Hari 1: datang, warung, Upik, Pak Pos dan Pelari, malam pertama)
+// DIALOG BAB 2. KAMPUNG JAM TUJUH (Hari 1: datang, warung, Upik, lomba lari, Pak Pos dan Pelari, pulang senja, malam pertama)
 // File ini yang dibaca game untuk semua dialog Bab 2. Edit kalimatnya di sini, simpan, lalu muat ulang halaman.
 //
 // Cara menulis satu baris:
 //   { who: 'Nek Sumi', text: 'Kalimat yang diucapkan.' }   ucapan tokoh. Nama tokoh: 'Aku', 'Nek Sumi', 'Upik', 'Pak Pos',
-//                                                          'Ibu di jemuran', 'Bapak bersepeda', 'Anak poni', 'Anak jambul',
+//                                                          'Bu Lastri', 'Bapak bersepeda', 'Anak poni', 'Anak jambul',
 //                                                          'Dua anak', 'Pak Ronda'. 'Aku' otomatis diganti nama pemain.
 //   { inner: 'Kalimat dalam hati.' }                       narasi atau batin protagonis (tampil lebih redup, tanpa nama).
 //   slow: true                                             baris diketik lebih pelan, untuk momen yang hening.
@@ -35,16 +35,17 @@ export default {
   ],
 
   // ===== ADEGAN 2. SAPAAN =====
-  // Alur: berjalan ke kanan. Di depan rumah pertama ibu yang menjemur kasur menyapa (jemur).
-  //   Lalu seorang bapak menuntun sepeda lewat dari kanan (sepeda), lalu dua anak berlari lewat (anak), lalu seven.
+  // Alur: berjalan ke kanan. Di depan rumah hijau Bu Lastri yang menjemur kasur menyapa (jemur).
+  //   Lalu seorang bapak bersepeda datang dari kanan, mengerem, kring dua kali (sepeda), lalu mengayuh pergi.
+  //   Lalu dua anak berlari lewat (anak), lalu seven.
   //   Setelah itu sapaan orang kampung muncul sebagai gelembung kecil saja (greet), tanpa kotak dialog.
   jemur: [
-    { who: 'Ibu di jemuran', text: 'Pagi! Udah sarapan?' },
+    { who: 'Bu Lastri', text: 'Pagi! Udah sarapan?' },
     { who: 'Aku', text: 'Belum, Bu.' },
-    { who: 'Ibu di jemuran', text: 'Ya sarapan dulu, ini kan udah jam tujuh.' },
+    { who: 'Bu Lastri', text: 'Ya sarapan dulu, ini kan udah jam tujuh.' },
   ],
   sepeda: [
-    { inner: 'Lima langkah kemudian, seorang bapak dengan sepeda:' },
+    { inner: 'Lima langkah kemudian, seorang bapak bersepeda mengerem di sebelahku, kringnya dua kali:' },
     { who: 'Bapak bersepeda', text: 'Pagi! Udah sarapan?' },
   ],
   anak: [
@@ -73,13 +74,14 @@ export default {
   // Alur: sampai di mulut gang, kamera bergeser ke warung. warungIn dibaca. Panah di bangku ("Duduk").
   warungIn: [
     { inner: 'Warung Nek Sumi ada di ujung gang, di bawah jalinan kabel jemuran dan setidaknya enam kucing.' },
-    { inner: 'Nek Sumi sendiri kecil, bungkuk, serbet tersampir di bahu, dan bergerak lebih cepat dari siapa pun yang pernah kulihat.' },
+    { inner: 'Nek Sumi sendiri kecil, bungkuk, berkebaya merah tua dengan kain batik, serbet tersampir di bahu, dan bergerak lebih cepat dari siapa pun yang pernah kulihat.' },
     { inner: 'Ia menyendok nasi uduk ke piring, menyiramkan sambal kacang, menaruh tempe, menyerahkan piring, menerima kancing, dan menghitung kembalian dalam satu gerakan yang tidak putus.' },
     { who: 'Nek Sumi', text: 'Duduk.' },
     { inner: 'Katanya padaku, tanpa bertanya siapa aku.' },
   ],
   // Alur: pemain menekan E di bangku. Protagonis duduk, dua anak duduk di sebelahnya. sit dibaca,
-  //   kamera ke kursi biru. Lalu ghost (anak berbisik), serbet mendarat (suara plak plak), notYetCome.
+  //   kamera ke kursi biru. Lalu ghost (anak berbisik). Nek Sumi keluar dari balik etalase membawa piring,
+  //   lewat di belakang bangku, serbetnya diayun ke kepala dua anak (plak, plak), piring diletakkan. plak, notYetCome.
   sit: [
     { inner: 'Aku duduk di bangku panjang.' },
     { inner: 'Di ujung meja ada satu kursi yang berbeda dari yang lain. Kursi kayu bersandaran, dicat biru muda, dengan sepiring nasi uduk lengkap di depannya.' },
@@ -90,11 +92,14 @@ export default {
     { who: 'Anak jambul', text: 'Buat hantu.' },
     { inner: 'Ulang anak satunya, mengangguk dengan serius.' },
   ],
-  plak: [{ inner: 'Serbet Nek Sumi mendarat di kepala mereka berdua, plak, plak, tanpa ia menoleh.' }],
+  plak: [
+    { inner: 'Serbet Nek Sumi mendarat di kepala mereka berdua, plak, plak, tanpa ia menoleh.' },
+    { inner: 'Dua anak itu mengusap kepala. Piringku turun di depanku tanpa sebutir nasi pun tumpah.' },
+  ],
   notYetCome: [
     { who: 'Nek Sumi', text: 'Itu buat yang belum dateng.' },
     { who: 'Aku', text: 'Siapa, Nek?' },
-    { inner: 'Ia berhenti menyendok. Sebentar saja. Lalu melanjutkan.' },
+    { inner: 'Ia berhenti. Sebentar saja. Lalu kembali ke balik etalase.' },
     { who: 'Nek Sumi', text: 'Ya yang belum dateng.' },
   ],
   // Alur: kamera mendekat ke kursi biru (stiker bunga di sandarannya). chair dibaca.
@@ -103,7 +108,7 @@ export default {
     { inner: 'Tapi catnya, biru muda dengan stiker bunga yang sudah pudar, terlalu muda untuk orang tua.' },
     { inner: 'Seperti kursi seseorang yang umurnya enam belas, tujuh belas.' },
   ],
-  // Alur: piring datang di depan protagonis, habis dalam dua langkah, piring kedua. eat dibaca.
+  // Alur: piring di depan protagonis habis dalam dua langkah, lalu piring kedua. eat dibaca.
   eat: [
     { inner: 'Nasi uduknya enak sekali. Aku makan dua piring.' },
     { inner: 'Aku tidak ingat kapan terakhir aku makan dua piring.', slow: true },
@@ -126,64 +131,131 @@ export default {
     { who: 'Upik', text: 'Ya kelihatan aja. Upik cuma gambar yang kelihatan.' },
   ],
 
-  // ===== ADEGAN 5. SORE: PAK POS DAN PELARI =====
-  // Alur: layar memudar, cahaya berubah jadi sore. Pak Pos datang dari kiri, terengah, membungkuk.
-  //   kamera terkunci di ujung kampung. pos dibaca. Pelari muncul di ujung jalan, berlari di tempat. runner dibaca.
+  // ===== ADEGAN 5. SIANG KE SORE, TANPA POTONGAN =====
+  // Alur: setelah Upik, protagonis duduk lagi di bangku. Cahaya bergeser pelan dari siang ke sore di tempat
+  //   (bayangan memanjang, kucing pindah). siang dibaca. Dua anak datang menantang lomba lari (race).
+  //   Pemain lari ke kanan (tahan kanan) sampai pagar sawah; anak-anak ikut berlari. raceWin atau raceLose.
+  siang: [
+    { inner: 'Siang di kampung itu lewat pelan-pelan. Aku duduk di bangku warung dan menontonnya lewat.' },
+    { inner: 'Bayangan tiang jemuran memanjang melintasi gang. Kucing-kucing pindah dari atap seng ke tempat yang teduh. Upik menambah satu lampion lagi di gambarnya.' },
+    { inner: 'Jarum merah di menara tidak bergerak.', slow: true },
+  ],
+  race: [
+    { inner: 'Waktu matahari mulai miring, dua anak tadi muncul lagi di depanku, napas mereka sudah ngos-ngosan duluan.' },
+    { who: 'Anak poni', text: 'Kakak! Lomba lari yuk! Sampe pager sawah!' },
+    { who: 'Anak jambul', text: 'Yang kalah traktir es!' },
+    { inner: 'Mereka tidak menunggu jawabanku. Mereka langsung lari. Jadi aku juga lari.' },
+  ],
+  raceHint: 'Tahan kanan. Lari!',
+  raceWin: [
+    { who: 'Anak jambul', text: 'Curang! Kaki Kakak panjang!' },
+    { who: 'Anak poni', text: 'Besok lagi! Besok kita menang!' },
+  ],
+  raceLose: [
+    { who: 'Anak poni', text: 'Menang! Kakak traktir es!' },
+    { who: 'Anak jambul', text: 'Es kelapa! Yang gede!' },
+  ],
+  // Alur: di pagar sawah. fence dibaca. Suara Bu Lastri dari jauh memanggil (called), anak-anak pulang.
+  fence: [
+    { inner: 'Angin sore dari sawah mengibarkan bajuku. Rasanya enak. Aku lupa kapan terakhir aku lari bukan karena terlambat.' },
+  ],
+  called: [
+    { who: 'Bu Lastri', text: 'Anak-anaaak! Pulang! Mandi!' },
+    { who: 'Dua anak', text: 'Yaaah...' },
+  ],
+  // Alur: angin kencang dari arah kampung, jemuran berkibar. Amplop merah muda terbang dan tersangkut di pagar.
+  //   Pemain memungutnya (panah "Ambil"). letter dibaca.
+  wind: [{ inner: 'Lalu angin datang lagi, kali ini dari arah kampung, kencang dan tiba-tiba. Selembar amplop merah muda melayang di atas atap.' }],
+  letter: [
+    { inner: 'Amplop itu tersangkut di pagar bambu, tepat di sebelahku. Alamatnya ditulis tangan dengan huruf yang rapi.' },
+    { inner: 'Gg. Seng No. 11.', slow: true },
+  ],
+  // Alur: Pak Pos datang dari kiri, terengah, membungkuk. pos dibaca. Protagonis menyerahkan amplop (give).
   pos: [
-    { inner: 'Pak Pos datang sore itu dengan napas putus-putus dan tas surat yang lebih besar dari badannya.' },
+    { inner: 'Pak Pos datang tidak lama kemudian dengan napas putus-putus dan tas surat yang lebih besar dari badannya.' },
     { who: 'Pak Pos', text: 'Ada... ada yang liat... surat warna pink?' },
     { inner: 'Ia membungkuk, tangan di lutut.' },
     { who: 'Pak Pos', text: 'Angin... kurang ajar...' },
   ],
+  give: [
+    { inner: 'Aku mengulurkan amplop itu. Ia menerimanya dengan dua tangan, seperti menerima sesuatu yang mahal, lalu membaca alamatnya. Keningnya berkerut.' },
+    { who: 'Pak Pos', text: 'Gang Seng... Gang Seng itu di mana, ya?' },
+  ],
+  // Alur: kamera bergeser ke ujung jalan, ke jembatan kecil. Pelari berlari di tempat. runner dibaca.
   runner: [
-    { inner: 'Di belakangnya, di ujung jalan, ada seseorang. Laki-laki muda bercelana pendek dan kaus tanpa lengan, dengan nomor dada tersemat di kausnya.' },
+    { inner: 'Di belakang kami, di ujung jalan, di jembatan kecil tempat jalan tanah menyeberangi saluran air, ada seseorang.' },
+    { inner: 'Laki-laki muda bercelana pendek dan kaus tanpa lengan, dengan nomor dada tersemat di kausnya.' },
     { inner: 'Ia berlari di tempat, lututnya naik tinggi, seperti atlet yang menunggu tembakan pistol start.' },
     { inner: 'Wajahnya wajah Pak Pos. Lebih muda dua puluh tahun, tanpa uban, tanpa perut. Tapi itu Pak Pos.' },
     { who: 'Aku', text: 'Pak. Itu...' },
   ],
-  // Alur: Pak Pos menoleh ke kiri dan ke kanan, bingung. forget dibaca. Pelari berhenti, menatap, lalu melesat.
+  // Alur: Pak Pos menoleh ke kiri dan ke kanan, bingung. forget dibaca. Pelari maju selangkah demi selangkah (closer).
   forget: [
     { who: 'Pak Pos', text: 'Itu apa?' },
     { inner: 'Pak Pos menoleh, dan wajahnya berubah. Bukan takut. Bingung.' },
     { who: 'Pak Pos', text: 'Itu... aku kenal. Kayaknya. Rumahku di mana, ya?' },
     { who: 'Aku', text: 'Rumah Bapak?' },
     { who: 'Pak Pos', text: 'Rumahku. Tadi pagi aku dari rumah. Gang... gang apa...' },
+  ],
+  closer: [
+    { inner: 'Pelari itu maju satu langkah. Pak Pos menatap amplop di tangannya seperti tidak tahu kenapa ia memegangnya.' },
+    { inner: 'Pelari itu maju satu langkah lagi.' },
+    { who: 'Pak Pos', text: 'Maaf, Nak... ini kampung apa, ya?' },
+    { inner: 'Setiap kali pelari itu mendekat, ada yang hilang dari wajah Pak Pos.' },
+    { inner: 'Aku tidak tahu apa yang terjadi kalau pelari itu sampai kepadanya. Tapi aku tahu aku tidak mau melihatnya.' },
     { inner: 'Pelari itu berhenti berlari di tempat. Ia menatap Pak Pos. Lalu melesat ke arah kami.' },
   ],
   stand: [{ inner: 'Aku tidak berpikir. Aku berdiri di antara mereka.', slow: true }],
 
   // ===== ADEGAN 6. COMBAT PERTAMA (tangan kosong) =====
-  // Alur: fightIn dibaca, lalu panel petunjuk. Pelari menekuk lutut (aba-aba) sebelum menerjang.
-  //   Tangkis (tahan K, atau tombol Tangkis) menahan terjangannya. Dorong (J atau E, atau tombol Dorong) saat ia lengah.
-  //   Kalau napas habis: lose dibaca, ronde diulang. Tidak ada kata mati.
+  // Alur: fightIn dibaca, lalu panel petunjuk. Pak Pos berdiri di belakang protagonis. Pelari mau lewat ke Pak Pos.
+  //   Terjang: ia menekuk lutut dulu (aba-aba), lalu melesat. Tangkis (tahan K) menahannya. Tangkis tepat saat
+  //   ia sampai = tepis, ia limbung lama. Dorong (J) saat ia lengah; dorong tiga kali beruntun saat ia limbung = dorong kuat.
+  //   Lompat lewat: ia mundur mengambil ancang-ancang lalu melompat. Dorong saat ia di udara di depanmu = ia jatuh.
+  //   Kalau ia lolos dan menyentuh Pak Pos, satu ingatan Pak Pos hilang (memLost). Tiga hilang = ulang.
+  //   Babak kedua: tipuan (lutut menekuk lalu diam) dan amplop yang ditendang ke arahmu (tangkis).
+  //   Babak terakhir: ia melambat (slow). Napas habis: lose dibaca, ronde diulang. Tidak ada kata mati.
   fightIn: [
     { inner: 'Pelari itu menabrakku seperti angin yang padat. Aku terhuyung, mendorong balik.' },
     { inner: 'Dan entah dari mana tanganku tahu harus apa: mengangkat lengan ketika ia menerjang, mendorong ketika ia lengah.' },
   ],
-  hintKeys: 'A D geser. Tahan K tangkis. J atau E dorong.',
-  hintTouch: 'Tahan Tangkis saat ia menerjang. Dorong saat ia lengah.',
+  hintKeys: 'A D geser. Tahan K tangkis. J dorong. Jangan biarkan ia lewat.',
+  hintTouch: 'Tahan Tangkis saat ia menerjang. Dorong saat ia lengah. Jaga Pak Pos.',
   tell: 'Ia selalu menekuk lututnya dulu sebelum melesat.',
   ready: 'Setiap kali lutut itu menekuk, aku sudah siap.',
+  parry: 'Pas! Ia limbung.',
+  combo: 'Dorong lagi!',
+  passTell: 'Ia mundur. Ia mau melompatiku!',
+  caught: 'Kena di udara!',
+  feint: 'Tipuan. Jangan turunkan lengan.',
+  letters: 'Ia menendang amplop-amplop Pak Pos!',
+  slow: 'Ia melambat.',
+  memLost: ['Gang... gang apa...', 'Nomor... nomor berapa...', 'Saya... siapa, ya?'],
   barMe: 'Napas',
   barFoe: 'Pelari',
+  barPos: 'Ingatan Pak Pos',
   push: 'Dorong',
   guard: 'Tangkis',
   lose: [
-    { inner: 'Napasku habis. Aku terduduk di aspal.' },
+    { inner: 'Napasku habis. Aku terduduk di tanah.' },
     { inner: 'Pak Pos masih berdiri di sana, memutar badan, mencari rumahnya. Aku bangkit lagi.' },
   ],
+  loseMem: [
+    { inner: 'Pak Pos berdiri diam, amplop merah muda di tangannya, menatap sawah seperti menatap tempat yang belum pernah ia datangi.' },
+    { inner: 'Tidak. Belum. Aku bangkit lagi, dan berdiri di antara mereka.' },
+  ],
   // Alur: Pelari melambat, menunduk, tangan di lutut. win dibaca. Lalu ia mengecil dan memudar (kotak-kotak px)
-  //   sampai tinggal nomor dada di aspal. bib dibaca.
+  //   sampai tinggal nomor dada di tanah. bib dibaca.
   win: [
     { inner: 'Aku tidak tahu berapa lama. Sampai akhirnya ia melambat. Napasnya, atau sesuatu yang seperti napas, makin pendek.' },
     { inner: 'Ia berhenti di depanku, menunduk, tangan di lutut, persis seperti Pak Pos tadi.' },
   ],
   bib: [
     { inner: 'Lalu ia mengecil.' },
-    { inner: 'Bukan jatuh, bukan hancur. Mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa di aspal hanya selembar kain putih dengan angka hitam.' },
+    { inner: 'Bukan jatuh, bukan hancur. Mengecil, dan memudar, seperti foto yang dicuci terlalu lama, sampai yang tersisa di tanah hanya selembar kain putih dengan angka hitam.' },
     { inner: 'Nomor dada. 27.', slow: true },
   ],
-  // Alur: Pak Pos berjalan ke nomor dada, memungutnya (nomor hilang dari aspal). after dibaca.
+  // Alur: Pak Pos berjalan ke nomor dada, memungutnya (nomor hilang dari tanah). after dibaca.
   after: [
     { inner: 'Pak Pos memungutnya. Lama ia memandanginya.' },
     { who: 'Pak Pos', text: 'Lho. Aku dulu cepet, ya.' },
@@ -202,8 +274,56 @@ export default {
     { inner: 'Bajunya baju lomba yang tidak pernah ia datangi.', slow: true },
   ],
 
-  // ===== ADEGAN 7. MALAM PERTAMA =====
-  // Alur: layar memudar ke malam. Lampu warung menyala. Protagonis berbaring di bangku dengan sarung.
+  // ===== ADEGAN 7. PULANG SAAT SENJA =====
+  // Alur: pemain bebas berjalan ke kiri, kembali ke kampung. Pak Pos berjalan di sampingnya. Langit berubah
+  //   jingga lalu ungu selama berjalan. Di rumah kayu terakhir walk dibaca; lampu menyala satu per satu (lamps).
+  walk: [
+    { inner: 'Kami berjalan pulang berdua. Matahari sudah tenggelam di belakang menara.' },
+    { who: 'Pak Pos', text: 'Dulu lututku. Seminggu sebelum lomba. Ya udah. Jadi tukang pos aja.' },
+    { who: 'Pak Pos', text: 'Sama-sama lari, kan.' },
+    { inner: 'Ia tertawa lagi, lebih pelan.' },
+  ],
+  lamps: [{ inner: 'Lampu teras menyala sendiri. Lalu lampu di warung. Lalu satu per satu jendela di sepanjang jalan, kuning, seperti kampung itu menghitung warganya.' }],
+  // Alur: Upik membereskan krayon di depan tembok (panah "Sapa", pilihan). upikEve dibaca.
+  upikEve: [
+    { inner: 'Upik sedang memasukkan krayon-krayonnya ke kaleng biskuit, satu per satu, menurut warna.' },
+    { who: 'Upik', text: 'Kakak tadi lari-lari sama Pak Pos.' },
+    { who: 'Aku', text: 'Upik liat?' },
+    { who: 'Upik', text: 'Upik kan liat yang kelihatan.' },
+    { inner: 'Ia menutup kalengnya.' },
+    { who: 'Upik', text: 'Besok Upik gambar.' },
+  ],
+  // Alur: di depan warung Pak Pos pamit, lalu berjalan ke mulut gang dan menghilang. bye dibaca.
+  bye: [
+    { inner: 'Pak Pos berhenti, mengangkat amplop merah muda itu ke arahku seperti orang bersulang.' },
+    { who: 'Pak Pos', text: 'Kalo ada surat buat kamu, nanti aku anter, Nak.' },
+    { inner: 'Aku tidak tahu siapa yang mau mengirimiku surat. Tapi kalimat itu terasa hangat.' },
+  ],
+  // Alur: kentongan dari pos ronda, tujuh kali. Pak Ronda datang membawa senter, mampir ke warung (ronda2).
+  kentongan: 'Tok. Tok. Tok. Tok. Tok. Tok. Tok.',
+  ronda2: [
+    { who: 'Pak Ronda', text: 'Kopi, Nek. Udah jam tujuh, waktunya ronda.' },
+    { who: 'Nek Sumi', text: 'Dari tadi pagi juga jam tujuh.' },
+    { inner: 'Tapi ia menuang kopinya juga.' },
+  ],
+  // Alur: Nek Sumi menaruh teh dan sarung di meja (tea). Lalu pemain bebas: periksa kursi biru, elus kucing,
+  //   sapa Pak Ronda. Tidur di bangku kapan saja (panah "Tidur").
+  tea: [
+    { inner: 'Nek Sumi menaruh segelas teh panas di depanku, lalu sebuah sarung kotak-kotak yang dilipat rapi.' },
+    { who: 'Nek Sumi', text: 'Nginep sini aja. Bangkunya kuat. Kucingnya nggak gigit.' },
+    { inner: 'Aku tidak bertanya bagaimana ia tahu aku tidak punya tempat menginap.' },
+  ],
+  chairNight: [{ inner: 'Piring di depan kursi biru sudah ditutup tudung saji. Masih ada yang ditunggu.' }],
+  cat: [{ inner: 'Kucing itu mendengkur di bawah tanganku. Ia tidak peduli jam berapa.' }],
+  rondaTalk: [
+    { who: 'Pak Ronda', text: 'Tidur aja, Nak. Saya yang jaga.' },
+    { inner: 'Ia mengangkat pergelangan tangannya. Pukul tujuh.' },
+    { who: 'Pak Ronda', text: 'Masih sore.' },
+  ],
+  sleepNotYet: [{ inner: 'Belum ngantuk. Nek Sumi masih sibuk di balik etalase.' }],
+
+  // ===== ADEGAN 8. MALAM PERTAMA =====
+  // Alur: protagonis berbaring di bangku dengan sarung. Lampu warung redup. Pak Ronda sudah pergi berkeliling.
   //   Nek Sumi mencuci piring di balik etalase. night dibaca, lalu kartu Bersambung.
   night: [
     { inner: 'Malam itu aku menginap di bangku warung, dengan sarung pinjaman dari Nek Sumi.' },
@@ -228,6 +348,11 @@ export default {
   labelClock: 'Lihat jam',
   labelGreet: 'Sapa',
   labelDraw: 'Lihat gambar',
+  labelTake: 'Ambil',
+  labelSleep: 'Tidur',
+  labelLook: 'Lihat',
+  labelPet: 'Elus',
   notYet: [{ inner: 'Di sini jalan berubah jadi tanah. Aku belum mau ke mana-mana.' }],
   notNow: [{ inner: 'Perutku bunyi. Kata semua orang, ini jam sarapan.' }],
+  notThere: [{ inner: 'Sudah gelap. Warung Nek Sumi ke arah sana.' }],
 };
