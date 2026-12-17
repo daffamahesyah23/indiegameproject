@@ -1,4 +1,4 @@
-# Bagian Tiga: The World Beneath the Wishes
+# Bagian Tiga: The World Beneath the Grey
 
 ## Bab 6. Rumah Tumpuk
 
@@ -6,9 +6,11 @@ Dari jauh, Rumah Tumpuk terlihat seperti tumpukan kardus pindahan yang ditinggal
 
 Rumah di atas rumah di atas rumah. Atap seng satu rumah jadi lantai rumah di atasnya. Jendela menghadap ke dinding tetangga. Tangga-tangga kayu menempel di luar, naik zig-zag, berhenti di tengah, lalu dilanjutkan tangga lain dari arah berlawanan. Tumpukan itu menjulang begitu tinggi sampai puncaknya hilang di kabut.
 
+Kabut abu-abu. Rata, tidak bergerak, seperti yang mengambang di atas sawah, hanya jauh lebih tebal. Makin ke atas tumpukan, makin pucat rumah-rumahnya, sampai di batas kabut semuanya tinggal abu-abu.
+
 Kelana berjalan bersamaku sampai ke kaki tumpukan.
 
-"Di sini pintunya suka ketuker," katanya. "Hati-hati."
+"Di sini Kelabu udah lama," katanya. "Paling lama. Orang-orangnya udah lupa yang mereka suka, terus lama-lama lupa yang mereka punya." Ia menunjuk deretan pintu di lantai dasar. "Pintunya juga suka ketuker. Hati-hati."
 
 "Ketuker gimana?"
 
@@ -44,7 +46,7 @@ Di lantai lima, seorang perempuan tua bersikeras ia guru sekolah dan memeriksa P
 
 Lucu. Dan sama sekali tidak lucu.
 
-Aku tahu pola ini. Yang hampir terjadi, kalau dibiarkan, menimpa ingatan. Tapi di sini bukan ingatan mereka sendiri yang tertimpa. Bapak itu tidak sedang mengingat hidup yang hampir ia jalani; ia sedang menjalani hidup yang hampir dijalani orang lain. Seperti surat yang nyasar ke alamat yang salah.
+Mereka sudah lupa apa yang mereka suka, lalu lupa apa yang mereka punya, dan sekarang mereka memakai apa saja yang ada di balik pintu. Hidup siapa saja. Seperti baju yang diambil dari jemuran orang karena baju sendiri sudah tidak ingat yang mana.
 
 ---
 
@@ -54,11 +56,11 @@ Di lantai delapan, ada yang mengetuk pintu dari luar. Aku membukanya dan di sana
 
 "Nek! Nenek nggak..." Aku memandang mereka dari atas sampai bawah. "Nenek nggak ketuker? Nggak lupa apa-apa?"
 
-Nek Sumi menatapku seperti aku bodoh. "Nenek udah beres, Nak. Kuncinya di meja."
+Nek Sumi menatapku seperti aku bodoh. Kebayanya merah, merah yang pekat, di tengah tangga yang pucat. "Nenek udah inget, Nak. Sendoknya di dapur."
 
-Pak Gagah mengangguk, zirahnya berderit. "Kami udah beres."
+Pak Gagah mengangguk, zirahnya berderit. Pick gitar tergantung di lehernya dengan seutas benang. "Kami udah inget."
 
-Dan memang. Selama mereka di Rumah Tumpuk, mereka tidak ketuker. Pintu-pintu yang mereka buka tetap membawa mereka ke tempat yang aneh, tapi mereka tetap Nek Sumi dan Pak Gagah. Yang sudah mengendap aman.
+Dan memang. Selama mereka di Rumah Tumpuk, mereka tidak ketuker. Pintu-pintu yang mereka buka tetap membawa mereka ke tempat yang aneh, tapi mereka tetap Nek Sumi dan Pak Gagah. Yang sudah ingat apa yang mereka suka, tahu jalan pulang ke dirinya sendiri.
 
 ---
 
@@ -66,7 +68,7 @@ Kelana muncul lebih sering di Rumah Tumpuk.
 
 Ia ada di tangga waktu aku berhenti mengatur napas. Ia ada di atap waktu aku menunggu pintu yang benar. Ia membawa kopi dalam gelas belimbing, gorengan, kadang cuma cerita lucu tentang kucing-kucing yang semuanya bernama Pak Haji.
 
-"Kamu tuh dari kemarin nolongin orang terus," katanya suatu sore, duduk di sebelahku di pinggir atap lantai sepuluh. Kakinya menjuntai di atas tumpukan rumah-rumah. "Nek Sumi, Pak Pos, Pak Lurah, Pak Gagah. Kapan kamu istirahat?"
+"Kamu tuh dari kemarin nolongin orang terus," katanya suatu sore, duduk di sebelahku di pinggir atap lantai sepuluh. Kakinya menjuntai di atas tumpukan rumah-rumah. "Pak Pos, Nek Sumi, Pak Lurah, Pak Gagah. Mas Tono. Kapan kamu istirahat?"
 
 "Nggak capek."
 
@@ -82,7 +84,9 @@ Upik menemukanku di lantai sebelas. Ia memanjat tangga yang bahkan aku ragu mena
 
 Ia meludahkan kertasnya ke tanganku. "Gambar baru."
 
-Sebuah kamar. Kecil, muat untuk kasur, meja, dan satu orang yang tidak bergerak terlalu banyak. Ada jendela dengan kusen hijau yang catnya mengelupas di pojok kiri bawah. Dan kamar itu berada di puncak tumpukan rumah. Paling atas, di atas kabut.
+Sebuah kamar. Kecil, muat untuk kasur, meja, dan satu orang yang tidak bergerak terlalu banyak. Ada jendela dengan kusen hijau yang catnya mengelupas di pojok kiri bawah. Dan kamar itu berada di puncak tumpukan rumah. Paling atas, di dalam kabut.
+
+Upik menggambarnya dengan krayon abu-abu. Semuanya. Kasurnya, mejanya, jendelanya. Hanya ada satu warna lain di gambar itu: sebuah titik kecil, hijau, di lantai, di samping kasur.
 
 Aku mengenali jendela itu.
 
@@ -94,57 +98,29 @@ Aku mengenalinya karena setiap pagi selama dua puluh empat tahun aku melihatnya 
 
 ---
 
-Di lantai dua belas tinggal Pak Rusdi, dan rumahnya penuh kardus.
-
-Kardus di lantai, kardus di kasur, kardus menumpuk sampai langit-langit, semuanya terlakban rapat, semuanya bertuliskan spidol: PINDAHAN. Pak Rusdi tidur di celah sempit di antara dua tumpukan. Ia sudah begitu bertahun-tahun.
-
-"Mau pindah, Pak?"
-
-"Mau. Dari dulu mau." Ia menggaruk kepala. "Ke kota. Ada kerjaan di sana, dulu. Tinggal daftar."
-
-"Terus?"
-
-"Telat." Ia tertawa, malu. "Telat daftar. Sehari. Gitu doang. Bukan karena apa-apa. Bukan karena keluarga, bukan karena sakit. Telat aja." Ia menepuk kardus terdekat. "Abis itu nggak pernah dibuka lagi."
-
-Di belakangnya, sosok bertopi dan berseragam biru, lengan baju digulung, mengangkat kardus terbesar ke atas kepalanya. Pak Rusdi yang jadi pindah. Pak Rusdi yang tidak telat. Ia melemparkan kardus itu.
-
-Kardus-kardus melayang ke arahku, satu demi satu, dan aku menangkisnya. Ia mendorong, bahunya seperti tembok. Lalu ia mengangkat lemari, lemari kayu jati yang mustahil diangkat satu orang, dan bayangannya jatuh di lantai di bawah kakiku. Aku lari dari bayangan itu. Lemari itu menghantam lantai dan seluruh lantai dua belas bergoyang, dan di bawah kami seseorang berteriak "PELAN-PELAN!"
-
-Ketika ia mengendap, ia jadi tiket. Tiket kereta yang tanggalnya sudah lewat lama sekali, kertasnya menguning.
-
-Pak Rusdi membacanya. Lalu, perlahan, ia mengambil cutter dari saku dan membuka satu kardus.
-
-Isinya foto. Foto-foto lama: Pak Rusdi muda di depan rumah, Pak Rusdi dengan teman-temannya, Pak Rusdi tertawa dengan mulut lebar.
-
-Ia tertawa juga. Persis seperti di foto.
-
-"Ya ampun," katanya. "Rambutku dulu banyak."
-
----
-
 ## Bab 7. Penari Tumpuk
 
 Mbak Tari tinggal di lantai tengah, di antara tiga belas dan empat belas, di rumah yang lantainya miring sedikit ke barat.
 
-Ia tukang jahit. Kamarnya penuh kain, benang, dan manekin tanpa kepala. Meteran tergantung di lehernya seperti kalung. Ia bicara pelan dan jarang tersenyum, tapi kalimat-kalimatnya sering lucu, dan kau baru sadar itu lucu dua detik setelah ia selesai bicara.
+Ia tukang jahit. Kamarnya penuh kain, benang, dan manekin tanpa kepala, semuanya sudah sepucat kertas koran. Meteran tergantung di lehernya seperti kalung. Ia bicara pelan dan jarang tersenyum, tapi kalimat-kalimatnya sering lucu, dan kau baru sadar itu lucu dua detik setelah ia selesai bicara.
 
 "Kamu tamu ketiga hari ini," katanya waktu aku keluar dari lemari pakaiannya. "Dua yang tadi juga lewat lemari. Lemariku populer."
 
 Di kamar sebelah, dan kamar sebelahnya lagi, dan di semua kamar di lantai itu, ada yang menari.
 
-Seorang penari bergaun panjang, dengan selendang yang tidak pernah berhenti bergerak. Ia menari menembus dinding. Muncul dari satu pintu, berputar melintasi kamar, lalu menghilang ke pintu lain. Dan setiap kali ia menembus sebuah pintu, pintu itu berubah. Yang tadinya ke dapur sekarang ke atap. Yang tadinya ke atap sekarang ke rumah orang di lantai tiga.
+Sesuatu yang abu-abu, panjang, gemulai, dengan selendang dari asap yang tidak pernah berhenti bergerak. Ia menari menembus dinding. Muncul dari satu pintu, berputar melintasi kamar, lalu menghilang ke pintu lain. Dan setiap kali ia menembus sebuah pintu, pintu itu berubah. Yang tadinya ke dapur sekarang ke atap. Yang tadinya ke atap sekarang ke rumah orang di lantai tiga.
 
-Wajahnya wajah Mbak Tari. Tapi tersenyum. Tersenyum dengan seluruh badannya.
+Wajahnya tidak ada. Tapi ia menari dengan seluruh badannya.
 
-"Itu kamu, Mbak."
+"Itu punyamu, Mbak?"
 
-"Iya." Mbak Tari memasukkan benang ke jarum tanpa melihat. "Aku yang dulu mau nari."
+"Iya." Mbak Tari memasukkan benang ke jarum tanpa melihat. "Dulu aku nari. Tiap malam. Di kamar ini, pintunya dikunci, lampunya dimatiin."
 
-"Kenapa nggak?"
+"Kenapa dikunci?"
 
 Ia diam lama. Jarumnya menembus kain, keluar, menembus lagi.
 
-"Ditonton," katanya akhirnya. "Aku takut ditonton. Bayangin semua mata itu." Ia bergidik kecil. "Jadi aku jahit baju orang lain yang mau ditonton."
+"Takut ditonton," katanya akhirnya. "Dulu sempet mau daftar sanggar. Nggak jadi. Bayangin semua mata itu." Ia bergidik kecil. "Jadi aku nari sendirian aja. Buat aku. Sampai belakangan ini." Jarumnya berhenti. "Aku nggak inget kapan terakhir. Kayaknya udah lama."
 
 ---
 
@@ -172,15 +148,21 @@ Penari itu muncul dari pintu di kiriku.
 
 Ia tidak menyerang seperti yang lain. Ia menari, dan tarian itu berbahaya. Ia berputar, dan selendangnya mengiris udara dua kali berturut-turut, kiri lalu kanan. Ia menghilang ke pintu di kiri dan muncul dari pintu di kanan, di belakangku, dan aku harus berbalik secepat mungkin. Ia mengangkat tangannya, gemulai, dan di atas kepalaku perabot-perabot dari lantai atas mulai berjatuhan: kursi, meja, mesin jahit tua, bayangannya membesar di lantai.
 
-Aku belajar menunggu di tengah ruangan. Menunggu pintunya. Pintu yang akan ia pakai selalu berderit sedikit lebih dulu, seperti penari yang menarik napas sebelum naik ke panggung.
+Aku belajar menunggu di tengah ruangan. Menunggu pintunya. Pintu yang akan ia pakai selalu berderit sedikit lebih dulu, seperti penari yang menarik napas sebelum naik ke panggung. Aku menggaris hijau dari lantai ke rak tinggi, dan garis itu jadi tangga tipis yang bisa kunaiki, dan dari atas aku melihat pintu mana yang akan berderit.
 
-Ketika ia mengendap, ia jadi selendang. Selendang tipis berwarna jingga, ringan seperti asap.
+Ketika ia akhirnya melambat, ia tidak berlutut. Ia berhenti di tengah kamar, di tengah putaran, dengan satu tangan terangkat, seperti penari yang lupa gerakan berikutnya.
 
-Mbak Tari memungutnya. Ia melilitkannya di leher, di samping meteran.
+Mbak Tari berdiri dari mesin jahitnya. Ia berjalan ke tengah kamar, pelan, dan mengangkat tangannya juga. Gerakan yang sama. Kaku. Satu tangan ke atas, satu ke samping.
+
+Penari itu menoleh padanya.
+
+Lalu ia pecah, dan dari retakannya tumpah jingga. Jingga senja, jingga jeruk, jingga lampu kamar yang dinyalakan pelan-pelan. Kain-kain di kamar Mbak Tari kembali berwarna, satu per satu, merah, kuning, biru, bermotif. Dan yang jatuh di lantai, melayang turun seperti asap yang berubah pikiran, adalah selendang. Selendang tipis berwarna jingga. Satu tetes jingga masuk ke sakuku.
+
+Mbak Tari memungut selendang itu. Ia melilitkannya di leher, di samping meteran.
 
 Lalu, ketika ia mengira tidak ada yang melihat, ia mulai menari.
 
-Sendirian. Di kamarnya yang penuh kain dan manekin tanpa kepala. Langkahnya kaku di awal, lalu tidak lagi. Ia berputar, dan selendang jingganya mengikuti, dan ia tersenyum, tersenyum dengan seluruh badannya, seperti penari tadi.
+Sendirian. Di kamarnya yang penuh kain dan manekin tanpa kepala. Langkahnya kaku di awal, lalu tidak lagi. Ia berputar, dan selendang jingganya mengikuti, dan ia tersenyum, tersenyum dengan seluruh badannya.
 
 Aku melihatnya dari celah pintu.
 
@@ -190,15 +172,15 @@ Lalu aku menutup pintu itu pelan-pelan. Supaya ia tetap tidak ditonton.
 
 Malam itu, duduk di tangga di luar kamar Mbak Tari, sesuatu terjadi padaku.
 
-Aku mencoba mengingat wajah Nala. Wajah Nala waktu menyerahkan set pena, pura-pura tidak peduli. Dan aku tidak bisa. Ada rambutnya, ada suaranya, tapi wajahnya kosong, seperti foto yang terendam air.
+Aku mencoba mengingat wajah Nala. Wajah Nala waktu menyerahkan set pena, pura-pura tidak peduli. Dan aku tidak bisa. Ada rambutnya, ada suaranya, tapi wajahnya kosong, abu-abu, seperti foto yang terendam air.
 
-Lalu, sebagai gantinya, muncul wajah lain. Seseorang yang tertawa di sebelahku di studio penuh kanvas. Teman kuliah. Teman kuliah seni, yang meminjam pensil 2B-ku dan tidak pernah mengembalikannya.
+Aku menunduk dan melihat tanganku.
 
-Aku tidak pernah kuliah seni. Aku tidak pernah punya teman itu.
+Ujung jari-jariku pucat. Bukan pucat kedinginan. Pucat seperti kain Mbak Tari tadi pagi, seperti sawah di belakang pagar, seperti jalan tanah di bawah kaki Pelari. Abu-abu yang rata, yang naik pelan-pelan dari kuku ke ruas pertama.
 
 Aku memejamkan mata, keras, dan memaksa. Nala. Nala. Nala yang mengirim foto kucing tetangga sebagai jawaban untuk semua pertanyaan. Nala yang bilang *iseng aja, Kakak, lagi diskon*.
 
-Wajahnya kembali. Pelan-pelan, seperti foto yang dicuci di kamar gelap.
+Wajahnya kembali. Pelan-pelan, seperti foto yang dicuci di kamar gelap. Ujung jariku tidak.
 
 Dan saat itu, untuk pertama kalinya, ada yang lain yang menembus.
 
@@ -208,7 +190,7 @@ Bunyi. *Tit. Tit. Tit.* Berirama, tipis, seperti jam yang terlalu teratur. Bau s
 
 Hanya beberapa detik. Lalu hilang.
 
-Rumah Tumpuk kembali sunyi. Di dalam kamar, Mbak Tari masih menari. Aku duduk di tangga dengan jantung berdebar dan tidak memberi tahu siapa pun apa yang barusan kudengar.
+Rumah Tumpuk kembali sunyi. Di dalam kamar, Mbak Tari masih menari. Aku duduk di tangga dengan jantung berdebar, memasukkan tanganku ke saku, dan tidak memberi tahu siapa pun apa yang barusan kudengar.
 
 ---
 
@@ -216,7 +198,7 @@ Rumah Tumpuk kembali sunyi. Di dalam kamar, Mbak Tari masih menari. Aku duduk di
 
 Makin ke atas, makin sepi. Kelana benar.
 
-Di lantai lima belas tidak ada yang tinggal lagi. Rumah-rumah di sana kosong, pintunya terbuka, tirai-tirainya bergoyang tanpa angin. Di lantai tujuh belas, kabutnya mulai masuk ke dalam rumah. Di lantai dua puluh, aku tidak bisa melihat tanganku sendiri.
+Di lantai lima belas tidak ada yang tinggal lagi. Rumah-rumah di sana kosong, pintunya terbuka, tirai-tirainya bergoyang tanpa angin, semuanya abu-abu. Di lantai tujuh belas, kabutnya mulai masuk ke dalam rumah. Di lantai dua puluh, aku tidak bisa melihat tanganku sendiri. Aku menggaris kuning di udara supaya ada cahaya, dan garisnya cuma menyala sebentar sebelum kabut menelannya.
 
 Lalu tangganya berakhir di depan sebuah pintu.
 
@@ -226,31 +208,31 @@ Aku membuka pintu kamarku.
 
 ---
 
-Kamar itu kamarku. Dan bukan.
+Kamar itu kamarku. Persis.
 
-Ukurannya sama. Jendelanya sama, kusen hijau, cat mengelupas di pojok kiri bawah. Tapi kasurnya didorong ke pojok, dan di tempat meja kecilku ada meja gambar. Meja gambar sungguhan, miring, dengan lampu jepit dan penggaris T dan kaleng berisi pena dan kuas.
+Kasur. Meja kecil dengan tumpukan tagihan. Kardus di bawah kasur. Jendela dengan kusen hijau, cat mengelupas di pojok kiri bawah. Semuanya abu-abu, abu-abu yang paling pekat yang pernah kulihat, lebih pekat dari lapak kosong di alun-alun, seperti di sinilah semua abu-abu di Antahberantah dibuat.
 
-Di rak dinding berjajar buku-buku tipis. Komik. Aku mengambil satu. Sampulnya gambar kota di atas kura-kura, dan di bawahnya, dalam huruf yang rapi, namaku.
+Dan di lantai, bersandar ke kasur, duduk seseorang.
 
-Di dinding di atas meja ditempel selembar surat, sudutnya sudah melengkung. Kop surat sebuah sekolah seni. *Dengan ini kami menyatakan bahwa Saudara/i* dan namaku, dan kata *diterima*.
+Ia memakai seragam minimarket. Rompi dengan logo yang sudah pudar, papan nama di dada yang hurufnya tidak terbaca. Di depannya ada tumpukan uang logam, dan ia menghitungnya. Menyusunnya jadi menara-menara kecil, lima ratus, lima ratus, seribu. Lalu merobohkannya. Lalu menyusunnya lagi. Bibirnya bergerak tanpa suara. Angka-angka. Uang sewa. Obat Bapak. Daftar ulang.
 
-Dan di meja gambar itu, duduk membelakangiku, seseorang sedang menggambar.
+Wajahnya wajahku.
 
-Kemejanya kebesaran, lengan digulung, noda tinta di siku. Di sebelah kursinya bersandar tas tabung gambar. Tangannya bergerak di atas kertas dengan yakin, tanpa ragu, seperti orang yang sudah melakukannya setiap hari selama bertahun-tahun.
+Abu-abu, lelah, dengan lingkaran hitam di bawah mata, tapi wajahku. Aku melihatnya setiap kali lewat kaca etalase minimarket.
 
-Aku tidak perlu melihat wajahnya. Aku tahu bentuk punggung itu. Aku melihatnya setiap kali lewat kaca etalase minimarket.
+Di lantai di sebelahnya, di samping kasur, satu-satunya yang tidak abu-abu di seluruh kamar itu: sobekan kertas gambar sebesar perangko. Di pojoknya ada sedikit hijau. Kaki kura-kura, digambar dengan pena, dulu sekali.
 
 ---
 
-Tanganku terangkat sendiri. Seperti waktu menghadapi Pelari, Juru Masak, Pemusik. Siap.
+Tanganku terangkat sendiri. Seperti waktu menghadapi Pelari, Juru Masak, Penari. Siap.
 
-Aku maju. Aku menyerang.
+Aku menarik pena dan menggaris. Merah, ke arahnya.
 
-Tidak terjadi apa-apa.
+Garis itu sampai di bahunya dan luntur. Begitu saja. Merahnya hilang seperti tinta yang jatuh di kertas basah. Aku menggaris lagi, kuning, biru, hijau, jingga, semuanya, dan semuanya luntur begitu menyentuhnya. Ujung penaku memucat. Ujung jariku memucat lagi, sampai ruas kedua.
 
-Ia tidak menoleh. Ia tidak menangkis. Pukulanku menembusnya seperti menembus asap, dan ia terus menggambar. Aku mencoba lagi. Aku mengangkat lengan untuk bertahan, menunggu serangan yang tidak pernah datang. Ia tidak menyerang. Ia tidak melawan. Ia hanya menggambar, garis demi garis, kota di atas kura-kura, sementara aku berdiri di belakangnya dengan tangan terkepal dan napas memburu.
+Ia tidak menoleh. Ia tidak menangkis. Ia tidak menyerang. Ia hanya menghitung, menyusun, merobohkan, menyusun lagi, sementara aku berdiri di depannya dengan pena gemetar dan napas memburu.
 
-Ini bukan seperti yang lain. Yang lain datang padaku. Yang ini tidak butuh aku sama sekali.
+Ini bukan seperti yang lain. Yang lain datang padaku. Yang ini tidak peduli aku ada.
 
 Aku lari.
 
@@ -262,11 +244,11 @@ Kelana datang. Tentu saja Kelana datang.
 
 Ia duduk di anak tangga di atasku. Ia tidak bertanya apa yang kulihat. Ia sepertinya tahu.
 
-"Di sini," katanya pelan, hangat, "kamu nggak perlu jadi apa-apa."
+"Di sini," katanya pelan, hangat, "kamu nggak perlu ngelawan apa-apa."
 
 Aku menatap kabut.
 
-"Nggak perlu jadi itu." Ia mengangguk ke atas, ke puncak. "Nggak perlu jadi kamu yang dulu juga. Nggak perlu kerja. Nggak perlu ngurusin siapa-siapa. Nggak ada tagihan. Nggak ada yang nanya besok mau ngapain."
+"Nggak perlu ngelawan dia." Ia mengangguk ke atas, ke puncak. "Nggak perlu nolongin siapa-siapa lagi. Nggak perlu kerja. Nggak ada tagihan. Nggak ada yang nanya besok mau ngapain."
 
 Kalimat terakhir itu membuatku menoleh.
 
@@ -282,9 +264,9 @@ Aku tidak tahu berapa lama aku duduk di sana.
 
 Lalu ada bunyi langkah. Pelan, berat, satu anak tangga demi satu anak tangga, dengan napas terengah di setiap langkah. Dan bunyi rantang beradu.
 
-Nek Sumi muncul dari kabut. Bungkuk, serbet di bahu, rantang di tangan. Ia sudah memanjat dua puluh lantai Rumah Tumpuk. Di umurnya. Dengan pintu-pintu yang ketuker.
+Nek Sumi muncul dari kabut. Bungkuk, serbet di bahu, rantang di tangan, kebaya merahnya satu-satunya warna di tangga itu. Ia sudah memanjat dua puluh lantai Rumah Tumpuk. Di umurnya. Dengan pintu-pintu yang ketuker.
 
-Ia tidak bilang apa-apa. Ia duduk di sebelahku, di anak tangga yang sama, membuka rantangnya. Nasi uduk. Masih hangat. Ia menaruhnya di pangkuanku.
+Ia tidak bilang apa-apa. Ia duduk di sebelahku, di anak tangga yang sama, membuka rantangnya. Nasi uduk. Masih hangat. Ia menaruhnya di pangkuanku, dan menaruh sendok kayu berstiker bunga di atasnya.
 
 Lalu ia diam.
 
@@ -302,11 +284,19 @@ Nek Sumi tidak bilang apa-apa. Ia tetap duduk.
 
 ---
 
-Ketika aku selesai, ada langkah lain di tangga. Langkah kecil yang cepat, melompati dua anak tangga sekaligus.
+Ketika aku selesai, aku naik lagi. Nek Sumi ikut, satu anak tangga di belakangku, tangannya di punggungku.
+
+Kamar itu kosong.
+
+Uang logamnya tidak ada. Seragam itu tidak ada. Jendela berkusen hijau terbuka lebar, dan dari ambangnya keluar jejak abu-abu, tipis, panjang, seperti asap dari obat nyamuk yang sudah mati, membentang ke kanan, melewati puncak-puncak tumpukan rumah, melewati kabut, ke arah garis samar di ujung langit.
+
+Hanya sobekan kertas itu yang tertinggal di lantai. Aku memungutnya dan menyimpannya di saku, bersama pena.
+
+Lalu ada langkah lain di tangga. Langkah kecil yang cepat, melompati dua anak tangga sekaligus.
 
 Upik. Krayon di saku, kertas di tangan.
 
-Ia menyodorkannya padaku. Sebuah gambar: lanskap yang belum selesai, garis-garis pensil yang belum diwarnai, putih di mana-mana. Tempat di ujung kanan langit. Tempat yang ditatap semua orang setiap senja.
+Ia menyodorkannya padaku. Sebuah gambar: lanskap yang belum selesai, garis-garis pensil yang belum diwarnai, putih di mana-mana. Tempat di ujung kanan langit. Tempat yang ditatap semua orang setiap senja. Dan di tengahnya, kecil sekali, seseorang duduk dengan menara-menara uang logam di depannya.
 
 "Ke sana," kata Upik.
 

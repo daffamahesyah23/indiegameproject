@@ -1,5 +1,7 @@
 # PHASE 7: Continuity Audit (draft 1, 2026-12-12)
 
+> **Konsep lama.** Dokumen ini masih memakai konsep "yang hampir" yang sudah diganti Kelabu (STORY_BIBLE C52). Akan ditulis ulang mengikuti buku di `story/buku/`.
+
 Bagian dari `story/STORY_BIBLE.md`. Diperiksa: `STORY_BIBLE.md`, `CHARACTERS.md`, `TIMELINE.md`, `MAIN_STORY.md`.
 
 Status tiap temuan: **diperbaiki** (sudah diterapkan di file), **diterima** (sengaja dibiarkan, dengan alasan), atau **perlu playtest**.

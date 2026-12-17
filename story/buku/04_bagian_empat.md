@@ -8,27 +8,67 @@ Tidak tiba-tiba. Pelan-pelan, seperti gambar yang pewarnanya kehabisan tinta. Ru
 
 Aku pernah membuat gambar seperti ini. Ratusan. Gambar yang kutinggalkan setengah jadi karena harus berangkat kerja.
 
-Dan di tengah lanskap itu, berdiri, ada orang-orang.
+Dan aku mengenali isinya.
 
-Puluhan. Mungkin ratusan. Diam seperti patung, menghadap ke berbagai arah, seperti menunggu bus yang berbeda-beda. Seorang pelaut dengan tali tergulung di bahu. Seorang pengantin perempuan dengan buket yang layu. Seorang guru dengan penggaris kayu. Pembalap dengan helm di ketiak. Pemain bola dengan sepatu yang talinya lepas. Penyair. Tukang roti. Pilot. Semuanya lengkap, semuanya nyata, semuanya tidak bergerak.
+Tangga yang naik ke awan, berhenti di anak tangga kesembilan karena waktu itu adzan subuh dan aku harus tidur. Pasar terapung di atas punggung ikan paus, cuma kepalanya yang selesai. Dan jauh di tengah, paling besar, kota di atas kura-kura. Kura-kuranya lengkap, sampai ke kerut di lehernya. Kotanya belum punya atap. Gambar terakhir yang kubuat, umur tujuh belas, malam sebelum hari pertama kerja.
 
-"Mereka nggak sakit," kata Kelana di sebelahku. "Kalau kamu khawatir."
+Di tengah kota itu ada satu bangunan yang sudah selesai digambar. Hanya satu. Kotak, rata, dengan kaca etalase dan papan nama yang lampunya berkedip.
 
-Ia sudah menunggu di perbatasan warna, seolah tahu aku akan datang hari itu, jam itu.
+Minimarket.
 
-"Ini apa?"
+Dari pintunya yang terbuka, abu-abu mengalir keluar. Pelan, rata, tanpa henti, seperti asap dari dapur yang lupa dimatikan, turun dari kota di atas kura-kura dan merambat ke kiri. Ke arah dunia. Ke arah sawah Pak Pos dan warung Nek Sumi dan lampion Pak Gagah.
 
-"Ini yang aku simpen." Ia mengatakannya tanpa malu, tanpa membela diri. Seperti orang menunjukkan koleksi perangko. "Kalau dibiarin, mereka nimpa orangnya. Kalau dilawan, mereka ngendap jadi kunci, peluit, pick gitar. Ilang." Ia menatap pengantin yang layu. "Aku nggak mau mereka ilang. Jadi aku bawa ke sini sebelum ada yang sempat ngelawan. Di sini mereka aman."
+---
 
-"Tapi orangnya nggak pernah utuh."
+"Kamu dateng juga."
 
-"Orangnya nggak pernah sedih juga."
+Kelana sudah menunggu di perbatasan warna, duduk di sebuah batu yang cuma berupa garis lingkaran, seolah tahu aku akan datang hari itu, jam itu.
 
-"Itu bukan..." Aku berhenti. Aku tidak tahu harus bilang apa.
+"Abang tahu ini apa?"
 
-Kelana tersenyum padaku. Senyum yang lelah sekali.
+"Tahu." Ia tidak berdiri. "Kelabu nggak dari sini. Dia dateng bareng orang dari sana. Dari tempatmu. Orang yang capek banget, sampe capeknya kebawa." Ia menatap minimarket di kejauhan. "Yang ini dateng bareng kamu."
 
-"Aku udah cukup kehilangan," katanya. "Itu aja."
+Aku tidak bisa bicara.
+
+Pak Pos yang lupa rumahnya. Nek Sumi yang lupa lidahnya. Upik yang menulis namanya sendiri di meja. Belakangan, kata Pak Pos. Sebulan? Seminggu?
+
+Sejak aku datang.
+
+"Bukan salahmu," kata Kelana, cepat, sebelum aku sempat mengatakannya. "Denger. Capek itu bukan salah."
+
+"Tapi mereka..."
+
+"Mereka udah inget lagi. Kamu yang bikin mereka inget lagi." Ia menepuk batu di sebelahnya. "Duduk dulu. Mukamu kayak mau pingsan."
+
+Aku duduk.
+
+---
+
+"Abang juga dari sana," kataku. Bukan pertanyaan.
+
+Kelana tidak menjawab lama. Lalu ia mengeluarkan ponsel dari saku jaket. Ponsel tua, layar kecil, tombol-tombol karet yang hurufnya sudah hilang. Model yang sudah tidak dijual di mana pun sejak bertahun-tahun.
+
+"Baterainya nggak pernah abis," katanya. "Dua puluh tahun. Nggak pernah abis."
+
+Ia menekan satu tombol. Dari speaker yang kecil dan sember, terdengar suara perempuan. Muda. Mungkin enam belas, tujuh belas tahun.
+
+*"Mas Damar, pulang ya. Ibu masak sayur asem."*
+
+Klik. Selesai.
+
+"Damar," kataku.
+
+"Itu namaku. Dulu." Ia memasukkan ponsel itu ke saku lagi, pelan, seperti menyimpan sesuatu yang bisa pecah. "Aku dateng ke sini dua puluh tahun lalu. Malam itu berat banget. Kelabuku ikut. Dia makan semuanya. Gitarku, bolaku, motorku, masakan ibuku, muka adikku. Semuanya yang aku suka." Ia tersenyum sedikit. "Terus dia kenyang. Nggak ada lagi yang bisa diambil. Jadi dia diem, tipis, nempel di aku. Sisanya ngendap di Rumah Tumpuk."
+
+"Abang nggak suka apa-apa lagi?"
+
+"Nggak." Ia mengatakannya seperti orang bilang ia tidak minum kopi. "Enak, tahu. Nggak suka apa-apa, nggak ada yang bisa diambil. Nggak ada yang bisa ilang. Aku aman." Ia menatapku. "Kamu juga bisa gitu."
+
+Aku memandangi jaketnya. Cokelat yang sudah menyerah. Dan wajahnya di bawah langit-kertas, yang dari tadi tidak berubah warna sama sekali karena memang tidak punya warna untuk berubah.
+
+"Itu sebabnya Abang nggak tepuk tangan," kataku. "Waktu Pak Gagah."
+
+Kelana tidak menjawab.
 
 ---
 
@@ -38,39 +78,49 @@ Suara itu datang dari belakang, dari tempat warna masih ada. Bang Simpul berlari
 
 "Kamu ngapain jauh-jauh ke sini sendirian?" Ia membungkuk, tangan di lutut, persis seperti Pak Pos waktu itu. "Upik bilang... Upik gambar kamu di sini... aku khawatir..."
 
-Di antara patung-patung, sesuatu bergerak.
+Begitu kakinya melewati batas warna, sesuatu terjadi padanya.
 
-Pelaut itu. Yang tadi berdiri diam dengan tali di bahu. Ia menoleh, perlahan, seperti orang yang mendengar namanya dipanggil dari jauh. Lalu ia berjalan. Ke arah Bang Simpul.
+Ia berdiri tegak dan mulai bersenandung. Lagu yang naik-turun seperti ombak, lagu tentang tali dan pelabuhan dan bintang yang dipakai menunjuk jalan. Lalu senandungnya tersendat. Ia mengulang satu baris. Mengulang lagi.
 
-Wajahnya wajah Bang Simpul. Lebih muda, kulit lebih gelap terbakar matahari, mata menyipit seperti orang yang terbiasa menatap cakrawala.
+"Kok lupa," katanya. "Lagu apa ini..."
 
-Bang Simpul menegakkan badan. Menatapnya. Dan mulai bersenandung, lagu yang naik-turun seperti ombak, lagu tentang tali dan pelabuhan dan bintang.
+Dari bayangannya di atas garis-garis pensil, sesuatu berdiri. Abu-abu, besar, berbau garam yang tidak pernah ada di Antahberantah. Bentuknya seperti pelaut: topi, tali tergulung di bahu, jangkar menggantung dari tangannya. Wajahnya tidak ada.
 
-"Harus ada yang megangin pulau," bisiknya. "Kalau aku ikut kapal... siapa yang megangin pulau..."
+"Aku belum pernah liat laut," kata Bang Simpul pelan, menatapnya. "Seumur hidup. Di sini nggak ada laut. Tapi aku suka. Dari lagu ini. Tiap ngiket tali aku bayangin..." Matanya mulai kosong. "Bayangin apa, ya..."
 
 Kelana mengulurkan tangan. "Jangan."
 
-Tapi Pelaut itu sudah terlalu dekat dengan pemiliknya, dan aku sudah berdiri di antara mereka.
+Tapi aku sudah berdiri di antara mereka.
 
 ---
 
-Ia bertarung seperti laut. Talinya melecut dari jauh, lebih jauh dari jangkauan siapa pun yang pernah kuhadapi, dan aku harus menangkisnya dari jarak yang membuatku tidak bisa membalas. Ia melempar simpul-simpul, bulatan tali yang terbang seperti peluru meriam kecil. Lalu ia mengangkat jangkar, jangkar besi berkarat sebesar pintu, dan bayangannya jatuh di garis-garis pensil di bawah kakiku.
-
-Aku lari dari bayangan itu. Jangkarnya menghantam tanah, dan seluruh lanskap sketsa bergetar, garis-garisnya bergoyang seperti kertas yang ditiup.
+Ia bertarung seperti laut. Talinya melecut dari jauh, lebih jauh dari jangkauan siapa pun yang pernah kuhadapi, dan aku menggaris biru untuk menahannya, dari jarak yang membuatku tidak bisa membalas. Ia melempar simpul-simpul, bulatan tali yang terbang seperti peluru meriam kecil. Aku menggaris merah dan meluncur di bawahnya. Lalu ia mengangkat jangkar, jangkar besi sebesar pintu, dan bayangannya jatuh di garis-garis pensil di bawah kakiku. Aku menggaris hijau ke atas, naik, dan jangkar itu menghantam tanah di bawahku, dan seluruh lanskap sketsa bergetar, garis-garisnya bergoyang seperti kertas yang ditiup.
 
 Tapi ia menarik talinya dulu sebelum melecut. Ia memutar simpulnya dulu sebelum melempar. Seperti pelaut yang memeriksa angin sebelum memasang layar.
 
-Ketika ia mengendap, ia jadi jangkar. Jangkar kecil sebesar telapak tangan, dari besi hitam, masih basah oleh air laut yang tidak pernah ada di Antahberantah.
+Dan aku tahu simpul itu. Satu lilitan, satu lipatan, ditarik dari bawah. Tanganku tahu.
 
-Bang Simpul memungutnya.
+Ketika talinya melecut lagi, aku tidak menangkis. Aku menangkap ujungnya dan mengikatnya, cepat, ke tiang garis bantu yang berdiri di dekat kami. Simpul tambat. Pelaut itu tersentak, tertahan, berlutut.
 
-Lama ia menatapnya. Lalu ia menatapku. Lalu wajahnya berubah.
+Bang Simpul berjalan ke arahnya. Pelan. Ia memandangi simpul itu, lalu memandangiku, lalu mengulurkan tangan ke jangkar di tangan pelaut itu.
+
+Pelaut itu pecah. Dan yang tumpah dari retakannya bukan warna yang pernah kulihat di Antahberantah: ungu. Ungu laut jam tujuh malam, ungu tinta cumi, ungu langit di atas pelabuhan yang tidak pernah ada. Warna itu merambat sebentar di garis-garis pensil, mewarnai satu sudut sketsa, lalu berhenti. Satu tetes ungu masuk ke sakuku.
+
+Di tangan Bang Simpul ada jangkar kecil, sebesar telapak tangan, dari besi hitam, masih basah oleh air laut.
+
+---
+
+Bang Simpul memandangi jangkar itu lama. Lalu ia memandangi simpul yang kubuat di tiang garis bantu. Lalu wajahnya berubah.
 
 "Ya ampun," katanya. "Ya ampun. Kamu."
 
 "Bang?"
 
-"Kamu bocah yang dulu!" Suaranya pecah, setengah tertawa, setengah sesuatu yang lain. "Yang nangis nyariin bapaknya! Kamu nyasar ke padang, kecil, ingusan, nggak mau berhenti nangis. Aku kasih tugas biar diem. Aku ajarin megang tali." Ia memegang bahuku dengan kedua tangannya yang seperti akar pohon. "Aku yang ngajarin kamu simpul itu. Satu lilitan, satu lipatan, tarik dari bawah. Kamu belajarnya cepet banget."
+"Kamu bocah yang dulu!" Suaranya pecah, setengah tertawa, setengah sesuatu yang lain. "Yang nangis nyariin bapaknya! Kamu nyasar ke padang, kecil, ingusan, nggak mau berhenti nangis. Aku kasih tugas biar diem. Aku ajarin megang tali." Ia memegang bahuku dengan kedua tangannya yang seperti akar pohon. "Aku yang ngajarin kamu simpul itu. Satu lilitan, satu lipatan, tarik dari bawah. Kamu belajarnya cepet banget. Terus malamnya aku gandeng kamu sampe ujung kiri padang. Kamu nggak mau lepas tanganku."
+
+"Terus?"
+
+"Terus aku bilang, 'Pulang sana, ada yang nungguin.'" Ia tertawa, matanya basah. "Kamu pulang. Kamu nurut."
 
 Aku tidak ingat.
 
@@ -78,17 +128,9 @@ Tapi tanganku ingat. Tanganku selalu ingat.
 
 ---
 
-"Aku udah tahu dari pertama ketemu di alun-alun."
+Kelana masih duduk di batu-lingkaran. Ia tidak lagi tersenyum.
 
-Kelana berdiri beberapa langkah dari kami. Ia tidak lagi tersenyum.
-
-"Kamu tumbuh," katanya. "Tapi mukamu sama. Muka bocah yang nyasar." Ia memasukkan tangan ke saku jaket. "Dan aku yang nganter kamu pulang dulu. Malam itu. Aku gandeng kamu sampai ujung kiri padang. Kamu nggak mau lepas tanganku. Terus aku bilang: 'Pulang sana, ada yang nungguin.' Inget?"
-
-Aku menggeleng.
-
-Kelana tertawa kecil. Lalu tawanya berhenti.
-
-Ia menatapku lama. Dan dengan suara yang sangat pelan, seperti takut didengar patung-patung di sekeliling kami:
+Ia menatapku lama. Dan dengan suara yang sangat pelan, seperti takut didengar garis-garis pensil di sekeliling kami:
 
 "Kamu ke sini bukan karena ketiduran, kan."
 
@@ -102,46 +144,6 @@ Aku tidak menjawab, dan Kelana tidak menunggu jawaban.
 
 Cuma itu. Ia tidak bertanya. Ia tidak menjelaskan bagaimana ia tahu. Dan aku tiba-tiba mengerti bahwa itu karena ia tidak perlu menebak.
 
-Lalu suaranya mengeras sedikit, dan untuk pertama kalinya ada sesuatu yang tajam di dalamnya.
-
-"Lihat sekarang. Dulu aku suruh kamu pulang, dan kamu pulang. Pulang ke mana? Ke hidup yang bikin kamu kayak gini." Ia membentangkan tangan ke arah patung-patung, ke arah lanskap yang belum selesai. "Aku nggak mau nyuruh siapa-siapa pulang lagi."
-
----
-
-Malam itu kami duduk di sebuah batu yang cuma berupa garis lingkaran, di tengah lanskap sketsa. Bang Simpul tertidur, memeluk jangkar kecilnya.
-
-Kelana mengeluarkan ponsel dari saku jaket. Ponsel tua, layar kecil, tombol-tombol karet yang hurufnya sudah hilang. Model yang sudah tidak dijual di mana pun sejak bertahun-tahun.
-
-"Baterainya nggak pernah abis," katanya. "Dua puluh tahun. Nggak pernah abis."
-
-Ia menekan satu tombol. Dari speaker yang kecil dan sember, terdengar suara perempuan. Muda. Mungkin enam belas, tujuh belas tahun.
-
-*"Mas Damar, pulang ya. Ibu masak sayur asem."*
-
-Klik. Selesai.
-
-Kelana menekan tombolnya lagi.
-
-*"Mas Damar, pulang ya. Ibu masak sayur asem."*
-
-"Damar," kataku.
-
-"Itu namaku. Dulu." Ia memasukkan ponsel itu ke saku lagi, pelan, seperti menyimpan sesuatu yang bisa pecah. "Adikku. Aku udah nggak inget mukanya. Aku nggak inget muka ibuku. Aku nggak inget rumahku di mana, kerjaanku apa, kenapa malam itu berat banget." Ia menatap tangannya sendiri. "Yang aku inget cuma suara ini. Sama sayur asem."
-
-Aku tahu pola ini. Yang hampir terjadi, kalau dibiarkan, menimpa ingatan.
-
-"Kelana. Yang punyamu di mana?"
-
-Ia tidak menjawab. Tapi matanya bergerak, sekilas, ke kiri. Lalu cepat-cepat kembali.
-
-Aku menoleh ke kiri.
-
-Di tepi lanskap, di tempat garis-garis pensil paling tipis, berdiri satu sosok. Laki-laki berjaket lusuh, rambut terlalu panjang, tas ransel di punggung. Ia satu-satunya patung yang tidak menghadap ke tengah. Ia menghadap ke kiri. Ke arah padang. Ke arah pulang.
-
-Damar yang pulang.
-
-Kelana tidak menoleh ke sana. Ia sengaja tidak menoleh ke sana. Aku memperhatikannya sepanjang malam, dan tidak sekali pun ia menoleh ke sana.
-
 ---
 
 Lalu senja datang.
@@ -152,97 +154,105 @@ Dari tempat kami duduk, aku bisa melihat jauh ke kiri. Melewati garis-garis pens
 
 Dan di semua tempat itu, orang-orang berhenti.
 
-Aku bisa melihat mereka, kecil-kecil seperti semut. Berhenti di tengah apa pun yang sedang mereka lakukan. Dan menatap ke arah sini. Ke tempat ini. Ke patung-patung, ke pelaut yang sudah jadi jangkar, ke pengantin yang layu, ke Damar yang menghadap ke kiri.
+Aku bisa melihat mereka, kecil-kecil seperti semut. Berhenti di tengah apa pun yang sedang mereka lakukan. Dan menatap ke arah sini. Ke tempat ini. Ke kota di atas kura-kura yang belum punya atap, ke minimarket yang lampunya berkedip, ke aku.
 
-Mereka menatap tempat yang penuh hidup yang belum selesai.
-
-Aku tidak tahu kenapa mereka menatapnya. Tidak ada yang tahu. Mungkin tidak ada yang perlu tahu.
+Aku tidak tahu kenapa mereka menatapnya. Tidak ada yang tahu. Tapi untuk pertama kalinya, aku tidak merasa ditatap. Aku merasa ditunggu.
 
 ---
 
 ## Bab 10. A Life That Is Still Yours
 
-Patung-patung mulai bergerak di tengah malam.
+Tengah malam, lampu minimarket itu berhenti berkedip dan menyala terang.
 
-Bukan satu. Semuanya. Pengantin, guru, pembalap, penyair, pilot. Mereka menoleh, satu per satu, seperti orang-orang yang tiba-tiba mendengar nama mereka dipanggil dari rumah. Dan mereka mulai berjalan. Ke kiri. Ke arah dunia. Ke arah pemilik mereka.
+Pintunya terbuka. Abu-abu mengalir keluar lebih deras, dan di tengah alirannya, seseorang berjalan keluar. Rompi minimarket. Papan nama yang hurufnya tidak terbaca. Wajahku, abu-abu, dengan lingkaran hitam di bawah mata.
 
-"Jangan," kata Kelana, berdiri. "Jangan, jangan."
+Si Lelah, kataku dalam hati. Aku tidak tahu dari mana nama itu datang. Mungkin dari tempat yang sama dengan semua nama di sini.
 
-Tapi mereka terlalu banyak. Mereka sudah terlalu lama ditahan. Dan ketika mereka berjalan, mereka mulai menyatu. Tangan pengantin menyatu dengan bahu guru. Helm pembalap melebur ke penggaris kayu. Satu demi satu, mereka bergabung jadi sesuatu yang besar, yang tidak punya satu wajah tapi punya ratusan, yang bergerak dengan langkah ratusan kaki.
+Ia berhenti di tengah kota yang belum beratap dan menatapku. Untuk pertama kalinya, ia menatapku.
 
-Yang Ditahan.
+"Jangan," kata Kelana di belakangku. Bukan memohon. Memperingatkan. "Yang ini nggak bisa dikalahin."
 
-Kelana berdiri di pinggir, tangannya terulur, memohon. "Jangan dilepas. Tolong. Mereka bakal ilang."
-
-Gumpalan itu berbalik ke arahku.
+Aku menarik pena.
 
 ---
 
-Ia bertarung dengan semua yang pernah kuhadapi.
+Ia bertarung dengan semua yang kupunya.
 
-Piring-piring Juru Masak Kota melayang dari tubuhnya, berputar seperti cakram. Lalu gendang Pemusik Panggung mulai berdentum dari dalamnya, *dum, dum, dum*, dan serangan-serangannya jatuh di ketukan, dan aku menghitung lagi seperti dulu. Lalu pintu-pintu muncul di sekeliling kami, pintu-pintu Rumah Tumpuk yang melayang di lanskap kosong, dan ia menghilang ke satu dan muncul dari yang lain, berputar seperti Penari. Lalu tali Pelaut, lalu jangkar, lalu bayangan besar yang jatuh di kakiku.
+Ketika aku menggaris merah dan meluncur, ia menggaris abu-abu dan meluncur juga, lebih cepat. Ketika aku menggaris biru, ia membuat perisai abu-abu yang memantulkan semua seranganku kembali padaku. Rak-rak minimarket berjatuhan dari udara kosong, bayangannya membesar di garis-garis pensil di bawah kakiku. Troli belanja melesat berbaris seperti peluru. Gulungan struk kasir melecut seperti tali Pelaut. Dan di bawah semuanya, bunyi pemindai barang, *tit, tit, tit*, berirama seperti gendang Pemusik, dan setiap serangannya jatuh di ketukan itu.
 
-Aku sudah mempelajari semuanya. Satu per satu, di kampung, di alun-alun, di tumpukan rumah. Setiap tanda, setiap irama, setiap pintu yang berderit sebelum dibuka. Aku tidak tahu kenapa semuanya terasa seperti persiapan untuk malam ini.
+Aku sudah mempelajari semuanya. Satu per satu, di kampung, di alun-alun, di tumpukan rumah. Setiap tanda, setiap irama, setiap pintu yang berderit sebelum dibuka. Aku membaca semuanya. Aku menghindari semuanya. Aku mengenainya, berkali-kali.
 
-Ketika ia akhirnya pecah, ia tidak meledak. Ia terurai.
+Dan setiap kali aku mengenainya, ia berdiri lagi. Tidak terluka. Tidak lebih lambat. Ia merapikan rompinya, dan kembali bekerja.
 
-Pengantin melepaskan diri dari guru. Guru melepaskan diri dari pembalap. Satu demi satu mereka terpisah lagi, dan begitu terpisah, mereka mengendap. Mengecil dan memudar dan jatuh, jadi benda-benda kecil yang berhamburan di garis-garis pensil seperti hujan pelan: cincin, penggaris, kunci motor, pena bulu, sepatu bayi, tiket, kunci, kancing, kancing, kancing.
+Setiap kali aku mengenainya, ujung jariku memucat lagi.
 
-Dan jauh di kiri, di dunia yang masih berwarna, aku melihat orang-orang berhenti. Bapak di Rumah Tumpuk. Mbak Ani di alun-alun. Mas Tono dengan sate di tangan. Mereka berhenti, terdiam, seperti mendengar sesuatu jatuh di rumah mereka sendiri.
+Ruas kedua. Ruas ketiga. Telapak tangan. Penaku makin berat. Warnanya makin tipis, merah jadi merah muda, kuning jadi krem, seperti tinta yang dicairkan. Langkahku makin pendek. Aku menggaris merah dan garisnya cuma setengah jadi, dan aku jatuh di tengahnya, di atas lutut, di garis-garis pensil.
 
-Lalu, satu per satu, mereka tersenyum.
+Si Lelah berdiri di depanku. Ia tidak menyerang. Ia tidak perlu.
 
-Kelana berlutut di tengah benda-benda yang berhamburan. Ia tidak menangis. Ia hanya memungut satu cincin, menatapnya, dan menaruhnya lagi di tanah dengan sangat hati-hati.
-
----
-
-Di tengah lanskap, di tempat yang tadinya kosong, ada meja gambar.
-
-Meja gambar yang miring, dengan lampu jepit dan penggaris T. Dan di kursinya, membelakangiku, seseorang sedang menggambar.
-
-Ia mengikutiku. Aku sadar itu sekarang. Lapak kosong di alun-alun. Kamar di puncak Rumah Tumpuk. Sekarang di sini. Setiap kali, sedikit lebih dekat.
-
-Aku berjalan ke arahnya. Tanganku tidak terangkat. Aku tidak tahu harus apa dengan tanganku, jadi aku membiarkannya tergantung.
-
-Di sebelah meja gambar ada kursi lain. Kursi plastik biasa, kosong.
-
-Aku duduk.
+Ia tidak pernah capek. Ia capek itu sendiri.
 
 ---
 
-Ia tidak menoleh. Ia terus menggambar: kota di atas kura-kura, versi yang jauh lebih bagus dari yang dulu kugambar di buku sketsa. Garis-garisnya yakin. Bayangannya tepat. Ia menggambar seperti orang yang tidak pernah berhenti.
+Aku berhenti.
 
-Aku memperhatikannya lama.
+Bukan menyerah. Aku tidak tahu apa namanya. Aku hanya berhenti mengangkat pena, dan berhenti mencoba berdiri, dan duduk di garis-garis pensil dengan napas yang tidak mau ikut.
 
-Lalu ia menggeser sebuah pena ke arahku, tanpa melihat. Dan selembar kertas kosong.
+Si Lelah menatapku sebentar. Lalu ia berbalik, berjalan ke dinding kaca minimarket, duduk bersandar di sana, dan mengeluarkan uang logam dari saku rompinya. Mulai menghitung. Lima ratus, lima ratus, seribu. Menyusun menara-menara kecil. Merobohkannya. Menyusunnya lagi.
 
-Aku mengambil pena itu. Tanganku kaku. Sudah tujuh tahun. Aku menarik satu garis, dan garisnya bergetar dan miring dan sama sekali tidak bagus.
+Aku memandanginya lama.
 
-Ia tidak berkomentar. Ia terus menggambar kotanya.
+Lalu aku berdiri, pelan, dan berjalan ke arahnya. Tanganku tidak terangkat. Aku tidak tahu harus apa dengan tanganku, jadi aku membiarkannya tergantung.
 
-Aku menarik garis kedua. Sedikit lebih lurus. Lalu ketiga. Aku tidak menggambar apa-apa; aku hanya menarik garis, garis di sebelah garis, seperti orang yang belajar berjalan lagi setelah lama sakit.
+Aku duduk di sebelahnya. Bersandar ke kaca yang sama. Bahuku hampir menyentuh bahunya.
 
-Kami menggambar bersama, di tengah lanskap yang belum selesai, dalam diam, lama sekali.
+Ia terus menghitung.
 
-Tidak ada yang bicara. Tidak ada yang perlu bicara.
+---
 
-Ketika aku mengangkat kepala lagi, kursinya kosong.
+Aku tidak tahu berapa lama kami duduk begitu.
 
-Di meja gambar, di atas kota di atas kura-kura yang sudah selesai, ada sebatang pena. Pena gambar biasa, hitam, ujungnya masih basah.
+Aku memikirkan Nek Sumi di tangga Rumah Tumpuk, yang tidak bertanya apa-apa. Bu Ratmi dan bangku kecil di sebelah kompornya. Pak Pos yang berlari tanpa menang. Pak Gagah yang lagunya jelek.
 
-Aku memungutnya.
+Lalu aku mendengar suaraku sendiri.
 
-Aku menunggu sesuatu terjadi. Kalimat bijak dari langit. Perasaan lega yang besar. Jawaban.
+"Aku capek."
 
-Tidak ada. Cuma pena, di tanganku, dan tanganku yang masih ingat sedikit caranya.
+Kata-kata itu keluar kecil, serak, seperti barang yang terlalu lama disimpan di kardus. Aku tidak pernah mengatakannya. Tidak pada Bang Feri. Tidak pada Ibu, yang tertidur di depan mesin jahit. Tidak pada Nala, waktu aku menghapus *aku juga pengen* dan mengirim *selamat ya*. Enam tahun aku bilang tidak apa-apa dengan nada yang pas.
+
+"Aku capek banget," kataku lagi. "Aku nggak tahu harus ngapain sama capeknya."
+
+Si Lelah berhenti menghitung.
+
+Menara uang logam di depannya berdiri, setengah jadi. Ia tidak merobohkannya. Ia menoleh padaku, dengan wajahku yang abu-abu, dan untuk pertama kalinya matanya tidak kosong. Matanya cuma lelah. Lelah yang biasa, yang manusia, yang punya ujung.
+
+"Aku juga," katanya. Suaranya suaraku.
+
+Lalu ia menyandarkan kepalanya di bahuku, dan memejamkan mata.
+
+---
+
+Abu-abu di sekeliling kami berhenti mengalir.
+
+Tidak hilang. Kota di atas kura-kura masih belum beratap. Garis-garis pensil masih garis-garis pensil. Minimarket masih abu-abu, dan Si Lelah masih bersandar di bahuku, berat, hangat, seperti anak yang tertidur di angkot. Tapi asap yang keluar dari pintu itu berhenti. Diam. Seperti air yang tidak lagi tumpah, walau gelasnya belum diangkat.
+
+Kelabu tidak hilang. Ia berhenti. Ada bedanya.
+
+Tangan Si Lelah yang tadi menghitung terbuka sedikit dalam tidurnya. Di telapaknya ada kertas, diremas kecil-kecil, sudah lama. Aku mengambilnya dan membukanya pelan-pelan di atas lutut.
+
+Kota di atas kura-kura. Gambar yang asli, dari buku sketsaku, setengah jadi. Pojok kanan bawahnya sobek.
+
+Aku mengeluarkan sobekan kertas dari sakuku, yang kupungut di kamar di puncak Rumah Tumpuk. Kaki kura-kura, sedikit hijau. Pas.
+
+Aku tidak menyelesaikan gambar itu. Aku melipatnya, dan menyimpannya di saku, bersama pena yang ujungnya pelan-pelan kembali berwarna. Merah dulu. Lalu yang lain.
 
 ---
 
 "Tinggal, ya?"
 
-Kelana berdiri di sebelahku. Ia tidak lagi memohon. Ia bertanya, pelan, seperti orang bertanya apakah kau mau secangkir teh lagi.
+Kelana berdiri di sebelahku. Ia tidak lagi memperingatkan. Ia bertanya, pelan, seperti orang bertanya apakah kau mau secangkir teh lagi.
 
-"Di sini kamu bisa gambar tiap hari. Nggak ada shift. Nggak ada yang nanya besok mau ngapain. Kita berdua aja. Aku temenin."
+"Di sini kamu bisa gambar tiap hari. Nggak ada shift. Nggak ada yang nanya besok mau ngapain. Dia udah tidur. Kita berdua aja. Aku temenin."
 
 Dan aku hampir mengangguk.
 
@@ -254,7 +264,7 @@ Kami duduk di batu-lingkaran, aku dan Kelana, dan menatap langit-kertas yang men
 
 Lalu senja itu selesai, dan senja yang sama datang lagi.
 
-Langit yang sama. Garis-garis yang sama. Kelana yang sama di sebelahku, dengan senyum yang sama. Hanya warnanya sedikit lebih pucat. Abu-abu yang sedikit lebih abu-abu.
+Langit yang sama. Garis-garis yang sama. Kelana yang sama di sebelahku, dengan senyum yang sama. Hanya warnanya sedikit lebih pucat. Abu-abu yang sedikit lebih abu-abu. Ujung penaku memucat lagi.
 
 Dan di bawahnya, jauh sekali: *tit, tit, tit*.
 
@@ -280,13 +290,15 @@ Kelana tidak kaget. Ia mengangguk pelan, seperti sudah tahu dari awal.
 
 Hanya itu. Aku tidak bilang semuanya akan baik-baik saja. Aku tidak tahu itu. Aku cuma tahu aku mau pulang.
 
+Aku menoleh ke dinding kaca minimarket. Si Lelah tidak ada lagi di sana. Tidak ada yang tersandar di bahuku. Aku tidak tahu ke mana ia pergi. Tapi badanku terasa lebih berat dari tadi, seperti ada yang ikut menumpang. Kurasa aku tahu.
+
 "Ikut," kataku. "Kelana. Damar. Ikut pulang."
 
 Ia menggeleng.
 
 "Adikmu nunggu. Ibumu masak sayur asem. Kamu masih bisa..."
 
-Aku mendengar suaraku sendiri. Suara yang terang dan yakin, suara yang sama yang kupakai di warung Nek Sumi, malam itu. *Belum terlambat, Nek. Berangkat aja.*
+Aku mendengar suaraku sendiri. Suara yang terang dan yakin, suara yang sama yang kupakai di alun-alun, waktu mengejar pesawat kertas Mas Tono. Suara orang yang mau membereskan.
 
 Aku berhenti.
 
@@ -302,19 +314,13 @@ Kelana diam. Lalu, perlahan, wajahnya berubah. Bukan tersenyum; melunak.
 
 Ia bercerita. Lama. Tentang dapur yang sempit, tentang panci yang pegangannya patah satu, tentang adiknya yang selalu mengambil jagung paling besar. Ingatan-ingatan kecil yang keluar satu per satu, seperti kancing yang lama hilang dan tiba-tiba ditemukan di saku celana. Aku tidak bilang apa-apa. Aku cuma mendengarkan.
 
+Dan di ujung lengan jaketnya yang cokelat-menyerah, di jahitan manset kirinya, muncul sedikit warna. Hijau. Hijau kacang panjang. Selebar kuku.
+
+Kelana tidak melihatnya. Aku tidak memberitahunya.
+
 Aku tidak bisa membawanya pulang. Aku tahu itu sekarang. Bukan karena aku kurang berusaha. Karena itu bukan pulangku. Itu pulangnya.
 
----
-
 "Mungkin nanti," kata Kelana, ketika ceritanya habis.
-
-Ia berdiri, membersihkan celananya dari debu pensil. Lalu ia merentangkan tangan ke arah lanskap, ke arah patung-patung terakhir yang masih tersisa, yang tidak ikut menyatu tadi. Dan ia melepaskannya. Aku tidak tahu bagaimana; tidak ada yang berubah di tangannya. Tapi patung-patung terakhir itu mengendap, satu per satu, dengan bunyi *ting* yang lembut.
-
-Semuanya. Kecuali satu.
-
-Di tepi kiri, Damar yang pulang masih berdiri. Menghadap ke kiri.
-
-Kelana tidak menoleh ke sana. Tapi ia juga tidak membawanya pergi.
 
 ---
 
@@ -322,35 +328,47 @@ Upik ada di sana waktu aku berbalik. Tentu saja Upik ada di sana.
 
 Ia menyodorkan kertas terakhir.
 
-Sebuah kamar. Kamarku. Kamar yang asli, bukan yang di puncak Rumah Tumpuk. Kasur, meja kecil, kardus di bawah kasur. Dan jendela dengan kusen hijau yang catnya mengelupas di pojok kiri bawah. Jendela itu terbuka. Lebar. Dan cahaya pagi masuk melaluinya, kuning dan miring, jatuh di lantai.
+Sebuah kamar. Kamarku. Kamar yang asli, berwarna, bukan yang di puncak Rumah Tumpuk. Kasur, meja kecil, kardus di bawah kasur. Dan jendela dengan kusen hijau yang catnya mengelupas di pojok kiri bawah. Jendela itu terbuka. Lebar. Dan cahaya pagi masuk melaluinya, kuning dan miring, jatuh di lantai.
 
 "Ini belum kejadian," kata Upik. "Tapi bisa."
 
 Aku menatap gambar itu lama.
 
-"Upik," kataku. "Kamu nggak punya yang hampir, ya?"
+"Upik," kataku. "Kamu nggak pernah kena Kelabu, ya?"
 
 Upik berpikir. Ia menggaruk kepalanya dengan krayon.
 
-"Upik masih kecil, Kakak," katanya. "Upik belum sempet hampir apa-apa."
+"Upik masih kecil, Kakak," katanya. "Upik belum sempet capek."
 
 ---
 
 Bang Simpul mengantarku sampai Padang Gantung.
 
-Perjalanan pulang lebih cepat dari perjalanan datang. Lanskap sketsa, lalu Rumah Tumpuk, di mana Mbak Tari melambaikan selendang jingga dari jendela lantai tiga belas. Alun-alun, di mana Pak Gagah memainkan lagu yang sama dengan kunci yang salah di tempat yang sama, dan Bu Ratmi menyodorkan segelas wedang untuk diminum sambil jalan. Kampung Jam Tujuh, di mana jam masih menunjuk pukul tujuh, dan Nek Sumi membungkuskan nasi uduk, dan Upik duduk di kursi biru muda dengan kaki berayun-ayun.
+Perjalanan pulang lebih cepat dari perjalanan datang. Lanskap sketsa, lalu Rumah Tumpuk, di mana kabutnya sudah turun sampai pinggang dan Mbak Tari melambaikan selendang jingga dari jendela lantai tiga belas. Alun-alun, di mana Pak Gagah memainkan lagu yang sama dengan kunci yang salah di tempat yang sama, dan Bu Ratmi menyodorkan segelas wedang untuk diminum sambil jalan. Kampung Jam Tujuh, di mana jam masih menunjuk pukul tujuh, dan Nek Sumi duduk di kursi birunya, dan Upik duduk di bangku di sebelahnya dengan kaki berayun-ayun.
 
 "Pagi!" kata seseorang. "Udah sarapan?"
 
 "Udah, Bu," kataku. Dan untuk pertama kalinya, itu benar.
 
+Di mulut gang, Pak Pos berlari ke arahku, ngos-ngosan, mengacungkan sebuah amplop.
+
+"Nak! Ada surat buat kamu! Kan aku bilang, nanti aku anter."
+
+Amplopnya putih, polos. Namaku tertulis di depan, dengan huruf yang tidak kukenal. Tidak ada nama pengirim. Aku membukanya.
+
+Di dalamnya ada selembar kertas. Kosong.
+
+Pak Pos melongok. "Lho. Kosong?" Ia menggaruk tengkuk, lalu tertawa. "Ya udah. Berarti kamu yang nulis."
+
+Aku melipat kertas itu dan menyimpannya di saku, bersama pena dan gambar kota di atas kura-kura.
+
 ---
 
-Di Padang Gantung, Bang Simpul berhenti di depan tiang jemuran paling ujung. Tiang paling kiri. Di atasnya melayang satu pulau kecil, pulau yang tidak pernah kuperhatikan, ditambat dengan tali yang sudah lapuk.
+Di Padang Gantung, Bang Simpul berhenti di depan tiang jemuran paling ujung. Tiang paling kiri.
 
-"Ini yang terakhir," katanya.
+"Sampe sini," katanya. "Dulu juga sampe sini."
 
-Ia mulai mengurai simpulnya. Satu lilitan, satu lipatan. Tangannya yang seperti akar pohon bekerja pelan-pelan, hati-hati.
+Ia tidak menyanyikan lagu lautnya diam-diam lagi. Ia menyanyikannya keras-keras, sumbang, sambil menggulung tali, dan Si Gendut di atas kami bergoyang seperti ikut menari.
 
 "Bang."
 
@@ -358,13 +376,15 @@ Ia mulai mengurai simpulnya. Satu lilitan, satu lipatan. Tangannya yang seperti 
 
 "Makasih udah ngajarin."
 
-Bang Simpul mendengus. "Kamu yang belajarnya cepet." Simpul terakhir terlepas. Tali itu jatuh ke rumput. Pulau kecil di atas kami mulai naik, pelan, bebas, ke langit yang terlalu biru. "Udah sana. Ada yang nungguin."
+Bang Simpul mendengus. "Kamu yang belajarnya cepet." Ia menepuk punggungku, keras, sekali. "Udah sana. Ada yang nungguin."
 
 Dan aku berjalan.
 
 Ke kiri.
 
 Sepanjang perjalanan ini aku selalu berjalan ke kanan. Ke arah yang ditatap semua orang setiap senja. Sekarang aku berjalan ke arah sebaliknya, dan rasanya aneh, seperti menulis dengan tangan yang lain.
+
+Badanku berat. Langkahku tidak panjang. Ada yang ikut menumpang, dan aku tahu ia akan ikut sampai rumah.
 
 Lagu itu mulai terdengar. Lagu lama. Lagu yang dulu kudengar setiap malam sambil menggambar. Tapi kali ini suaranya tidak tipis, tidak pecah. Kali ini terang, seperti dimainkan di ruangan yang jendelanya terbuka.
 

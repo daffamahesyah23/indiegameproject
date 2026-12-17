@@ -1,5 +1,7 @@
 # PHASE 3: Character Bible (draft 1)
 
+> **Konsep lama.** Dokumen ini masih memakai konsep "yang hampir" yang sudah diganti Kelabu (STORY_BIBLE C52). Akan ditulis ulang mengikuti buku di `story/buku/`.
+
 Bagian dari `story/STORY_BIBLE.md`. Semua CANON di sini bersumber "rekomendasi, disetujui umum" kecuali disebut lain.
 
 Setiap tokoh punya hidup sendiri, humor sendiri, dan urusan sepele sendiri. Tidak ada yang hidup hanya untuk menunggu protagonis.

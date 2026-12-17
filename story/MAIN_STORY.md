@@ -1,5 +1,7 @@
 # PHASE 5 dan 6: Main Story dan Narrative Details (draft 1)
 
+> **Konsep lama.** Dokumen ini masih memakai konsep "yang hampir" yang sudah diganti Kelabu (STORY_BIBLE C52). Akan ditulis ulang mengikuti buku di `story/buku/`.
+
 Bagian dari `story/STORY_BIBLE.md`. Beat per bab, bukan naskah penuh. Dialog yang ditulis di sini adalah dialog kunci; sisanya ditulis saat produksi dengan nada yang sama.
 
 Kode foreshadowing: **[F1]** ditanam, **[F1 dibayar]** dilunasi. Daftar lengkapnya di bawah dan diperiksa di `AUDIT.md`.

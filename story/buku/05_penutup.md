@@ -90,7 +90,7 @@ Aku tidak membukanya. Belum.
 
 Kamarku sama persis.
 
-Kasur, meja kecil, kardus di bawah kasur. Jendela dengan kusen hijau yang catnya mengelupas di pojok kiri bawah. Stiker band yang setengah tersobek di pintu. Tidak ada meja gambar. Tidak ada komik bernama aku. Tidak ada surat dari sekolah seni.
+Kasur, meja kecil, kardus di bawah kasur. Jendela dengan kusen hijau yang catnya mengelupas di pojok kiri bawah. Stiker band yang setengah tersobek di pintu. Tidak ada kota di atas kura-kura. Tidak ada pena yang ujungnya berganti warna. Tidak ada surat kosong di saku.
 
 Kertas TUTUP PERMANEN masih ada di meja, terlipat empat, di sebelah kartu kuning dari rumah sakit. Jadwal kontrol: lusa, jam sembilan. Di sebelahnya, set pena, masih terbungkus.
 
@@ -166,9 +166,11 @@ Aku duduk di meja dan menarik set pena itu ke arahku.
 
 Plastiknya keras dan susah dirobek. Aku menggigitnya di ujung, seperti dulu menggigit bungkus permen. Plastik itu robek dengan bunyi yang terlalu keras untuk kamar sekecil ini.
 
-Dua belas pena. Ukuran ujungnya berbeda-beda. Aku mengambil yang paling tipis.
+Dua belas pena. Ukuran ujungnya berbeda-beda. Lengkap. Yang paling tipis juga ada, di ujung, hitam, belum pernah disentuh siapa-siapa.
 
-Aku membuka buku sketsa ke halaman kosong. Halaman setelah gambar terakhir yang kubuat umur tujuh belas, setengah jadi, kota yang belum ada atapnya.
+Aku mengambil yang paling tipis.
+
+Aku membuka buku sketsa ke halaman kosong. Halaman setelah gambar terakhir yang kubuat umur tujuh belas, setengah jadi, kota di atas kura-kura yang belum ada atapnya. Pojok kanan bawahnya sobek. Aku tidak ingat pernah merobeknya.
 
 Aku menarik satu garis.
 
@@ -179,6 +181,8 @@ Satu garis saja. Aku tidak menggambar apa-apa. Aku tidak tahu mau menggambar apa
 Tanganku ingat. Sedikit.
 
 Itu cukup. Untuk hari ini, itu cukup.
+
+Besok satu garis lagi. Walau dikit. Walau jelek.
 
 ---
 
@@ -208,20 +212,24 @@ Tapi kayaknya... aku pengin tahu.
 
 ## Setelah kredit
 
-Padang Gantung. Senja.
+Kampung Jam Tujuh. Senja.
 
-Langit berwarna jeruk, lalu kunyit, lalu warna yang tidak ada namanya. Semua orang berhenti. Bang Simpul di tengah tarikan tali. Anak-anak yang mengejar surat. Pak Haji di bawah tiang nomor empat. Semuanya menatap ke kanan, ke arah garis samar di ujung langit, seperti setiap senja, seperti selalu.
+Langit berwarna jeruk, lalu kunyit, lalu warna yang tidak ada namanya. Semua orang berhenti. Pak Pos di tikungan, berlari di tempat. Pak Ronda dengan senter yang belum dinyalakan. Anak-anak di pagar sawah, yang sekarang hijau sampai ke ujung. Semuanya menatap ke kanan, ke arah garis samar di ujung langit, seperti setiap senja, seperti selalu.
 
-Di tepi kiri padang, di dekat tiang jemuran paling ujung yang talinya sudah terlepas, berdiri seorang laki-laki berjaket lusuh dengan ransel di punggung. Damar yang pulang. Menghadap ke kiri.
+Di kaki garis itu tidak ada lagi abu-abu yang mengalir. Hanya garis. Tempat yang belum digambar.
 
-Dan di tengah padang, di antara semua orang yang menatap ke kanan, ada satu yang tidak.
+Di warung, Kelana duduk di bangku panjang, di sebelah kursi biru muda yang sedang diduduki pemiliknya.
 
-Kelana menoleh.
+"Nek," katanya. "Bisa masak sayur asem?"
 
-Pelan. Seperti orang yang mendengar namanya dipanggil dari jauh, dari dapur yang sempit, dari suara yang hampir ia lupakan.
+Nek Sumi menoleh. "Bisa. Asemnya mau banyak?"
 
-Ia menatap ke kiri.
+Kelana diam lama.
 
-Ia tidak berjalan. Ia hanya menatap.
+"Banyak," katanya. "Jagungnya dipotong gede."
 
-Untuk pertama kalinya.
+Nek Sumi berdiri, mengambil panci, dan mulai memotong jagung. Gede-gede.
+
+Semua orang di kampung itu masih menatap ke kanan. Kelana tidak. Untuk pertama kalinya, ia menatap ke panci di atas kompor, ke uapnya yang naik, ke jagung yang dipotong terlalu besar.
+
+Di manset kiri jaketnya, hijau kacang panjang itu sudah selebar dua jari.

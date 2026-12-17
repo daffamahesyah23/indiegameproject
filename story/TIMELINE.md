@@ -1,5 +1,7 @@
 # PHASE 4: Master Timeline (draft 1)
 
+> **Konsep lama.** Dokumen ini masih memakai konsep "yang hampir" yang sudah diganti Kelabu (STORY_BIBLE C52). Akan ditulis ulang mengikuti buku di `story/buku/`.
+
 Bagian dari `story/STORY_BIBLE.md`. Ini kebenaran objektif. Pemain tidak pernah melihat semuanya, dan beberapa hal sengaja tidak pernah dijelaskan (C7).
 
 Tahun dihitung mundur dari malam krisis (T).
