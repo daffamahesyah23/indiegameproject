@@ -38,7 +38,6 @@ export default {
   // Alur: berjalan ke kanan. Di depan rumah hijau Bu Lastri yang menjemur kasur menyapa (jemur).
   //   Lalu seorang bapak bersepeda datang dari kanan, mengerem, kring dua kali (sepeda), lalu mengayuh pergi.
   //   Lalu dua anak berlari lewat (anak), lalu seven.
-  //   Setelah itu sapaan orang kampung muncul sebagai gelembung kecil saja (greet), tanpa kotak dialog.
   jemur: [
     { who: 'Bu Lastri', text: 'Pagi! Udah sarapan?' },
     { who: 'Aku', text: 'Belum, Bu.' },
@@ -57,7 +56,6 @@ export default {
     { inner: 'Tapi orang-orang di sana menganggap pukul tujuh itu jam yang benar, jadi semua orang selalu merasa baru mau sarapan, sepanjang hari.' },
     { inner: 'Tidak ada yang menganggapnya aneh. Tidak ada yang bisa menjelaskan kenapa.' },
   ],
-  greet: ['Pagi!', 'Udah sarapan?', 'Sarapan dulu, Nak.', 'Jam tujuh, jam tujuh.'],
 
   // ===== PERIKSA (pilihan): tiga jam =====
   // Alur: panah di pos ronda, di menara, di jam dinding warung. Setelah ketiganya dilihat, muncul pikiran clocks.

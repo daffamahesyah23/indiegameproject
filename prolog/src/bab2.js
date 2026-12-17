@@ -99,11 +99,6 @@ export function createBab2(X) {
     if (S.fight) return;
     if (B.race) raceTick(B);
     if (B.home) homeTick(B);
-    // the greetings after the scripted ones: a word over whoever the protagonist walks past (no box)
-    if (B.greeted && !S.dlg && !X.busy()) for (const n of R().npcs) {
-      if (n.hidden || ['upik', 'pelari', 'pakpos', 'sepeda'].includes(n.id) || Math.abs(n.x - hero.x) > 26 || B.said.has('g' + n.id)) continue;
-      B.said.add('g' + n.id); think(D.greet[B.said.size % D.greet.length]);
-    }
     if (X.busy() || S.dlg) return;
     const x = hero.x, once = (k) => (B.said.has(k) ? false : (B.said.add(k), true));
     if (B.home) return;
