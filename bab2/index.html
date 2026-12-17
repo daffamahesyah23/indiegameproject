@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Tes Bab 2: Kampung Jam Tujuh</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../prolog/style.css?v=4">
+<style>
+  #pick { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-start; overflow-y: auto; justify-content: center; background: #0b0d14; color: #e9e2d0; font: 15px/1.4 monospace; }
+  #pick .box { max-width: 420px; padding: 14px 22px; margin: auto; }
+  #pick h1 { font-size: 18px; margin: 0 0 4px; color: #f2b648; }
+  #pick p { margin: 0 0 14px; color: #a9a296; font-size: 13px; }
+  #pick button { display: block; width: 100%; margin: 5px 0; padding: 7px 12px; text-align: left; font: inherit; color: #e9e2d0; background: #1b1f2c; border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; }
+  #pick button:hover, #pick button:focus { background: #283048; border-color: #f2b648; outline: none; }
+  #pick button small { color: #8f8a80; }
+  #back { position: fixed; left: 50%; transform: translateX(-50%); bottom: 6px; z-index: 9; padding: 4px 8px; font: 12px monospace; color: #e9e2d0; background: rgba(20, 22, 32, 0.6); border: 1px solid #3a4058; border-radius: 3px; cursor: pointer; opacity: 0.8; }
+</style>
+</head>
+<body data-start="bab2">
+<canvas id="view"></canvas>
+<canvas id="hud"></canvas>
+<img id="drawing" class="hidden" src="../assets/drawings/kota-di-atas-kura-kura-crop.jpg" alt="Gambar kota di atas kura-kura">
+<input id="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nama">
+<div id="error" class="error hidden"></div>
+<div id="pick">
+  <div class="box">
+    <h1>Tes Bab 2: Kampung Jam Tujuh</h1>
+    <p>Pilih mulai dari mana. Beat sebelumnya dianggap sudah selesai. A/D jalan, E atau Spasi periksa dan lanjut.</p>
+    <button data-from="awal">1. Tiba di kampung <small>(jemuran, sepeda, dua anak, jam jam yang berhenti)</small></button>
+    <button data-from="warung">2. Warung Nek Sumi <small>(kursi biru, sepiring nasi uduk)</small></button>
+    <button data-from="upik">3. Upik dan gambarnya <small>(tembok samping warung)</small></button>
+    <button data-from="sore">4. Sore: Pak Pos dan si pelari <small>(sampai mulai bertarung)</small></button>
+    <button data-from="fight">5. Bertarung dengan Pelari <small>(tangan kosong: J dorong, tahan K tangkis)</small></button>
+    <button data-from="malam">6. Malam pertama <small>(bale warung, sampai Bersambung)</small></button>
+  </div>
+</div>
+<button id="back" class="hidden">Pilih beat</button>
+<script type="module">
+  import '../prolog/src/main.js?v=28';
+  const pick = document.getElementById('pick'), back = document.getElementById('back');
+  const name = new URLSearchParams(location.search).get('dari');
+  function start(from) {
+    if (!window.__bab2) { setTimeout(() => start(from), 100); return; }
+    pick.classList.add('hidden'); back.classList.remove('hidden');
+    window.__bab2(from);
+    document.activeElement?.blur?.();
+  }
+  for (const b of pick.querySelectorAll('button')) b.addEventListener('click', (e) => { e.stopPropagation(); start(b.dataset.from); });
+  pick.addEventListener('pointerdown', (e) => e.stopPropagation());
+  back.addEventListener('pointerdown', (e) => e.stopPropagation());
+  back.addEventListener('click', () => { location.href = location.pathname; });
+  if (name) start(name);
+</script>
+</body>
+</html>

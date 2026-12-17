@@ -846,7 +846,7 @@ function islandFinish(px, roots, f) {
 // ---- Bab 1 pieces ----------------------------------------------------------------------------------------------------
 /** a banana plant (the book's "satu-dua pohon pisang"): a soft pale stem, long leaves arching out and down from its
  * top, torn into strips at the edges as banana leaves are, a hand of green fruit under the crown on the bigger ones */
-function bananaPlant(px, x, baseY, h, seed, fruit = false) {
+export function bananaPlant(px, x, baseY, h, seed, fruit = false) {
   const STEM = [0x3e4a22, 0x56642e, 0x6e7c3a, 0x8a9648], LEAFC = [0x2e5a22, 0x3e7428, 0x56902e, 0x74ac3a, 0x96c450];
   const top = baseY - h;
   for (let y = top; y < baseY; y++) {
@@ -887,7 +887,7 @@ function cropOf(px, b) {
   return out.flush();
 }
 /** Pak Haji, the cat: 0 and 1 asleep on its back, belly up, breathing; 2 and 3 sitting up, facing right (the dusk) */
-function catSheet() {
+export function catSheet() {
   const s = new Sheet(20, 14, 4);
   const P = { K: 0x2e2018, O: 0xc8843a, o: 0xa8662a, D: 0x7a4620, W: 0xf0dcb8, w: 0xd8c09a, P: 0xe09a9a, E: 0x1c1410 };
   const draw = (px, ox, rows) => rows.forEach((r, y) => [...r].forEach((ch, x) => { if (P[ch]) px.set(ox + x, y, P[ch]); }));
@@ -952,7 +952,7 @@ function matSheet() {
   return s.flush();
 }
 /** the steam over the cassava pot, in three held wisps */
-function steamSheet() {
+export function steamSheet() {
   const s = new Sheet(8, 12, 3);
   for (let f = 0; f < 3; f++) s.paint(f, (px, em, ox) => {
     for (let y = 0; y < 12; y++) { const x = 3 + Math.round(Math.sin((y + f * 4) * 0.55) * 1.6); if ((y + f) % 5 !== 4) px.set(ox + x, y, y < 4 ? 0xf4f0ec : 0xe4e0dc); }
@@ -1114,7 +1114,7 @@ function ropeSheet(tip, ex, ey, core) {
  * rock body that narrows to a point, a little lopsided, with a shorter lobe on one side; the body lit from the right in
  * three faces and darker with depth, a ledge or two across it. A tree or a banana plant on the bigger ones. Returns the
  * point, where its thread hangs from */
-function farIsle(px, cx, cy, iw, seed) {
+export function farIsle(px, cx, cy, iw, seed) {
   const h = (k) => hash(seed, k, 31), hw = iw / 2, ry = iw >= 28 ? 3 : 2, dep = Math.round(iw * 0.62), tipX = cx + Math.round((h(1) - 0.5) * 4);
   const TURF = [0x2e4a26, 0x3e6230, 0x527a38, 0x6a9442, 0x86ac52], EARTH = [0x3c2c22, 0x4e3a2c, 0x624a36, 0x765a42, 0x8a6c4e];
   const lobeSide = h(2) < 0.5 ? -1 : 1, lobeX = cx + lobeSide * hw * 0.5, lobeD = Math.round(dep * (0.45 + h(3) * 0.15));
@@ -1374,7 +1374,7 @@ function padang() {
  * on its own phase; some faint ones go out for a step. Whole cycles, so the loop closes */
 export const STARS_W = VIEW_W + 160, STARS_H = 150;
 const STAR = [0x4a5478, 0x6a74a0, 0x9aa4c0, 0xc8d0e8, 0xeef2ff];
-function starSheet() {
+export function starSheet() {
   const W = STARS_W, H = STARS_H, main = new PixelBuf(W, H), gal = new PixelBuf(W, H);
   const bright = starField(main, 0, 0, W, H, STAR.slice(1), { density: 30, bright: 0.07, fade: 0.3, emis: 70, seed: 2027 });
   const band = (x) => 104 - x * 0.07;                                              // across the sky seen under a top dialogue
@@ -1443,7 +1443,7 @@ function lampSheet() {
   });
   s.raw = true; return s.flush();
 }
-function flySheet() {
+export function flySheet() {
   const s = new Sheet(5, 5, 2);
   for (let f = 0; f < 2; f++) s.paint(f, (px, em, ox) => {
     const k = f ? 0.55 : 1;

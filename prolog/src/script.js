@@ -3,6 +3,7 @@
 // the name the player typed. No line names a medicine, an amount or where it came from (C43).
 
 import bab1 from '../dialog/bab1.js';
+import bab2 from '../dialog/bab2.js';
 
 export const T = {
   // ---- before the game (C44, C41, C46) -----------------------------------------------------------------------------
@@ -168,6 +169,8 @@ export const T = {
   },
   // ---- Bab 1. Padang Gantung: its lines are in prolog/dialog/bab1.js, a file of its own to edit ------------------------
   bab1,
+  // ---- Bab 2. Kampung Jam Tujuh: prolog/dialog/bab2.js ----------------------------------------------------------------
+  bab2,
   thanks: 'Kakak makasih ya.',
   nightTime: '23.52',
   call: '{nama}? {nama}!',

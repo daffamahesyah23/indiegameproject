@@ -230,10 +230,10 @@ export function createHud(W, H) {
     more(t) { if (Math.floor(t * 2) % 2) return; const x = W / 2, y = H / 2 + 12; rect(x - 2, y, 5, 1, C.dim); rect(x - 1, y + 1, 3, 1, C.dim); rect(x, y + 2, 1, 1, C.dim); },
     line(s, a, y = H / 2 - 4, color = C.inner) { g.globalAlpha = Math.max(0, Math.min(1, a)); text(s, W / 2, y, color, FONT_UI, 'center'); g.globalAlpha = 1; },
     /** the end: the next chapter, and help again (C41) */
-    end(a) {
+    end(a, o = null) {
       g.globalAlpha = Math.max(0, Math.min(1, a));
-      text(T.endTitle, W / 2, 50, C.paper, FONT_BOLD, 'center');
-      text(T.endNext, W / 2, 68, C.dim, FONT_UI, 'center');
+      text(o?.title ?? T.endTitle, W / 2, 50, C.paper, FONT_BOLD, 'center');
+      text(o?.sub ?? T.endNext, W / 2, 68, C.dim, FONT_UI, 'center');
       let y = para(T.help, 40, 100, W - 80, C.paper);
       for (const l of T.helpLines) { text(l, 48, y + 2, C.warm); y += 11; }
       text(T.helpDraft, 48, y + 3, C.dim, FONT_TINY);

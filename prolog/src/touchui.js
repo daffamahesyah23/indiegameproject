@@ -62,7 +62,8 @@ function sprites() {
 }
 
 /** where the controls sit when no thumb is on them */
-export const HOME = { stick: [42, 216 - 42], act: [384 - 40, 216 - 40], menu: [384 - 24, 4] };
+export const HOME = { stick: [42, 216 - 42], act: [384 - 40, 216 - 40], act2: [384 - 86, 216 - 24], menu: [384 - 24, 4] };
+const ACT2_R = 18;
 
 /**
  * Draw the controls. st: { walk (the stick can be used now), stick ({ ox, oy, x, y } or null), act (shown),
@@ -89,8 +90,19 @@ export function drawTouch(hud, st) {
     hud.text(lab, ax - Math.round(w / 2) + 1, ay - 3 + dy, '#2a1a0c', fit);
     hud.text(lab, ax - Math.round(w / 2), ay - 4 + dy, on ? '#ffffff' : '#fff2d0', fit);
   }
+  // the second button (Bab 2's fight: the guard), smaller, to the left of the first, held down
+  if (st.act2) {
+    const [bx, by] = HOME.act2, on = st.act2.on;
+    S.act2 ??= ball(ACT2_R, [0x141a24, 0x2a3a52, 0x3e5a80, 0x5a80a8, 0x86aad0, 0xc0dcf0], 0.92);
+    S.act2On ??= ball(ACT2_R, [0x0e121a, 0x1e2a3e, 0x2e4462, 0x3e5a80, 0x5a80a8, 0x9ac0e0], 0.96);
+    g.globalAlpha = on ? 1 : 0.78; g.drawImage(on ? S.act2On : S.act2, bx - ACT2_R - 1, by - ACT2_R - 1 + (on ? 1 : 0)); g.globalAlpha = 1;
+    const lab = st.act2.label, fit = hud.measure(lab, true) <= ACT2_R * 2 - 6, w = hud.measure(lab, fit), dy = on ? 1 : 0;
+    hud.text(lab, bx - Math.round(w / 2) + 1, by - 3 + dy, '#0a1018', fit);
+    hud.text(lab, bx - Math.round(w / 2), by - 4 + dy, '#eef6ff', fit);
+  }
   if (st.menu) { g.globalAlpha = 0.9; g.drawImage(S.menu, HOME.menu[0], HOME.menu[1]); g.globalAlpha = 1; }
 }
 /** whether an art px is on the action button, the menu button */
+export const onAct2 = (x, y) => Math.hypot(x - HOME.act2[0], y - HOME.act2[1]) <= ACT2_R + 4;
 export const onAct = (x, y) => Math.hypot(x - HOME.act[0], y - HOME.act[1]) <= ACT_R + 4;
 export const onMenu = (x, y) => x >= HOME.menu[0] - 4 && y <= HOME.menu[1] + 20;

@@ -188,6 +188,29 @@ export function createSound() {
       noise(master, t + 0.12, 'bandpass', 900, 1500, 7, 0.7, 0.07 * g, 0.12);
       noise(master, t + 0.2, 'lowpass', 400, 150, 0.7, 0.5, 0.05 * g, 0.1);
     },
+    // ---- Bab 2 ----
+    /** a bicycle bell: two quick rings of a small steel dome, the second a little softer */
+    bell() { const t = now(); for (const [d, k] of [[0, 1], [0.16, 0.75]]) { tone(master, t + d, 'sine', 2350, 2330, 0.5, 0.06 * k, 0.002); tone(master, t + d, 'sine', 3920, 3900, 0.3, 0.025 * k, 0.002); noise(master, t + d, 'highpass', 5000, 4000, 1, 0.02, 0.05 * k, 0.001); } },
+    /** a palm on the back of a head: a short flat slap */
+    plak() { const t = now(); noise(master, t, 'bandpass', 1800, 900, 0.8, 0.06, 0.3, 0.001); tone(master, t, 'sine', 260, 140, 0.05, 0.1, 0.001); },
+    /** an enamel plate set down on wood */
+    plate() { const t = now(); tone(master, t, 'sine', 1480, 1460, 0.2, 0.03, 0.002); noise(master, t, 'lowpass', 900, 300, 0.8, 0.07, 0.08, 0.002); },
+    /** an arm thrown through the air */
+    whoosh(g = 1) { const t = now(); noise(master, t, 'bandpass', 500, 1700, 1.2, 0.16, 0.12 * g, 0.03); },
+    /** a body hit: a low thump with a little cloth in it */
+    thud(g = 1) { const t = now(); tone(master, t, 'sine', 120, 50, 0.16, 0.3 * g, 0.002); noise(master, t, 'lowpass', 700, 200, 0.7, 0.1, 0.16 * g, 0.002); },
+    /** breath knocked out: a short voiced puff */
+    oof() { const t = now() + 0.03; noise(master, t, 'bandpass', 600, 420, 2, 0.16, 0.1, 0.01); tone(master, t, 'sawtooth', 170, 120, 0.13, 0.03, 0.01); },
+    /** forearms catching a blow: a dull double knock */
+    block() { const t = now(); for (const d of [0, 0.03]) { tone(master, t + d, 'triangle', 300, 180, 0.07, 0.12, 0.001); noise(master, t + d, 'bandpass', 1200, 700, 1, 0.05, 0.1, 0.001); } },
+    /** the runner bending his knees: a shoe scuffing on the road */
+    knee() { const t = now(); noise(master, t, 'bandpass', 2200, 1300, 1.2, 0.2, 0.08, 0.03); },
+    /** a dash: a scrape of grit under the shoe */
+    dash() { const t = now(); noise(master, t, 'highpass', 2600, 1800, 0.8, 0.09, 0.06, 0.004); },
+    /** someone coming apart into the light: a soft rising shimmer, then air */
+    fade() { const t = now(); for (let k = 0; k < 5; k++) tone(master, t + k * 0.18, 'sine', 880 * (1 + k * 0.25), 900 * (1 + k * 0.25), 0.7, 0.02, 0.1); noise(master, t, 'bandpass', 900, 2600, 0.7, 1.6, 0.05, 0.5); },
+    /** dishes washed in the dark: a clink, water, another clink */
+    dishes() { const t = now(); tone(master, t, 'sine', 2100, 2080, 0.18, 0.03, 0.002); noise(master, t + 0.15, 'bandpass', 1400, 900, 0.8, 0.6, 0.04, 0.1); tone(master, t + 0.9, 'sine', 1750, 1740, 0.16, 0.025, 0.002); },
     door() { const t = now() + 0.02; tone(master, t, 'sawtooth', 210, 330, 0.7, 0.03, 0.1); noise(master, t, 'bandpass', 900, 1400, 6, 0.7, 0.05, 0.1); },
   };
 
@@ -196,7 +219,7 @@ export function createSound() {
     if (!ok()) return;
     for (const [k, b] of beds) if (k !== id) { b.stop(1.2); beds.delete(k); }
     if (!id || beds.has(id)) return;
-    const map = { neon: ['hum', 0.55], street: ['wind', 0.32], house: ['hum', 0.2], fan: ['machine', 0.5], wind: ['wind', 1.1], meadow: ['wind', 0.5] };
+    const map = { neon: ['hum', 0.55], street: ['wind', 0.32], house: ['hum', 0.2], fan: ['machine', 0.5], wind: ['wind', 1.1], meadow: ['wind', 0.5], kampung: ['wind', 0.28], night: ['wind', 0.18] };
     const [loop, g] = map[id] ?? ['hum', 0.3];
     beds.set(id, startSynthLoop(ctx, master, loop, { gain: g * gain }));
   }

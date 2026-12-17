@@ -17,3 +17,16 @@ Butuh server lokal di root repo (python3 -m http.server 8765) dan Playwright.
    python3 -I tools/npc/simpul.py simpul-base.png assets/characters/npc/simpul.png
 6. Bab 1, penjual singkong (rambut Ash, abu, supaya tidak mirip protagonis; tanpa ubahan lain):
    node tools/npc/bake.mjs '[{"out":"assets/characters/npc/penjual.png","look":{"sex":"female","style":3,"color":4,"skin":3,"outfit":2}}]'
+7. Bab 2 (satu look per perintah; bake kadang macet, pakai timeout 120). Hasil -base ke satu folder, lalu:
+   node tools/npc/bake.mjs '[{"out":"b2/sumi-base.png","look":{"sex":"female","style":4,"color":4,"skin":4,"outfit":0}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/upik-base.png","look":{"sex":"female","style":2,"color":1,"skin":3,"outfit":4}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/anak1-base.png","look":{"sex":"male","style":5,"color":0,"skin":4,"outfit":0}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/anak2-base.png","look":{"sex":"male","style":4,"color":3,"skin":2,"outfit":3}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/pakpos-o5-base.png","look":{"sex":"male","style":1,"color":4,"skin":3,"outfit":4}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/pelari-base.png","look":{"sex":"male","style":1,"color":1,"skin":3,"outfit":0}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/jemur-base.png","look":{"sex":"female","style":1,"color":3,"skin":2,"outfit":5}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/ronda-base.png","look":{"sex":"male","style":4,"color":4,"skin":5,"outfit":1}}]'
+   node tools/npc/bake.mjs '[{"out":"b2/warga-base.png","look":{"sex":"male","style":0,"color":3,"skin":4,"outfit":5}}]'
+   python3 -I tools/npc/bab2.py b2 assets/characters/npc
+   (bab2.py: anak dan Upik lewat child.py, Nek Sumi tiga baris lebih pendek, Pak Pos baju oranye, Pelari kaos biru dan tanda nomor.)
+   child.py sendiri: python3 -I tools/npc/child.py in.png out.png [baris yang dibuang, default 34,36,38,40,44,46,48]
