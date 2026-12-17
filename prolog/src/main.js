@@ -73,7 +73,9 @@ async function main() {
   function unsword(img) {
     const { cell: [cw, ch], anims: A } = meta, c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+    const FILLS = {};
     for (const name of ['light', 'heavy', 'guard']) {
+      const filled = FILLS[name] = new Int32Array(Math.ceil(img.width / cw));
       const y0 = A[name].row * ch, d = g.getImageData(0, y0, img.width, ch), P = d.data, W = img.width;
       const gone = new Uint8Array(W * ch);
       for (let i = 0; i < P.length; i += 4) if (P[i + 3] && SWORD.has((P[i] << 16) | (P[i + 1] << 8) | P[i + 2])) { P[i + 3] = 0; gone[i >> 2] = 1; }
@@ -99,7 +101,106 @@ async function main() {
           }
           if (n >= 3) { fill.push([x, y, best]); hole.splice(h, 1); }
         }
-        for (const [x, y, c] of fill) { const j = (y * W + x) * 4; P[j] = c >> 16; P[j + 1] = (c >> 8) & 255; P[j + 2] = c & 255; P[j + 3] = 255; }
+        for (const [x, y, c] of fill) { const j = (y * W + x) * 4; P[j] = c >> 16; P[j + 1] = (c >> 8) & 255; P[j + 2] = c & 255; P[j + 3] = 255; filled[Math.floor(x / cw)]++; }
+      }
+      // a hole still open that the body closes on every side (no way out to the cell's edge through clear px) is a
+      // hole for certain, however wide the blade was: fill it the same way, from its rim inward
+      for (let cx = 0; cx + cw <= W; cx += cw) {
+        const out = new Uint8Array(cw * ch), st = [];
+        for (let x = 0; x < cw; x++) for (const y of [0, ch - 1]) st.push([x, y]);
+        for (let y = 0; y < ch; y++) for (const x of [0, cw - 1]) st.push([x, y]);
+        while (st.length) {
+          const [u, v] = st.pop(); if (u < 0 || v < 0 || u >= cw || v >= ch || out[v * cw + u] || op(cx + u, v)) continue;
+          out[v * cw + u] = 1; st.push([u + 1, v], [u - 1, v], [u, v + 1], [u, v - 1]);
+        }
+        let open = []; for (let v = 0; v < ch; v++) for (let u = 0; u < cw; u++) if (!out[v * cw + u] && !op(cx + u, v) && gone[v * W + cx + u]) open.push([cx + u, v]);
+        for (let pass = 0; pass < 12 && open.length; pass++) {
+          const fill = [];
+          open = open.filter(([x, y]) => {
+            const seen = new Map(); let n = 0, best = -1, bc = 0;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              if ((!dx && !dy) || !inCell(x, x + dx) || !op(x + dx, y + dy)) continue;
+              const j = ((y + dy) * W + x + dx) * 4, c = (P[j] << 16) | (P[j + 1] << 8) | P[j + 2], v = (seen.get(c) ?? 0) + (dx && dy ? 1 : 2);
+              seen.set(c, v); n++; if (v > bc) { bc = v; best = c; }
+            }
+            if (n >= 2) { fill.push([x, y, best]); return false; } return true;
+          });
+          for (const [x, y, c] of fill) { const j = (y * W + x) * 4; P[j] = c >> 16; P[j + 1] = (c >> 8) & 255; P[j + 2] = c & 255; P[j + 3] = 255; filled[Math.floor(x / cw)]++; }
+        }
+      }
+      // the grip's wrapping is in colours the body also has, so it stays on the fist as little stripes: peel, twice,
+      // the px on the figure's edge that lay against the sword and are not skin (skin: red well above green and blue)
+      const near = (x, y) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < ch && inCell(x, xx) && gone[yy * W + xx]) return true; } return false; };
+      const skin = (j) => P[j] > 150 && P[j + 1] < P[j] * 0.84 && P[j + 2] < P[j + 1];
+      for (let pass = 0; pass < 2; pass++) {
+        const peel = [];
+        for (let y = 0; y < ch; y++) for (let x = 0; x < W; x++) {
+          const j = (y * W + x) * 4; if (!P[j + 3] || gone[y * W + x] || skin(j) || !near(x, y)) continue;
+          const edge = !(inCell(x, x - 1) && op(x - 1, y)) || !(inCell(x, x + 1) && op(x + 1, y)) || !op(x, y - 1) || !op(x, y + 1);
+          if (edge) peel.push(j);
+        }
+        for (const j of peel) { P[j + 3] = 0; gone[j >> 2] = 1; }
+      }
+      // the fingers that were wrapped round the grip now have gaps between them: a gap of 1 px with skin above and
+      // below is closed with the skin under it, so the fist reads whole
+      for (let y = 1; y < ch - 1; y++) for (let x = 0; x < W; x++) {
+        if (!gone[y * W + x] || op(x, y) || !op(x, y - 1) || !op(x, y + 1)) continue;
+        const a = ((y - 1) * W + x) * 4, b = ((y + 1) * W + x) * 4, j = (y * W + x) * 4;
+        if (!skin(a) || !skin(b)) continue;
+        P[j] = P[b]; P[j + 1] = P[b + 1]; P[j + 2] = P[b + 2]; P[j + 3] = 255;
+      }
+      // inside the fist, what is left of the grip (not skin, ringed by skin on three sides or more) takes the skin's
+      // colour that most of its neighbours have
+      for (let pass = 0; pass < 2; pass++) {
+        const tint = [];
+        for (let y = 1; y < ch - 1; y++) for (let x = 1; x < W - 1; x++) {
+          const j = (y * W + x) * 4; if (!P[j + 3] || skin(j) || !near(x, y)) continue;
+          const nb = [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dy]) => ((y + dy) * W + x + dx) * 4).filter((q) => P[q + 3] && skin(q));
+          if (nb.length >= 3) { const c = new Map(); for (const q of nb) { const k = (P[q] << 16) | (P[q + 1] << 8) | P[q + 2]; c.set(k, (c.get(k) ?? 0) + 1); } tint.push([j, [...c].sort((u, v) => v[1] - u[1])[0][0]]); }
+        }
+        for (const [j, k] of tint) { P[j] = k >> 16; P[j + 1] = (k >> 8) & 255; P[j + 2] = k & 255; }
+      }
+      // and a fist still hollow where the grip ran through it: a non-skin px with skin on both sides of it (left and
+      // right, or above and below, within 2 px) where the sword lay is skin too
+      for (let pass = 0; pass < 2; pass++) {
+        const tint = [];
+        for (let y = 2; y < ch - 2; y++) for (let x = 2; x < W - 2; x++) {
+          const j = (y * W + x) * 4; if (!P[j + 3] || skin(j) || !near(x, y)) continue;
+          const sk = (dx, dy) => { for (let k = 1; k <= 2; k++) { const xx = x + dx * k, yy = y + dy * k, q = (yy * W + xx) * 4; if (inCell(x, xx) && P[q + 3] && skin(q)) return q; } return -1; };
+          const l = sk(-1, 0), r = sk(1, 0), u = sk(0, -1), d = sk(0, 1);
+          const q = l >= 0 && r >= 0 ? l : u >= 0 && d >= 0 ? u : -1;
+          if (q >= 0) tint.push([j, q]);
+        }
+        for (const [j, q] of tint) { P[j] = P[q]; P[j + 1] = P[q + 1]; P[j + 2] = P[q + 2]; }
+      }
+      for (let y = 0; y < ch; y++) for (let x = 0; x < W; x++) {                                   // a lone px by the sword's place
+        if (!op(x, y) || !near(x, y)) continue;
+        let n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && inCell(x, x + dx) && op(x + dx, y + dy)) n++;
+        if (n <= 1) P[(y * W + x) * 4 + 3] = 0;
+      }
+      // bits left floating apart from the body where the sword was (a tip, a speck of the guard) go: in each cell,
+      // any 8-connected piece under 12 px that touches where the sword lay, other than the body itself
+      for (let cx = 0; cx + cw <= W; cx += cw) {
+        const lab = new Int32Array(cw * ch).fill(-1), parts = [];
+        for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+          if (lab[y * cw + x] >= 0 || !op(cx + x, y)) continue;
+          const id = parts.length, st = [[x, y]], px_ = []; lab[y * cw + x] = id; let touch = false;
+          while (st.length) {
+            const [u, v] = st.pop(); px_.push([u, v]); if (near(cx + u, v)) touch = true;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const uu = u + dx, vv = v + dy; if (uu < 0 || vv < 0 || uu >= cw || vv >= ch || lab[vv * cw + uu] >= 0 || !op(cx + uu, vv)) continue;
+              lab[vv * cw + uu] = id; st.push([uu, vv]);
+            }
+          }
+          parts.push({ px: px_, touch });
+        }
+        const big = Math.max(0, ...parts.map((q) => q.px.length));
+        for (const q of parts) if (q.touch && q.px.length < 12 && q.px.length < big) for (const [u, v] of q.px) P[(v * W + cx + u) * 4 + 3] = 0;
+      }
+      for (let y = 0; y < ch; y++) for (let x = 0; x < W; x++) {                                   // and what is left alone
+        if (!op(x, y)) continue;
+        let n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if ((dx || dy) && inCell(x, x + dx) && op(x + dx, y + dy)) n++;
+        if (n <= 2) P[(y * W + x) * 4 + 3] = 0;
       }
       for (let y = 0; y < ch; y++) for (let x = 0; x < W; x++) {
         if (!op(x, y)) continue;
@@ -107,6 +208,20 @@ async function main() {
         if (n <= 2) P[(y * W + x) * 4 + 3] = 0;
       }
       g.putImageData(d, 0, y0);
+    }
+    // the thrust's last two frames draw the blade back across the body, where nothing of the body behind it is drawn:
+    // the push comes back through the user's own frames instead, the arm drawn in (frame 4) and the stance (frame 1)
+    // and a frame where the blade covered so much of the body that over 15 px had to be filled (the first two of the
+    // thrust in some atlases: the sword held flat across the chest) is shown as the nearest frame of the same row that
+    // needed little (15 px or fewer), the next one first. Only the user's own frames are shown, moved in time, none drawn
+    for (const name of ['light', 'guard']) {
+      const y0 = A[name].row * ch, n = A[name].frames, k = FILLS[name], src = [...Array(n).keys()];
+      if (name === 'light') { src[6] = 3; src[7] = 0; }
+      const ok = (f) => k[f] <= 15;
+      for (let f = 0; f < n; f++) if (!ok(src[f])) for (let d = 1; d < n; d++) { const g1 = src[f] + d, g2 = src[f] - d; if (g1 < n && ok(g1) && g1 < 6) { src[f] = g1; break; } if (g2 >= 0 && ok(g2)) { src[f] = g2; break; } }
+      const snap = document.createElement('canvas'); snap.width = cw * n; snap.height = ch;
+      snap.getContext('2d').drawImage(c, 0, y0, cw * n, ch, 0, 0, cw * n, ch);
+      for (let f = 0; f < n; f++) if (src[f] !== f) { g.clearRect(f * cw, y0, cw, ch); g.drawImage(snap, src[f] * cw, 0, cw, ch, f * cw, y0, cw, ch); }
     }
     return c;
   }
