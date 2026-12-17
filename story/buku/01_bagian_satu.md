@@ -387,7 +387,7 @@ Aku memikirkan wajah pelari itu. Wajah Pak Pos, tapi berhenti di umur waktu ia t
 
 Kami berjalan pulang berdua. Matahari sudah tenggelam di belakang menara, dan langit berubah dari jingga ke ungu dalam waktu yang terasa terlalu cepat dan terlalu lambat sekaligus.
 
-"Besok pagi saya lari lagi," kata Pak Pos tiba-tiba, tanpa kutanya. "Pelan-pelan aja, sama dia. Dia lari, saya lari. Sama-sama lari, kan." Ia tertawa lagi, lebih pelan.
+"Besok pagi saya tetap lari keliling," kata Pak Pos tiba-tiba, tanpa kutanya. "Pelan-pelan aja." Ia menepuk nomor dada di tas suratnya. "Dulu dia yang lari. Sekarang saya. Sama-sama lari, kan." Ia tertawa lagi, lebih pelan.
 
 Di rumah kayu terakhir, lampu teras menyala sendiri. Lalu lampu di warung. Lalu satu per satu jendela di sepanjang jalan, kuning, seperti kampung itu menghitung warganya.
 
@@ -403,7 +403,11 @@ Di mulut gang Pak Pos berhenti, mengangkat amplop merah muda itu ke arahku seper
 
 Dari arah pos ronda terdengar kentongan dipukul, tujuh kali. Pak Ronda datang tidak lama kemudian, sarung di leher, senter di tangan, dan mampir ke warung.
 
-"Kopi, Nek. Udah jam tujuh, waktunya ronda."
+"Malam, Nek. Udah sarapan?"
+
+"Udah gelap, Pak."
+
+"Lha, jam tujuh." Ia menunjukkan jam tangannya, seperti itu menyelesaikan semuanya. "Kopi, Nek. Sarapan dulu sebelum ronda."
 
 "Dari tadi pagi juga jam tujuh," kata Nek Sumi, tapi ia menuang kopinya juga.
 

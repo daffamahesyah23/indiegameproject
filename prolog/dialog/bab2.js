@@ -315,8 +315,9 @@ export default {
   //   jingga lalu ungu selama berjalan. Di rumah kayu terakhir walk dibaca; lampu menyala satu per satu (lamps).
   walk: [
     { inner: 'Kami berjalan pulang berdua. Matahari sudah tenggelam di belakang menara.' },
-    { who: 'Pak Pos', text: 'Besok pagi saya lari lagi. Pelan-pelan aja, sama dia.' },
-    { who: 'Pak Pos', text: 'Dia lari, saya lari. Sama-sama lari, kan.' },
+    { who: 'Pak Pos', text: 'Besok pagi saya tetap lari keliling. Pelan-pelan aja.' },
+    { inner: 'Ia menepuk nomor dada di tas suratnya.' },
+    { who: 'Pak Pos', text: 'Dulu dia yang lari. Sekarang saya. Sama-sama lari, kan.' },
     { inner: 'Ia tertawa lagi, lebih pelan.' },
   ],
   lamps: [{ inner: 'Lampu teras menyala sendiri. Lalu lampu di warung. Lalu satu per satu jendela di sepanjang jalan, kuning, seperti kampung itu menghitung warganya.' }],
@@ -338,7 +339,10 @@ export default {
   // Alur: kentongan dari pos ronda, tujuh kali. Pak Ronda datang membawa senter, mampir ke warung (ronda2).
   kentongan: 'Tok. Tok. Tok. Tok. Tok. Tok. Tok.',
   ronda2: [
-    { who: 'Pak Ronda', text: 'Kopi, Nek. Udah jam tujuh, waktunya ronda.' },
+    { who: 'Pak Ronda', text: 'Malam, Nek. Udah sarapan?' },
+    { who: 'Nek Sumi', text: 'Udah gelap, Pak.' },
+    { who: 'Pak Ronda', text: 'Lha, jam tujuh.' },
+    { who: 'Pak Ronda', text: 'Kopi, Nek. Sarapan dulu sebelum ronda.' },
     { who: 'Nek Sumi', text: 'Dari tadi pagi juga jam tujuh.' },
     { inner: 'Tapi ia menuang kopinya juga.' },
   ],
@@ -352,9 +356,11 @@ export default {
   chairNight: [{ inner: 'Piring di depan kursi biru sudah ditutup tudung saji. Masih ada yang ditunggu.' }],
   cat: [{ inner: 'Kucing itu mendengkur di bawah tanganku. Ia tidak peduli jam berapa.' }],
   rondaTalk: [
-    { who: 'Pak Ronda', text: 'Tidur aja, Nak. Saya yang jaga.' },
+    { who: 'Pak Ronda', text: 'Udah sarapan, Nak?' },
+    { who: 'Aku', text: 'Udah malem, Pak.' },
     { inner: 'Ia mengangkat pergelangan tangannya. Pukul tujuh.' },
-    { who: 'Pak Ronda', text: 'Masih sore.' },
+    { who: 'Pak Ronda', text: 'Lha, baru jam tujuh. Masih sore.' },
+    { who: 'Pak Ronda', text: 'Tidur aja, Nak. Saya yang jaga.' },
   ],
   sleepNotYet: [{ inner: 'Belum ngantuk. Nek Sumi masih sibuk di balik etalase.' }],
 
