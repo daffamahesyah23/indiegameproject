@@ -311,6 +311,12 @@ Pak Pos memungutnya. Lama ia memandanginya.
 
 Lalu ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas suratnya. "Rumahku di Gang Seng, nomor sebelas. Ya ampun. Kok bisa lupa." Ia menepuk bahuku. "Makasih, Nak. Kamu cepet juga."
 
+"Pak, yang tadi itu apa?"
+
+"Yang tadi?" Pak Pos membetulkan tas suratnya, seperti aku menanyakan cuaca. "Yang hampir. Biasa itu, Nak. Tiap orang sini kadang punya." Ia menepuk nomor dada di tasnya. "Kalo nggak diurus, bikin lupa."
+
+Aku memikirkan wajah pelari itu. Wajah Pak Pos, tapi berhenti di umur waktu ia tidak jadi ikut lomba. Bajunya baju lomba yang tidak pernah ia datangi.
+
 ---
 
 Malam itu aku menginap di bangku warung, dengan sarung pinjaman dari Nek Sumi. Dan malam itu aku mendengar Nek Sumi bicara sendiri sambil mencuci piring.
@@ -331,6 +337,8 @@ Senja berikutnya, waktu semua orang berhenti dan menatap ke kanan, aku melihatny
 
 Seorang perempuan muda berdiri di ujung kampung, di tempat jalan berubah jadi tanah. Rok panjang, jaket kebesaran, tas jinjing dari kain di satu tangan. Baju orang yang mau bepergian jauh. Ia tidak menatap ke kanan seperti semua orang. Ia menatap ke arah warung Nek Sumi.
 
+Tas jinjingnya kain lusuh, dan di sisinya tertempel stiker bunga yang sudah pudar. Dari jauh pun aku mengenalinya. Bunga yang sama dengan yang di kursi biru muda.
+
 Ia tidak mendekat. Ketika senja selesai, ia masih di sana. Ketika malam turun, ia masih di sana, samar, seperti bayangan yang lupa ikut pemiliknya pergi.
 
 ---
@@ -342,6 +350,8 @@ Pagi berikutnya Nek Sumi memanggil Upik dengan nama yang salah.
 Upik diam. Ia mengambil piring, menyerahkannya, lalu duduk di bangku dan menggambar di meja warung dengan krayon merah. Huruf-huruf besar, miring-miring: U-P-I-K. Ia tidak menangis. Ia hanya menggambar namanya sendiri, sangat rapi, untuk anak tujuh tahun.
 
 Siangnya Nek Sumi lupa nama anak tetangga yang setiap pagi ia beri tempe tambahan. Sorenya ia memasak sesuatu yang tidak pernah ada di warung itu, sesuatu dengan saus dan daun-daunan yang namanya tidak bisa ia sebutkan, dan memandanginya lama setelah matang.
+
+Kursi biru dengan stiker bunga. Tas jinjing dengan stiker bunga. Jalan Kenanga. Tini. Yang hampir, kata Pak Pos, kalau tidak diurus, bikin lupa.
 
 Aku tahu apa yang harus kulakukan. Aku selalu tahu apa yang harus kulakukan untuk orang lain.
 

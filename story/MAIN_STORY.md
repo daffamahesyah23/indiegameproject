@@ -58,8 +58,8 @@ Peringatan konten (C44) muncul sebelum prolog. Lihat `IMPLEMENTATION.md`.
 1. Semua jam pukul tujuh. Warga: "Pagi! Udah sarapan?" berulang kali, sepanjang hari.
 2. Warung Nek Sumi. Kursi kosong dengan sepiring nasi uduk. Anak anak bercanda: "Itu buat hantu, Kak." Nek Sumi memukul mereka pakai serbet. Petunjuk kecil: kursinya terlalu tinggi untuk anak, gayanya terlalu muda untuk orang tua. **[F8]**
 3. Upik menggambar di tembok: alun-alun dengan lampion dan hujan. "Upik cuma gambar yang kelihatan." **[F9]**
-4. **Mini boss Pelari (tutorial combat).** Pak Pos dikejar versi dirinya yang jadi atlet; ia lupa jalan ke rumahnya sendiri. Combat pertama: jalan, serang, tangkis. Mengendap jadi nomor dada. Pak Pos: "Lho. Aku dulu cepet, ya." Tertawa, menempel nomor di tas surat.
-5. Kejanggalan Nek Sumi: ia menyebut nama jalan di "kota" yang tidak pernah ia kunjungi. Saat senja, perempuan muda berbaju bepergian berdiri di ujung kampung. **[F8 diperkuat]**
+4. **Mini boss Pelari (tutorial combat).** Pak Pos dikejar versi dirinya yang jadi atlet; ia lupa jalan ke rumahnya sendiri. Combat pertama: jalan, serang, tangkis. Mengendap jadi nomor dada. Pak Pos: "Lho. Aku dulu cepet, ya." Tertawa, menempel nomor di tas surat. Ditanya itu apa, ia menjawab santai: "Yang hampir. Biasa itu, Nak. Tiap orang sini kadang punya. Kalo nggak diurus, bikin lupa." (C48)
+5. Kejanggalan Nek Sumi: ia menyebut nama jalan di "kota" yang tidak pernah ia kunjungi. Saat senja, perempuan muda berbaju bepergian berdiri di ujung kampung. Di tas jinjingnya ada stiker bunga pudar yang sama dengan di kursi biru (C48). **[F8 diperkuat]**
 6. Pola 2: Nek Sumi lupa nama Upik. Upik diam saja, lalu menggambar namanya sendiri di meja warung.
 7. **Kelemahan dimainkan:** protagonis (pilihan dialog yang semuanya bernada sama) mendorong: "Belum terlambat, Nek! Berangkat aja ke kota!" Nek Sumi diam dan membereskan piring.
    - Jalan maju hanya dengan **Duduk** di kursi warung sampai pagi berikutnya. Nek Sumi bercerita tentang dapur kota yang hanya pernah ia bayangkan. Protagonis tidak memberi nasihat. Baru setelah itu combat terbuka.
