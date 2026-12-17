@@ -253,3 +253,10 @@ Boss memakai baris combat: idle, walk, guard, light, hurt, defeat.
 - Anak anak (`kid.py`): kepala px asli dari bake, badan anak digambar baru dengan gaya yang sama. Nek Sumi berkebaya merah tua dan kain batik, beda dari protagonis. Kucing di pos ronda dipindah ke depan atap supaya kelihatan. Ibu di jemuran sekarang bernama Bu Lastri.
 - Gambar Upik: slot untuk gambar user di `assets/drawings/upik-lapangan.png` (sekitar 52 x 32 px, digambar di tembok kapur hijau muda samping warung). Isinya: lapangan dengan lampion lampion di tali, panggung kecil, hujan yang cuma turun di atas lapangan, dan matahari di pinggirnya, dengan krayon. Setelah file ada, tambahkan "upik-lapangan" ke `assets/drawings/list.json`; gambar krayon bawaan lalu tidak dilukis.
 - Halaman tes `bab2/`: beat awal, warung, upik, sore, fight, pulang, malam.
+
+### 11.2 Bab 2 Hari 1, perbaikan cerita Pak Pos dan serbet
+
+- Pagi, setelah protagonis makan: Pak Pos lewat warung sambil lari keliling, berhenti tapi tetap berlari di tempat, menyebut alamat yang ia hafal (Gang Seng nomor sebelas, rumahnya sendiri), lalu lanjut berlari. Dua anak bilang ia dulu pelari yang batal ikut lomba ke kota karena lututnya (dialog posPagi, posGosip).
+- Sore: saat menerima amplop, Pak Pos lupa alamat rumahnya sendiri. Begitu melihat Pelari ia langsung kenal ("Waduh. Punyaku. Pantes."), minta protagonis menahannya, lalu Pelari maju selangkah dan kalimatnya putus (recog, recogCut). Setelah menang, ingatannya kembali dan ia menjelaskan: biasanya ia menenangkan Pelari dengan lari tiap pagi; hari ini ia kehabisan napas mengejar surat. Canon C49, C50.
+- Serbet: Nek Sumi kini menapak jalan dan lewat di depan bangku (digambar di depan anak anak, piring di tangan jauhnya). Serbet digambar ulang lebih panjang: menggantung, tertinggal di bawah tangan yang naik, lalu melecut ke atas dan mendarat di belakang kepala anak; percikan pukulan muncul di ujung serbet.
+- Kucing di pos ronda dipindah ke ujung pos, dan sekarang digambar di belakang karakter yang lewat.

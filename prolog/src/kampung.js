@@ -24,7 +24,7 @@ export const KP = {
   warung: [868, 1120], counter: [882, 936], stove: 958, table: [984, 1078], chair: 1090, bench: [980, 1060],
   sumi: 912, wall: [1122, 1184], upik: 1160, house: [1196, 1284], dirt: 1300, tree: 1952,
   fence: [1330, 1660], post: 1690, bridge: [1768, 1836], finish: 1612,
-  seat: { hero: 1048, kid1: 1002, kid2: 1020 }, seatFoot: 182, kidFoot: 186, cam: 1508, end: 1800,
+  seat: { hero: 1048, kid1: 986, kid2: 1022 }, seatFoot: 182, kidFoot: 186, cam: 1508, end: 1800,
   poles: [96, 436, 790, 1148, 1480, 1880],
 };
 const W = KP.w;
@@ -646,25 +646,34 @@ function pendSheet() {
 /** the serbet in Nek Sumi's hand as she swats: white cotton with red checks; 4 frames: raised behind her, whipped over,
  * snapping flat at the end of the swing, falling slack (drawn facing right) */
 function serbetSheet() {
-  // the hand at (3, 6) in every frame: the cloth hangs from it, whips forward, snaps out rising onto the top of a head,
-  // falls slack. A checked red and white cotton three px thick, a dark edge round it; the light side up and to the left
-  const s = new Sheet(18, 17, 4), W0 = 0xf6f2ea, W1 = 0xd8d0c2, R0 = 0xd04a3e, R1 = 0x9a2e2a, O = 0x3a2426, H = 0x8a5a44;
+  // Nek Sumi swats from the road, a seated child's head well above her hand, so the cloth does the reach: held by a
+  // corner it hangs back from the hand (0), lags below the rising hand (1), cracks up and over onto the back of the head (2), falls
+  // slack (3). The hand at (5, 22) in every frame. A checked red and white cotton three px thick, a dark edge round
+  // it; the light side up and to the left
+  const s = new Sheet(SB.w, SB.h, 4), W0 = 0xf6f2ea, W1 = 0xd8d0c2, R0 = 0xd04a3e, R1 = 0x9a2e2a, O = 0x3a2426, H = 0x8a5a44;
+  const [hx, hy] = SB.hand;
   const spine = [
-    [[3, 6], [2, 7], [2, 8], [2, 9], [2, 10], [3, 11], [3, 12]],                       // raised: hanging back from the hand
-    [[3, 6], [4, 6], [5, 6], [6, 7], [7, 7], [8, 8], [9, 9]],                          // the whip, forward and down
-    [[3, 6], [4, 5], [5, 4], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3], [12, 4]],   // snapped out, rising onto the head
-    [[3, 6], [4, 7], [4, 8], [4, 9], [5, 10], [5, 11]],                                // slack, hanging from the hand
+    [[0, 0], [-1, 1], [-1, 2], [-2, 3], [-2, 4], [-2, 5], [-3, 6], [-3, 7]],                                   // hanging back
+    [[0, 0], [0, 1], [0, 2], [1, 4], [1, 5], [2, 6], [2, 7], [3, 8]],                                      // the hand flies up, the cloth lags below it
+    [[0, 0], [0, -1], [0, -2], [1, -4], [1, -5], [1, -6], [2, -8], [2, -9], [2, -10], [3, -12], [3, -13], [4, -14], [5, -15], [6, -15], [7, -14]],   // cracked over
+    [[0, 0], [1, 1], [1, 2], [1, 3], [2, 4], [2, 5], [2, 6]],                                                 // slack
   ];
   spine.forEach((sp, f) => s.paint(f, (px, em, ox) => {
     const cells = new Map();
-    sp.forEach(([x, y], i) => { if (i === 0) return; for (let k = 0; k < 3; k++) { const flat = f === 2 || f === 1; const cx = flat ? x : x + k - 1, cy = flat ? y + k - 1 : y; cells.set(cx + ',' + cy, [cx, cy, i, k]); } });
-    if (f === 2) for (const [x, y] of [[13, 2], [13, 3], [13, 4], [13, 5]]) cells.set(x + ',' + y, [x, y, 11, 1]);   // the end flares
-    for (const [x, y] of cells.values()) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + dx) + ',' + (y + dy); if (!cells.has(k) && !(x + dx === 3 && y + dy === 6)) px.set(ox + x + dx, y + dy, O); }
+    sp.forEach(([x, y], i) => {
+      if (i === 0) return;
+      const [nx, ny] = sp[Math.min(sp.length - 1, i + 1)], [px0, py0] = sp[i - 1], across = Math.abs(nx - px0) > Math.abs(ny - py0);
+      for (let k = 0; k < 3; k++) { const cx = hx + x + (across ? 0 : k - 1), cy = hy + y + (across ? k - 1 : 0); cells.set(cx + ',' + cy, [cx, cy, i, k]); }
+    });
+    if (f === 2) for (const [x, y] of [[8, -13], [8, -12], [9, -12]]) cells.set((hx + x) + ',' + (hy + y), [hx + x, hy + y, 15, 1]);   // the end flops down
+    for (const [x, y] of cells.values()) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + dx) + ',' + (y + dy); if (!cells.has(k) && !(x + dx === hx && y + dy === hy)) px.set(ox + x + dx, y + dy, O); }
     for (const [x, y, i, k] of cells.values()) { const red = ((i >> 1) + k) % 2 === 0, lit = k === 0; px.set(ox + x, y, red ? (lit ? R0 : R1) : (lit ? W0 : W1)); }
-    px.set(ox + 3, 6, H); px.set(ox + 3, 5, H);                                       // the fingers round it
+    px.set(ox + hx, hy, H); px.set(ox + hx, hy - 1, H);                                // the fingers round it
   }));
   s.raw = true; return s.flush();
 }
+/** the serbet's cell and where the hand holds it */
+export const SB = { w: 18, h: 33, hand: [6, 22] };
 /** the pink envelope: 4 frames turning over in the wind (face, edge, back with the flap, edge); frame 4 lying flat */
 function letterSheet() {
   const s = new Sheet(9, 7, 5), P0 = 0xf8c8d8, P1 = 0xe8a0b8, P2 = 0xc87894, O = 0x6a3a4a;
@@ -744,7 +753,7 @@ let OPT = {};
 export function kampung(opt = {}) {
   OPT = opt;
   const r = rng(77), sky = paintClouds(), mtn = paintMountains(r), back = street(), cats = catSheet();
-  const CATS = [[KP.counter[0] - 14, FOOT - 12, 0, false], [KP.ronda[1] - 32, 149, 2, true], [KP.warung[0] + 60, 72, 2, true], [KP.chair + 14, FOOT - 13, 2, true], [KP.wall[0] + 40, 86, 0, false], [KP.gang - 40, FOOT - 13, 2, false]];
+  const CATS = [[KP.counter[0] - 14, FOOT - 12, 0, false], [KP.ronda[0] + 6, 149, 2, false], [KP.warung[0] + 60, 72, 2, true], [KP.chair + 14, FOOT - 13, 2, true], [KP.wall[0] + 40, 86, 0, false], [KP.gang - 40, FOOT - 13, 2, false]];
   return {
     id: 'kampung', w: W, enter: 30, preset: 'natural', exitR: W - 40,
     look: { ambient: [0.9, 0.92, 0.94], key: [1.0, 0.9, 0.72], keyAmt: 0.3, body: 1 },
@@ -803,12 +812,12 @@ export function kampung(opt = {}) {
       if (B.sarungFold) D.push({ sheet: 'table', frame: 1, x: KP.seat.hero + 6, y: 153 });
       if (B.tudung) D.push({ sheet: 'table', frame: 2, x: KP.table[1] - 16, y: 153 });
       if (OPT.upikArt) D.push({ sheet: 'upikArt', frame: 0, x: KP.wall[0] + 4, y: 122 });
-      if (B.plate != null) D.push({ sheet: 'plate', frame: B.plate, x: B.plateAt ? Math.round(B.plateAt.x) - 7 : KP.seat.hero + 6, y: B.plateAt ? Math.round(B.plateAt.y) : 157, front: !!B.plateAt && !B.plateAt.behind });
-      // six cats at least: asleep under the counter, on the pos ronda, on the awning, by the blue chair, on the gable,
+      if (B.plate != null) D.push({ sheet: 'plate', frame: B.plate, x: B.plateAt ? Math.round(B.plateAt.x) - 7 : KP.seat.hero + 6, y: B.plateAt ? Math.round(B.plateAt.y) : 157, front: !!B.plateAt && !B.plateAt.behind, under: B.plateAt?.behind ? 'sumi' : undefined });
+      // six cats at least: asleep under the counter, on the pos ronda (its far end, clear of Pak Ronda; behind whoever walks by), on the awning, by the blue chair, on the gable,
       // by the gang. Night: they are elsewhere, but two
-      CATS.forEach(([x, y, f, flip], i) => { if (B.night && i % 3) return; const sit = f === 2; D.push({ sheet: 'cat', frame: sit ? 2 + (Math.floor(t * 0.6 + i) % 5 === 0 ? 1 : 0) : Math.floor(t * 0.8 + i) % 2, x, y, flip, front: i === 1 }); });
+      CATS.forEach(([x, y, f, flip], i) => { if (B.night && i % 3) return; const sit = f === 2; D.push({ sheet: 'cat', frame: sit ? 2 + (Math.floor(t * 0.6 + i) % 5 === 0 ? 1 : 0) : Math.floor(t * 0.8 + i) % 2, x, y, flip }); });
       // the serbet in Nek Sumi's hand, the pink letter (flying, caught on the fence, in a hand), the runner's envelopes
-      if (B.serbet) D.push({ sheet: 'serbet', frame: B.serbet.f, x: Math.round(B.serbet.x) - (B.serbet.flip ? 14 : 3), y: Math.round(B.serbet.y) - 6, front: true, flip: B.serbet.flip });
+      if (B.serbet) D.push({ sheet: 'serbet', frame: B.serbet.f, x: Math.round(B.serbet.x) - (B.serbet.flip ? SB.w - 1 - SB.hand[0] : SB.hand[0]), y: Math.round(B.serbet.y) - SB.hand[1], front: true, flip: B.serbet.flip });
       if (B.letter) D.push({ sheet: 'letter', frame: B.letter.f, x: Math.round(B.letter.x) - 4, y: Math.round(B.letter.y), front: true });
       for (const sh of B.shots ?? []) D.push({ sheet: 'letter', frame: sh.pop ? 4 : Math.floor((S.t - sh.t0) * 14) % 4, x: Math.round(sh.x) - 4, y: Math.round(sh.y), front: true });
       if (B.dizzy) D.push({ sheet: 'dizzy', frame: Math.floor(t * 10) % 4, x: Math.round(B.dizzy.x) - 8, y: B.dizzy.y, front: true });

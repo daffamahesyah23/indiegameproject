@@ -93,6 +93,8 @@ Cerita sebelumnya diarsipkan: `story/archive/STORY_BIBLE_mudik.md` dan `story/ar
 | C44 | Peringatan konten (trigger warning) di awal game: depresi, percobaan bunuh diri, overdosis. | CANON | pernyataan user ("kasih triggerwarn aja nanti") |
 | C47 | Rupa yang hampir ada: wajahnya berhenti di umur saat jalan itu ditinggalkan, bajunya baju hidup yang tidak jadi (Pelari: Pak Pos muda bernomor dada; Nek Sumi umur 17 berbaju bepergian, lalu berseragam koki). Padat dan bisa disentuh, bukan bayangan, hantu, atau kenangan. | CANON | rekomendasi, disetujui user ("pakai rekomendasimu") |
 | C48 | Cara protagonis tahu aturannya di Bab 2: Pak Pos menyebutnya santai setelah Pelari mengendap ("Yang hampir. Biasa itu, Nak. Tiap orang sini kadang punya. Kalo nggak diurus, bikin lupa."), dan stiker bunga pudar di kursi biru muda juga ada di tas jinjing perempuan di ujung kampung. Tebakan protagonis tentang Nek Sumi berasal dari dua hal itu ditambah gumaman Jalan Kenanga dan nama Upik yang terlupa. | CANON | rekomendasi, disetujui user ("pakai rekomendasimu") |
+| C49 | Penghuni kenal "yang hampir" miliknya sendiri begitu melihatnya, dan tahu aturannya. Yang hilang lebih dulu justru pengetahuan itu: makin dekat, makin lupa, sampai lupa pernah minta tolong. Pak Pos langsung bilang "Waduh. Punyaku. Pantes." dan minta protagonis menahannya, lalu kalimatnya putus saat Pelari maju selangkah. | CANON | diskusi dengan user, disetujui ("boleh implementasikan hasil diskusi kita") |
+| C50 | Sebelum protagonis datang, "yang hampir" tidak dikalahkan dengan bertarung. Penghuni menenangkannya dengan kebiasaan sehari hari (Pak Pos lari keliling antar surat tiap pagi, Bu Ratmi menemani), atau Kelana menahannya. Kalau kebiasaan itu putus, ia menyusul. Penghuni jarang bisa mendorongnya; protagonis bisa, dan alasannya belum dijawab (Pak Pos: "Kamu kok bisa, Nak?"). | CANON | diskusi dengan user, disetujui ("boleh implementasikan hasil diskusi kita") |
 | P4 | Kalimat penutup: "Maybe I don't know what tomorrow will bring." "But I think... I'd like to find out." Versi Indonesia di `MAIN_STORY.md`; bahasa final teks game belum diputuskan. | PROVISIONAL | draft user |
 | P5 | Pemetaan color grading per adegan (lihat `IMPLEMENTATION.md`). | PROVISIONAL | rekomendasi |
 | P6 | Detail mini boss (nama, jurus, endapan). | PROVISIONAL | rekomendasi |
@@ -162,7 +164,7 @@ Nama: Antahberantah (C16). Asal usul tidak dijelaskan (C7).
 3. Kalau dihadapi sampai tuntas, ia mengendap jadi benda kecil, dan orang itu utuh kembali.
 4. Setiap senja, semua penghuni menatap ke satu arah: Tempat yang Belum Ditulis.
 
-**Rupa (C47):** wajah yang hampir ada berhenti di umur saat jalan itu ditinggalkan; bajunya baju hidup yang tidak jadi. Ia padat dan bisa disentuh. Penghuni menyebutnya "yang hampir" dengan santai (C48).
+**Rupa (C47):** wajah yang hampir ada berhenti di umur saat jalan itu ditinggalkan; bajunya baju hidup yang tidak jadi. Ia padat dan bisa disentuh. Penghuni menyebutnya "yang hampir" dengan santai (C48). Pemiliknya kenal dan tahu aturannya, sampai jarak membuatnya lupa (C49). Sehari hari ia ditenangkan lewat kebiasaan; bertarung itu jarang (C50).
 
 **Penjelasan "menghadapi" (C39):** menghadapi bisa lewat combat atau lewat ditemani pelan pelan setiap hari. Combat terjadi ketika pola 2 sudah berbahaya dan tidak ada waktu.
 

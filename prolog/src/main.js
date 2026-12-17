@@ -1382,10 +1382,13 @@ async function main() {
     // the islands, each on its own: floating a px up and down on its own slow beat, jerking on its rope when pulled
     for (const d of dyn) if (d.before === 'islands') sprites.push(sheet(d));
     for (const I of R.I) { const x = I.x - cam; if (x > VIEW_W || x + I.w < 0) continue; sprites.push({ tex: I.tex, src: [0, 0, I.w, I.h], dst: [x, I.y + isleDy(I, wt), I.w, I.h], depth: 0.21, flag: FLAG.world }); }
-    for (const d of dyn) if (!d.front && !d.after && !d.before && !d.first) sprites.push(sheet(d));
-    for (const n of R.npcs) {
+    for (const d of dyn) if (!d.front && !d.after && !d.before && !d.first && !d.under) sprites.push(sheet(d));
+    // an NPC marked front walks before the others (Nek Sumi along the front of the bench); what she carries behind
+    // her (under: her id) goes in just before her, over the ones behind
+    for (const n of [...R.npcs.filter((m) => !m.front), ...R.npcs.filter((m) => m.front)]) {
       const A = npcs[n.id], x = Math.round(n.x - cam);
       if (n.hidden) continue;
+      for (const d of dyn) if (d.under === n.id) sprites.push(sheet(d));
       if (A.char) {
         const c = A.char; c.x = Math.round(n.x); c.facing = n.facing; c.anim = n.anim ?? (c.talks && talking(n.who) ? 'talk' : 'idle'); c.t = n.at != null ? n.at : n.still ? 0 : t - (n.t0 ?? 0);
         const fr = c.frame(), r = c.rect(cam, n.foot);

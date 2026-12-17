@@ -79,7 +79,7 @@ export default {
   ],
   // Alur: pemain menekan E di bangku. Protagonis duduk, dua anak duduk di sebelahnya. sit dibaca,
   //   kamera ke kursi biru. Lalu ghost (anak berbisik). Nek Sumi keluar dari balik etalase membawa piring,
-  //   lewat di belakang bangku, serbetnya diayun ke kepala dua anak (plak, plak), piring diletakkan. plak, notYetCome.
+  //   lewat di depan bangku (menapak jalan), serbetnya diayun ke kepala dua anak (plak, plak), piring diletakkan. plak, notYetCome.
   sit: [
     { inner: 'Aku duduk di bangku panjang.' },
     { inner: 'Di ujung meja ada satu kursi yang berbeda dari yang lain. Kursi kayu bersandaran, dicat biru muda, dengan sepiring nasi uduk lengkap di depannya.' },
@@ -110,6 +110,23 @@ export default {
   eat: [
     { inner: 'Nasi uduknya enak sekali. Aku makan dua piring.' },
     { inner: 'Aku tidak ingat kapan terakhir aku makan dua piring.', slow: true },
+  ],
+  // Alur: Pak Pos datang setengah berlari dari arah gang, berhenti di depan warung tapi kakinya tetap berlari di
+  //   tempat (posPagi), lalu lanjut berlari ke kanan dan hilang. Dua anak bergosip (posGosip), lalu lari main.
+  posPagi: [
+    { inner: 'Seorang lelaki tua berseragam cokelat datang setengah berlari, tas surat besar memantul di pinggangnya. Ia berhenti di depan warung, tapi kakinya tetap berlari di tempat.' },
+    { who: 'Pak Pos', text: 'Pagi, Nek! Pagi, anak-anak!' },
+    { who: 'Nek Sumi', text: 'Sarapan dulu.' },
+    { who: 'Pak Pos', text: 'Nanti! Masih banyak!' },
+    { inner: 'Ia menepuk tasnya dan menghitung tanpa melihat isinya.' },
+    { who: 'Pak Pos', text: 'Bu Lastri nomor tiga. Pak Ronda nomor tujuh. Gang Seng nomor sebelas, itu rumah saya sendiri.' },
+    { who: 'Pak Pos', text: 'Hafal semua, Nak. Tiap pagi saya lari keliling.' },
+  ],
+  posGosip: [
+    { who: 'Anak poni', text: 'Pak Pos dulu pelari, Kakak. Paling kenceng sekampung.' },
+    { who: 'Anak jambul', text: 'Mau lomba ke kota. Nggak jadi.' },
+    { who: 'Anak poni', text: 'Lututnya.' },
+    { inner: 'Mereka mengangguk bersamaan, serius, seperti membacakan berita yang sudah lama sekali.' },
   ],
 
   // ===== ADEGAN 4. UPIK =====
@@ -177,7 +194,9 @@ export default {
   ],
   give: [
     { inner: 'Aku mengulurkan amplop itu. Ia menerimanya dengan dua tangan, seperti menerima sesuatu yang mahal, lalu membaca alamatnya. Keningnya berkerut.' },
-    { who: 'Pak Pos', text: 'Gang Seng... Gang Seng itu di mana, ya?' },
+    { who: 'Pak Pos', text: 'Gang Seng... Gang Seng itu...' },
+    { inner: 'Tadi pagi ia meneriakkan alamat itu di depan warung. Rumahnya sendiri.' },
+    { who: 'Pak Pos', text: 'Kok saya lupa, ya?' },
   ],
   // Alur: kamera bergeser ke ujung jalan, ke jembatan kecil. Pelari berlari di tempat. runner dibaca.
   runner: [
@@ -187,11 +206,22 @@ export default {
     { inner: 'Wajahnya wajah Pak Pos. Lebih muda dua puluh tahun, tanpa uban, tanpa perut. Tapi itu Pak Pos.' },
     { who: 'Aku', text: 'Pak. Itu...' },
   ],
+  // Alur: Pak Pos menoleh ke pelari. Ia kenal (recog), minta tolong, lalu pelari maju selangkah dan kalimatnya putus.
+  recog: [
+    { inner: 'Pak Pos menoleh. Ia tidak kaget. Ia menghela napas, seperti orang melihat tagihan yang sudah ia tahu akan datang.' },
+    { who: 'Pak Pos', text: 'Waduh. Punyaku. Pantes.' },
+    { who: 'Pak Pos', text: 'Yang hampir, Nak. Udah lama dia nggak nyusul.' },
+    { who: 'Pak Pos', text: 'Nak, tolong. Jangan sampai dia nyampe ke saya. Nanti saya...' },
+  ],
+  recogCut: [
+    { inner: 'Pelari itu maju satu langkah. Pak Pos berhenti bicara.' },
+    { who: 'Pak Pos', text: 'Nanti saya... apa tadi?' },
+  ],
   // Alur: Pak Pos menoleh ke kiri dan ke kanan, bingung. forget dibaca. Pelari maju selangkah demi selangkah (closer).
   forget: [
-    { who: 'Pak Pos', text: 'Itu apa?' },
-    { inner: 'Pak Pos menoleh, dan wajahnya berubah. Bukan takut. Bingung.' },
-    { who: 'Pak Pos', text: 'Itu... aku kenal. Kayaknya. Rumahku di mana, ya?' },
+    { inner: 'Ia menatap pelari itu lagi, dan sekarang matanya seperti menatap orang asing.' },
+    { who: 'Pak Pos', text: 'Itu siapa, ya? Kok kayak kenal.' },
+    { who: 'Pak Pos', text: 'Rumahku di mana, ya?' },
     { who: 'Aku', text: 'Rumah Bapak?' },
     { who: 'Pak Pos', text: 'Rumahku. Tadi pagi aku dari rumah. Gang... gang apa...' },
   ],
@@ -200,7 +230,7 @@ export default {
     { inner: 'Pelari itu maju satu langkah lagi.' },
     { who: 'Pak Pos', text: 'Maaf, Nak... ini kampung apa, ya?' },
     { inner: 'Setiap kali pelari itu mendekat, ada yang hilang dari wajah Pak Pos.' },
-    { inner: 'Aku tidak tahu apa yang terjadi kalau pelari itu sampai kepadanya. Tapi aku tahu aku tidak mau melihatnya.' },
+    { inner: 'Ia sudah lupa apa yang ia minta tadi. Aku belum.' },
     { inner: 'Pelari itu berhenti berlari di tempat. Ia menatap Pak Pos. Lalu melesat ke arah kami.' },
   ],
   stand: [{ inner: 'Aku tidak berpikir. Aku berdiri di antara mereka.', slow: true }],
@@ -257,15 +287,23 @@ export default {
   after: [
     { inner: 'Pak Pos memungutnya. Lama ia memandanginya.' },
     { who: 'Pak Pos', text: 'Lho. Aku dulu cepet, ya.' },
-    { inner: 'Lalu ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas suratnya.' },
+    { inner: 'Lalu aku melihat semuanya kembali ke wajahnya, satu per satu, seperti orang yang pulang ke rumahnya sendiri dan menyalakan lampunya.' },
+    { who: 'Pak Pos', text: 'Nomor dua tujuh. Lomba lari ke kota. Seminggu sebelumnya lututku kena. Ya udah.' },
+    { inner: 'Ia tertawa, tawa yang berasal dari perut, dan menyematkan nomor itu di tas suratnya.' },
     { who: 'Pak Pos', text: 'Rumahku di Gang Seng, nomor sebelas. Ya ampun. Kok bisa lupa.' },
     { who: 'Pak Pos', text: 'Makasih, Nak. Kamu cepet juga.' },
     { who: 'Aku', text: 'Pak, yang tadi itu apa?' },
     { who: 'Pak Pos', text: 'Yang tadi?' },
     { inner: 'Pak Pos membetulkan tas suratnya, seperti aku menanyakan cuaca.' },
     { who: 'Pak Pos', text: 'Yang hampir. Biasa itu, Nak. Tiap orang sini kadang punya.' },
+    { who: 'Pak Pos', text: 'Biasanya saya ajak lari tiap pagi, keliling antar surat. Dia anteng, nggak nyusul.' },
+    { who: 'Pak Pos', text: 'Hari ini saya ngos-ngosan ngejar surat. Ya dia nyusul.' },
     { inner: 'Ia menepuk nomor dada di tasnya.' },
     { who: 'Pak Pos', text: 'Kalo nggak diurus, bikin lupa.' },
+    { who: 'Aku', text: 'Bapak tadi lupa semuanya.' },
+    { who: 'Pak Pos', text: 'Ya itu.' },
+    { who: 'Pak Pos', text: 'Jarang yang sampe harus didorong kayak tadi. Kamu kok bisa, Nak?' },
+    { inner: 'Aku tidak tahu jawabannya. Tanganku tahu. Aku tidak.' },
   ],
   face: [
     { inner: 'Aku memikirkan wajah pelari itu. Wajah Pak Pos, tapi berhenti di umur waktu ia tidak jadi ikut lomba.' },
@@ -277,8 +315,8 @@ export default {
   //   jingga lalu ungu selama berjalan. Di rumah kayu terakhir walk dibaca; lampu menyala satu per satu (lamps).
   walk: [
     { inner: 'Kami berjalan pulang berdua. Matahari sudah tenggelam di belakang menara.' },
-    { who: 'Pak Pos', text: 'Dulu lututku. Seminggu sebelum lomba. Ya udah. Jadi tukang pos aja.' },
-    { who: 'Pak Pos', text: 'Sama-sama lari, kan.' },
+    { who: 'Pak Pos', text: 'Besok pagi saya lari lagi. Pelan-pelan aja, sama dia.' },
+    { who: 'Pak Pos', text: 'Dia lari, saya lari. Sama-sama lari, kan.' },
     { inner: 'Ia tertawa lagi, lebih pelan.' },
   ],
   lamps: [{ inner: 'Lampu teras menyala sendiri. Lalu lampu di warung. Lalu satu per satu jendela di sepanjang jalan, kuning, seperti kampung itu menghitung warganya.' }],

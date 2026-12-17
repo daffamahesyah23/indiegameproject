@@ -55,8 +55,8 @@ export function createBab2(X) {
     tidur: { id: 'tidur', x: KP.seat.hero - 14, label: D.labelSleep, ax: KP.seat.hero - 14, ay: 150 },
   };
 
-  /** everyone in the village, placed for the morning. Nek Sumi comes before the children: drawn behind them when she
-   * walks behind the bench */
+  /** everyone in the village, placed for the morning. Nek Sumi walks the front of the bench with the plate (front:
+   * drawn over the children) */
   function people() {
     R().npcs = [
       { id: 'jemur', who: 'Bu Lastri', x: KP.jemur, facing: 1, foot: FOOT },
@@ -169,13 +169,13 @@ export function createBab2(X) {
     addProp(PROPS.duduk);
     S.lock = false;
   }
-  /** Nek Sumi's serbet, in her raised hand: f 0 up, 1 the whip, 2 the snap, 3 slack; placed by her hand */
+  /** Nek Sumi's serbet: f 0 hanging back, 1 whipping up, 2 cracked over onto the head, 3 slack; placed by her hand */
   // The serbet rides in her own hand: her light row (the sword taken off) has the arm back (col 2), coming over (3),
-  // out at full reach (4), falling (5); HAND is where that hand is in each, px from her foot. Behind the bench she
-  // stands back up the road (her foot 15 px up), so the reach lands at a sitting child's head. Walking, the serbet is
+  // out at full reach (4), falling (5); HAND is where that hand is in each, px from her foot. She stands on the road in
+  // front of the bench, behind the child's back, and the cloth does the reach up to the head. Walking, the serbet is
   // the one on her shoulder in her atlas; it leaves the shoulder only for the swat
   const HAND = { 2: [-2, 17], 3: [6, 14], 4: [10, 12], 5: [8, 11] };
-  const BEHIND = FOOT - 15;
+  const REACH = 20;                                                       // her foot this far behind the child's
   const swing = (s, col, f) => { s.anim = 'light'; s.at = colAt('light', col); const [hx, hy] = HAND[col]; S.b2.serbet = { f, x: s.x + s.facing * hx, y: s.foot - hy, flip: s.facing < 0 }; };
   /** one swat: the serbet off her shoulder and back, over and down onto the head, plak, the child ducks and rubs */
   function* swat(s, kid) {
@@ -183,7 +183,7 @@ export function createBab2(X) {
     swing(s, 3, 1); yield 0.07;
     swing(s, 4, 2);
     snd.play('plak'); kid.anim = 'hurt'; kid.t0 = S.t; kid.at = null;
-    fx('hit', kid.x + 2, kid.foot - 25, false);
+    fx('hit', S.b2.serbet.x + s.facing * 8, S.b2.serbet.y - 13, false);    // where the cloth's end lands, on the back of the head
     yield 0.16;
     swing(s, 5, 3); yield 0.18;
     kid.anim = 'guard'; kid.t0 = S.t;                                     // rubbing the head (kid.py's guard row)
@@ -198,13 +198,13 @@ export function createBab2(X) {
     const a = npc('anak1'), b = npc('anak2'), s = npc('sumi');
     yield say(D.ghost);
     // Nek Sumi comes out from behind the glass case with the plate, along behind the bench, not looking at them
-    s.foot = BEHIND;
-    // the plate in her far hand, low at her side (her body before it), a px of bob with her steps
+    s.foot = FOOT; s.front = true;
+    // the plate in her far hand, low at her side (her body before it, the children behind it), a px of bob with her steps
     const carry = (m) => { S.b2.plateAt = { x: m.x - m.facing * 6, y: m.foot - 13 + (m.anim === 'walk' ? Math.floor(S.t * 6) % 2 : 0), behind: true }; };
     S.b2.plate = 0; carry(s);
-    yield* npcWalk(s, a.x - 13, 40, carry); s.facing = 1; carry(s);
+    yield* npcWalk(s, a.x - REACH, 40, carry); s.facing = 1; carry(s);
     yield* swat(s, a);
-    yield* npcWalk(s, b.x - 13, 40, carry); s.facing = 1; carry(s);
+    yield* npcWalk(s, b.x - REACH, 40, carry); s.facing = 1; carry(s);
     yield* swat(s, b);
     yield* npcWalk(s, KP.seat.hero - 8, 40, carry); s.facing = 1;
     S.b2.plateAt = null; S.b2.plate = 0; snd.play('plate');               // down in front of the protagonist, not a grain spilt
@@ -215,7 +215,7 @@ export function createBab2(X) {
     yield say(D.notYetCome.slice(0, 2));
     yield 0.7;
     yield* together(npcWalk(s, KP.sumi + 30, 40), sayG(D.notYetCome.slice(2)));
-    s.facing = 1; s.foot = FOOT;
+    s.facing = 1; s.front = false;
     yield* lookAt(KP.chair + 10, 1.2); yield 0.4;
     yield say(D.chair);
     yield* lookAt(null, 1.2); S.camTo = null;
@@ -223,6 +223,15 @@ export function createBab2(X) {
     yield 0.6; S.b2.plate = 1; yield 0.9; S.b2.plate = 2; snd.play('plate'); yield 0.5;
     S.b2.plate = 0; snd.play('plate'); yield 0.9; S.b2.plate = 1; yield 0.8; S.b2.plate = 2; yield 0.4;
     yield say(D.eat);
+    // Pak Pos on his round: he jogs up from the gang, runs on the spot before the warung while he calls out his
+    // addresses (his own among them), and jogs on; the children tell what everyone knows about him
+    { const p = npc('pakpos'); Object.assign(p, { hidden: false, x: S.cam - 30, facing: 1, foot: FOOT, at: null });
+      yield* npcWalk(p, KP.table[0] - 22, 64, (m) => { m.anim = 'run'; });
+      p.anim = 'run'; p.t0 = S.t;
+      yield say(D.posPagi);
+      walkOff(p, S.cam + VIEW_W + 40, 64, 'run', (m) => { m.hidden = true; m.anim = undefined; });
+      yield 0.8;
+      yield say(D.posGosip); }
     S.b2.plate = null; S.heroFoot = null; pose('idle'); hero.x = KP.seat.hero + 4;
     // the children hop down and run off to play, the way they came
     walkOff(a, S.cam + VIEW_W + 40, 70, 'run', (m) => { m.hidden = true; m.foot = FOOT; });
@@ -312,12 +321,17 @@ export function createBab2(X) {
     yield say(D.runner);
     // the camera comes back to frame all three: Pak Pos, the protagonist, the bridge
     yield* lookAt(KP.cam + VIEW_W / 2, 1.6); S.camTo = KP.cam;
+    // he knows it at once, his own, and asks for it to be kept off him; it takes one step and the asking is gone
+    const step = function* () { r.anim = 'walk'; r.t0 = S.t; yield* npcWalk(r, r.x - 22, 26); r.anim = 'run'; r.t0 = S.t; p.anim = 'hurt'; p.t0 = S.t; yield 0.35; p.anim = undefined; };
+    p.facing = 1;
+    yield say(D.recog);
+    yield* step();
+    yield say(D.recogCut);
     // he turns this way and that, like a child let go of in the market
     let turning = true;
     const turn = function* () { let k = 0; while (turning) { p.facing = k++ % 2 ? 1 : -1; yield* wait(0.55); } p.facing = 1; };
     yield* together(turn(), (function* () { yield* sayG(D.forget); turning = false; })());
     // the runner stops running on the spot and steps closer, a step at a time; something goes from Pak Pos each time
-    const step = function* () { r.anim = 'walk'; r.t0 = S.t; yield* npcWalk(r, r.x - 22, 26); r.anim = 'run'; r.t0 = S.t; p.anim = 'hurt'; p.t0 = S.t; yield 0.35; p.anim = undefined; };
     const C = D.closer;
     for (let i = 0; i < C.length; i++) { yield say([C[i]]); if (i < 2) yield* step(); }
     // Pak Pos backs away; the protagonist steps in between
